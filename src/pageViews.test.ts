@@ -17,6 +17,12 @@ describe('page view names', () => {
     expect(countedPath('/level/w2-l4-dig-a-folder')).toBe('/level/w2-l4-dig-a-folder')
   })
 
+  it('counts both skip-ahead tests under one route', () => {
+    expect(routeOf('/skip/3')).toBe('/skip/[world]')
+    expect(countedPath('/skip/2')).toBe('/skip/2')
+    expect(routeOf('/skip/banana')).toBe('/[not-found]')
+  })
+
   it('never passes on an address that is not a page', () => {
     for (const path of ['/nope', '/level', '/level/a/b', '/map/secret-thing', '/someone@example.com']) {
       expect(routeOf(path), path).toBe('/[not-found]')
@@ -32,7 +38,7 @@ describe('the list of pages', () => {
     expect(paths.length).toBeGreaterThan(8)
     for (const path of paths) {
       if (path === '*') continue
-      const sample = path.replace(':id', 'w1-l1-what-is-linux')
+      const sample = path.replace(':id', 'w1-l1-what-is-linux').replace(':world', '3')
       expect(routeOf(sample), path).not.toBe('/[not-found]')
     }
   })

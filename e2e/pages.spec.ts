@@ -45,6 +45,42 @@ const PAGES: PageCheck[] = [
   { name: 'world map, first visit', path: '/map', shows: /Penguin Island/i },
   { name: 'world map, everything cleared', path: '/map', save: FULL_SAVE, shows: /weak spots/i },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
+  { name: 'skip ahead, before the test', path: '/skip/3', shows: /SKIP AHEAD TO WORLD 3/ },
+  {
+    name: 'skip ahead, a question',
+    path: '/skip/2',
+    shows: /SKIP AHEAD TO WORLD 2/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      await page.getByRole('radio').first().click()
+    },
+  },
+  {
+    name: 'skip ahead, a terminal task and the result',
+    path: '/skip/3',
+    shows: /SKIP AHEAD TO WORLD 3/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      for (let i = 0; i < 4; i++) {
+        await page.getByRole('radio').first().click()
+        await page.getByRole('button', { name: 'NEXT', exact: true }).click()
+      }
+      await expect(page.getByText('TERMINAL TASK 5 OF 9')).toBeVisible()
+    },
+  },
+  {
+    name: 'skip ahead, not passed',
+    path: '/skip/2',
+    shows: /SKIP AHEAD TO WORLD 2/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      for (let i = 0; i < 6; i++) {
+        await page.getByRole('radio').first().click()
+        await page.getByRole('button', { name: /^(NEXT|SEE RESULT)$/ }).click()
+      }
+      await expect(page.getByText('TOPICS TO REVIEW')).toBeVisible()
+    },
+  },
   { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
   { name: 'badges, everything earned', path: '/badges', save: FULL_SAVE, shows: /Chaos Penguin/i },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },

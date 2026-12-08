@@ -11,6 +11,8 @@ type WorldCardProps = {
   cleared: number
   /** Route for the action button (continue/replay), or null when locked. */
   actionHref: string | null
+  /** Route of the skip-ahead test, when this locked world has one. */
+  skipHref?: string | null
 }
 
 const CHIP_LABEL: Record<WorldStatus, string> = {
@@ -21,7 +23,7 @@ const CHIP_LABEL: Record<WorldStatus, string> = {
 
 const CHIP_TONE = { done: 'done', current: 'current', locked: 'locked' } as const
 
-export function WorldCard({ world, status, cleared, actionHref }: WorldCardProps) {
+export function WorldCard({ world, status, cleared, actionHref, skipHref = null }: WorldCardProps) {
   const total = world.levelCount
   const bandClass =
     status === 'done' ? styles.bandDone : status === 'current' ? styles.bandCurrent : styles.bandLocked
@@ -56,7 +58,12 @@ export function WorldCard({ world, status, cleared, actionHref }: WorldCardProps
           {status === 'current' && actionHref ? (
             <PixelButton to={actionHref}>CONTINUE</PixelButton>
           ) : null}
-          {status === 'locked' ? (
+          {status === 'locked' && skipHref ? (
+            <PixelButton to={skipHref} variant="secondary" aria-label={`Skip ahead to ${world.name}`}>
+              SKIP AHEAD
+            </PixelButton>
+          ) : null}
+          {status === 'locked' && !skipHref ? (
             <PixelButton disabled aria-label={`${world.name} is locked`}>
               LOCKED
             </PixelButton>

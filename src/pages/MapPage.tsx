@@ -9,6 +9,7 @@ import { IntroArt } from '../game/IntroArt'
 import { Pip } from '../components/Pip'
 import { loadWeakSpots, PRACTICE_THRESHOLD, weakestCommands, weakTotal } from '../game/weakSpots'
 import { useProgress } from '../game/ProgressContext'
+import { canSkipTo } from '../game/skipAhead'
 import {
   badges,
   completedCount,
@@ -30,7 +31,7 @@ export function MapPage() {
 
   const next = nextPlayableLevel(progress)
   const continueHref = next ? `/level/${next}` : `/level/${LEVELS[0].id}`
-  const continueLabel = cleared > 0 ? 'CONTINUE' : 'START LEVEL 1'
+  const continueLabel = cleared > 0 || progress.skippedTo > 0 ? 'CONTINUE' : 'START LEVEL 1'
 
   const totalLevels = WORLDS.reduce((n, w) => n + w.levelCount, 0)
 
@@ -131,6 +132,7 @@ export function MapPage() {
                 status={status}
                 cleared={worldClearedCount(progress, world.num)}
                 actionHref={actionHref}
+                skipHref={canSkipTo(progress, world.num) ? `/skip/${world.num}` : null}
               />
             )
           })}
