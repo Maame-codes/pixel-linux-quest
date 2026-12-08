@@ -1,7 +1,7 @@
 import { joinPath, joinShown, listDir } from '../fs'
 import { resolvePath } from '../path'
 import { ERRNO_TEXT, lookup, permits } from '../perm'
-import { isDir, type Command, type FsNode, type ShellState } from '../types'
+import { isDir, type Command, type ExpressionDoc, type FsNode, type ShellState } from '../types'
 
 // find prints its errors with the quotes GNU uses for messages: ‘name’,
 // and its expression errors with `name'.
@@ -67,6 +67,28 @@ function parseFind(args: string[]): Parsed {
   return { paths: paths.length > 0 ? paths : ['.'], tests }
 }
 
+/** The tests find knows, as parseFind reads them (a test checks they agree). */
+const FIND_EXPRESSION: ExpressionDoc[] = [
+  { word: '-name', value: 'PATTERN', text: (v) => `keeps only the names that match ${v}` },
+  {
+    word: '-iname',
+    value: 'PATTERN',
+    text: (v) => `keeps only the names that match ${v}, with capital and small letters counting as the same`,
+  },
+  {
+    word: '-type',
+    value: 'f|d',
+    text: (v) =>
+      v === 'f'
+        ? 'keeps only regular files'
+        : v === 'd'
+          ? 'keeps only directories'
+          : v === 'f|d'
+            ? 'keeps only regular files (f) or only directories (d)'
+            : null,
+  },
+]
+
 function matches(tests: Test[], name: string, node: FsNode): boolean {
   return tests.every((t) => (t.kind === 'type' ? isDir(node) === t.dir : t.pattern.test(name)))
 }
@@ -74,6 +96,8 @@ function matches(tests: Test[], name: string, node: FsNode): boolean {
 export const find: Command = {
   name: 'find',
   summary: 'search for files and directories',
+  expression: FIND_EXPRESSION,
+  operands: { rest: 'where to start searching: find looks in this directory and every directory inside it', paths: true },
   usage: "find [PATH] [-name 'PATTERN'] [-type f|d]",
   description:
     "Searches PATH (or here) and every directory inside it. -name 'PATTERN' keeps names that match, where * means any letters. -type f keeps only files, -type d only directories. Quote the pattern so the shell leaves the * for find.",

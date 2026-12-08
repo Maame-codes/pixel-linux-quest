@@ -1,7 +1,7 @@
 import { joinPath, joinShown, listDir } from '../fs'
 import { basename, dirname, resolvePath } from '../path'
 import { ERRNO_TEXT, isRoot, lookup, permits, touched, unlinkError } from '../perm'
-import { isDir, type Command, type DirNode, type FsNode, type ShellState } from '../types'
+import { isDir, type Command, type DirNode, type FsNode, type OptionDoc, type ShellState } from '../types'
 
 /**
  * When rm asks before deleting, as in GNU rm (the last of -f, -i and -I wins):
@@ -28,6 +28,28 @@ export type RmArgs = {
 }
 
 const TRY = "Try 'rm --help' for more information."
+
+/** rm's options. parseRmArgs reads exactly these (a test checks they agree). */
+const RM_OPTIONS: OptionDoc[] = [
+  { short: 'r', long: 'recursive', text: 'deletes directories and everything inside them' },
+  { short: 'R', text: 'the same as -r: deletes directories and everything inside them' },
+  { short: 'f', long: 'force', text: 'never asks, and says nothing about names that do not exist' },
+  {
+    short: 'i',
+    text: "asks before every deletion. Pip's terminal cannot answer, so the answer is always no and nothing is deleted",
+  },
+  {
+    short: 'I',
+    text: "asks once before deleting more than three names, or before deleting recursively. Pip's terminal cannot answer, so the answer is always no",
+  },
+  { short: 'd', long: 'dir', text: 'also deletes empty directories' },
+  { short: 'v', long: 'verbose', text: 'prints a line for each file it deletes' },
+  {
+    long: 'no-preserve-root',
+    text: 'lets rm -r delete / itself, the whole system. Without it, rm refuses. Never use this on a real computer',
+  },
+  { long: 'preserve-root', text: 'refuses to delete / (rm already does this unless told otherwise)' },
+]
 
 /**
  * Read rm's options the way GNU rm does: options may come before or after
@@ -164,6 +186,8 @@ function removeTree(ctx: RemoveCtx, parentAbs: string, parent: DirNode, abs: str
 export const rm: Command = {
   name: 'rm',
   summary: 'remove files or directories',
+  options: RM_OPTIONS,
+  operands: { rest: 'a file to delete (with -r, a directory too)', paths: true },
   usage: 'rm [-r] [-f] [-i] FILE...',
   description:
     'Deletes files for good: there is no recycle bin. Add -r to delete a directory and everything inside it. -f skips missing files without an error, and never asks. -i asks before every deletion.',

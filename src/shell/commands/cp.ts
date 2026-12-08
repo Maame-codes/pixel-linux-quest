@@ -1,9 +1,9 @@
 import { joinPath, joinShown, listDir } from '../fs'
 import { writableParent } from '../io'
-import { parseOptions, tryHelp } from '../options'
+import { parseOptions, specFrom, tryHelp } from '../options'
 import { basename, resolvePath } from '../path'
 import { ERRNO_TEXT, UMASK, lookup, newDir, newFile, permits, statNode, touched } from '../perm'
-import { isDir, type Command, type DirNode, type FsNode, type ShellState } from '../types'
+import { isDir, type Command, type DirNode, type FsNode, type OptionDoc, type ShellState } from '../types'
 
 export type Transfer = {
   /** Each source, as typed and as an absolute path. */
@@ -137,17 +137,28 @@ function copyDir(ctx: CopyCtx, srcAbs: string, src: DirNode, srcShown: string, t
   }
 }
 
+const CP_OPTIONS: OptionDoc[] = [
+  { short: 'r', long: 'recursive', text: 'copies directories and everything inside them' },
+  { short: 'R', text: 'the same as -r: copies directories and everything inside them' },
+  { short: 'v', long: 'verbose', text: 'prints a line for each file it copies' },
+  { short: 'i', long: 'interactive', text: "asks before replacing a file that is already there. Pip's terminal cannot answer, so the answer is always no" },
+  { short: 'n', long: 'no-clobber', text: 'never replaces a file that is already there' },
+]
+
 export const cp: Command = {
   name: 'cp',
   summary: 'copy files and directories',
+  options: CP_OPTIONS,
+  operands: {
+    rest: 'a file to copy (with -r, a directory too)',
+    last: 'where the copy goes: a new name, or a directory to copy into',
+    paths: true,
+  },
   usage: 'cp [-r] [-i] SOURCE DEST',
   description:
     'Copies a file. If DEST is a directory, the copy goes inside it with the same name. To copy a directory and everything in it, add -r (recursive).',
   run: ({ args, state }) => {
-    const opts = parseOptions('cp', args, {
-      flags: 'rRvin',
-      long: { recursive: 'r', verbose: 'v', interactive: 'i', 'no-clobber': 'n' },
-    })
+    const opts = parseOptions('cp', args, specFrom(CP_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 1 }
     const plan = planTransfer('cp', opts.operands, state)
     if ('error' in plan) return { stderr: plan.error, code: 1 }

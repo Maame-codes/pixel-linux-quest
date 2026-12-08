@@ -55,6 +55,9 @@ export function MapPage() {
             <PixelButton to="/daily" variant="secondary">
               DAILY TERMINAL
             </PixelButton>
+            <PixelButton to="/explain" variant="secondary">
+              EXPLAIN A COMMAND
+            </PixelButton>
             <PixelButton to="/sandbox" variant="secondary">
               FREE PLAY SANDBOX
             </PixelButton>

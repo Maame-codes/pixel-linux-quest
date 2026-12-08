@@ -60,6 +60,45 @@ export type CommandContext = {
   lookup: (name: string) => Command | undefined
 }
 
+/**
+ * One option a command really accepts, shown by man and --help and used by
+ * the Explain a Command page. Every text must be true both here and on a real
+ * Linux system (GNU coreutils and bash).
+ */
+export type OptionDoc = {
+  /** Short letter, e.g. "r" for -r. */
+  short?: string
+  /** Long name, e.g. "recursive" for --recursive. */
+  long?: string
+  /** Name of the value it takes, e.g. "N" for -n N. */
+  value?: string
+  /**
+   * One line in plain English. A function gets the value, for options that
+   * take one, and returns null for a value Pip cannot explain.
+   */
+  text: string | ((value: string) => string | null)
+}
+
+/** A word of find's expression, like -name PATTERN. */
+export type ExpressionDoc = {
+  /** The word, e.g. "-name". */
+  word: string
+  value?: string
+  text: string | ((value: string) => string | null)
+}
+
+/** What the words that are not options mean, in plain English. */
+export type OperandDoc = {
+  /** The first word, when it means something different (chmod's MODE). */
+  first?: string
+  /** Every other word. Left out when Pip cannot say what more words would do. */
+  rest?: string
+  /** The last word, when there are two or more (cp and mv: where it goes). */
+  last?: string
+  /** The words are paths, so notes about /, ~, . and .. apply. */
+  paths?: boolean
+}
+
 export type Command = {
   name: string
   /** One-line description shown by help. */
@@ -68,6 +107,20 @@ export type Command = {
   usage?: string
   /** Longer description shown by man. */
   description?: string
+  /** The options it accepts. Commands that read options with parseOptions build their spec from this. */
+  options?: OptionDoc[]
+  /** Which words starting with - are options. chmod reads other ones, like -x, as a mode. */
+  optionWord?: (word: string) => boolean
+  /** find's tests and actions, after the paths. */
+  expression?: ExpressionDoc[]
+  /** --help does not show help (bash's echo just prints it). */
+  noHelpOption?: boolean
+  /** Accepts the old short form -N for -n N (head -5). */
+  countShorthand?: boolean
+  /** What its other words mean. Left out when it takes none (or ignores them). */
+  operands?: OperandDoc
+  /** A closer look at the first word, like chmod's MODE. Null when Pip cannot explain it. */
+  explainFirst?: (word: string) => string | null
   run: (ctx: CommandContext) => CommandOutput
 }
 

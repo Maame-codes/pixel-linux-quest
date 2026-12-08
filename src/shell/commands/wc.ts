@@ -1,9 +1,9 @@
 import { fileBytes, fileLines } from '../fs'
 import { readText } from '../io'
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { resolvePath } from '../path'
 import { ERRNO_TEXT } from '../perm'
-import type { Command } from '../types'
+import type { Command, OptionDoc } from '../types'
 
 type Counts = { lines: number; words: number; bytes: number }
 
@@ -15,17 +15,22 @@ export function countText(content: string): Counts {
   }
 }
 
+const WC_OPTIONS: OptionDoc[] = [
+  { short: 'l', long: 'lines', text: 'prints the number of lines' },
+  { short: 'w', long: 'words', text: 'prints the number of words' },
+  { short: 'c', long: 'bytes', text: 'prints the number of bytes' },
+]
+
 export const wc: Command = {
   name: 'wc',
   summary: 'count lines, words and bytes',
+  options: WC_OPTIONS,
+  operands: { rest: 'a file to count', paths: true },
   usage: 'wc [-l] [-w] [-c] FILE...',
   description:
     'Counts the lines, words and bytes in a file. -l counts only lines, -w only words, -c only bytes.',
   run: ({ args, state }) => {
-    const opts = parseOptions('wc', args, {
-      flags: 'lwc',
-      long: { lines: 'l', words: 'w', bytes: 'c' },
-    })
+    const opts = parseOptions('wc', args, specFrom(WC_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 1 }
     // With no option, wc shows all three, always in the order lines, words, bytes.
     const none = opts.flags.size === 0

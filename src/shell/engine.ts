@@ -1,5 +1,6 @@
 import { lookupCommand, registry } from './commands'
 import { analyzeDanger } from './danger'
+import { optionLabel, optionText } from './options'
 import { parseWords } from './parse'
 import { fillMeta } from './perm'
 import {
@@ -154,9 +155,13 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
     return result(input, next, { stderr: `${name}: command not found`, code: 127 })
   }
 
-  if (args[0] === '--help') {
-    const text = [`${cmd.name} - ${cmd.summary}`, `Usage: ${cmd.usage ?? cmd.name}`].join('\n')
-    return result(input, next, { stdout: text })
+  if (args[0] === '--help' && !cmd.noHelpOption) {
+    const lines = [`${cmd.name} - ${cmd.summary}`, `Usage: ${cmd.usage ?? cmd.name}`]
+    if (cmd.options?.length) {
+      lines.push('', 'Options:')
+      for (const o of cmd.options) lines.push(`  ${optionLabel(o).padEnd(22)} ${optionText(o)}`)
+    }
+    return result(input, next, { stdout: lines.join('\n') })
   }
 
   // Under sudo the command runs as root, then the shell is pip's again.

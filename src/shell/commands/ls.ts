@@ -1,8 +1,8 @@
 import { fileBytes, joinPath, listDir } from '../fs'
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { resolvePath } from '../path'
 import { ERRNO_TEXT, lookup, modeString, permits, statNode } from '../perm'
-import { isDir, type Command, type DirNode, type FsNode, type ShellState } from '../types'
+import { isDir, type Command, type OptionDoc, type DirNode, type FsNode, type ShellState } from '../types'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const SIX_MONTHS_MS = 15_778_476_000
@@ -55,17 +55,33 @@ function longLines(state: ShellState, entries: Entry[]): string[] {
   )
 }
 
+/** ls and dir take the same options. */
+export const LS_OPTIONS: OptionDoc[] = [
+  { short: 'l', text: 'long listing: shows the permissions, owner, group, size and date of each name' },
+  {
+    short: 'a',
+    long: 'all',
+    text: 'also shows hidden names that start with a dot, even . (this folder) and .. (the folder above)',
+  },
+  {
+    short: 'A',
+    long: 'almost-all',
+    text: 'also shows hidden names that start with a dot, except . (this folder) and .. (the folder above)',
+  },
+  { short: 'd', long: 'directory', text: 'lists a directory itself, not what is inside it' },
+  { short: '1', text: 'lists one name per line' },
+]
+
 export const ls: Command = {
   name: 'ls',
   summary: 'list what is here',
+  options: LS_OPTIONS,
+  operands: { rest: 'a file or directory to list', paths: true },
   usage: 'ls [-l] [-a] [path...]',
   description:
     'Lists the files and directories at the given path, or the current directory. -l shows details: permissions, owner, group, size and date. -a also shows hidden names that start with a dot.',
   run: ({ args, state }) => {
-    const opts = parseOptions('ls', args, {
-      flags: 'laAd1',
-      long: { all: 'a', 'almost-all': 'A', directory: 'd' },
-    })
+    const opts = parseOptions('ls', args, specFrom(LS_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 2 }
     const long = opts.flags.has('l')
     const all = opts.flags.has('a')

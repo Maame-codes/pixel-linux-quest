@@ -3,6 +3,8 @@
 // option's value may be glued on (-n5) or follow (-n 5), and "--" ends the
 // options.
 
+import type { OptionDoc } from './types'
+
 export type OptionSpec = {
   /** Short options without a value, e.g. "rRv". */
   flags: string
@@ -23,6 +25,32 @@ export type ParsedOptions = {
 }
 
 export const tryHelp = (cmd: string) => `Try '${cmd} --help' for more information.`
+
+/** The parseOptions spec for a list of documented options: what is documented is exactly what is accepted. */
+export function specFrom(options: readonly OptionDoc[]): OptionSpec {
+  let flags = ''
+  let withValue = ''
+  const long: Record<string, string> = {}
+  for (const o of options) {
+    if (!o.short) throw new Error(`option --${o.long} needs a short letter for parseOptions`)
+    if (o.value) withValue += o.short
+    else flags += o.short
+    if (o.long) long[o.long] = o.short
+  }
+  return { flags, withValue, long }
+}
+
+/** How an option is written in man and --help, e.g. "-n N, --lines=N". */
+export function optionLabel(o: OptionDoc): string {
+  const short = o.short ? `-${o.short}${o.value ? ` ${o.value}` : ''}` : ''
+  const long = o.long ? `--${o.long}${o.value ? `=${o.value}` : ''}` : ''
+  return [short, long].filter(Boolean).join(', ')
+}
+
+/** The plain English text of an option, with its value name standing in for a value. */
+export function optionText(o: { value?: string; text: OptionDoc['text'] }): string {
+  return typeof o.text === 'function' ? (o.text(o.value ?? '') ?? '') : o.text
+}
 
 export function parseOptions(cmd: string, args: string[], spec: OptionSpec): ParsedOptions {
   const out: ParsedOptions = { flags: new Set(), values: {}, operands: [] }

@@ -6,6 +6,7 @@ import { isDir, type Command } from '../types'
 export const cd: Command = {
   name: 'cd',
   summary: 'change directory',
+  operands: { rest: 'the directory to move into', paths: true },
   usage: 'cd [path]',
   description:
     'Moves you into another directory. With no path, goes home (~). "cd .." goes up one level. You need x (execute) permission on a directory to go into it.',

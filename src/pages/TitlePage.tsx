@@ -18,6 +18,9 @@ export function TitlePage() {
         <PixelButton to="/daily" variant="secondary">
           DAILY TERMINAL
         </PixelButton>
+        <PixelButton to="/explain" variant="secondary">
+          EXPLAIN A COMMAND
+        </PixelButton>
         <p className={styles.sub}>Free. No install, no account. Just you, Pip and the shell.</p>
       </div>
     </main>

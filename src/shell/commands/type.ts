@@ -6,6 +6,7 @@ export const BUILTINS = ['cd', 'echo', 'help', 'history', 'pwd', 'type']
 export const typeCmd: Command = {
   name: 'type',
   summary: 'say what kind of command a name is',
+  operands: { rest: 'a command name to look up' },
   usage: 'type NAME...',
   description:
     'Tells you whether a name is a command built into the shell or a program file, and where that program lives.',

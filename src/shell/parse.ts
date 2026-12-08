@@ -9,9 +9,20 @@ export type Token = {
   text: string
   /** True if the word had an unquoted * or ?, so the shell expands it. */
   glob: boolean
+  /** The word as typed, quotes and backslashes included. */
+  raw: string
+  /** Quote marks or a backslash were used in this word. */
+  quoted: boolean
+  /** Unquoted characters bash treats specially that Pip's shell does not handle: | & ; < > ( ) $ ` and # at the start. */
+  operators: string[]
+  /** A $ or ` inside double quotes: bash would expand it there, Pip's shell does not. */
+  expandsInQuotes: boolean
 }
 
 export type TokenizeResult = { ok: true; tokens: Token[] } | { ok: false; error: string }
+
+/** Characters bash gives a special meaning when they are not quoted. */
+const SHELL_OPERATORS = new Set(['|', '&', ';', '<', '>', '(', ')', '$', '`'])
 
 /**
  * Split a line into words. Single quotes keep everything as typed, double
@@ -23,13 +34,20 @@ export function tokenize(line: string): TokenizeResult {
   let text = ''
   let glob = false
   let inWord = false
+  let start = 0
+  let quoted = false
+  let operators: string[] = []
+  let expandsInQuotes = false
   let i = 0
 
   const push = () => {
-    if (inWord) tokens.push({ text, glob })
+    if (inWord) tokens.push({ text, glob, raw: line.slice(start, i), quoted, operators, expandsInQuotes })
     text = ''
     glob = false
     inWord = false
+    quoted = false
+    operators = []
+    expandsInQuotes = false
   }
 
   while (i < line.length) {
@@ -39,11 +57,17 @@ export function tokenize(line: string): TokenizeResult {
       i++
       continue
     }
-    inWord = true
+    if (!inWord) {
+      inWord = true
+      start = i
+      // A # starting a word begins a comment in bash.
+      if (ch === '#') operators.push('#')
+    }
     if (ch === "'") {
       const end = line.indexOf("'", i + 1)
       if (end === -1) return { ok: false, error: "bash: unexpected EOF while looking for matching `''" }
       text += line.slice(i + 1, end)
+      quoted = true
       i = end + 1
       continue
     }
@@ -61,19 +85,23 @@ export function tokenize(line: string): TokenizeResult {
           closed = true
           break
         }
+        if (c === '$' || c === '`') expandsInQuotes = true
         text += c
         j++
       }
       if (!closed) return { ok: false, error: 'bash: unexpected EOF while looking for matching `"\'' }
+      quoted = true
       i = j + 1
       continue
     }
     if (ch === '\\') {
       if (i + 1 < line.length) text += line[i + 1]
+      quoted = true
       i += 2
       continue
     }
     if (ch === '*' || ch === '?') glob = true
+    if (SHELL_OPERATORS.has(ch) && !operators.includes(ch)) operators.push(ch)
     text += ch
     i++
   }

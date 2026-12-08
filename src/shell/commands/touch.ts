@@ -1,17 +1,23 @@
 import { writableParent } from '../io'
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { basename, resolvePath } from '../path'
 import { ERRNO_TEXT, isRoot, lookup, newFile, permits, statNode, touched } from '../perm'
-import type { Command } from '../types'
+import type { Command, OptionDoc } from '../types'
+
+const TOUCH_OPTIONS: OptionDoc[] = [
+  { short: 'c', long: 'no-create', text: 'does not create files that do not exist; only updates the time of ones that do' },
+]
 
 export const touch: Command = {
   name: 'touch',
   summary: 'create an empty file',
+  options: TOUCH_OPTIONS,
+  operands: { rest: 'a file to create, or to update the time of if it is already there', paths: true },
   usage: 'touch NAME...',
   description:
     'Creates an empty file for each name you give it. If the file already exists, its contents stay the same and only its time changes.',
   run: ({ args, state }) => {
-    const opts = parseOptions('touch', args, { flags: 'c', long: { 'no-create': 'c' } })
+    const opts = parseOptions('touch', args, specFrom(TOUCH_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 1 }
     if (opts.operands.length === 0) {
       return { stderr: "touch: missing file operand\nTry 'touch --help' for more information.", code: 1 }
