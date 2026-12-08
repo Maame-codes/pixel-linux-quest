@@ -52,6 +52,13 @@
   line-height: 1.45;
 }
 
+/* The output lines, spaced like the screen's own rows. */
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .line {
   white-space: pre-wrap;
   word-break: break-word;
