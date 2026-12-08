@@ -2,13 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { Page } from '../components/Page'
 import { PixelButton } from '../components/PixelButton'
+import { DAILY_COMMANDS } from '../content/dailyPuzzles'
 import type { ChallengeTest } from '../content/types'
 import { ChallengePlayer } from '../game/ChallengePlayer'
 import {
   currentStreak,
-  dailyCommands,
   dailyTask,
-  dailyWorld,
   formatDay,
   loadDaily,
   recordSolve,
@@ -17,6 +16,8 @@ import {
   utcDay,
 } from '../game/daily'
 import { onSavedDataChanged } from '../game/savedData'
+import { dailyShareText } from '../game/share'
+import { ShareButton } from '../game/ShareButton'
 import styles from './DailyPage.module.css'
 
 const days = (n: number) => `${n} ${n === 1 ? 'DAY' : 'DAYS'}`
@@ -31,7 +32,7 @@ export function DailyPage() {
       kind: 'challenge',
       seedFs: task.seedFs(),
       startDir: task.startDir,
-      commands: dailyCommands(task),
+      commands: DAILY_COMMANDS,
       preRun: task.preRun,
       objectives: [task],
     }),
@@ -52,13 +53,38 @@ export function DailyPage() {
   }
 
   const banner = (
-    <div className={styles.solved} role="status">
-      <div>
-        <p className={styles.solvedTitle}>SOLVED! STREAK: {days(streak)}</p>
-        <p className={styles.solvedText}>Come back tomorrow for a new puzzle.</p>
+    <>
+      <div className={styles.solved} role="status">
+        <div>
+          <p className={styles.solvedTitle}>SOLVED! STREAK: {days(streak)}</p>
+          <p className={styles.solvedText}>Come back tomorrow for a new puzzle.</p>
+        </div>
+        <PixelButton to="/map">BACK TO MAP</PixelButton>
       </div>
-      <PixelButton to="/map">BACK TO MAP</PixelButton>
-    </div>
+      <section className={styles.card} aria-labelledby="daily-card-title">
+        <h2 id="daily-card-title" className={styles.cardTitle}>
+          YOUR RESULT
+        </h2>
+        <dl className={styles.cardFacts}>
+          <div className={styles.cardFact}>
+            <dt className={styles.cardLabel}>DATE</dt>
+            <dd className={styles.cardValue}>{formatDay(today)}</dd>
+          </div>
+          <div className={styles.cardFact}>
+            <dt className={styles.cardLabel}>RESULT</dt>
+            <dd className={styles.cardValue}>SOLVED</dd>
+          </div>
+          <div className={styles.cardFact}>
+            <dt className={styles.cardLabel}>STREAK</dt>
+            <dd className={styles.cardValue}>{days(streak)}</dd>
+          </div>
+        </dl>
+        <p className={styles.cardText}>Share your result. It does not give the puzzle away.</p>
+        <div className={styles.cardButtons}>
+          <ShareButton text={dailyShareText(formatDay(today), streak)} variant="primary" />
+        </div>
+      </section>
+    </>
   )
 
   return (
@@ -90,7 +116,7 @@ export function DailyPage() {
         key={today}
         test={test}
         levelId={`daily-${today}`}
-        world={dailyWorld(task)}
+        world={2}
         clearBanner={<p className={styles.again}>Nice work! RESTART LEVEL plays it again. Today already counts for your streak.</p>}
         onCompleted={onCompleted}
       />

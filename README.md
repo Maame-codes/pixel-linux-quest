@@ -31,7 +31,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Skip ahead.** Already know some Linux? A short test (quiz questions, plus terminal tasks for World 3) unlocks World 2 or World 3 straight away. It gives no XP or badges, and the skipped levels stay open to play.
 - **Explain a Command.** Type or paste a command and Pip breaks it into parts: the command, each option, each argument, quotes and * patterns, using the same option docs as `man` and `--help`. Anything Pip's shell does not know, Pip says so instead of guessing.
 - **Pip's glossary.** Linux words (kernel, distro, shell, root, path, permissions and more) in one or two plain English sentences each. Bold words in the lessons link straight to their entry.
-- **Daily Terminal.** One short terminal puzzle a day, the same for everyone (picked from the UTC date). Solve it on days in a row to grow a streak, kept only in your browser.
+- **Daily Terminal.** One short terminal puzzle a day, the same for everyone (picked from the UTC date), from a pool of original puzzles that need only the World 2 commands. Solve it on days in a row to grow a streak, kept only in your browser, and share your result without spoiling the puzzle.
 - **Practice your weak spots.** Pixel Linux Quest counts which commands trip you up (only the command name and a count, never what you typed) and offers a short round of practice tasks for them.
 - **Intro story.** A short pixel art cutscene about how Unix, GNU and Linux came to be.
 - **Break It sandbox.** Every command, a realistic pretend system where root owns the system files, and no rules. Try `sudo rm -rf /` and see what happens (and find the secret badge).

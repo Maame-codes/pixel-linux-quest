@@ -1,10 +1,10 @@
 // The Daily Terminal: one short puzzle a day, the same for everyone, picked
-// from the practice tasks with the UTC date as the seed. The streak (days in
-// a row solved) lives in this browser's localStorage only.
+// from its own pool (src/content/dailyPuzzles.ts) by the UTC date. The streak
+// (days in a row solved) lives in this browser's localStorage only.
 
 import { randomInt } from '../arcade/random'
-import { PRACTICE_TASKS, type PracticeTask } from '../content/practice'
-import { COMMAND_WORLDS, lookupCommand, tokenize } from '../shell'
+import { DAILY_PUZZLES } from '../content/dailyPuzzles'
+import type { PracticeTask } from '../content/practice'
 
 /** localStorage key for the streak. Starts with "plq." so CLEAR MY SAVED DATA removes it. */
 export const DAILY_KEY = 'plq.daily'
@@ -31,40 +31,41 @@ export function formatDay(day: Day): string {
   return `${d} ${MONTHS[m - 1]} ${y}`
 }
 
-/** The seed for a day: its digits as one number, e.g. 20261208. */
-export function daySeed(day: Day): number {
-  return Number(day.replaceAll('-', ''))
+/** Days since 1 January 1970, in UTC: goes up by exactly one every day. */
+export function dayNumber(day: Day): number {
+  const [y, m, d] = day.split('-').map(Number)
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000)
 }
 
-/** The task for a day: the same day always gives the same task. */
-export function dailyTask(day: Day, tasks: readonly PracticeTask[] = PRACTICE_TASKS): PracticeTask {
-  const [index] = randomInt(daySeed(day), tasks.length)
-  return tasks[index]
-}
-
-/** The command names a line runs: the first word of each part between |, ; and &&. */
-function commandsInLine(line: string): string[] {
-  const names: string[] = []
-  for (const part of line.split(/&&|\|\||[|;]/)) {
-    const words = tokenize(part)
-    const first = words.ok ? words.tokens[0]?.text : undefined
-    if (first) names.push(first)
+/** The numbers 0 to n-1 in a mixed order that depends only on the seed. */
+function shuffled(n: number, seed: number): number[] {
+  const order = Array.from({ length: n }, (_, i) => i)
+  let s = seed
+  for (let i = n - 1; i > 0; i--) {
+    const [j, next] = randomInt(s, i + 1)
+    s = next
+    ;[order[i], order[j]] = [order[j], order[i]]
   }
-  return names
+  return order
 }
 
-/** Every command a task needs: the one it practises, the ones in its answer and the ones Pip runs first. */
-export function dailyCommands(task: PracticeTask): string[] {
-  const names = new Set<string>([task.command])
-  for (const line of [task.answer, ...(task.preRun ?? [])]) {
-    for (const name of commandsInLine(line)) if (lookupCommand(name)) names.add(name)
-  }
-  return [...names].sort()
+/** The order of the pool in one round of n days. A round never starts with the puzzle the round before ended on. */
+function roundOrder(n: number, round: number): number[] {
+  const order = shuffled(n, round)
+  if (n > 2 && order[0] === shuffled(n, round - 1)[n - 1]) [order[0], order[1]] = [order[1], order[0]]
+  return order
 }
 
-/** The world that teaches the task's command, so Pip's notes on locked commands make sense. */
-export function dailyWorld(task: PracticeTask): number {
-  return COMMAND_WORLDS[task.command] ?? 2
+/**
+ * The puzzle for a day: the same day always gives the same puzzle. The pool
+ * is played in rounds, each round in its own mixed order, so every puzzle
+ * comes up once before any comes back.
+ */
+export function dailyTask(day: Day, tasks: readonly PracticeTask[] = DAILY_PUZZLES): PracticeTask {
+  const n = tasks.length
+  const num = dayNumber(day)
+  const round = Math.floor(num / n)
+  return tasks[roundOrder(n, round)[num - round * n]]
 }
 
 // ---- Streak ------------------------------------------------------------------

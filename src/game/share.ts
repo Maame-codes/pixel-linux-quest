@@ -15,6 +15,15 @@ export function worldShareText(worldName: string): string {
   return `I just finished ${worldName} in Pixel Linux Quest! Can you beat it? ${SITE_URL}`
 }
 
+/**
+ * The text shared from the Daily Terminal: the date, the result and the
+ * streak. It never says what the puzzle was, so it spoils nothing.
+ */
+export function dailyShareText(dayLabel: string, streak: number): string {
+  const days = `${streak} ${streak === 1 ? 'day' : 'days'}`
+  return `Pixel Linux Quest, Daily Terminal\n${dayLabel}: solved!\nStreak: ${days}\nCan you solve it too? ${SITE_URL}/daily`
+}
+
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed'
 
 /** The browser features shareOrCopy uses, so tests can stand in for them. */
