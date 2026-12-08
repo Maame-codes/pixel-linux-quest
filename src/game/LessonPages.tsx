@@ -5,6 +5,7 @@ import { Panel } from '../components/Panel'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
+import { clearLessonPlace, loadLessonPlace, saveLessonPlace } from './lessonPlace'
 import styles from './LessonPages.module.css'
 
 type LessonPagesProps = {
@@ -12,6 +13,8 @@ type LessonPagesProps = {
   /** Label of the button on the final page, e.g. "START QUEST". */
   finishLabel: string
   onFinish: () => void
+  /** Remember the page under this id while the learner looks up a word. */
+  levelId?: string
 }
 
 const PIP_LINES = [
@@ -20,8 +23,17 @@ const PIP_LINES = [
   'Almost ready for the quest!',
 ]
 
-export function LessonPages({ pages, finishLabel, onFinish }: LessonPagesProps) {
-  const [page, setPage] = useState(0)
+export function LessonPages({ pages, finishLabel, onFinish, levelId }: LessonPagesProps) {
+  const [page, setPageState] = useState(() => (levelId ? loadLessonPlace(levelId, pages.length) : 0))
+  const setPage = (change: (p: number) => number) => {
+    const to = change(page)
+    if (levelId) saveLessonPlace(levelId, to)
+    setPageState(to)
+  }
+  const finish = () => {
+    if (levelId) clearLessonPlace(levelId)
+    onFinish()
+  }
   const isLast = page === pages.length - 1
 
   return (
@@ -34,7 +46,7 @@ export function LessonPages({ pages, finishLabel, onFinish }: LessonPagesProps) 
           </span>
         </div>
 
-        <Markdown source={pages[page]} />
+        <Markdown source={pages[page]} glossary />
 
         <div className={styles.dots} aria-hidden="true">
           {pages.map((_, i) => (
@@ -51,7 +63,7 @@ export function LessonPages({ pages, finishLabel, onFinish }: LessonPagesProps) 
             BACK
           </PixelButton>
           {isLast ? (
-            <PixelButton onClick={onFinish}>{finishLabel}</PixelButton>
+            <PixelButton onClick={finish}>{finishLabel}</PixelButton>
           ) : (
             <PixelButton onClick={() => setPage((p) => Math.min(pages.length - 1, p + 1))}>
               NEXT

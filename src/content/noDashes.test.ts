@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { BRICK_TIPS, BUG_TIPS, GENERAL_TIPS, SNAKE_TIPS } from '../arcade/tips'
 import { crashShareText, worldShareText } from '../game/share'
+import { GLOSSARY } from './glossary'
 import { INTRO_SCENES } from './intro'
 import { LEVELS } from './levels'
 import { PRACTICE_TASKS } from './practice'
@@ -45,6 +46,7 @@ describe('no em or en dashes on screen', () => {
       practice: Object.fromEntries(PRACTICE_TASKS.map((task) => [task.id, task])),
       intro: Object.fromEntries(INTRO_SCENES.map((scene) => [scene.id, scene])),
       worlds: WORLDS,
+      glossary: GLOSSARY,
       tips: { GENERAL_TIPS, SNAKE_TIPS, BUG_TIPS, BRICK_TIPS },
       share: {
         destroyed: crashShareText('sudo rm -rf /*', 'destroyed'),

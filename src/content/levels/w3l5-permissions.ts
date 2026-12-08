@@ -27,7 +27,7 @@ export const permissions: Level = {
   blurb: 'Lock your diary so only you can read it, and make a script runnable, with ls -l and chmod.',
   xp: 80,
   lessonPages: [
-    '**Mission:** your diary can be read by everyone on this computer. Time to lock it.\n\nEvery file has an **owner**, a **group**, and permissions for three kinds of people: the owner (**u**ser), the **g**roup, and everyone else (**o**thers).',
+    '**Mission:** your diary can be read by everyone on this computer. Time to lock it.\n\nEvery file has an **owner**, a **group**, and **permissions** for three kinds of people: the owner (**u**ser), the **g**roup, and everyone else (**o**thers).',
     '`ls -l` shows them. Take `-rw-r--r-- 1 pip pip 42 Nov 20 09:14 notes.txt`:\n\n- the first `-` means a file (`d` means a directory)\n- `rw-`: the owner can read and write\n- `r--`: the group can only read\n- `r--`: others can only read\n\nThen come the number of links, the owner (`pip`), the group (`pip`), the size in bytes, the date and the name.',
     '`chmod` changes the permissions. Each one has a number: **r = 4, w = 2, x = 1**. Add them up for each kind of person, in the order owner, group, others.\n\n- `chmod 640 plans.txt`: owner 6 (4 + 2, read and write), group 4 (read), others 0 (nothing).\n- `chmod 755 tool.sh`: rwx for the owner, r-x for everyone else.',
     'Or use letters: who (`u`, `g`, `o`, or `a` for all), then `+` to add or `-` to remove, then `r`, `w` or `x`.\n\n- `chmod u+x backup.sh` lets the owner run it.\n- `chmod go-r plans.txt` stops the group and others reading it.\n\nOn a directory, `x` means you may go inside.',

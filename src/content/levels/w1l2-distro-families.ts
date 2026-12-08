@@ -9,7 +9,7 @@ export const distroFamilies: Level = {
   xp: 40,
   lessonPages: [
     'A Linux **distribution** (or "distro") bundles the Linux kernel together with a set of programs and tools, ready to install and use. There are hundreds of them.',
-    'Most distros belong to a **family** that shares a way of installing software (a package manager):\n\n- **Debian family** (Debian, Ubuntu, Linux Mint) uses `apt` and `.deb` packages.\n- **Red Hat family** (Fedora, RHEL, Rocky) uses `dnf` and `.rpm` packages.',
+    'Most distros belong to a **family** that shares a way of installing software (a **package manager**):\n\n- **Debian family** (Debian, Ubuntu, Linux Mint) uses `apt` and `.deb` packages.\n- **Red Hat family** (Fedora, RHEL, Rocky) uses `dnf` and `.rpm` packages.',
     'Two more you will hear about:\n\n- **Arch family** (Arch, Manjaro) uses `pacman` and updates continuously.\n- **SUSE family** (openSUSE) uses `zypper`.\n\nUnderneath, they all run the same Linux kernel. The differences are in the tools and packaging.',
   ],
   test: {

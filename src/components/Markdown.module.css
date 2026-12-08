@@ -29,3 +29,16 @@
   background: var(--deep);
   padding: 1px 7px;
 }
+
+/* A bold word that links to its glossary entry. */
+.term {
+  color: var(--cyan);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.term:hover {
+  color: var(--yellow);
+  text-decoration-style: solid;
+}

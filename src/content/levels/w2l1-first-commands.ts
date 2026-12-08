@@ -19,8 +19,8 @@ export const firstCommands: Level = {
   blurb: 'Meet pwd, whoami and ls, your first three commands.',
   xp: 40,
   lessonPages: [
-    'A **command** is a word you type and run by pressing Enter. The terminal does the job and prints the result. Let’s learn three gentle ones.',
-    '- `whoami` tells you which user you are.\n- `pwd` prints the directory you are standing in ("print working directory").\n- `ls` lists the files and folders where you are.',
+    'A **command** is a word you type and run by pressing Enter. The **terminal** does the job and prints the result. Let’s learn three gentle ones.',
+    '- `whoami` tells you which **user** you are.\n- `pwd` prints the directory you are standing in ("print working directory").\n- `ls` lists the files and folders where you are.',
     'Type one, press Enter, read the reply. Stuck? Type `help` any time to see the commands you can use.',
   ],
   test: {
