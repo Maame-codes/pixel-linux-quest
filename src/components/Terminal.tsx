@@ -250,7 +250,7 @@ export function Terminal({
           <button
             type="button"
             className={styles.touchKey}
-            aria-label="Cancel the line"
+            aria-label="^C, cancel the line"
             disabled={disabled}
             onPointerDown={(e) => e.preventDefault()}
             onClick={() => pressKey(cancelLine)}

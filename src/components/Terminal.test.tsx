@@ -109,12 +109,14 @@ describe('Terminal phone keys', () => {
   const history = ['pwd', 'ls -la', 'cd cave']
   const previous = () => screen.getByLabelText('Previous command')
   const next = () => screen.getByLabelText('Next command')
-  const cancel = () => screen.getByLabelText('Cancel the line')
+  const cancel = () => screen.getByLabelText('^C, cancel the line')
 
   // The keys are display: none off touch screens, so find them by aria-label, not by role.
   it('show ↑, ↓ and ^C with their labels', () => {
     setup()
     for (const key of [previous(), next(), cancel()]) expect(key.tagName).toBe('BUTTON')
+    // Like TAB's "Tab, complete the name", the ^C label starts with the text on the key.
+    expect(cancel().getAttribute('aria-label')).toBe('^C, cancel the line')
     expect(previous().textContent).toBe('↑')
     expect(next().textContent).toBe('↓')
     expect(cancel().textContent).toBe('^C')
