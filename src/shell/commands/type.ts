@@ -16,6 +16,8 @@ export const typeCmd: Command = {
     const err: string[] = []
     for (const name of args) {
       if (BUILTINS.includes(name)) out.push(`${name} is a shell builtin`)
+      // Pip's own helper: a real Linux system has no explain command.
+      else if (name === 'explain') out.push("explain is a helper in Pip's terminal (real Linux has no explain command)")
       else if (lookup(name)) out.push(`${name} is /usr/bin/${name}`)
       else err.push(`bash: type: ${name}: not found`)
     }

@@ -21,19 +21,20 @@ export const help: Command = {
         code: 1,
       }
     }
-    const names = Array.from(new Set([...unlocked, 'help', 'clear'])).sort((a, b) =>
+    const names = Array.from(new Set([...unlocked, 'help', 'clear', 'explain'])).sort((a, b) =>
       a.localeCompare(b),
     )
     const lines = names.map((name) => {
       const cmd = lookup(name)
       const summary = cmd ? cmd.summary : ''
-      return '  ' + name.padEnd(8) + summary
+      return '  ' + name.padEnd(9) + summary
     })
     return {
       stdout:
         'Commands you can use:\n' +
         lines.join('\n') +
-        "\n\nTry 'man NAME' or 'NAME --help' for more on any command.",
+        "\n\nTry 'man NAME' or 'NAME --help' for more on any command." +
+        "\nPut explain in front of a command line and Pip says what each part does.",
     }
   },
 }

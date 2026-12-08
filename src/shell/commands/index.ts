@@ -7,6 +7,7 @@ import { cp } from './cp'
 import { clear } from './clear'
 import { dir } from './dir'
 import { echo } from './echo'
+import { explain } from './explain'
 import { find } from './find'
 import { head, tail } from './head'
 import { help } from './help'
@@ -32,6 +33,7 @@ const ALL: Command[] = [
   cp,
   dir,
   echo,
+  explain,
   find,
   head,
   help,

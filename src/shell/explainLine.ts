@@ -282,24 +282,38 @@ export function explainLine(line: string): LineExplanation {
   const words = cut === -1 ? tokens : tokens.slice(0, cut)
   const parts: ExplainedPart[] = []
 
+  // sudo and explain both take the rest of the line as a command of its own.
   let i = 0
-  while (i < words.length && words[i].text === 'sudo') {
-    parts.push({
-      text: words[i].raw,
-      kind: 'sudo',
-      explanation:
-        'sudo runs the rest of the line as root, the superuser, who may change anything on the system. A real system usually asks for your password first.',
-      notes: [],
-    })
+  let prefix: 'sudo' | 'explain' | null = null
+  while (i < words.length && (words[i].text === 'sudo' || words[i].text === 'explain')) {
+    prefix = words[i].text === 'sudo' ? 'sudo' : 'explain'
+    parts.push(
+      prefix === 'sudo'
+        ? {
+            text: words[i].raw,
+            kind: 'sudo',
+            explanation:
+              'sudo runs the rest of the line as root, the superuser, who may change anything on the system. A real system usually asks for your password first.',
+            notes: [],
+          }
+        : {
+            text: words[i].raw,
+            kind: 'command',
+            explanation: 'explain says what each part of the rest of the line does, without running it.',
+            notes: ["explain is Pip's own helper. A real Linux system has no explain command."],
+          },
+    )
     i++
   }
   const nameTok = words[i]
   if (nameTok) {
-    if (parts.length > 0 && nameTok.text.startsWith('-')) {
+    if (prefix === 'explain' && nameTok.text === '--help' && words.length === i + 1) {
+      parts.push({ text: nameTok.raw, kind: 'option', explanation: sentence(HELP_TEXT), notes: [] })
+    } else if (prefix !== null && nameTok.text.startsWith('-')) {
       parts.push({
         text: words.slice(i).map((w) => w.raw).join(' '),
         kind: 'unknown',
-        explanation: dontKnow("sudo's own options"),
+        explanation: dontKnow(`${prefix}'s own options`),
         notes: [],
       })
     } else {
@@ -321,8 +335,10 @@ export function explainLine(line: string): LineExplanation {
         parts.push(...explainArgs(cmd, words.slice(i + 1)))
       }
     }
-  } else if (parts.length > 0) {
-    parts[parts.length - 1].notes.push('With nothing after it, sudo just prints how to use it.')
+  } else if (prefix !== null) {
+    parts[parts.length - 1].notes.push(
+      prefix === 'sudo' ? 'With nothing after it, sudo just prints how to use it.' : 'With nothing after it, explain has nothing to explain.',
+    )
   }
 
   if (cut !== -1) {
