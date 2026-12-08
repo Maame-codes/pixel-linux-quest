@@ -11,6 +11,8 @@ type ProgressContextValue = {
   earnSecret: (id: string) => void
   /** Add XP earned outside levels (a cleared practice round). */
   addBonusXp: (xp: number) => void
+  /** Unlock every world up to this one (a passed skip-ahead test). Clears no level. */
+  skipTo: (world: number) => void
   resetProgress: () => void
 }
 
@@ -43,6 +45,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => ({ ...p, bonusXp: p.bonusXp + xp }))
   }, [])
 
+  const skipTo = useCallback((world: number) => {
+    setProgress((p) => (world > p.skippedTo ? { ...p, skippedTo: world } : p))
+  }, [])
+
   const resetProgress = useCallback(() => {
     setProgress(defaultProgress())
   }, [])
@@ -58,8 +64,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, resetProgress }),
-    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, resetProgress],
+    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, resetProgress }),
+    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, resetProgress],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>

@@ -1,0 +1,144 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.back {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+  padding: 14px 0;
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 13px;
+  color: var(--yellow);
+}
+
+.status {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pipRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--panel-2);
+  color: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.passed {
+  background: var(--green);
+  color: var(--deep);
+}
+
+.resultTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.resultText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.review {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.review li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reviewLink {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--cyan);
+  overflow-wrap: anywhere;
+}
+
+.reviewBlurb {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}

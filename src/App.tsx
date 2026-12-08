@@ -6,6 +6,7 @@ import { IntroPage } from './pages/IntroPage'
 import { MapPage } from './pages/MapPage'
 import { LevelPage } from './pages/LevelPage'
 import { SandboxPage } from './pages/SandboxPage'
+import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -26,6 +27,7 @@ export function App() {
         <Route path="/map" element={<MapPage />} />
         <Route path="/level/:id" element={<LevelPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
+        <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/badges" element={<BadgesPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />

@@ -10,13 +10,18 @@ export type Progress = {
   secrets: Record<string, true>
   /** XP from outside levels, like practice rounds (missing in older saves means 0). */
   bonusXp: number
+  /**
+   * The highest world unlocked by a skip-ahead test (0 when none, also in
+   * older saves). Worlds up to it are open. It clears no level: no XP, no badges.
+   */
+  skippedTo: number
 }
 
 const KEY = 'plq.progress'
 const VERSION = 1
 
 export function defaultProgress(): Progress {
-  return { version: VERSION, completed: {}, introSeen: false, secrets: {}, bonusXp: 0 }
+  return { version: VERSION, completed: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0 }
 }
 
 /** Load progress from localStorage, falling back to a clean slate on any problem. */
@@ -38,7 +43,11 @@ export function loadProgress(): Progress {
       typeof parsed.bonusXp === 'number' && Number.isFinite(parsed.bonusXp) && parsed.bonusXp > 0
         ? Math.floor(parsed.bonusXp)
         : 0
-    return { version: VERSION, completed, introSeen: Boolean(parsed.introSeen), secrets, bonusXp }
+    const skippedTo =
+      typeof parsed.skippedTo === 'number' && Number.isInteger(parsed.skippedTo) && parsed.skippedTo > 1
+        ? Math.min(parsed.skippedTo, WORLDS.length)
+        : 0
+    return { version: VERSION, completed, introSeen: Boolean(parsed.introSeen), secrets, bonusXp, skippedTo }
   } catch {
     return defaultProgress()
   }
@@ -82,7 +91,7 @@ export function isWorldCleared(p: Progress, world: number): boolean {
 
 export function isWorldUnlocked(p: Progress, world: number): boolean {
   if (getLevelsByWorld(world).length === 0) return false
-  return world === 1 || isWorldCleared(p, world - 1)
+  return world === 1 || world <= p.skippedTo || isWorldCleared(p, world - 1)
 }
 
 export function isLevelUnlocked(p: Progress, id: string): boolean {
@@ -111,12 +120,15 @@ export function unlockedCommands(p: Progress): string[] {
   return [...names].sort()
 }
 
-/** The next level to play across the whole game, for the "continue" button. */
+/**
+ * The next level to play across the whole game, for the "continue" button.
+ * After a skip-ahead test, the world skipped to (and later ones) come first:
+ * the earlier levels stay open, but they are not where the player is headed.
+ */
 export function nextPlayableLevel(p: Progress): string | null {
-  for (const lvl of LEVELS) {
-    if (isLevelUnlocked(p, lvl.id) && !p.completed[lvl.id]) return lvl.id
-  }
-  return null
+  const open = LEVELS.filter((lvl) => isLevelUnlocked(p, lvl.id) && !p.completed[lvl.id])
+  const ahead = open.find((lvl) => lvl.world >= p.skippedTo)
+  return (ahead ?? open[0])?.id ?? null
 }
 
 export type WorldStatus = 'done' | 'current' | 'locked'
