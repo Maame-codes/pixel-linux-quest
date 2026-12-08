@@ -35,6 +35,12 @@ export const copyAndMove: Level = {
     '`mv SOURCE DEST` **moves** a file. Nothing is copied, the file just goes somewhere else.\n\n- `mv song.mp3 music/` moves it into `music`.\n- `mv old.txt new.txt` renames it: moving to a new name in the same place is a rename.\n\n`mv` moves directories too, no `-r` needed.',
     'One warning: if the destination is a file that already exists, `cp` and `mv` replace it without asking (unless you add `-i`, which asks first). Look before you copy!',
   ],
+  recap: [
+    '`cp SOURCE DEST` copies a file. Add `-r` to copy a whole directory.',
+    '`mv SOURCE DEST` moves a file or a directory. Moving to a new name in the same place renames it.',
+    'If the last name is a directory, the file goes inside it.',
+    'Both replace an existing file without asking, unless you add `-i`.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

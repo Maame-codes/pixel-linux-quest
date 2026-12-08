@@ -13,6 +13,12 @@ export const whatIsLinux: Level = {
     '"Open source" means anyone can read, change and share the code. A guiding idea from Unix lives on in Linux: build **small tools that each do one job well**, then combine them. You drive it all by typing commands into a **shell**.',
     'That design made Linux tough and flexible, so today it runs most web servers, the cloud, Android phones and every one of the world’s fastest supercomputers.',
   ],
+  recap: [
+    'Linux is a free, open-source operating system. Linus Torvalds wrote the first version in 1991.',
+    'Strictly speaking, Linux is the **kernel**. Together with the GNU tools it makes a complete system, sometimes called GNU/Linux.',
+    'Open source means anyone can read, change and share the code.',
+    'An idea from Unix lives on: small tools that each do one job well, combined in a shell.',
+  ],
   test: {
     kind: 'quiz',
     questions: [

@@ -22,6 +22,11 @@ export const digAFolder: Level = {
     'Two commands build things:\n\n- `mkdir NAME` makes a new directory.\n- `touch NAME` creates a new, empty file.\n\nTo go inside a directory you just made, use `cd NAME`. And `cd ..` steps back up one level.',
     'Can’t see what you made? `ls` lists everything in the directory you are standing in. Type it any time to look around.',
   ],
+  recap: [
+    'Folders are called **directories**, and they all live in one tree that starts at `/`.',
+    '`mkdir NAME` makes a directory, and `touch NAME` makes an empty file.',
+    '`ls` shows what you made.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

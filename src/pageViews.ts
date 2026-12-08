@@ -3,7 +3,7 @@
 // Only the page address is counted, never what a player types or their
 // progress. This file names the page being viewed.
 
-const PAGES = ['/', '/intro', '/map', '/sandbox', '/badges', '/break', '/practice', '/daily', '/explain', '/glossary']
+const PAGES = ['/', '/intro', '/map', '/sandbox', '/badges', '/break', '/practice', '/recap', '/daily', '/explain', '/glossary']
 
 /**
  * The page a path belongs to, so every level counts under one name:

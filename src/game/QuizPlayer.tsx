@@ -13,6 +13,8 @@ import styles from './QuizPlayer.module.css'
 type QuizPlayerProps = {
   test: QuizTest
   xp: number
+  /** The level's "You learned" points, shown with LEVEL CLEAR. */
+  recap?: string[]
   clearMessage: string
   nextHref: string | null
   onReviewLesson: () => void
@@ -22,6 +24,7 @@ type QuizPlayerProps = {
 export function QuizPlayer({
   test,
   xp,
+  recap,
   clearMessage,
   nextHref,
   onReviewLesson,
@@ -75,7 +78,7 @@ export function QuizPlayer({
     return (
       <div className={styles.wrap}>
         {passed ? (
-          <LevelClear xp={xp} message={clearMessage} onReplay={retry} nextHref={nextHref} />
+          <LevelClear xp={xp} message={clearMessage} onReplay={retry} nextHref={nextHref} recap={recap} />
         ) : (
           <Panel tone="panel-2" className={styles.results}>
             <h2 className={styles.resultsTitle}>

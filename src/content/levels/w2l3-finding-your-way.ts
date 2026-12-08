@@ -24,6 +24,12 @@ export const findingYourWay: Level = {
     'A **relative path** starts from where you are right now. If you are in `/var`, then `log` means `/var/log`, and `../lib` means go up one and into `lib`.',
     '`~` is a shortcut for your home directory, and `pwd` always prints your location as an absolute path. Use whichever path is shorter to type!',
   ],
+  recap: [
+    'An **absolute path** starts at the root, `/`, and works from anywhere: `/var/log`.',
+    'A **relative path** starts from where you are: `../lib` means up one, then into `lib`.',
+    '`~` is a shortcut for your home directory.',
+    '`pwd` prints where you are as an absolute path.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

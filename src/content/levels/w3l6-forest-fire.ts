@@ -71,6 +71,11 @@ export const forestFire: Level = {
     '**Boss level: Forest Fire.** Smoke in the server room! The web server is down, its log is filling up and the backups are in danger. You will need everything you learned in File Forest: `cp`, `mv`, `rm`, `rmdir`, `head`, `tail`, `wc`, `find` and `chmod`.',
     'There is a timer, but **no penalty**: if it runs out, just try again, as often as you like. Prefer no time pressure? Press TIMER to switch it off (it is in Settings too).\n\nSome tasks need commands from World 2, and Pip gives no hints for those. On a boss level, SHOW ANSWER appears after three tries.',
   ],
+  recap: [
+    'You put the fire out with the tools of File Forest: `cp`, `tail`, `find`, `rm`, `rmdir` and `chmod`.',
+    'A `*` pattern lets one command work on many files, like every `.tmp` file in a folder.',
+    'Commands from earlier worlds, like `whoami` and `mkdir`, keep coming back. They are worth remembering.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

@@ -41,6 +41,12 @@ export const cleanUp: Level = {
     'Directories need more care.\n\n- `rmdir NAME` removes a directory only if it is **empty**. If anything is inside, it refuses, which makes it the safe choice.\n- `rm -r NAME` deletes a directory **and everything inside it**.',
     'Look before you delete: `ls downloads` shows what is inside `downloads` without going in. If you delete something important here, the level stops and RESTART LEVEL brings everything back. A real computer has no such button!',
   ],
+  recap: [
+    '`rm FILE` deletes a file for good. There is no recycle bin.',
+    '`rmdir NAME` only removes an empty directory, which makes it the safe choice.',
+    '`rm -r NAME` deletes a directory and everything inside it.',
+    'Look with `ls` before you delete.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

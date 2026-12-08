@@ -23,6 +23,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Real-world missions.** From World 3, every level is a job to do: back up a config before an update, clear a full disk without deleting what matters, find the error in a web server's log, lock your diary with `chmod 600`.
 - **Boss levels.** Every world from File Forest ends with a timed boss that mixes everything, plus commands from earlier worlds with no hints. Retry as often as you like; the timer can be switched off.
 - **A pretend terminal in the browser.** A small Linux-like shell written in TypeScript: a virtual filesystem with owners, groups and rwx permissions, GNU-style error messages, `ls -l`, `cp`, `mv`, `rm`, `rmdir`, `head`, `tail`, `wc`, `find`, `chmod`, quotes, `*` patterns, Tab completion, Ctrl+C and Ctrl+L, and command history.
+- **Level recaps.** Clearing a level shows a short "You learned" card, and the Recaps page keeps the recap of every level you have cleared, grouped by world.
 - **Pip explains mistakes.** When a command fails you still see the real error, and Pip adds a short, friendly explanation without giving the answer away.
 - **Live folder map.** A pixel map of the folders sits next to the terminal, with Pip standing wherever you are.
 - **World map, XP and badges.** Worlds unlock in order. Progress is saved in your browser.

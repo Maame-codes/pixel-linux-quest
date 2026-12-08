@@ -67,6 +67,11 @@ export const findIt: Level = {
     'Put the pattern in **quotes**. Without them, the shell swaps `*.mp3` for the matching names in the folder you are standing in before `find` even starts. Then you get the wrong answer, or an error.',
     '`-type f` keeps only files and `-type d` keeps only directories. With no folder name, `find` searches where you are standing, which it calls `.`.',
   ],
+  recap: [
+    '`find FOLDER -name NAME` searches a folder and every folder inside it, and prints the path of each match.',
+    'In a pattern, `*` stands for any characters. Put the pattern in quotes: `find music -name \'*.mp3\'`.',
+    '`-type f` keeps only files, and `-type d` keeps only directories.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,
