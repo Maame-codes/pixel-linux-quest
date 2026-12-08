@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 
 import { SITE_URL } from '../site'
-import { crashShareText, shareOrCopy, type ShareEnv } from './share'
+import { WORLDS } from '../content/worlds'
+import { crashShareText, shareOrCopy, worldShareText, type ShareEnv } from './share'
 
 function env(over: Partial<ShareEnv> = {}): ShareEnv {
   return {
@@ -27,6 +28,23 @@ describe('crashShareText', () => {
 
   it('has no em dashes', () => {
     expect(crashShareText(':(){ :|:& };:', 'frozen')).not.toMatch(/—/)
+  })
+})
+
+describe('worldShareText', () => {
+  it('names the world and ends with the site URL', () => {
+    expect(worldShareText('File Forest')).toBe(
+      `I just finished File Forest in Pixel Linux Quest! Can you beat it? ${SITE_URL}`,
+    )
+  })
+
+  it('works for every world, with no em dashes', () => {
+    for (const w of WORLDS) {
+      const text = worldShareText(w.name)
+      expect(text).toContain(`I just finished ${w.name} in Pixel Linux Quest!`)
+      expect(text.endsWith(SITE_URL)).toBe(true)
+      expect(text).not.toMatch(/—/)
+    }
   })
 })
 

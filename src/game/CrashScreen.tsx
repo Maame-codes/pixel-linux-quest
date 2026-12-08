@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
 import type { ShellEvent } from '../shell'
 import { IntroArt } from './IntroArt'
-import { browserShareEnv, crashShareText, shareOrCopy, type SystemBreak } from './share'
+import { crashShareText } from './share'
+import { ShareButton } from './ShareButton'
 import styles from './CrashScreen.module.css'
 
 /** For HOME FOLDER WIPED: what was deleted and what permissions saved. */
@@ -52,37 +53,6 @@ function explanation(kind: ShellEvent): string[] {
     'A real computer would not start again until Linux was reinstalled.',
     'rm has no recycle bin, so there is no easy way to get the files back.',
   ]
-}
-
-const SHARE_MESSAGES = {
-  copied: 'Copied!',
-  failed: 'Could not copy. Try a screenshot instead!',
-} as const
-
-/** SHARE: the share sheet on phones, the clipboard everywhere else. */
-function ShareButton({ command, kind }: { command: string; kind: SystemBreak }) {
-  const [message, setMessage] = useState<keyof typeof SHARE_MESSAGES | null>(null)
-  useEffect(() => {
-    if (!message) return
-    const t = window.setTimeout(() => setMessage(null), 2500)
-    return () => window.clearTimeout(t)
-  }, [message])
-
-  const onShare = async () => {
-    const outcome = await shareOrCopy(crashShareText(command, kind), browserShareEnv())
-    if (outcome === 'copied' || outcome === 'failed') setMessage(outcome)
-  }
-
-  return (
-    <>
-      <PixelButton onClick={() => void onShare()} variant="secondary">
-        SHARE
-      </PixelButton>
-      <p className={styles.shareStatus} role="status">
-        {message ? SHARE_MESSAGES[message] : ''}
-      </p>
-    </>
-  )
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
@@ -151,7 +121,7 @@ export function CrashScreen({ kind, command, newBadge, stats, onReset }: CrashSc
             <PixelButton to="/badges" variant="secondary">
               BADGES
             </PixelButton>
-            <ShareButton command={command} kind={kind} />
+            <ShareButton text={crashShareText(command, kind)} />
           </>
         )}
       </div>

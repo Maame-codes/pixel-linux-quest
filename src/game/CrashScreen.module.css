@@ -121,16 +121,6 @@
   }
 }
 
-.shareStatus {
-  flex-basis: 100%;
-  min-height: 18px;
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--lime);
-}
-
 /* HOME FOLDER WIPED: lighter than a broken system. Linux survived. */
 .homeWiped {
   background: var(--panel);
