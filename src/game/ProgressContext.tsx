@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { onSavedDataCleared } from './savedData'
+import { onSavedDataChanged } from './savedData'
 import { defaultProgress, loadProgress, saveProgress, type Progress } from './progress'
 
 type ProgressContextValue = {
@@ -53,13 +53,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress(defaultProgress())
   }, [])
 
-  // "Clear my saved data" wipes storage; start again from a clean slate
-  // without writing the empty progress straight back.
+  // "Clear my saved data" wipes storage and a save code replaces it: load
+  // again from storage, without writing the old progress straight back.
   const skipSave = useRef(false)
   useEffect(() => {
-    return onSavedDataCleared(() => {
+    return onSavedDataChanged(() => {
       skipSave.current = true
-      setProgress(defaultProgress())
+      setProgress(loadProgress())
     })
   }, [])
 

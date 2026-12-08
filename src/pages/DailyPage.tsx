@@ -11,13 +11,12 @@ import {
   dailyWorld,
   formatDay,
   loadDaily,
-  NO_STREAK,
   recordSolve,
   saveDaily,
   solvedOn,
   utcDay,
 } from '../game/daily'
-import { onSavedDataCleared } from '../game/savedData'
+import { onSavedDataChanged } from '../game/savedData'
 import styles from './DailyPage.module.css'
 
 const days = (n: number) => `${n} ${n === 1 ? 'DAY' : 'DAYS'}`
@@ -39,7 +38,7 @@ export function DailyPage() {
     [task],
   )
   const [record, setRecord] = useState(loadDaily)
-  useEffect(() => onSavedDataCleared(() => setRecord(NO_STREAK)), [])
+  useEffect(() => onSavedDataChanged(() => setRecord(loadDaily())), [])
 
   const solved = solvedOn(record, today)
   const streak = currentStreak(record, today)
