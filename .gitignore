@@ -13,4 +13,4 @@ logs
 # Local secrets and tool settings
 .env
 .env.*
-.claude/settings.local.json
+.claude/
