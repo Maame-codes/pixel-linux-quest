@@ -52,6 +52,8 @@ const PAGES: PageCheck[] = [
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
   { name: 'daily terminal', path: '/daily', shows: /pip@/ },
   { name: 'explain a command', path: '/explain', shows: /explain/i },
+  { name: 'glossary', path: '/glossary', shows: /kernel/ },
+  { name: 'glossary, one word', path: '/glossary#word-root', shows: /kernel/ },
   { name: 'page not found', path: '/no-such-page', shows: /./ },
   { name: 'level not found', path: '/level/no-such-level', shows: /LEVEL NOT FOUND/ },
   ...LEVELS.flatMap((level): PageCheck[] => [

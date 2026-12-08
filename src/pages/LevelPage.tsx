@@ -42,6 +42,7 @@ function LevelRunner({ level }: { level: Level }) {
       {phase === 'lesson' ? (
         <LessonPages
           pages={level.lessonPages}
+          levelId={level.id}
           finishLabel={level.test.kind === 'challenge' ? 'START QUEST' : 'TAKE THE QUIZ'}
           onFinish={() => setPhase('test')}
         />

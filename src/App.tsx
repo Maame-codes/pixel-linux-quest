@@ -12,6 +12,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
 import { DailyPage } from './pages/DailyPage'
 import { ExplainPage } from './pages/ExplainPage'
+import { GlossaryPage } from './pages/GlossaryPage'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
+        <Route path="/glossary" element={<GlossaryPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </ProgressProvider>
