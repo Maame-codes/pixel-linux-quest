@@ -184,15 +184,19 @@ export function Terminal({
       </div>
 
       <div className={`${styles.screen} ${collapsing ? styles.collapsing : ''}`} ref={scrollRef}>
-        {lines.map((line, i) => (
-          <div
-            key={line.id}
-            className={`${styles.line} ${toneClass[line.tone]}`}
-            style={collapsing ? ({ '--i': lines.length - i } as CSSProperties) : undefined}
-          >
-            {line.text === '' ? ' ' : line.text}
-          </div>
-        ))}
+        {/* A log: screen readers announce each new line once, as it is added,
+            without reading the scrollback again. The input row stays outside it. */}
+        <div className={styles.log} role="log" aria-live="polite" aria-relevant="additions" aria-label="Terminal output">
+          {lines.map((line, i) => (
+            <div
+              key={line.id}
+              className={`${styles.line} ${toneClass[line.tone]}`}
+              style={collapsing ? ({ '--i': lines.length - i } as CSSProperties) : undefined}
+            >
+              {line.text === '' ? ' ' : line.text}
+            </div>
+          ))}
+        </div>
 
         <div className={styles.inputRow}>
           <label htmlFor="terminal-input" className={styles.promptLabel}>

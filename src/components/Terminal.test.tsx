@@ -206,3 +206,44 @@ describe('Terminal phone keys', () => {
     expect(terminalCss).toMatch(coarse)
   })
 })
+
+describe('Terminal output for screen readers', () => {
+  const props = {
+    prompt: 'pip@island:~$',
+    title: 'pip@island: ~',
+    history: [],
+    onSubmit: () => {},
+  }
+
+  it('puts the output in a polite log that announces only new lines', () => {
+    const first = [
+      { id: 1, text: 'pip@island:~$ ls', tone: 'in' as const },
+      { id: 2, text: 'cave cat.txt', tone: 'out' as const },
+    ]
+    const { rerender } = render(<Terminal {...props} lines={first} />)
+    const log = screen.getByRole('log', { name: 'Terminal output' })
+    expect(log).toHaveAttribute('aria-live', 'polite')
+    expect(log).toHaveAttribute('aria-relevant', 'additions')
+    expect(log).not.toHaveAttribute('aria-atomic', 'true')
+    expect(log).toHaveTextContent('cave cat.txt')
+    const oldLine = screen.getByText('cave cat.txt')
+
+    rerender(
+      <Terminal
+        {...props}
+        lines={[...first, { id: 3, text: 'pip@island:~$ pwd', tone: 'in' }, { id: 4, text: '/home/pip', tone: 'out' }]}
+      />,
+    )
+    // The old line is the same element, so it is not announced again; the new ones are added after it.
+    expect(screen.getByText('cave cat.txt')).toBe(oldLine)
+    expect(log.lastElementChild).toHaveTextContent('/home/pip')
+    expect(log.children).toHaveLength(4)
+  })
+
+  it('keeps the input row out of the log, so typing is not announced as output', () => {
+    render(<Terminal {...props} lines={[]} />)
+    const log = screen.getByRole('log', { name: 'Terminal output' })
+    expect(log).not.toContainElement(screen.getByRole('textbox'))
+    expect(log).not.toContainElement(screen.getByRole('button', { name: 'RUN' }))
+  })
+})
