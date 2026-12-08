@@ -105,6 +105,8 @@ export type Command = {
   summary: string
   /** Usage line shown by man and --help. */
   usage?: string
+  /** One command line to try, and what it does in plain English, for the spellbook. */
+  example: { line: string; does: string }
   /** Longer description shown by man. */
   description?: string
   /** The options it accepts. Commands that read options with parseOptions build their spec from this. */

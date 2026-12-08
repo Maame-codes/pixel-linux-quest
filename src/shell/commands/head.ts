@@ -95,6 +95,7 @@ export const head: Command = {
   countShorthand: true,
   operands: { rest: 'a file to show the first lines of', paths: true },
   usage: 'head [-n N] FILE...',
+  example: { line: 'head -n 5 server.log', does: 'Shows the first 5 lines of server.log.' },
   description: 'Prints the first 10 lines of a file. -n N prints the first N lines instead.',
   run: (ctx) =>
     showPart('head', ctx, (lines, n, sign) =>
@@ -110,6 +111,7 @@ export const tail: Command = {
   countShorthand: true,
   operands: { rest: 'a file to show the last lines of', paths: true },
   usage: 'tail [-n N] FILE...',
+  example: { line: 'tail -n 3 server.log', does: 'Shows the last 3 lines of server.log.' },
   description:
     'Prints the last 10 lines of a file. -n N prints the last N lines instead. Handy for logs, where the newest lines are at the end.',
   run: (ctx) =>

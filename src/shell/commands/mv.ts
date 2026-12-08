@@ -20,6 +20,7 @@ export const mv: Command = {
     paths: true,
   },
   usage: 'mv [-i] SOURCE DEST',
+  example: { line: 'mv draft.txt story.txt', does: 'Renames draft.txt to story.txt.' },
   description:
     'Moves a file or directory. If DEST is a directory, it goes inside it. Otherwise it is renamed to DEST. No -r is needed for directories.',
   run: ({ args, state }) => {

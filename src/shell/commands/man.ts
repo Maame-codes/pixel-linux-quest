@@ -6,6 +6,7 @@ export const man: Command = {
   summary: 'read the manual for a command',
   operands: { first: 'the command whose manual page to show' },
   usage: 'man COMMAND',
+  example: { line: 'man ls', does: 'Opens the manual page for ls.' },
   description: 'Shows the manual page for a command: what it does and how to use it.',
   run: ({ args, lookup }) => {
     const target = args[0]

@@ -16,6 +16,7 @@ import { PracticePage } from './pages/PracticePage'
 import { DailyPage } from './pages/DailyPage'
 import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
+import { SpellbookPage } from './pages/SpellbookPage'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -38,6 +39,7 @@ export function App() {
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
         <Route path="/glossary" element={<GlossaryPage />} />
+        <Route path="/spellbook" element={<SpellbookPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </ProgressProvider>

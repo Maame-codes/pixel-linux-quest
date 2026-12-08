@@ -1,6 +1,6 @@
 import { lookupCommand, registry } from './commands'
 import { analyzeDanger } from './danger'
-import { optionLabel, optionText } from './options'
+import { helpText } from './helpText'
 import { parseWords } from './parse'
 import { fillMeta } from './perm'
 import {
@@ -131,7 +131,8 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
 
   // "sudo COMMAND" runs COMMAND (a real system would ask for a password first).
   let start = 0
-  while (words[start] === 'sudo' && start + 1 < words.length && isUnlocked('sudo')) start++
+  // "sudo --help" is sudo's own help, not a command called --help.
+  while (words[start] === 'sudo' && start + 1 < words.length && words[start + 1] !== '--help' && isUnlocked('sudo')) start++
   const name = words[start]
   const args = words.slice(start + 1)
 
@@ -156,12 +157,7 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
   }
 
   if (args[0] === '--help' && !cmd.noHelpOption) {
-    const lines = [`${cmd.name} - ${cmd.summary}`, `Usage: ${cmd.usage ?? cmd.name}`]
-    if (cmd.options?.length) {
-      lines.push('', 'Options:')
-      for (const o of cmd.options) lines.push(`  ${optionLabel(o).padEnd(22)} ${optionText(o)}`)
-    }
-    return result(input, next, { stdout: lines.join('\n') })
+    return result(input, next, { stdout: helpText(cmd) })
   }
 
   // Under sudo the command runs as root, then the shell is pip's again.

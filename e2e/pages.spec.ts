@@ -120,6 +120,8 @@ const PAGES: PageCheck[] = [
   { name: 'recaps, everything cleared', path: '/recap', save: FULL_SAVE, shows: /absolute path/ },
   { name: 'glossary', path: '/glossary', shows: /kernel/ },
   { name: 'glossary, one word', path: '/glossary#word-root', shows: /kernel/ },
+  { name: 'spellbook, first visit', path: '/spellbook', shows: /COMMAND SPELLBOOK/ },
+  { name: 'spellbook, everything unlocked', path: '/spellbook', save: FULL_SAVE, shows: /chmod u\+x script\.sh/ },
   { name: 'page not found', path: '/no-such-page', shows: /./ },
   { name: 'level not found', path: '/level/no-such-level', shows: /LEVEL NOT FOUND/ },
   {

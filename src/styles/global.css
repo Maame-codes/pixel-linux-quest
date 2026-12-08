@@ -70,6 +70,22 @@ p {
   }
 }
 
+/* Printing (the command spellbook): paper white, and only the page itself. */
+@media print {
+  html,
+  body,
+  #root > div {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
 /* Text for screen readers only. */
 .sr-only {
   position: absolute;

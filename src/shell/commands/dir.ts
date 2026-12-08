@@ -8,6 +8,7 @@ export const dir: Command = {
   options: LS_OPTIONS,
   operands: { rest: 'a file or directory to list', paths: true },
   usage: 'dir [path]',
+  example: { line: 'dir /etc', does: 'Lists what is in /etc, like ls does.' },
   description: 'Lists a directory, much like ls. It is part of GNU coreutils.',
   run: (ctx) => {
     const out = ls.run(ctx)
