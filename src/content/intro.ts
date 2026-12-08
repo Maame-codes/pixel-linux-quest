@@ -1,6 +1,6 @@
 export type IntroScene = {
   id: string
-  /** Pip's narration, 1–3 short sentences. Original wording. */
+  /** Pip's narration, 1 to 3 short sentences. Original wording. */
   text: string
 }
 
