@@ -1,6 +1,6 @@
 // Small helpers for objective checks, shared by levels and practice tasks.
 
-import { resolvePath, tokenize, type CommandResult, type ShellState } from '../shell'
+import { resolvePath, shortenPath, tokenize, type CommandResult, type ShellState } from '../shell'
 
 /** The words of the last command line (quotes removed, no * expansion), without a leading sudo. */
 export function wordsOf(last: CommandResult): string[] {
@@ -30,4 +30,31 @@ export function operandsOf(last: CommandResult): string[] {
  */
 export function namedPath(last: CommandResult, shell: ShellState, abs: string): boolean {
   return operandsOf(last).some((w) => resolvePath(shell.cwd, w, shell.home) === abs)
+}
+
+// ---- Proof lines for predict questions (see Predict in types.ts) -----------
+
+/** The lines the last command printed, without empty ones. */
+function outputLines(last: CommandResult): string[] {
+  return last.stdout.split('\n').filter((line) => line.trim() !== '')
+}
+
+/** The first line the last command printed. */
+export function firstLine(last: CommandResult): string {
+  return outputLines(last)[0]?.trim() ?? ''
+}
+
+/** The last line the last command printed. */
+export function lastLine(last: CommandResult): string {
+  return outputLines(last).at(-1)?.trim() ?? ''
+}
+
+/** The first printed line that passes `test`. */
+export function lineWhere(last: CommandResult, test: (line: string) => boolean): string {
+  return outputLines(last).find(test)?.trim() ?? ''
+}
+
+/** The prompt as the terminal shows it now, for commands that print nothing. */
+export function promptLine(shell: ShellState): string {
+  return `${shell.user}@${shell.host}:${shortenPath(shell.cwd, shell.home)}$`
 }

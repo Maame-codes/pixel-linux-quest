@@ -1,3 +1,4 @@
+import { promptLine } from '../checks'
 import { dir, file } from '../../shell'
 import type { Level } from '../types'
 
@@ -46,6 +47,13 @@ export const findingYourWay: Level = {
       {
         id: 'abs',
         label: 'Visit the system logs at /var/log (absolute path)',
+        predict: {
+          prompt: 'You start in your home folder, shown as ~. Once you are in the system logs, what will the prompt show?',
+          options: ['/var/log', '~/var/log', '~'],
+          correct: 0,
+          proof: (s) => promptLine(s),
+          explain: '/var/log is not inside your home, so the prompt cannot shorten it with ~. It shows the whole absolute path.',
+        },
         hint: 'Use the full path: cd /var/log',
         answer: 'cd /var/log',
         check: (s) => s.cwd === '/var/log',

@@ -1,3 +1,4 @@
+import { promptLine } from '../checks'
 import { dir, file, getNode } from '../../shell'
 import { ran } from '../checks'
 import type { Level } from '../types'
@@ -83,6 +84,13 @@ export const cleanUp: Level = {
       {
         id: 'cache',
         label: 'Delete the cache folder and everything inside it',
+        predict: {
+          prompt: 'When you delete the cache folder and everything in it, what will the terminal ask you first?',
+          options: ['Are you sure? (y/n)', 'Nothing. It deletes straight away', 'It asks where the recycle bin is'],
+          correct: 1,
+          proof: (s) => promptLine(s),
+          explain: 'No question and no message, just the next prompt. The folder is gone for good, which is why you check what is inside first.',
+        },
         hint: 'rm deletes a folder too, with the option for recursive. Run ls on the same folder first, to see everything that would go.',
         answer: 'rm -r cache',
         check: (s) => gone(s.fs, 'cache'),

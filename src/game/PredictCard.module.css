@@ -1,0 +1,100 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--panel-2);
+  border: var(--border);
+  border-color: var(--cyan);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.right {
+  border-color: var(--lime);
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+}
+
+.right .label {
+  color: var(--lime);
+}
+
+.prompt {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  text-align: left;
+  font-family: var(--font-read);
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--white);
+  background: var(--panel);
+  border: var(--border-thin);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--grey);
+}
+
+.chosen,
+.chosen:hover {
+  background: var(--deep);
+  border-color: var(--yellow);
+}
+
+.letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 12px;
+  color: var(--bg);
+  background: var(--cyan);
+  border: var(--border-thin);
+}
+
+.chosen .letter {
+  background: var(--yellow);
+}
+
+.note {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  overflow-wrap: anywhere;
+}
+
+.line {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--lime);
+  background: var(--deep);
+  padding: 2px 8px;
+  white-space: pre-wrap;
+}

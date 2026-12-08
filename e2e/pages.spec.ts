@@ -116,6 +116,18 @@ const PAGES: PageCheck[] = [
   { name: 'glossary, one word', path: '/glossary#word-root', shows: /kernel/ },
   { name: 'page not found', path: '/no-such-page', shows: /./ },
   { name: 'level not found', path: '/level/no-such-level', shows: /LEVEL NOT FOUND/ },
+  {
+    name: "predict, then run: Pip's answer to a guess",
+    path: '/level/w2-l4-dig-a-folder',
+    shows: LESSON_BUTTONS,
+    open: async (page) => {
+      await startTest(page)
+      await page.getByRole('radio').nth(1).click()
+      await page.getByRole('textbox').fill('ls')
+      await page.getByRole('textbox').press('Enter')
+      await expect(page.getByRole('status', { name: 'Your prediction' })).toBeVisible()
+    },
+  },
   ...LEVELS.flatMap((level): PageCheck[] => [
     { name: `${level.id}, lesson`, path: `/level/${level.id}`, shows: LESSON_BUTTONS },
     {

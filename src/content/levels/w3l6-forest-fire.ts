@@ -1,3 +1,4 @@
+import { firstLine } from '../checks'
 import { dir, file, getNode, isDir, isFile } from '../../shell'
 import { ran } from '../checks'
 import type { Level } from '../types'
@@ -130,6 +131,13 @@ export const forestFire: Level = {
       {
         id: 'plan',
         label: 'Find evacuation-plan.txt, somewhere inside server',
+        predict: {
+          prompt: 'When you track the plan down, what do you expect to see on screen?',
+          options: ['Only the words: file found', 'The text inside the file', 'The path to the file, starting with server/'],
+          correct: 2,
+          proof: (_s, last) => firstLine(last),
+          explain: 'A search prints the path to each match, starting from the place you told it to look.',
+        },
         hint: 'Search by name, starting in server.',
         answer: 'find server -name evacuation-plan.txt',
         check: (_s, last) => ran(last, 'find') && last.stdout.includes('rooms/east/closet/evacuation-plan.txt'),

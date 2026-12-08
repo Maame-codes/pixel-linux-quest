@@ -1,3 +1,4 @@
+import { firstLine } from '../checks'
 import { dir, file } from '../../shell'
 import { ran } from '../checks'
 import type { Level } from '../types'
@@ -78,6 +79,13 @@ export const readTheLogs: Level = {
       {
         id: 'count',
         label: 'Count how many lines server.log has',
+        predict: {
+          prompt: 'When you count the lines, what do you think the terminal will print?',
+          options: ['Every line with a number in front', 'The size of the file in bytes', 'One number, then the name of the file'],
+          correct: 2,
+          proof: (_s, last) => firstLine(last),
+          explain: 'The number in front is how many lines the file has. The name comes after it.',
+        },
         hint: 'wc counts things. One of its options counts only lines.',
         answer: 'wc -l server.log',
         check: (_s, last) => ran(last, 'wc') && last.stdout.trim().startsWith(`${LOG_LINES.length} `),

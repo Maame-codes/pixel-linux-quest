@@ -11,6 +11,7 @@ import type { ChallengeTest } from '../content/types'
 import { useShellSession } from './useShellSession'
 import { LevelClear } from './LevelClear'
 import { clearSnapshot, loadSnapshot, saveSnapshot } from './levelSnapshots'
+import { PredictCard, PredictResult, type PredictVerdict } from './PredictCard'
 import { TerminalWithMap } from './TerminalWithMap'
 import { mistakeCommand, recordMistake } from './weakSpots'
 import styles from './ChallengePlayer.module.css'
@@ -86,6 +87,11 @@ export function ChallengePlayer({
     snapshot?.attempts?.length === objectives.length ? snapshot.attempts : objectives.map(() => 0),
   )
 
+  // Predict, then run: the guess made for each objective, and Pip's answer
+  // to the last one, shown until the next command.
+  const [guesses, setGuesses] = useState<(number | null)[]>(() => objectives.map(() => null))
+  const [verdict, setVerdict] = useState<PredictVerdict | null>(null)
+
   // Boss levels: a countdown, unless the player turned the timer off.
   const limitMs = test.boss ? test.boss.timeLimitSec * 1000 : null
   const [timerOn, setTimerOn] = useSetting('bossTimer')
@@ -135,6 +141,14 @@ export function ChallengePlayer({
     if (input.trim() !== '' && currentStep < objectives.length && !next[currentStep]) {
       setAttempts((a) => a.map((n, i) => (i === currentStep ? n + 1 : n)))
     }
+    // The command for a predicted objective just ran: Pip answers the guess.
+    const asked = currentStep < objectives.length ? objectives[currentStep].predict : undefined
+    const guess = guesses[currentStep] ?? null
+    setVerdict(
+      asked && guess !== null && next[currentStep] && !doneRef.current[currentStep]
+        ? { predict: asked, guess, line: asked.proof(result.state, result) }
+        : null,
+    )
     doneRef.current = next
     setDone(next)
 
@@ -161,7 +175,12 @@ export function ChallengePlayer({
     setFailure(null)
     setAttempts(objectives.map(() => 0))
     setTimeLeft(limitMs ?? 0)
+    setGuesses(objectives.map(() => null))
+    setVerdict(null)
   }
+
+  // Pip's question for the current objective, until its command has run.
+  const asking = !complete && !stopped && current?.predict ? current.predict : null
 
   const gated = Boolean(test.boss) || Boolean(current?.recall)
   const tries = attempts[currentStep] ?? 0
@@ -269,6 +288,15 @@ export function ChallengePlayer({
         </div>
 
         <div className={styles.main}>
+          {verdict ? <PredictResult verdict={verdict} /> : null}
+          {asking ? (
+            <PredictCard
+              key={currentStep}
+              predict={asking}
+              guess={guesses[currentStep] ?? null}
+              onGuess={(option) => setGuesses((g) => g.map((old, i) => (i === currentStep ? option : old)))}
+            />
+          ) : null}
           <TerminalWithMap
             lines={session.lines}
             prompt={session.prompt}

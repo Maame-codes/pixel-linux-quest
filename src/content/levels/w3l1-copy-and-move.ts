@@ -1,3 +1,4 @@
+import { promptLine } from '../checks'
 import { dir, file, getNode, isFile } from '../../shell'
 import { ran } from '../checks'
 import type { Level } from '../types'
@@ -68,6 +69,13 @@ export const copyAndMove: Level = {
       {
         id: 'photos',
         label: 'Tidy up: move tent.jpg and map.jpg into photos',
+        predict: {
+          prompt: 'You are about to move two pictures with one command. What do you expect the terminal to print when it works?',
+          options: ['Nothing at all', 'moved 2 files', 'The new contents of photos'],
+          correct: 0,
+          proof: (s) => promptLine(s),
+          explain: 'A fresh prompt and nothing else. Most Linux commands stay quiet when all went well. Run ls photos to see the pictures in their new place.',
+        },
         hint: 'mv can move several files at once when the last name is a folder.',
         answer: 'mv tent.jpg map.jpg photos',
         check: (s) =>

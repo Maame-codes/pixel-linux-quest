@@ -1,3 +1,4 @@
+import { firstLine } from '../checks'
 import { dir, file } from '../../shell'
 import type { Level } from '../types'
 
@@ -44,6 +45,13 @@ export const firstCommands: Level = {
       {
         id: 'pwd',
         label: 'Print where you are with pwd',
+        predict: {
+          prompt: 'What do you think pwd will print?',
+          options: ['Your username, pip', 'The folder you are in, as a path that starts with /', 'The names of the files here'],
+          correct: 1,
+          proof: (_s, last) => firstLine(last),
+          explain: 'pwd prints the full path of the folder you are standing in, starting from the root, /.',
+        },
         hint: 'Type pwd to see your current directory.',
         answer: 'pwd',
         check: (_s, last) => last.input.trim() === 'pwd' && last.code === 0,

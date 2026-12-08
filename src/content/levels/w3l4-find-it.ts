@@ -1,3 +1,4 @@
+import { firstLine } from '../checks'
 import { dir, file, getNode, isFile } from '../../shell'
 import { ran } from '../checks'
 import type { Level } from '../types'
@@ -99,6 +100,13 @@ export const findIt: Level = {
       {
         id: 'dirs',
         label: 'List only the folders in the forest',
+        predict: {
+          prompt: 'The list of folders is coming. What do you think its very first line will be?',
+          options: ['forest', 'forest/east', 'north'],
+          correct: 0,
+          proof: (_s, last) => firstLine(last),
+          explain: 'The search starts with the place you gave it, and forest is a folder too, so it is listed first.',
+        },
         hint: 'find has a -type test: f for files, d for folders.',
         answer: 'find forest -type d',
         check: (_s, last) => {

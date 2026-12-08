@@ -1,5 +1,28 @@
 import type { CommandResult, DirNode, ShellState } from '../shell'
 
+/**
+ * Predict, then run: before the player runs the command for an objective,
+ * Pip asks what they think will happen. Any guess is fine, it is not graded.
+ * After the command, Pip says whether the guess was right and points at the
+ * line on screen that shows it.
+ */
+export type Predict = {
+  /** Pip's question. It must not give the command away. */
+  prompt: string
+  /** Three choices. */
+  options: [string, string, string]
+  /** Index into options of what really happens. */
+  correct: 0 | 1 | 2
+  /**
+   * The line on screen that shows the answer, after the command has run: a
+   * line of its output, or the new prompt when a command prints nothing.
+   * Use the helpers in checks.ts. An empty string means there is none.
+   */
+  proof: (shell: ShellState, last: CommandResult) => string
+  /** One or two short sentences on why. */
+  explain: string
+}
+
 export type Objective = {
   id: string
   /** Shown in the quest list, e.g. "Make a directory called treasure". */
@@ -16,6 +39,8 @@ export type Objective = {
    * appears after 3 tries.
    */
   recall?: boolean
+  /** A "what do you think will happen?" question, asked while this objective is the current one. */
+  predict?: Predict
 }
 
 export type ChallengeTest = {
