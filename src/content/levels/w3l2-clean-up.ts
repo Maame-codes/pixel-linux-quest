@@ -39,13 +39,14 @@ export const cleanUp: Level = {
   lessonPages: [
     '**Mission:** the disk is full and the website cannot save anything new. Time to clear out the junk.\n\n`rm FILE` deletes a file. There is **no recycle bin**: once it is gone, it is gone. So read every name before you press Enter.',
     'Directories need more care.\n\n- `rmdir NAME` removes a directory only if it is **empty**. If anything is inside, it refuses, which makes it the safe choice.\n- `rm -r NAME` deletes a directory **and everything inside it**.',
-    'Look before you delete: `ls downloads` shows what is inside `downloads` without going in. If you delete something important here, the level stops and RESTART LEVEL brings everything back. A real computer has no such button!',
+    '**Look before you delete.** Run `ls` with exactly the same path or pattern you plan to give `rm`, and read the names:\n\n- `ls downloads/*.tmp` lists every name in `downloads` that ends in `.tmp`. The `*` stands for any characters.\n- Is the list right? Press the **Up arrow**, change `ls` to `rm`, and press Enter: `rm downloads/*.tmp`.\n\nThe shell swaps the pattern for the same names for both commands, so what `ls` shows is what `rm` will get.',
+    'One more safety net, for this level only: if you delete something important, the mission stops and RESTART LEVEL brings everything back. A real computer has no such button, so the `ls` habit is worth keeping.',
   ],
   recap: [
     '`rm FILE` deletes a file for good. There is no recycle bin.',
     '`rmdir NAME` only removes an empty directory, which makes it the safe choice.',
     '`rm -r NAME` deletes a directory and everything inside it.',
-    'Look with `ls` before you delete.',
+    'Before you delete, run `ls` with the same path or pattern, to see what would go.',
   ],
   test: {
     kind: 'challenge',
@@ -68,7 +69,7 @@ export const cleanUp: Level = {
       {
         id: 'installer',
         label: 'Delete the leftover installer in downloads, and nothing else there',
-        hint: 'Give rm the path: the folder, a slash, then the file name. Use ls downloads to see the names.',
+        hint: 'Give rm the path: the folder, a slash, then the file name. Try that same path with ls first, to see what rm would get.',
         answer: 'rm downloads/installer.tmp',
         check: (s) => gone(s.fs, 'downloads/installer.tmp'),
       },
@@ -82,7 +83,7 @@ export const cleanUp: Level = {
       {
         id: 'cache',
         label: 'Delete the cache folder and everything inside it',
-        hint: 'rm deletes a folder too, with the option for recursive. Check what is inside first.',
+        hint: 'rm deletes a folder too, with the option for recursive. Run ls on the same folder first, to see everything that would go.',
         answer: 'rm -r cache',
         check: (s) => gone(s.fs, 'cache'),
       },
