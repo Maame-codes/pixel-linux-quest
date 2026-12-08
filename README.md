@@ -36,6 +36,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Break It sandbox.** Every command, a realistic pretend system where root owns the system files, and no rules. Try `sudo rm -rf /` and see what happens (and find the secret badge).
 - **Break Room.** A tiny pixel arcade with mini games for a short break: Packet Snake, Bug Smash and Bit Breaker. Every game over screen has a true Linux tip.
 - **Breaks your way.** Choose how often Pip suggests a break (every 15, 20, 30 or 45 minutes, or never) and how long a break from a level lasts (3, 5 or 10 minutes). In the Break Room, set the timer however you like (1 to 60 minutes, or no timer at all), and when time is up, add 5, 10 or 15 more minutes as often as you want.
+- **Save codes.** No accounts, so in Settings EXPORT SAVE CODE turns everything saved in your browser into one line of text. Paste it into IMPORT SAVE CODE in another browser to carry on there, or keep it as a backup. You copy and paste it yourself: nothing is sent to a server.
 - **Accessible.** Real buttons and links, keyboard play, readable fonts, visible focus, works on phones and respects reduced motion.
 
 ## Coming next

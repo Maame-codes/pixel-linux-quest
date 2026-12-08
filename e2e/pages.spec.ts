@@ -44,6 +44,28 @@ const PAGES: PageCheck[] = [
   { name: 'intro story', path: '/intro', shows: /1969/ },
   { name: 'world map, first visit', path: '/map', shows: /Penguin Island/i },
   { name: 'world map, everything cleared', path: '/map', save: FULL_SAVE, shows: /weak spots/i },
+  {
+    name: 'settings, export save code',
+    path: '/map',
+    save: FULL_SAVE,
+    shows: /Penguin Island/i,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('button', { name: 'EXPORT SAVE CODE' }).click()
+    },
+  },
+  {
+    name: 'settings, import save code refused',
+    path: '/map',
+    shows: /Penguin Island/i,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('button', { name: 'IMPORT SAVE CODE' }).click()
+      await page.getByLabel('Paste your save code').fill('not a save code')
+      await page.getByRole('button', { name: 'CHECK CODE' }).click()
+      await expect(page.getByRole('alert')).toBeVisible()
+    },
+  },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
   { name: 'skip ahead, before the test', path: '/skip/3', shows: /SKIP AHEAD TO WORLD 3/ },
   {

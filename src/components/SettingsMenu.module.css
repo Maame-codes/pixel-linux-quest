@@ -172,6 +172,29 @@
   gap: 6px;
 }
 
+.code {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--white);
+  background: var(--bg);
+  border: var(--border-thin);
+  border-radius: 0;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.problem {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--yellow);
+}
+
 .privacy {
   margin: 0;
   font-size: 16px;

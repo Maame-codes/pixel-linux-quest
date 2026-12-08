@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { BREAK_CHOICES, NUDGE_CHOICES, useSetting } from '../arcade/settings'
 import { clearSavedData } from '../game/savedData'
 import { FeedbackLink } from './FeedbackLink'
+import { SaveCodeSettings } from './SaveCodeSettings'
 import styles from './SettingsMenu.module.css'
 
 /** A pixel gear, 9x9. */
@@ -186,6 +187,7 @@ export function SettingsMenu() {
           </p>
           <Toggle label="Sound" on={sound} onChange={setSound} />
           <Toggle label="Boss level timer" on={bossTimer} onChange={setBossTimer} />
+          <SaveCodeSettings />
           <ClearData />
           <p className={styles.privacy}>Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.</p>
           <FeedbackLink className={styles.feedback} />
