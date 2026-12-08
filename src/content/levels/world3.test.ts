@@ -115,6 +115,31 @@ describe('World 3: File Forest', () => {
     expect(getNode(start(test).fs, '/home/pip/thesis.txt')).not.toBeNull()
   })
 
+  it('Clean Up teaches ls before rm, with the same pattern, and the example works in the level', () => {
+    const pages = cleanUp.lessonPages.join('\n')
+    expect(cleanUp.lessonPages.length).toBeLessThanOrEqual(4)
+    expect(pages).toContain('`ls downloads/*.tmp`')
+    expect(pages).toContain('`rm downloads/*.tmp`')
+    expect(pages.indexOf('`ls downloads/*.tmp`')).toBeLessThan(pages.indexOf('`rm downloads/*.tmp`'))
+
+    const test = challenge(cleanUp)
+    // ls with the pattern shows exactly what rm with the same pattern deletes.
+    const looked = play(test, ['ls downloads/*.tmp'])
+    expect(looked.last?.stdout).toBe('downloads/installer.tmp')
+    const removed = play(test, ['ls downloads/*.tmp', 'rm downloads/*.tmp'])
+    expect(removed.last?.code).toBe(0)
+    const installer = test.objectives.find((o) => o.id === 'installer')!
+    expect(removed.done[test.objectives.indexOf(installer)]).toBe(true)
+    expect(test.failure?.(removed.state)).toBeNull()
+  })
+
+  it('Clean Up: Pip hints at looking with ls first, without giving the answer away', () => {
+    const test = challenge(cleanUp)
+    const hints = test.objectives.filter((o) => /ls/.test(o.hint) && !o.recall)
+    expect(hints.map((o) => o.id)).toEqual(['installer', 'cache'])
+    for (const o of test.objectives) expect(o.hint, o.id).not.toContain(o.answer)
+  })
+
   it('Clean Up: rmdir refuses the cache folder, which is not empty', () => {
     const { last } = play(challenge(cleanUp), ['rmdir cache'])
     expect(last?.stderr).toBe("rmdir: failed to remove 'cache': Directory not empty")
