@@ -1,8 +1,8 @@
 import { writableParent } from '../io'
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { basename, dirname, resolvePath } from '../path'
 import { ERRNO_TEXT, lookup, newDir, touched } from '../perm'
-import { isDir, type Command, type ShellState } from '../types'
+import { isDir, type Command, type OptionDoc, type ShellState } from '../types'
 
 /** Make one directory (and with -p, its missing parents). Returns an error text, or null. */
 function makeOne(state: ShellState, abs: string, shown: string, parents: boolean, said: string[]): string | null {
@@ -26,14 +26,25 @@ function makeOne(state: ShellState, abs: string, shown: string, parents: boolean
   return null
 }
 
+const MKDIR_OPTIONS: OptionDoc[] = [
+  {
+    short: 'p',
+    long: 'parents',
+    text: 'also makes any missing parent directories, and does not complain if the directory is already there',
+  },
+  { short: 'v', long: 'verbose', text: 'prints a line for each directory it creates' },
+]
+
 export const mkdir: Command = {
   name: 'mkdir',
   summary: 'make a directory',
+  options: MKDIR_OPTIONS,
+  operands: { rest: 'a directory to create', paths: true },
   usage: 'mkdir [-p] NAME...',
   description:
     'Creates a new, empty directory for each name you give it. -p also makes any missing parent directories, and does not mind if the directory is already there.',
   run: ({ args, state }) => {
-    const opts = parseOptions('mkdir', args, { flags: 'pv', long: { parents: 'p', verbose: 'v' } })
+    const opts = parseOptions('mkdir', args, specFrom(MKDIR_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 1 }
     if (opts.operands.length === 0) {
       return { stderr: "mkdir: missing operand\nTry 'mkdir --help' for more information.", code: 1 }

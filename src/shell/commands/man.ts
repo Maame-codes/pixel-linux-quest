@@ -1,8 +1,10 @@
+import { optionLabel, optionText } from '../options'
 import type { Command } from '../types'
 
 export const man: Command = {
   name: 'man',
   summary: 'read the manual for a command',
+  operands: { first: 'the command whose manual page to show' },
   usage: 'man COMMAND',
   description: 'Shows the manual page for a command: what it does and how to use it.',
   run: ({ args, lookup }) => {
@@ -23,6 +25,14 @@ export const man: Command = {
     ]
     if (cmd.description) {
       parts.push(``, `DESCRIPTION`, `  ${cmd.description}`)
+    }
+    if (cmd.options?.length) {
+      parts.push(``, `OPTIONS`)
+      for (const o of cmd.options) parts.push(`  ${optionLabel(o)}`, `      ${optionText(o)}`)
+    }
+    if (cmd.expression?.length) {
+      parts.push(``, `TESTS`)
+      for (const e of cmd.expression) parts.push(`  ${e.word}${e.value ? ` ${e.value}` : ''}`, `      ${optionText(e)}`)
     }
     return { stdout: parts.join('\n') }
   },

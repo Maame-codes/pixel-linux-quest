@@ -1,7 +1,7 @@
-import { parseOptions, tryHelp } from '../options'
+import { parseOptions, specFrom, tryHelp } from '../options'
 import { basename, dirname, resolvePath } from '../path'
 import { ERRNO_TEXT, lookup, touched, unlinkError, type Errno } from '../perm'
-import { isDir, type Command, type DirNode, type ShellState } from '../types'
+import { isDir, type Command, type DirNode, type OptionDoc, type ShellState } from '../types'
 
 /** Remove one empty directory. Returns the error, or null. */
 function removeEmpty(state: ShellState, abs: string, typed: string): Errno | null {
@@ -21,14 +21,25 @@ function removeEmpty(state: ShellState, abs: string, typed: string): Errno | nul
   return null
 }
 
+const RMDIR_OPTIONS: OptionDoc[] = [
+  {
+    short: 'p',
+    long: 'parents',
+    text: 'also removes each parent directory named in the path, as long as it is empty too (rmdir -p a/b removes a/b, then a)',
+  },
+  { short: 'v', long: 'verbose', text: 'prints a line for each directory it removes' },
+]
+
 export const rmdir: Command = {
   name: 'rmdir',
   summary: 'remove empty directories',
+  options: RMDIR_OPTIONS,
+  operands: { rest: 'an empty directory to remove', paths: true },
   usage: 'rmdir [-p] DIRECTORY...',
   description:
     'Removes a directory, but only if it is empty. This makes it a safe way to tidy up: it never deletes files. -p also removes the empty parents named in the path.',
   run: ({ args, state }) => {
-    const opts = parseOptions('rmdir', args, { flags: 'pv', long: { parents: 'p', verbose: 'v' } })
+    const opts = parseOptions('rmdir', args, specFrom(RMDIR_OPTIONS))
     if (opts.error) return { stderr: opts.error, code: 1 }
     if (opts.operands.length === 0) return { stderr: `rmdir: missing operand\n${tryHelp('rmdir')}`, code: 1 }
 

@@ -6,6 +6,7 @@ import type { Command } from '../types'
 export const cat: Command = {
   name: 'cat',
   summary: 'show the contents of a file',
+  operands: { rest: 'a file to print', paths: true },
   usage: 'cat FILE...',
   description: 'Prints the whole contents of one or more files to the screen.',
   run: ({ args, state }) => {

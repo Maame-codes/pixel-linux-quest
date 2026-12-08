@@ -1,11 +1,35 @@
 import { fileLines } from '../fs'
 import { readText } from '../io'
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { resolvePath } from '../path'
 import { ERRNO_TEXT } from '../perm'
-import type { Command, CommandContext, CommandOutput } from '../types'
+import type { Command, CommandContext, CommandOutput, OptionDoc } from '../types'
 
 export const DEFAULT_LINES = 10
+
+/** head's and tail's options, with the -n text for each. */
+function partOptions(lines: (value: string) => string | null): OptionDoc[] {
+  return [
+    { short: 'n', long: 'lines', value: 'N', text: lines },
+    { short: 'q', long: 'quiet', text: 'never prints the ==> name <== line above each file' },
+    { short: 'q', long: 'silent', text: 'the same as --quiet: no ==> name <== lines' },
+    { short: 'v', long: 'verbose', text: 'always prints a ==> name <== line above each file' },
+  ]
+}
+
+const HEAD_OPTIONS = partOptions((v) => {
+  if (/^\d+$/.test(v)) return `prints the first ${v} lines instead of 10`
+  if (/^-\d+$/.test(v)) return `prints every line except the last ${v.slice(1)}`
+  if (v === 'N') return 'prints the first N lines instead of 10 (with a minus, -n -N, all but the last N)'
+  return null
+})
+
+const TAIL_OPTIONS = partOptions((v) => {
+  if (/^-?\d+$/.test(v)) return `prints the last ${v.replace('-', '')} lines instead of 10`
+  if (/^\+\d+$/.test(v)) return `prints from line ${v.slice(1)} to the end`
+  if (v === 'N') return 'prints the last N lines instead of 10 (with a plus, -n +N, from line N to the end)'
+  return null
+})
 
 /** The old short form "head -5" means "head -n 5". */
 function expandShortCount(args: string[]): string[] {
@@ -31,11 +55,7 @@ function showPart(
   pick: (lines: string[], n: number, sign: '' | '+' | '-') => string[],
 ): CommandOutput {
   const { state } = ctx
-  const opts = parseOptions(cmd, expandShortCount(ctx.args), {
-    flags: 'qv',
-    withValue: 'n',
-    long: { lines: 'n', quiet: 'q', silent: 'q', verbose: 'v' },
-  })
+  const opts = parseOptions(cmd, expandShortCount(ctx.args), specFrom(cmd === 'head' ? HEAD_OPTIONS : TAIL_OPTIONS))
   if (opts.error) return { stderr: opts.error, code: 1 }
   const raw = opts.values.n ?? String(DEFAULT_LINES)
   const m = /^([+-]?)(\d+)$/.exec(raw)
@@ -71,6 +91,9 @@ function showPart(
 export const head: Command = {
   name: 'head',
   summary: 'show the first lines of a file',
+  options: HEAD_OPTIONS,
+  countShorthand: true,
+  operands: { rest: 'a file to show the first lines of', paths: true },
   usage: 'head [-n N] FILE...',
   description: 'Prints the first 10 lines of a file. -n N prints the first N lines instead.',
   run: (ctx) =>
@@ -83,6 +106,9 @@ export const head: Command = {
 export const tail: Command = {
   name: 'tail',
   summary: 'show the last lines of a file',
+  options: TAIL_OPTIONS,
+  countShorthand: true,
+  operands: { rest: 'a file to show the last lines of', paths: true },
   usage: 'tail [-n N] FILE...',
   description:
     'Prints the last 10 lines of a file. -n N prints the last N lines instead. Handy for logs, where the newest lines are at the end.',

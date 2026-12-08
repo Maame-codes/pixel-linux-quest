@@ -1,0 +1,209 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  max-width: 760px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.input {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 12px 14px;
+  caret-color: var(--lime);
+}
+
+.input::placeholder {
+  color: var(--grey);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.examplesLabel {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.example {
+  min-height: 44px;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--white);
+  background: var(--panel);
+  border: var(--border-thin);
+  padding: 8px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.example:hover {
+  background: var(--panel-2);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pipRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.bubble {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.part {
+  background: var(--panel);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.partHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kind {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--deep);
+  border: var(--border-thin);
+  padding: 4px 8px;
+}
+
+.command {
+  background: var(--yellow);
+}
+.sudo {
+  background: var(--orange);
+}
+.option {
+  background: var(--cyan);
+}
+.argument {
+  background: var(--lime);
+}
+.end {
+  background: var(--grey);
+}
+.operator {
+  background: var(--orange);
+}
+.unknown {
+  background: var(--soft-text);
+}
+
+.code {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--white);
+  background: var(--deep);
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.explanation {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.notes {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.errorBox {
+  background: var(--panel);
+  border: var(--border);
+  border-color: var(--orange);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (max-width: 520px) {
+  .pipRow {
+    align-items: flex-start;
+  }
+}

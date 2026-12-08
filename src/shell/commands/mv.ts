@@ -1,20 +1,29 @@
-import { parseOptions } from '../options'
+import { parseOptions, specFrom } from '../options'
 import { basename, dirname } from '../path'
 import { ERRNO_TEXT, lookup, permits, touched, unlinkError } from '../perm'
-import { isDir, type Command, type DirNode } from '../types'
+import { isDir, type Command, type DirNode, type OptionDoc } from '../types'
 import { isInside, keepExisting, planTransfer } from './cp'
+
+const MV_OPTIONS: OptionDoc[] = [
+  { short: 'v', long: 'verbose', text: 'prints a line for each file it moves' },
+  { short: 'i', long: 'interactive', text: "asks before replacing a file that is already there. Pip's terminal cannot answer, so the answer is always no" },
+  { short: 'n', long: 'no-clobber', text: 'never replaces a file that is already there' },
+]
 
 export const mv: Command = {
   name: 'mv',
   summary: 'move or rename files and directories',
+  options: MV_OPTIONS,
+  operands: {
+    rest: 'a file or directory to move',
+    last: 'where it goes: a new name, or a directory to move it into',
+    paths: true,
+  },
   usage: 'mv [-i] SOURCE DEST',
   description:
     'Moves a file or directory. If DEST is a directory, it goes inside it. Otherwise it is renamed to DEST. No -r is needed for directories.',
   run: ({ args, state }) => {
-    const opts = parseOptions('mv', args, {
-      flags: 'vin',
-      long: { verbose: 'v', interactive: 'i', 'no-clobber': 'n' },
-    })
+    const opts = parseOptions('mv', args, specFrom(MV_OPTIONS))
     const keep = opts.flags.has('n') ? 'never' : opts.flags.has('i') ? 'ask' : null
     const asked: string[] = []
     if (opts.error) return { stderr: opts.error, code: 1 }

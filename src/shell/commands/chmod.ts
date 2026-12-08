@@ -2,7 +2,7 @@ import { joinPath, joinShown, listDir } from '../fs'
 import { tryHelp } from '../options'
 import { resolvePath } from '../path'
 import { ERRNO_TEXT, UMASK, isRoot, lookup, permString, statNode } from '../perm'
-import { isDir, type Command, type FsNode, type ShellState } from '../types'
+import { isDir, type Command, type FsNode, type OptionDoc, type ShellState } from '../types'
 
 const WHO_BITS = { u: 0o4700, g: 0o2070, o: 0o1007 } as const
 
@@ -59,9 +59,74 @@ export function applyMode(spec: string, current: number, isDirectory: boolean): 
 
 const octal = (mode: number) => mode.toString(8).padStart(4, '0')
 
+const CHMOD_OPTIONS: OptionDoc[] = [
+  { short: 'R', long: 'recursive', text: 'changes a directory and everything inside it' },
+  { short: 'v', long: 'verbose', text: 'prints a line for each file, saying what it did' },
+]
+
+/**
+ * Which words are chmod's options: -R, -v, both bunched (-Rv), their long
+ * names and "--". Any other word starting with - is a mode, like -x, as in GNU chmod.
+ */
+export function chmodOptionWord(word: string): boolean {
+  return /^-[Rv]+$/.test(word) || word === '--recursive' || word === '--verbose' || word === '--'
+}
+
+const PERM_NAMES: Record<string, string> = { r: 'read', w: 'write', x: 'execute' }
+
+function listPerms(perms: string): string {
+  const names = [...perms].map((p) => PERM_NAMES[p])
+  if (names.length === 0) return 'nothing'
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+/** One digit of a number mode: "can read and write", or "has no permissions" for 0. */
+function digitPerms(d: number): string {
+  const perms = `${d & 4 ? 'r' : ''}${d & 2 ? 'w' : ''}${d & 1 ? 'x' : ''}`
+  return perms === '' ? 'has no permissions' : `can ${listPerms(perms)}`
+}
+
+const WHO_NAMES: Record<string, string> = { u: 'the owner', g: 'the group', o: 'everyone else' }
+
+/**
+ * A mode in plain English, or null when Pip cannot explain it (special bits
+ * like setuid or the sticky bit, X, copying another class, several actions in one).
+ */
+export function describeMode(spec: string): string | null {
+  if (/^[0-7]{1,4}$/.test(spec)) {
+    const digits = spec.padStart(4, '0')
+    if (digits[0] !== '0') return null
+    const [u, g, o] = [...digits.slice(1)].map(Number)
+    return `${digits.slice(1)} means: the owner ${digitPerms(u)}, the group ${digitPerms(g)}, everyone else ${digitPerms(o)} (4 = read, 2 = write, 1 = execute, added up)`
+  }
+  const clauses: string[] = []
+  for (const clause of spec.split(',')) {
+    const m = /^([ugoa]*)([-+=])([rwx]*)$/.exec(clause)
+    if (!m) return null
+    const [, whoText, op, perms] = m
+    const letters = whoText.includes('a') ? 'ugo' : whoText
+    const who =
+      whoText === '' || letters.length === 3
+        ? 'everyone'
+        : [...new Set(letters)].map((w) => WHO_NAMES[w]).join(' and ')
+    const what = listPerms([...new Set(perms)].join(''))
+    let text: string
+    if (op === '=') text = perms === '' ? `takes every permission away from ${who}` : `gives ${who} exactly ${what} permission, and no more`
+    else if (perms === '') text = `changes nothing for ${who}`
+    else text = op === '+' ? `gives ${who} ${what} permission` : `takes ${what} permission away from ${who}`
+    if (whoText === '') text += ' (with no u, g, o or a in front, it leaves alone any permission your umask blocks)'
+    clauses.push(`${clause}: ${text}`)
+  }
+  return clauses.join('; ')
+}
+
 export const chmod: Command = {
   name: 'chmod',
   summary: 'change who may read, write or run a file',
+  options: CHMOD_OPTIONS,
+  optionWord: chmodOptionWord,
+  operands: { first: 'the new permissions, called the MODE', rest: 'a file or directory to change', paths: true },
+  explainFirst: describeMode,
   usage: 'chmod MODE FILE...',
   description:
     'Changes the permissions of files and directories. MODE can be three digits, like 600 or 755 (owner, group, others; 4 = read, 2 = write, 1 = execute, added up), or letters like u+x, go-r or a+r (who: u owner, g group, o others, a all; + adds, - removes). Only the owner (or root) may change them.',
@@ -73,9 +138,10 @@ export const chmod: Command = {
     let done = false
     for (const a of args) {
       if (!done && a === '--') done = true
-      else if (!done && (a === '-R' || a === '--recursive')) recursive = true
-      else if (!done && (a === '-v' || a === '--verbose')) verbose = true
-      else if (spec === null) spec = a
+      else if (!done && chmodOptionWord(a)) {
+        if (a === '--recursive' || (!a.startsWith('--') && a.includes('R'))) recursive = true
+        if (a === '--verbose' || (!a.startsWith('--') && a.includes('v'))) verbose = true
+      } else if (spec === null) spec = a
       else files.push(a)
     }
     if (spec === null) return { stderr: `chmod: missing operand\n${tryHelp('chmod')}`, code: 1 }
