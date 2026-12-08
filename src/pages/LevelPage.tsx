@@ -12,6 +12,8 @@ import { LevelShell } from '../game/LevelShell'
 import { loadSnapshot } from '../game/levelSnapshots'
 import { useProgress } from '../game/ProgressContext'
 import { QuizPlayer } from '../game/QuizPlayer'
+import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worldCard'
+import { WorldCompleteCard } from '../game/WorldCompleteCard'
 import styles from './PlaceholderPage.module.css'
 
 function nextHrefFor(id: string): string | null {
@@ -21,15 +23,22 @@ function nextHrefFor(id: string): string | null {
 }
 
 function LevelRunner({ level }: { level: Level }) {
-  const { completeLevel } = useProgress()
+  const { progress, completeLevel } = useProgress()
   // Straight back to the test if the learner left a challenge part way through.
   const [phase, setPhase] = useState<'lesson' | 'test'>(() => (loadSnapshot(level.id) ? 'test' : 'lesson'))
   const nextHref = nextHrefFor(level.id)
   const clearMessage = `Nice work, you cleared ${level.title}.`
-  const onCompleted = () => completeLevel(level.id)
+  // Set when clearing this level finishes its world: the WORLD COMPLETE card.
+  const [worldCard, setWorldCard] = useState<WorldCardData | null>(null)
+  const onCompleted = () => {
+    const world = worldFinishedBy(progress.completed, level.id)
+    completeLevel(level.id)
+    if (world !== null) setWorldCard(worldCardData(world, new Date()))
+  }
 
   return (
     <LevelShell level={level}>
+      {worldCard && phase === 'test' ? <WorldCompleteCard data={worldCard} /> : null}
       {phase === 'lesson' ? (
         <LessonPages
           pages={level.lessonPages}

@@ -1,0 +1,11 @@
+/* Under the buttons, on its own line (order keeps it last in a flex row). */
+.status {
+  order: 1;
+  flex-basis: 100%;
+  min-height: 18px;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--lime);
+}

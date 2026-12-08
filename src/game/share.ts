@@ -10,6 +10,11 @@ export function crashShareText(command: string, kind: SystemBreak): string {
   return `I just ${did} Linux with ${command.trim()} in Pixel Linux Quest. Can you break it too? ${SITE_URL}`
 }
 
+/** The text shared from the WORLD COMPLETE card. */
+export function worldShareText(worldName: string): string {
+  return `I just finished ${worldName} in Pixel Linux Quest! Can you beat it? ${SITE_URL}`
+}
+
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed'
 
 /** The browser features shareOrCopy uses, so tests can stand in for them. */

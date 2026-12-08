@@ -1,0 +1,71 @@
+.card {
+  /* Keeps the screen reader heading inside the card, so focusing it scrolls here. */
+  position: relative;
+  margin: 0 auto var(--space-6);
+  max-width: 760px;
+  background: var(--panel-2);
+  border: var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: pop-in 0.4s steps(4, end) both;
+}
+
+/* The canvas is 1200x630; it scales down to fit, pixels kept crisp. */
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border: var(--border-thin);
+  image-rendering: pixelated;
+}
+
+.caption {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.error {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--orange);
+  text-align: center;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* No pop-in under reduced motion: the card is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: var(--space-3);
+  }
+}
