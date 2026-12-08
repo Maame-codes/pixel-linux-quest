@@ -1,0 +1,112 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { reloadSettings } from '../arcade/settings'
+import { dailyCommands, dailyTask } from '../game/daily'
+import { ProgressProvider } from '../game/ProgressContext'
+import { DailyPage } from './DailyPage'
+import { MapPage } from './MapPage'
+import { TitlePage } from './TitlePage'
+
+const TODAY = '2026-12-08'
+const task = dailyTask(TODAY)
+
+function renderAt(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <ProgressProvider>
+        <Routes>
+          <Route path="/" element={<TitlePage />} />
+          <Route path="/map" element={<MapPage />} />
+          <Route path="/daily" element={<DailyPage />} />
+        </Routes>
+      </ProgressProvider>
+    </MemoryRouter>,
+  )
+}
+
+function type(command: string) {
+  const input = screen.getByRole('textbox')
+  fireEvent.change(input, { target: { value: command } })
+  fireEvent.keyDown(input, { key: 'Enter' })
+}
+
+const saved = () => JSON.parse(localStorage.getItem('plq.daily') ?? 'null') as unknown
+
+beforeEach(() => {
+  localStorage.clear()
+  reloadSettings()
+  vi.useFakeTimers({ toFake: ['Date'] })
+  // Late evening in UTC: still 8 December.
+  vi.setSystemTime(new Date(`${TODAY}T22:30:00Z`))
+})
+afterEach(() => vi.useRealTimers())
+
+describe('Daily Terminal', () => {
+  it("shows today's UTC puzzle with its commands, Pip's hint and SHOW ANSWER", () => {
+    renderAt('/daily')
+    expect(screen.getByRole('heading', { name: 'DAILY TERMINAL' })).toBeInTheDocument()
+    expect(screen.getByText('8 DEC 2026 UTC')).toBeInTheDocument()
+    expect(screen.getByText(task.label)).toBeInTheDocument()
+    expect(screen.getByText(task.hint)).toBeInTheDocument()
+    expect(screen.getByText('STREAK: 0 DAYS')).toBeInTheDocument()
+    expect(screen.getByText(/to start a streak/)).toBeInTheDocument()
+    // The COMMANDS card lists exactly the commands this task unlocks.
+    const card = screen.getByRole('heading', { name: 'COMMANDS' }).parentElement?.parentElement as HTMLElement
+    const listed = within(card).getAllByRole('listitem').map((li) => li.querySelector('code')?.textContent?.split(' ')[0])
+    expect(listed).toEqual(dailyCommands(task))
+    expect(screen.queryByRole('button', { name: 'REVIEW LESSON' })).not.toBeInTheDocument()
+    // No XP chip in the quest card: the daily puzzle gives a streak, not XP.
+    expect(screen.queryByText(/^\+\d+ XP$/)).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'SHOW ANSWER' }))
+    expect(screen.getByText(task.answer, { selector: 'code' })).toBeInTheDocument()
+  })
+
+  it('solving starts a streak of 1 and says to come back tomorrow', () => {
+    renderAt('/daily')
+    type(task.answer)
+    expect(screen.getByText('SOLVED! STREAK: 1 DAY')).toBeInTheDocument()
+    expect(screen.getByText('Come back tomorrow for a new puzzle.')).toBeInTheDocument()
+    expect(saved()).toEqual({ lastSolved: TODAY, streak: 1 })
+  })
+
+  it('solving the day after the last solve adds one to the streak', () => {
+    localStorage.setItem('plq.daily', JSON.stringify({ lastSolved: '2026-12-07', streak: 2 }))
+    renderAt('/daily')
+    expect(screen.getByText('STREAK: 2 DAYS')).toBeInTheDocument()
+    expect(screen.getByText(/keep it going/)).toBeInTheDocument()
+    type(task.answer)
+    expect(screen.getByText('SOLVED! STREAK: 3 DAYS')).toBeInTheDocument()
+    expect(saved()).toEqual({ lastSolved: TODAY, streak: 3 })
+  })
+
+  it('after a missed day the streak is back to zero, kindly, and starts again at 1', () => {
+    localStorage.setItem('plq.daily', JSON.stringify({ lastSolved: '2026-12-05', streak: 5 }))
+    renderAt('/daily')
+    expect(screen.getByText('STREAK: 0 DAYS')).toBeInTheDocument()
+    expect(screen.getByText(/reset after a missed day/)).toBeInTheDocument()
+    type(task.answer)
+    expect(screen.getByText('SOLVED! STREAK: 1 DAY')).toBeInTheDocument()
+  })
+
+  it('already solved today: shows the streak and come back tomorrow straight away, and a replay changes nothing', () => {
+    localStorage.setItem('plq.daily', JSON.stringify({ lastSolved: TODAY, streak: 4 }))
+    renderAt('/daily')
+    expect(screen.getByText('SOLVED! STREAK: 4 DAYS')).toBeInTheDocument()
+    expect(screen.getByText('Come back tomorrow for a new puzzle.')).toBeInTheDocument()
+    type(task.answer)
+    expect(saved()).toEqual({ lastSolved: TODAY, streak: 4 })
+  })
+
+  it('the title page has a DAILY TERMINAL button', () => {
+    renderAt('/')
+    expect(screen.getByRole('link', { name: 'DAILY TERMINAL' })).toHaveAttribute('href', '/daily')
+  })
+
+  it('the world map has a DAILY TERMINAL button', () => {
+    renderAt('/map')
+    expect(screen.getByRole('link', { name: 'DAILY TERMINAL' })).toHaveAttribute('href', '/daily')
+  })
+})

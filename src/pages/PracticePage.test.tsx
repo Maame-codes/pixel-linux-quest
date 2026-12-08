@@ -104,10 +104,11 @@ describe('Clear my saved data', () => {
     reloadSettings()
   })
 
-  it('asks first (not a browser dialog), then deletes progress, scores, settings and weak spots', () => {
+  it('asks first (not a browser dialog), then deletes progress, scores, settings, weak spots and the daily streak', () => {
     saveProgress(W1, 10)
     saveWeak({ cd: 4 })
     localStorage.setItem('plq.highScores', JSON.stringify({ snake: 50 }))
+    localStorage.setItem('plq.daily', JSON.stringify({ lastSolved: '2026-12-08', streak: 3 }))
     localStorage.setItem('other.site', 'keep me')
     setSetting('breakMinutes', 10)
     renderAt('/map')
@@ -123,7 +124,7 @@ describe('Clear my saved data', () => {
     fireEvent.click(screen.getByRole('button', { name: 'YES, DELETE IT' }))
 
     expect(screen.getByText('All cleared. You are starting fresh.')).toBeInTheDocument()
-    for (const key of ['plq.progress', 'plq.weakSpots', 'plq.highScores', 'plq.settings']) {
+    for (const key of ['plq.progress', 'plq.weakSpots', 'plq.highScores', 'plq.settings', 'plq.daily']) {
       expect(localStorage.getItem(key), key).toBeNull()
     }
     expect(localStorage.getItem('other.site')).toBe('keep me')

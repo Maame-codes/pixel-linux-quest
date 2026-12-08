@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { formatClock } from '../arcade/breakTimer'
 import { useSetting } from '../arcade/settings'
@@ -26,10 +26,14 @@ type ChallengePlayerProps = {
   levelId?: string
   /** The level's world, so Pip can say when a command unlocks. */
   world: number
-  xp: number
-  clearMessage: string
-  nextHref: string | null
-  onReviewLesson: () => void
+  /** XP for the level. Leave out where there is none (the daily puzzle): no XP chip, no LEVEL CLEAR. */
+  xp?: number
+  clearMessage?: string
+  nextHref?: string | null
+  /** Leave out where there is no lesson: no REVIEW LESSON button. */
+  onReviewLesson?: () => void
+  /** Shown instead of LEVEL CLEAR once every objective is complete. */
+  clearBanner?: ReactNode
   /** Fired once, the first time every objective is complete. */
   onCompleted: () => void
 }
@@ -39,9 +43,10 @@ export function ChallengePlayer({
   levelId,
   world,
   xp,
-  clearMessage,
-  nextHref,
+  clearMessage = '',
+  nextHref = null,
   onReviewLesson,
+  clearBanner,
   onCompleted,
 }: ChallengePlayerProps) {
   // An unfinished run from earlier in this visit, if the learner popped out.
@@ -51,6 +56,7 @@ export function ChallengePlayer({
       commands: test.commands,
       seedFs: test.seedFs,
       startDir: test.startDir,
+      preRun: test.preRun,
       welcome: WELCOME,
       resume: snapshot,
     }),
@@ -175,9 +181,12 @@ export function ChallengePlayer({
 
   return (
     <div className={styles.wrap}>
-      {complete ? (
-        <LevelClear xp={xp} message={clearMessage} onReplay={restart} nextHref={nextHref} />
-      ) : null}
+      {complete
+        ? (clearBanner ??
+          (xp !== undefined ? (
+            <LevelClear xp={xp} message={clearMessage} onReplay={restart} nextHref={nextHref} />
+          ) : null))
+        : null}
 
       {test.boss ? (
         <div className={styles.bossBar}>
@@ -225,9 +234,11 @@ export function ChallengePlayer({
           <Panel className={styles.card}>
             <div className={styles.cardHead}>
               <h2 className={styles.cardTitle}>COMMANDS</h2>
-              <PixelButton variant="secondary" onClick={onReviewLesson}>
-                REVIEW LESSON
-              </PixelButton>
+              {onReviewLesson ? (
+                <PixelButton variant="secondary" onClick={onReviewLesson}>
+                  REVIEW LESSON
+                </PixelButton>
+              ) : null}
             </div>
             <ul className={styles.cmdList}>
               {test.commands.map((name) => {
@@ -245,7 +256,7 @@ export function ChallengePlayer({
           <Panel className={styles.card}>
             <div className={styles.cardHead}>
               <h2 className={styles.cardTitle}>QUEST</h2>
-              <span className={styles.xpChip}>+{xp} XP</span>
+              {xp !== undefined ? <span className={styles.xpChip}>+{xp} XP</span> : null}
             </div>
             <QuestList items={questItems} activeIndex={complete ? -1 : currentStep} />
             <PixelButton variant="secondary" onClick={restart} className={styles.restart}>

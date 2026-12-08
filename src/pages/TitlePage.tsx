@@ -15,6 +15,9 @@ export function TitlePage() {
         <PixelButton to={startHref} aria-label="Press start to begin">
           PRESS START
         </PixelButton>
+        <PixelButton to="/daily" variant="secondary">
+          DAILY TERMINAL
+        </PixelButton>
         <p className={styles.sub}>Free. No install, no account. Just you, Pip and the shell.</p>
       </div>
     </main>

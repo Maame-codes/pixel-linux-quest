@@ -1,6 +1,7 @@
 // "Clear my saved data": everything this site keeps lives in this browser's
 // localStorage under keys that start with "plq." (progress, high scores,
-// settings, weak spots, map choice, last page). Nothing is sent anywhere.
+// settings, weak spots, the daily streak in plq.daily, map choice, last
+// page). Nothing is sent anywhere.
 
 import { reloadSettings } from '../arcade/settings'
 import { clearAllSnapshots } from './levelSnapshots'

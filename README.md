@@ -26,6 +26,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Pip explains mistakes.** When a command fails you still see the real error, and Pip adds a short, friendly explanation without giving the answer away.
 - **Live folder map.** A pixel map of the folders sits next to the terminal, with Pip standing wherever you are.
 - **World map, XP and badges.** Worlds unlock in order. Progress is saved in your browser.
+- **Daily Terminal.** One short terminal puzzle a day, the same for everyone (picked from the UTC date). Solve it on days in a row to grow a streak, kept only in your browser.
 - **Practice your weak spots.** Pixel Linux Quest counts which commands trip you up (only the command name and a count, never what you typed) and offers a short round of practice tasks for them.
 - **Intro story.** A short pixel art cutscene about how Unix, GNU and Linux came to be.
 - **Break It sandbox.** Every command, a realistic pretend system where root owns the system files, and no rules. Try `sudo rm -rf /` and see what happens (and find the secret badge).
@@ -42,7 +43,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 
 ## Privacy
 
-Everything is saved only in your browser (`localStorage`): progress, XP, badges, high scores, settings and weak spots. Nothing is sent to a server, there are no accounts and no tracking. **Settings > Clear my saved data** deletes all of it.
+Everything is saved only in your browser (`localStorage`): progress, XP, badges, high scores, settings, weak spots and your daily streak. Nothing is sent to a server, there are no accounts and no tracking. **Settings > Clear my saved data** deletes all of it.
 
 ## Run it locally
 

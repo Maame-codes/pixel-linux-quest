@@ -16,6 +16,8 @@ export type ShellSessionOptions = {
   commands: string[]
   seedFs?: DirNode
   startDir?: string
+  /** Commands run quietly before the player starts (they show up in history). Also re-run on reset. */
+  preRun?: string[]
   welcome?: string
   /** The Break It sandbox: dangerous commands really run. */
   sandbox?: boolean
@@ -41,7 +43,9 @@ function promptFor(state: ShellState): string {
 }
 
 function makeInitialState(opts: ShellSessionOptions): ShellState {
-  return createShellState({ seedFs: opts.seedFs, cwd: opts.startDir })
+  let state = createShellState({ seedFs: opts.seedFs, cwd: opts.startDir })
+  for (const line of opts.preRun ?? []) state = runCommand(state, line, { commands: opts.commands }).state
+  return state
 }
 
 function welcomeLines(opts: ShellSessionOptions, nextId: () => number): TerminalLine[] {
