@@ -53,6 +53,7 @@ Levels are data in `src/content/levels/`, so you should not need to touch any co
      blurb: 'One line for the map.',
      xp: 50,
      lessonPages: ['Short markdown page.', 'One idea per page.'],
+     recap: ['What the learner now knows.', 'Two to four short points.'],
      test: { kind: 'challenge', /* or 'quiz' */ },
    }
    ```

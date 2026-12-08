@@ -26,6 +26,11 @@ export const movingAround: Level = {
     'You can also combine steps. From deep in the tree, `cd ../../lake` goes up two levels and then down into `lake`. Give it a try in the quest!',
     'A trick to save typing: type the start of a name and press **Tab**. If only one name fits, the terminal finishes it for you, so `cd ca` becomes `cd cave/`. If several names fit, keep pressing Tab and the terminal lists them all. No Tab key on your phone? Use the TAB button.',
   ],
+  recap: [
+    '`cd NAME` walks into a directory, and `cd ..` goes up one level.',
+    'You can chain steps in one path: `cd ../../lake` goes up twice, then into `lake`.',
+    'Press **Tab** to finish a name you have started typing.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

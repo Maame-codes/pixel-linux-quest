@@ -32,6 +32,12 @@ export const permissions: Level = {
     '`chmod` changes the permissions. Each one has a number: **r = 4, w = 2, x = 1**. Add them up for each kind of person, in the order owner, group, others.\n\n- `chmod 640 plans.txt`: owner 6 (4 + 2, read and write), group 4 (read), others 0 (nothing).\n- `chmod 755 tool.sh`: rwx for the owner, r-x for everyone else.',
     'Or use letters: who (`u`, `g`, `o`, or `a` for all), then `+` to add or `-` to remove, then `r`, `w` or `x`.\n\n- `chmod u+x backup.sh` lets the owner run it.\n- `chmod go-r plans.txt` stops the group and others reading it.\n\nOn a directory, `x` means you may go inside.',
   ],
+  recap: [
+    'Every file has an **owner**, a **group**, and permissions for the owner, the group and everyone else.',
+    '`ls -l` shows them: `r` is read, `w` is write and `x` is execute.',
+    '`chmod 640 FILE` sets them with numbers: r is 4, w is 2 and x is 1, added up for the owner, the group and others.',
+    '`chmod u+x FILE` uses letters: who, then `+` or `-`, then the permission.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

@@ -19,6 +19,11 @@ export const gettingHelp: Level = {
     'For a quick reminder, add `--help` to most commands, like `ls --help`. It prints a short usage summary without opening the full manual.',
     'Typed a long command already? `history` lists the commands you have run this session. You can also press the **Up arrow** in the terminal to bring back the previous one.',
   ],
+  recap: [
+    '`man COMMAND` opens the manual page for a command.',
+    'Adding `--help` to most commands prints a short summary.',
+    '`history` lists the commands you have run, and the **Up arrow** brings back the last one.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

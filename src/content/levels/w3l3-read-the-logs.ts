@@ -48,6 +48,12 @@ export const readTheLogs: Level = {
     'New lines are added at the **end** of a log, so the latest news (and the latest error) is at the bottom. That makes `tail` a favourite.\n\n`wc -l FILE` counts the lines, so you know how big a file is before you look inside.',
     'On a real system, `less FILE` lets you scroll through a long file one screen at a time (press q to quit). Pip’s terminal cannot scroll like that, so here you use `head` and `tail`.',
   ],
+  recap: [
+    'Programs write what they do to **log files**, usually in `/var/log`. The newest lines are at the end.',
+    '`head FILE` shows the first 10 lines and `tail FILE` the last 10. Add `-n 3` for a different number.',
+    '`wc -l FILE` counts the lines.',
+    'On a real system, `less FILE` scrolls through a long file, and q quits.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,

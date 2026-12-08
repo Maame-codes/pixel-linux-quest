@@ -34,6 +34,8 @@ type ChallengePlayerProps = {
   onReviewLesson?: () => void
   /** Shown instead of LEVEL CLEAR once every objective is complete. */
   clearBanner?: ReactNode
+  /** The level's "You learned" points, shown with LEVEL CLEAR. */
+  recap?: string[]
   /** Fired once, the first time every objective is complete. */
   onCompleted: () => void
 }
@@ -47,6 +49,7 @@ export function ChallengePlayer({
   nextHref = null,
   onReviewLesson,
   clearBanner,
+  recap,
   onCompleted,
 }: ChallengePlayerProps) {
   // An unfinished run from earlier in this visit, if the learner popped out.
@@ -184,7 +187,7 @@ export function ChallengePlayer({
       {complete
         ? (clearBanner ??
           (xp !== undefined ? (
-            <LevelClear xp={xp} message={clearMessage} onReplay={restart} nextHref={nextHref} />
+            <LevelClear xp={xp} message={clearMessage} onReplay={restart} nextHref={nextHref} recap={recap} />
           ) : null))
         : null}
 

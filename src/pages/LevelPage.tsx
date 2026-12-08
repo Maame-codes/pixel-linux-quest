@@ -52,6 +52,7 @@ function LevelRunner({ level }: { level: Level }) {
           levelId={level.id}
           world={level.world}
           xp={level.xp}
+          recap={level.recap}
           clearMessage={clearMessage}
           nextHref={nextHref}
           onReviewLesson={() => setPhase('lesson')}
@@ -61,6 +62,7 @@ function LevelRunner({ level }: { level: Level }) {
         <QuizPlayer
           test={level.test}
           xp={level.xp}
+          recap={level.recap}
           clearMessage={clearMessage}
           nextHref={nextHref}
           onReviewLesson={() => setPhase('lesson')}

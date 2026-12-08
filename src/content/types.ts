@@ -69,5 +69,10 @@ export type Level = {
   xp: number
   /** Short markdown pages, read before the test. */
   lessonPages: string[]
+  /**
+   * "You learned": 2 to 4 short points (inline markdown), shown on the level
+   * clear screen and on the recap page once the level is cleared.
+   */
+  recap: string[]
   test: Test
 }

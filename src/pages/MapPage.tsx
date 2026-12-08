@@ -62,6 +62,9 @@ export function MapPage() {
             <PixelButton to="/glossary" variant="secondary">
               GLOSSARY
             </PixelButton>
+            <PixelButton to="/recap" variant="secondary">
+              RECAPS
+            </PixelButton>
             <PixelButton to="/sandbox" variant="secondary">
               FREE PLAY SANDBOX
             </PixelButton>

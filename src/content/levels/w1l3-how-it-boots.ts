@@ -13,6 +13,11 @@ export const howItBoots: Level = {
     'The kernel sets up the hardware, then starts the very first program, known as **init**. On most distros that is **systemd**, which has process id 1. It starts all the other services and finally shows you a **login** prompt.',
     'So the order is: **firmware → bootloader → kernel → init (systemd) → login**.',
   ],
+  recap: [
+    'A Linux machine starts in this order: firmware, bootloader, kernel, init, login.',
+    'The firmware is UEFI on modern machines and BIOS on older ones. The bootloader is usually GRUB.',
+    'The kernel starts **init**, the first program, with process id 1. On most distros that is systemd.',
+  ],
   test: {
     kind: 'quiz',
     questions: [

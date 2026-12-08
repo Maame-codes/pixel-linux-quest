@@ -23,6 +23,11 @@ export const firstCommands: Level = {
     '- `whoami` tells you which **user** you are.\n- `pwd` prints the directory you are standing in ("print working directory").\n- `ls` lists the files and folders where you are.',
     'Type one, press Enter, read the reply. Stuck? Type `help` any time to see the commands you can use.',
   ],
+  recap: [
+    'You run a **command** by typing it and pressing Enter. The terminal prints the result.',
+    '`whoami` prints your username, `pwd` prints the directory you are in, and `ls` lists what is there.',
+    'In Pip’s terminal, `help` shows the commands you can use.',
+  ],
   test: {
     kind: 'challenge',
     seedFs,
