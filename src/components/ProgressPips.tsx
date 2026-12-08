@@ -12,7 +12,7 @@ type ProgressPipsProps = {
 export function ProgressPips({ total, cleared, currentIndex, label, className }: ProgressPipsProps) {
   const cls = [styles.pips, className].filter(Boolean).join(' ')
   return (
-    <div className={cls} aria-label={label ?? `${cleared} of ${total} levels cleared`}>
+    <div className={cls} role="img" aria-label={label ?? `${cleared} of ${total} levels cleared`}>
       {Array.from({ length: total }, (_, i) => {
         let state = styles.empty
         if (i < cleared) state = styles.cleared

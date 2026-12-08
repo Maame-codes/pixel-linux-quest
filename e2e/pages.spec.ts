@@ -1,0 +1,104 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+import { LEVELS } from '../src/content/levels'
+
+/** A save with every level cleared, so pages show their "played" state too. */
+const FULL_SAVE: Record<string, string> = {
+  'plq.progress': JSON.stringify({
+    version: 1,
+    completed: Object.fromEntries(LEVELS.map((level) => [level.id, true])),
+    introSeen: true,
+    secrets: { 'chaos-penguin': true },
+    bonusXp: 10,
+  }),
+  // Enough mistakes for the "Practice your weak spots" card and a practice round.
+  'plq.weakSpots': JSON.stringify({ version: 1, counts: { ls: 3, cd: 2, mkdir: 2 } }),
+}
+
+type PageCheck = {
+  name: string
+  path: string
+  /** Saved data put in localStorage before the page loads. */
+  save?: Record<string, string>
+  /** Text that proves the right page came up. */
+  shows: RegExp
+  /** Steps to reach the state to check, after the page has loaded. */
+  open?: (page: Page) => Promise<void>
+}
+
+const FINISH_LESSON = /^(START QUEST|TAKE THE QUIZ)$/
+const LESSON_BUTTONS = /NEXT|START QUEST|TAKE THE QUIZ/
+
+/** Click NEXT through the lesson pages, then start the quest or quiz. */
+async function startTest(page: Page): Promise<void> {
+  const finish = page.getByRole('button', { name: FINISH_LESSON })
+  const next = page.getByRole('button', { name: 'NEXT', exact: true })
+  for (let i = 0; i < 12 && !(await finish.isVisible()); i++) await next.click()
+  await finish.click()
+  await expect(finish).toBeHidden()
+}
+
+const PAGES: PageCheck[] = [
+  { name: 'title screen', path: '/', shows: /PRESS START/ },
+  { name: 'intro story', path: '/intro', shows: /1969/ },
+  { name: 'world map, first visit', path: '/map', shows: /Penguin Island/i },
+  { name: 'world map, everything cleared', path: '/map', save: FULL_SAVE, shows: /weak spots/i },
+  { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
+  { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
+  { name: 'badges, everything earned', path: '/badges', save: FULL_SAVE, shows: /Chaos Penguin/i },
+  { name: 'break room', path: '/break', shows: /Packet Snake/i },
+  { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
+  { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
+  { name: 'daily terminal', path: '/daily', shows: /pip@/ },
+  { name: 'explain a command', path: '/explain', shows: /explain/i },
+  { name: 'page not found', path: '/no-such-page', shows: /./ },
+  { name: 'level not found', path: '/level/no-such-level', shows: /LEVEL NOT FOUND/ },
+  ...LEVELS.flatMap((level): PageCheck[] => [
+    { name: `${level.id}, lesson`, path: `/level/${level.id}`, shows: LESSON_BUTTONS },
+    {
+      name: `${level.id}, ${level.test.kind}`,
+      path: `/level/${level.id}`,
+      shows: LESSON_BUTTONS,
+      open: startTest,
+    },
+  ]),
+]
+
+for (const check of PAGES) {
+  test(check.name, async ({ page }, testInfo) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+
+    if (check.save) {
+      await page.addInitScript((save) => {
+        for (const [key, value] of Object.entries(save)) localStorage.setItem(key, value)
+      }, check.save)
+    }
+    await page.goto(check.path)
+    await expect(page.locator('#root')).toContainText(check.shows)
+    await check.open?.(page)
+    // Web fonts change text widths, so wait for them before measuring.
+    await page.evaluate(() => document.fonts.ready)
+
+    // No horizontal scrolling: nothing makes the page wider than the screen.
+    const width = await page.evaluate(() => ({
+      page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+      screen: document.documentElement.clientWidth,
+    }))
+    expect(width.page, 'page is wider than the screen').toBeLessThanOrEqual(width.screen)
+
+    const scan = await new AxeBuilder({ page }).analyze()
+    const violations = scan.violations.map((v) => ({
+      rule: v.id,
+      impact: v.impact,
+      help: v.help,
+      where: v.nodes.map((node) => `${node.target.join(' ')}  ${node.failureSummary ?? ''}`.trim()),
+    }))
+    if (violations.length > 0) {
+      await testInfo.attach('axe-violations', { body: JSON.stringify(violations, null, 2), contentType: 'application/json' })
+    }
+    expect(violations, 'axe accessibility violations').toEqual([])
+    expect(errors, 'JavaScript errors on the page').toEqual([])
+  })
+}

@@ -30,7 +30,7 @@ export function IntroPage() {
   return (
     <main className={styles.screen}>
       <div className={styles.stage}>
-        <p className={styles.kicker}>THE STORY OF LINUX</p>
+        <h1 className={styles.kicker}>THE STORY OF LINUX</h1>
 
         <div className={styles.artFrame}>
           <IntroArt sceneId={current.id} />

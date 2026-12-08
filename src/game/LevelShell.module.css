@@ -52,7 +52,9 @@
 }
 
 .level {
+  margin: 0;
   font-family: var(--font-head);
+  line-height: inherit;
   font-size: 14px;
   color: var(--white);
 }

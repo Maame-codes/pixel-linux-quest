@@ -36,7 +36,7 @@ export function LevelShell({ level, children }: LevelShellProps) {
             </Link>
             <div className={styles.labels}>
               <span className={styles.world}>{worldLabel}</span>
-              <span className={styles.level}>{levelLabel}</span>
+              <h1 className={styles.level}>{levelLabel}</h1>
             </div>
           </div>
           <div className={styles.right}>
