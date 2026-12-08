@@ -10,6 +10,7 @@ import { BadgesPage } from './pages/BadgesPage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
+import { DailyPage } from './pages/DailyPage'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
         <Route path="/badges" element={<BadgesPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />
+        <Route path="/daily" element={<DailyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </ProgressProvider>

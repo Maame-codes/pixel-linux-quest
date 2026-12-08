@@ -1,0 +1,86 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.meta {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cyan);
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  max-width: 760px;
+}
+
+.streak {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.streakChip {
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--deep);
+  background: var(--yellow);
+  border: var(--border-thin);
+  padding: 8px 12px;
+}
+
+.streakText {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.solved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: var(--green);
+  color: var(--deep);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.solvedTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-head);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.solvedText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.again {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--lime);
+}

@@ -78,7 +78,7 @@ function ClearData() {
     return (
       <div className={styles.confirm} role="group" aria-label="Clear my saved data">
         <p className={styles.confirmText}>
-          This deletes your progress, XP, badges, high scores, settings and weak spots from this browser. It cannot be
+          This deletes your progress, XP, badges, high scores, settings, weak spots and daily streak from this browser. It cannot be
           undone.
         </p>
         <div className={styles.confirmRow}>

@@ -27,6 +27,8 @@ export type ChallengeTest = {
   /** Commands unlocked for this level. */
   commands: string[]
   objectives: Objective[]
+  /** Commands already run before the player starts, so they show up in history (daily puzzles). */
+  preRun?: string[]
   /**
    * A boss level: timed (the player can turn the timer off in settings), and
    * SHOW ANSWER only appears after 3 tries. Running out of time costs nothing.
