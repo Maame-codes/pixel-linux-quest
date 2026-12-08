@@ -57,6 +57,7 @@ npm install
 npm run dev        # start the dev server
 npm run test       # run the unit tests
 npm run build      # type check and build to dist/
+npm run test:e2e   # open every page in a browser: phone width and accessibility checks
 ```
 
 ## Tech stack
@@ -64,6 +65,7 @@ npm run build      # type check and build to dist/
 - [Vite](https://vite.dev/), [React](https://react.dev/) and TypeScript, with react-router
 - Plain CSS with custom properties for the design tokens (no UI library)
 - [Vitest](https://vitest.dev/) and Testing Library for tests
+- [Playwright](https://playwright.dev/) and [axe](https://github.com/dequelabs/axe-core) for phone width and accessibility checks on every page
 - Pixel art drawn in code (`src/game/pixelArt/`), Break Room games on HTML canvas
 - Static site on [Vercel](https://vercel.com/). No backend: progress lives in `localStorage`
 

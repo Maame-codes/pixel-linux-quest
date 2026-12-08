@@ -52,6 +52,7 @@ Hosted on Vercel as a static site. No backend, no accounts.
 - Vite + React + TypeScript, react-router for pages.
 - Plain CSS with CSS custom properties for the design tokens (no UI library).
 - Vitest for unit tests.
+- Playwright with axe for browser checks (`npm run test:e2e`, `e2e/pages.spec.ts`): every page, and every level in its lesson and test, is opened at 390px and 1280px and must have no horizontal scrolling, no axe accessibility violations and no JavaScript errors. A new route must be added to its `PAGES` list. CI runs it in `test-and-build`.
 - Progress (completed levels, XP, badges, intro seen) saved in localStorage under one versioned key, wrapped in try/catch.
 - Must build with `npm run build` and deploy to Vercel as a static SPA (add a `vercel.json` rewrite so deep links work).
 

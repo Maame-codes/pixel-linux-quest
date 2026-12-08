@@ -13,9 +13,16 @@ npm install
 npm run dev     # dev server at http://localhost:5173
 npm run test    # unit tests (Vitest)
 npm run build   # type check and production build
+npm run test:e2e   # browser checks (Playwright), see below
 ```
 
-`npm run test` and `npm run build` must both pass before a pull request is merged. CI runs them on every pull request.
+`npm run test`, `npm run build` and `npm run test:e2e` must all pass before a pull request is merged. CI runs them on every pull request.
+
+### Browser checks
+
+`npm run test:e2e` builds the site, then opens every page in Chromium at 390px and 1280px wide (`e2e/pages.spec.ts`). Each page must have no horizontal scrolling, pass an [axe](https://github.com/dequelabs/axe-core) accessibility scan and run without JavaScript errors. The first time, download the browser with `npx playwright install chromium`.
+
+Every level is checked automatically. When you add a new page (a new route), add it to the `PAGES` list in `e2e/pages.spec.ts`.
 
 ## Project layout
 
@@ -27,6 +34,7 @@ npm run build   # type check and production build
 | `src/arcade/` | The Break Room games and their shared frame |
 | `src/components/` | Small shared UI pieces (PixelButton, Panel, SpeechBubble, Terminal and so on) |
 | `src/pages/` | One component per route |
+| `e2e/` | Browser checks for every page (Playwright and axe) |
 
 ## Adding a level
 

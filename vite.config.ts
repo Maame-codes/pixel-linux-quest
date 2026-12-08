@@ -17,6 +17,8 @@ export default defineConfig({
   plugins: [react(), siteUrl()],
   test: {
     globals: true,
+    // Browser checks in e2e/ belong to Playwright (npm run test:e2e).
+    include: ['src/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     setupFiles: './src/vitest-setup.ts',
     css: true,
