@@ -1,0 +1,26 @@
+// Anonymous page view counting with Vercel Web Analytics: how many visits
+// each page gets, with no cookies and nothing that identifies a person.
+// Only the page address is counted, never what a player types or their
+// progress. This file names the page being viewed.
+
+const PAGES = ['/', '/intro', '/map', '/sandbox', '/badges', '/break', '/practice', '/daily', '/explain', '/glossary']
+
+/**
+ * The page a path belongs to, so every level counts under one name:
+ * "/level/w2-l4-dig-a-folder" is the route "/level/[id]". Addresses that are
+ * not a page of the site all count as "/[not-found]", so a mistyped address
+ * (which could hold anything) is never sent on as a route name.
+ */
+export function routeOf(pathname: string): string {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (PAGES.includes(path)) return path
+  if (/^\/level\/[^/]+$/.test(path)) return '/level/[id]'
+  return '/[not-found]'
+}
+
+/** The path to count: a real page as it is, anything else as "/[not-found]". */
+export function countedPath(pathname: string): string {
+  const route = routeOf(pathname)
+  if (route === '/[not-found]') return route
+  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+}
