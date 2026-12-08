@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { complete, createShellState, dir, file } from '../shell'
 import { Terminal } from './Terminal'
+import terminalCss from './Terminal.module.css?raw'
 
 const state = createShellState({
   seedFs: dir({
@@ -10,7 +11,7 @@ const state = createShellState({
   }),
 })
 
-function setup() {
+function setup({ history = [] as string[], disabled = false } = {}) {
   const onSubmit = vi.fn()
   const onPrint = vi.fn()
   const onClearScreen = vi.fn()
@@ -19,8 +20,9 @@ function setup() {
       lines={[]}
       prompt="pip@island:~$"
       title="pip@island: ~"
-      history={[]}
+      history={history}
       onSubmit={onSubmit}
+      disabled={disabled}
       onComplete={(before) => complete(before, state, ['cat', 'cd', 'ls'])}
       onPrint={onPrint}
       onClearScreen={onClearScreen}
@@ -100,5 +102,105 @@ describe('Terminal shortcuts', () => {
     typeText('cat no')
     fireEvent.click(screen.getByText('TAB'))
     expect(input.value).toBe('cat notes.txt ')
+  })
+})
+
+describe('Terminal phone keys', () => {
+  const history = ['pwd', 'ls -la', 'cd cave']
+  const previous = () => screen.getByLabelText('Previous command')
+  const next = () => screen.getByLabelText('Next command')
+  const cancel = () => screen.getByLabelText('Cancel the line')
+
+  // The keys are display: none off touch screens, so find them by aria-label, not by role.
+  it('show ↑, ↓ and ^C with their labels', () => {
+    setup()
+    for (const key of [previous(), next(), cancel()]) expect(key.tagName).toBe('BUTTON')
+    expect(previous().textContent).toBe('↑')
+    expect(next().textContent).toBe('↓')
+    expect(cancel().textContent).toBe('^C')
+  })
+
+  it('↑ steps back through history like ArrowUp, and stops at the oldest', () => {
+    const { input } = setup({ history })
+    fireEvent.click(previous())
+    expect(input.value).toBe('cd cave')
+    fireEvent.click(previous())
+    expect(input.value).toBe('ls -la')
+    fireEvent.click(previous())
+    fireEvent.click(previous())
+    expect(input.value).toBe('pwd')
+  })
+
+  it('↓ steps forward like ArrowDown, then back to an empty line', () => {
+    const { input } = setup({ history })
+    fireEvent.click(previous())
+    fireEvent.click(previous())
+    fireEvent.click(next())
+    expect(input.value).toBe('cd cave')
+    fireEvent.click(next())
+    expect(input.value).toBe('')
+  })
+
+  it('the keys and the arrow keys share one place in history', () => {
+    const { input } = setup({ history })
+    fireEvent.keyDown(input, { key: 'ArrowUp' })
+    fireEvent.click(previous())
+    expect(input.value).toBe('ls -la')
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    expect(input.value).toBe('cd cave')
+  })
+
+  it('↑ and ↓ do nothing with no history', () => {
+    const { input, typeText } = setup()
+    typeText('ech')
+    fireEvent.click(previous())
+    fireEvent.click(next())
+    expect(input.value).toBe('ech')
+  })
+
+  it('^C cancels the line and prints ^C, like Ctrl+C', () => {
+    const { input, typeText, onPrint, onSubmit } = setup({ history })
+    typeText('rm notes.txt')
+    fireEvent.click(cancel())
+    expect(onPrint).toHaveBeenCalledWith(['pip@island:~$ rm notes.txt^C'], 'in')
+    expect(input.value).toBe('')
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('^C also leaves history browsing, so ↑ starts again from the newest', () => {
+    const { input } = setup({ history })
+    fireEvent.click(previous())
+    fireEvent.click(previous())
+    fireEvent.click(cancel())
+    fireEvent.click(previous())
+    expect(input.value).toBe('cd cave')
+  })
+
+  it('keep the keyboard and caret in the input, like TAB', () => {
+    const { input } = setup({ history })
+    for (const key of [previous(), next(), cancel()]) {
+      // fireEvent returns false when the default was prevented.
+      expect(fireEvent.pointerDown(key)).toBe(false)
+      input.blur()
+      fireEvent.click(key)
+      expect(document.activeElement).toBe(input)
+    }
+  })
+
+  it('are disabled when the terminal is', () => {
+    setup({ history, disabled: true })
+    expect(previous()).toBeDisabled()
+    expect(next()).toBeDisabled()
+    expect(cancel()).toBeDisabled()
+  })
+
+  // jsdom is not a touch screen, so the keys stay hidden there. The stylesheet shows them on one.
+  it('are hidden unless the screen is a touch screen', () => {
+    setup()
+    for (const key of [previous(), next(), cancel()]) expect(getComputedStyle(key).display).toBe('none')
+    const hidden = /\.touchKey \{[^}]*display: none;/
+    const coarse = /@media \(pointer: coarse\) \{[^}]*\.touchKey \{\s*display: inline-block;/
+    expect(terminalCss).toMatch(hidden)
+    expect(terminalCss).toMatch(coarse)
   })
 })

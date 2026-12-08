@@ -101,21 +101,49 @@ export function Terminal({
     }
   }
 
-  /** Ctrl+C: drop the line, like bash, unless text is selected (then it copies as usual). */
-  function cancelLine(e: KeyboardEvent<HTMLInputElement>) {
-    const el = e.currentTarget
-    if (el.selectionStart !== el.selectionEnd) return
-    e.preventDefault()
+  /** Ctrl+C or the ^C key: drop the line, like bash, and print it with ^C. */
+  function cancelLine() {
     onPrint?.([`${prompt} ${input}^C`], 'in')
     setInput('')
     setHistPos(null)
     listOnNextTab.current = null
   }
 
+  /** ArrowUp or the ↑ key: the previous command from history. */
+  function previousCommand() {
+    if (history.length === 0) return
+    const pos = histPos === null ? history.length - 1 : Math.max(0, histPos - 1)
+    setHistPos(pos)
+    setInput(history[pos])
+  }
+
+  /** ArrowDown or the ↓ key: the next command, then back to an empty line. */
+  function nextCommand() {
+    if (histPos === null) return
+    const pos = histPos + 1
+    if (pos >= history.length) {
+      setHistPos(null)
+      setInput('')
+    } else {
+      setHistPos(pos)
+      setInput(history[pos])
+    }
+  }
+
+  /** A touch key: run the action, then hand focus back to the input. */
+  function pressKey(action: () => void) {
+    action()
+    inputRef.current?.focus()
+  }
+
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     const ctrlOnly = e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey
     if (ctrlOnly && e.key.toLowerCase() === 'c') {
-      cancelLine(e)
+      // With text selected, Ctrl+C copies as usual.
+      const el = e.currentTarget
+      if (el.selectionStart !== el.selectionEnd) return
+      e.preventDefault()
+      cancelLine()
       return
     }
     if (ctrlOnly && e.key.toLowerCase() === 'l') {
@@ -137,23 +165,12 @@ export function Terminal({
     }
     if (e.key === 'ArrowUp') {
       e.preventDefault()
-      if (history.length === 0) return
-      const pos = histPos === null ? history.length - 1 : Math.max(0, histPos - 1)
-      setHistPos(pos)
-      setInput(history[pos])
+      previousCommand()
       return
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      if (histPos === null) return
-      const pos = histPos + 1
-      if (pos >= history.length) {
-        setHistPos(null)
-        setInput('')
-      } else {
-        setHistPos(pos)
-        setInput(history[pos])
-      }
+      nextCommand()
     }
   }
 
@@ -204,14 +221,42 @@ export function Terminal({
               disabled={disabled}
               // Keep the keyboard focus (and caret) in the input.
               onPointerDown={(e) => e.preventDefault()}
-              onClick={() => {
-                tab()
-                inputRef.current?.focus()
-              }}
+              onClick={() => pressKey(tab)}
             >
               TAB
             </button>
           ) : null}
+          {/* Keys a phone keyboard lacks. Like TAB, they keep the focus and caret in the input. */}
+          <button
+            type="button"
+            className={styles.touchKey}
+            aria-label="Previous command"
+            disabled={disabled}
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => pressKey(previousCommand)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className={styles.touchKey}
+            aria-label="Next command"
+            disabled={disabled}
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => pressKey(nextCommand)}
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            className={styles.touchKey}
+            aria-label="Cancel the line"
+            disabled={disabled}
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => pressKey(cancelLine)}
+          >
+            ^C
+          </button>
           <button type="button" className={styles.run} onClick={run} disabled={disabled}>
             RUN
           </button>
