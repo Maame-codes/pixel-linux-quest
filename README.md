@@ -46,7 +46,11 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 
 ## Privacy
 
-Everything is saved only in your browser (`localStorage`): progress, XP, badges, high scores, settings, weak spots and your daily streak. Nothing is sent to a server, there are no accounts and no tracking. **Settings > Clear my saved data** deletes all of it.
+Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.
+
+- **Saved in your browser** (`localStorage`): progress, XP, badges, high scores, settings, weak spots and your daily streak. None of it leaves your browser, and **Settings > Clear my saved data** deletes all of it.
+- **Page visits** are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics): which page was opened, with no cookies and nothing that identifies you. What you type in the terminal is never sent anywhere.
+- There are no accounts.
 
 ## Run it locally
 

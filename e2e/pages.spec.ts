@@ -113,6 +113,13 @@ for (const check of PAGES) {
         for (const [key, value] of Object.entries(save)) localStorage.setItem(key, value)
       }, check.save)
     }
+    // Page view counting lives on Vercel, not on this test server. Blocking
+    // it here is also what an ad blocker does: the site must run the same.
+    const counted: string[] = []
+    await page.route('**/_vercel/**', (route) => {
+      counted.push(new URL(route.request().url()).pathname)
+      return route.abort()
+    })
     await page.goto(check.path)
     await expect(page.locator('#root')).toContainText(check.shows)
     await check.open?.(page)
@@ -138,5 +145,6 @@ for (const check of PAGES) {
     }
     expect(violations, 'axe accessibility violations').toEqual([])
     expect(errors, 'JavaScript errors on the page').toEqual([])
+    expect(counted, 'the page view script is asked for once').toEqual(['/_vercel/insights/script.js'])
   })
 }
