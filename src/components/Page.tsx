@@ -21,7 +21,7 @@ export function Page({ children }: PageProps) {
           Linus Torvalds.
         </p>
         <p className={styles.footerText}>
-          Your progress, scores and settings are saved only in your browser. Nothing is sent to a server.
+          Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.
         </p>
         <p className={styles.footerText}>
           <FeedbackLink className={styles.footerLink} />

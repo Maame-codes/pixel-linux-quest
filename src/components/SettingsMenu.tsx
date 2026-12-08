@@ -187,7 +187,7 @@ export function SettingsMenu() {
           <Toggle label="Sound" on={sound} onChange={setSound} />
           <Toggle label="Boss level timer" on={bossTimer} onChange={setBossTimer} />
           <ClearData />
-          <p className={styles.privacy}>Everything is saved only in your browser. Nothing is sent to a server.</p>
+          <p className={styles.privacy}>Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.</p>
           <FeedbackLink className={styles.feedback} />
         </div>
       ) : null}

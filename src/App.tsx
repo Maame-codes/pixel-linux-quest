@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 
+import { PageViews } from './components/PageViews'
 import { ProgressProvider } from './game/ProgressContext'
 import { TitlePage } from './pages/TitlePage'
 import { IntroPage } from './pages/IntroPage'
@@ -20,6 +21,7 @@ export function App() {
   useRememberPage()
   return (
     <ProgressProvider>
+      <PageViews />
       <Routes>
         <Route path="/" element={<TitlePage />} />
         <Route path="/intro" element={<IntroPage />} />
