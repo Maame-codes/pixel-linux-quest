@@ -181,6 +181,15 @@ const PAGES: PageCheck[] = [
     save: { ...FULL_SAVE, 'plq.wardrobe': JSON.stringify({ version: 1, wearing: 'bobble-hat' }) },
     shows: /Pip in the bobble hat/,
   },
+  {
+    name: 'badges, supporter hat unlocked and worn',
+    path: '/badges',
+    save: {
+      'plq.supporter': JSON.stringify({ version: 1, unlocked: true }),
+      'plq.wardrobe': JSON.stringify({ version: 1, wearing: 'supporter-hat' }),
+    },
+    shows: /Pip in the supporter hat/,
+  },
   { name: 'certificate, not earned yet', path: '/certificate', shows: /Finish every world/i },
   {
     name: 'certificate, earned',
