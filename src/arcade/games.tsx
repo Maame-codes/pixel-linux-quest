@@ -4,6 +4,7 @@ import { GameFrame, type GameFrameProps } from './GameFrame'
 import { bitBreaker } from './games/bitBreaker'
 import { bugSmash } from './games/bugSmash'
 import { packetSnake } from './games/packetSnake'
+import { pipsFishing } from './games/pipsFishing'
 
 /** What the Break Room passes to a running game. */
 export type PlayProps = Omit<GameFrameProps<unknown>, 'game'>
@@ -36,5 +37,11 @@ export const ARCADE_GAMES: readonly ArcadeGame[] = [
     name: 'Bit Breaker',
     blurb: bitBreaker.blurb,
     Play: (props) => <GameFrame game={bitBreaker} {...props} />,
+  },
+  {
+    id: 'pips-fishing',
+    name: "Pip's Fishing",
+    blurb: pipsFishing.blurb,
+    Play: (props) => <GameFrame game={pipsFishing} {...props} />,
   },
 ]

@@ -54,7 +54,7 @@ Hosted on Vercel as a static site. No backend, no accounts.
 - **Packet Snake:** a network cable eats data packets on a grid, speeding up gently. Golden packets give bonus points for a few seconds.
 - **Bug Smash:** bugs pop out of a 3x3 grid of folders for 45 seconds, getting faster. Do not smash Pip.
 - **Bit Breaker:** paddle and ball against rows of file bricks (CORE, .BAK, .TMP, .LOG). Three lives, two-hit bricks, a rare wide-paddle power-up, and a new level when every file is cleared.
-- **Planned: Pip's Fishing, a calm game.** Not built yet. It must follow the same rules as the others.
+- **Pip's Fishing:** the calm one. Pip sits by a hole in the ice for a 90 second day (day, sunset, night). Move the hook up and down, and when something nibbles, Space, Enter or a tap hooks it and Pip reels it in. Deeper fish are worth more (10, 20, 40), a rare golden fish 60 and an old boot nothing. Nothing can be lost: a missed nibble just swims on, and a catch on the line at nightfall is still landed.
 
 ## Tech stack
 

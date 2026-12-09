@@ -35,3 +35,9 @@ export const BRICK_TIPS: readonly string[] = [
   'The /tmp folder is for temporary files, and many systems empty it when they restart.',
   'rm deletes files for good from the terminal: there is no recycle bin to get them back.',
 ]
+
+export const FISHING_TIPS: readonly string[] = [
+  ...GENERAL_TIPS,
+  'sleep 5 makes the terminal wait 5 seconds before it carries on.',
+  'The Linux mascot is a penguin called Tux.',
+]

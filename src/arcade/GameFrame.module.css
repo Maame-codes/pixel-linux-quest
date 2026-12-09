@@ -95,13 +95,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: var(--space-3);
   padding: 16px;
   text-align: center;
   line-height: 1.5;
   background: rgba(15, 16, 32, 0.84);
   overflow-y: auto;
+}
+
+/* Centred when it fits. When it is taller than the screen (a long tip on a
+   phone), it starts at the top, so scrolling reaches every line and button. */
+.overlay > :first-child {
+  margin-top: auto;
+}
+
+.overlay > :last-child {
+  margin-bottom: auto;
 }
 
 .over {
