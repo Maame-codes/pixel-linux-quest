@@ -1,0 +1,20 @@
+# Dependabot opens pull requests for new versions once a week.
+# They run CI (test-and-build) like any other pull request.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for all minor and patch updates, to keep the number small.
+      # A major version still gets its own pull request, so it can be read with care.
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
