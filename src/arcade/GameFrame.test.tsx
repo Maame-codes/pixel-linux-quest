@@ -23,7 +23,7 @@ const tiny: GameDef<TinyState> = {
   score: (s) => s.score,
   isOver: (s) => s.over,
   events: () => [],
-  hud: (s) => [{ label: 'SCORE', value: String(s.score) }],
+  hud: (s) => [{ label: 'Score', value: String(s.score) }],
   touch: [[{ control: 'action', label: 'GO', ariaLabel: 'Go' }]],
   tips: ['ls lists files.'],
 }
@@ -59,44 +59,44 @@ describe('GameFrame', () => {
     vi.useRealTimers()
   })
 
-  it('plays a round: START, then game over with score, best, a tip and PLAY AGAIN', () => {
+  it('plays a round: Start, then game over with score, best, a tip and Play again', () => {
     const onRoundEnd = renderFrame()
-    fireEvent.click(screen.getByRole('button', { name: 'START' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     fireEvent.keyDown(window, { key: ' ' })
     frames(3)
-    expect(screen.getByText('GAME OVER')).toBeInTheDocument()
-    expect(screen.getByText('SCORE 7 · BEST 7')).toBeInTheDocument()
+    expect(screen.getByText('Game over')).toBeInTheDocument()
+    expect(screen.getByText('Score 7 · Best 7')).toBeInTheDocument()
     expect(screen.getByText('ls lists files.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'PLAY AGAIN' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Play again' })).toBeInTheDocument()
     expect(onRoundEnd).toHaveBeenCalledWith(7)
     expect(getHighScore('tiny')).toBe(7)
   })
 
   it('P pauses and resumes', () => {
     renderFrame()
-    fireEvent.click(screen.getByRole('button', { name: 'START' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     fireEvent.keyDown(window, { key: 'p' })
-    expect(screen.getByText('PAUSED')).toBeInTheDocument()
+    expect(screen.getByText('Paused')).toBeInTheDocument()
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByText('PAUSED')).not.toBeInTheDocument()
+    expect(screen.queryByText('Paused')).not.toBeInTheDocument()
   })
 
   it('pauses itself when the tab is hidden', () => {
     renderFrame()
-    fireEvent.click(screen.getByRole('button', { name: 'START' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }))
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true })
     act(() => {
       document.dispatchEvent(new Event('visibilitychange'))
     })
-    expect(screen.getByText('PAUSED')).toBeInTheDocument()
+    expect(screen.getByText('Paused')).toBeInTheDocument()
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => false })
   })
 
-  it('has a SOUND toggle that starts off and is remembered', () => {
+  it('has a Sound toggle that starts off and is remembered', () => {
     renderFrame()
-    const toggle = screen.getByRole('button', { name: 'SOUND OFF' })
+    const toggle = screen.getByRole('button', { name: 'Sound off' })
     fireEvent.click(toggle)
-    expect(screen.getByRole('button', { name: 'SOUND ON' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sound on' })).toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('plq.settings') ?? '{}').sound).toBe(true)
   })
 

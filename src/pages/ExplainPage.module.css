@@ -1,26 +1,3 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--white);
-}
-
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
-  max-width: 760px;
-}
-
 .form {
   display: flex;
   flex-direction: column;
@@ -28,10 +5,9 @@
 }
 
 .label {
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 18px;
   line-height: 1.5;
-  color: var(--cyan);
+  color: var(--soft-text);
 }
 
 .row {
@@ -44,13 +20,13 @@
 .input {
   flex: 1 1 260px;
   min-width: 0;
+  min-height: 48px;
   font-family: var(--font-mono);
   font-size: 18px;
   color: var(--white);
   background: var(--deep);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 12px 14px;
+  border: var(--outline);
+  padding: 8px 14px;
   caret-color: var(--lime);
 }
 
@@ -66,120 +42,133 @@
 }
 
 .examplesLabel {
-  font-family: var(--font-head);
-  font-size: 12px;
+  margin-right: var(--space-2);
+  font-size: 16px;
   line-height: 1.5;
   color: var(--grey);
 }
 
+/* An example to try: an outlined chip. */
 .example {
   min-height: 44px;
   max-width: 100%;
   font-family: var(--font-mono);
   font-size: 16px;
   color: var(--white);
-  background: var(--panel);
-  border: var(--border-thin);
-  padding: 8px 12px;
+  background: transparent;
+  border: var(--outline);
+  padding: 6px 12px;
   cursor: pointer;
   overflow-wrap: anywhere;
   text-align: left;
 }
 
 .example:hover {
-  background: var(--panel-2);
+  border-color: var(--white);
 }
 
 .result {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
+}
+
+.result:empty {
+  display: none;
 }
 
 .pipRow {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
 .bubble {
-  flex: 1 1 auto;
   min-width: 0;
 }
 
+/* The parts: a list with thin lines, the kind on the left and what it does beside it. */
 .parts {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  border-top: var(--line);
 }
 
 .part {
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: var(--line);
+}
+
+.partBody {
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
-  min-width: 0;
 }
 
-.partHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
+/* The kind of part: a coloured square, then its name. */
 .kind {
-  font-family: var(--font-head);
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--deep);
-  border: var(--border-thin);
-  padding: 4px 8px;
+  color: var(--soft-text);
+  padding-top: 3px;
+}
+
+.kind::before {
+  content: '';
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--kind);
 }
 
 .command {
-  background: var(--yellow);
+  --kind: var(--yellow);
 }
 .sudo {
-  background: var(--orange);
+  --kind: var(--orange);
 }
 .option {
-  background: var(--cyan);
+  --kind: var(--cyan);
 }
 .argument {
-  background: var(--lime);
+  --kind: var(--lime);
 }
 .end {
-  background: var(--grey);
+  --kind: var(--grey);
 }
 .operator {
-  background: var(--orange);
+  --kind: var(--orange);
 }
 .unknown {
-  background: var(--soft-text);
+  --kind: var(--slate);
 }
 
 .code {
   min-width: 0;
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 18px;
-  color: var(--white);
+  color: var(--lime);
   background: var(--deep);
-  padding: 4px 8px;
+  padding: 2px 8px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
 .explanation {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--white);
 }
@@ -187,23 +176,27 @@
 .notes {
   margin: 0;
   padding-left: 22px;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--soft-text);
 }
 
+/* A line Pip could not split: an orange bar beside it, not a box. */
 .errorBox {
-  background: var(--panel);
-  border: var(--border);
-  border-color: var(--orange);
-  padding: 14px 16px;
+  border-left: 6px solid var(--orange);
+  padding: 4px 0 4px var(--space-5);
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
 }
 
-@media (max-width: 520px) {
-  .pipRow {
-    align-items: flex-start;
+@media (max-width: 600px) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kind {
+    padding-top: 0;
   }
 }

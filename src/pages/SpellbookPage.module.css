@@ -1,215 +1,236 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--white);
-}
-
 .meta {
-  font-family: var(--font-head);
-  font-size: 12px;
+  margin: calc(-1 * var(--space-4)) 0 0;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--cyan);
+  color: var(--grey);
 }
 
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
-  max-width: 760px;
-}
-
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
+/* One world's commands: a quiet panel with a top bar in the world's colour. */
 .group {
+  background: var(--surface);
+  border-top: 8px solid var(--blue);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+}
+
+.groupHead {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
 }
 
 .groupTitle {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--yellow);
-  border-bottom: var(--border);
-  border-color: var(--panel);
-  padding-bottom: var(--space-2);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+  overflow-wrap: anywhere;
 }
 
-.grid {
+/* The commands: a list with thin lines, not cards. */
+.list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: var(--space-5);
-  align-items: start;
+  border-top: var(--line);
 }
 
 .spell {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-2) var(--space-5);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: var(--line);
+}
+
+.spell:last-child {
+  border-bottom: 0;
 }
 
 .locked {
-  background: var(--deep);
-  border-style: dashed;
-  border-color: var(--slate);
-  box-shadow: none;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-2) 0;
 }
 
 .name {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 24px;
-  line-height: 1.3;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
   color: var(--lime);
+  overflow-wrap: anywhere;
 }
 
 .locked .name {
-  font-family: var(--font-head);
-  font-size: 14px;
-  line-height: 1.5;
   color: var(--grey);
 }
 
 .text {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--white);
 }
 
 .locked .text {
-  font-size: 18px;
-  color: var(--soft-text);
+  font-size: 16px;
+  color: var(--grey);
 }
 
 .facts {
   margin: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .fact {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
 }
 
 .label {
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--cyan);
+  color: var(--grey);
 }
 
 .value {
   margin: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 4px;
 }
 
 .code {
   max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--lime);
   background: var(--deep);
-  padding: 2px 8px;
+  padding: 1px 8px;
   overflow-wrap: anywhere;
 }
 
 .does {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--soft-text);
 }
 
-/* Printing: black on white, no shadows, cards kept whole, two to a row. */
+.back {
+  margin: 0;
+  font-size: 18px;
+}
+
+.back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 900px) {
+  .spell {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .group {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .spell,
+  .locked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .locked {
+    gap: 0;
+  }
+
+  .facts {
+    grid-column: 1;
+  }
+}
+
+/* Printing: black on white, no backgrounds, rows kept whole. */
 @media print {
-  .title,
   .groupTitle,
   .name,
   .locked .name,
   .text,
   .locked .text,
-  .lead,
   .meta,
   .label,
   .does {
     color: #000;
   }
 
-  .title {
-    font-size: 16px;
+  .group {
+    background: #fff;
+    border-top: 3px solid #000 !important;
+    padding: 8px 0 0;
   }
 
-  .groupTitle {
-    border-color: #000;
+  .groupHead {
+    padding-bottom: 6px;
     break-after: avoid;
   }
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+  .groupTitle {
+    font-size: 16px;
+  }
+
+  .list {
+    border-top: 1px solid #000;
   }
 
   .spell,
   .locked {
-    background: #fff;
-    border: 2px solid #000;
-    box-shadow: none;
-    padding: 8px 10px;
-    gap: 6px;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 2px 12px;
+    padding: 6px 0;
+    min-height: 0;
+    border-bottom: 1px solid #000;
     break-inside: avoid;
   }
 
-  .locked {
-    border-style: dashed;
+  .spell:last-child {
+    border-bottom: 0;
   }
 
   .name {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .text,
   .locked .text,
   .does,
-  .lead {
-    font-size: 13px;
+  .label,
+  .meta {
+    font-size: 12px;
   }
 
   .code {
     color: #000;
     background: #fff;
     border: 1px solid #000;
-    font-size: 13px;
+    font-size: 12px;
   }
 }

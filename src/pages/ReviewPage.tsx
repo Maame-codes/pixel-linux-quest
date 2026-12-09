@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { Page } from '../components/Page'
-import { Panel } from '../components/Panel'
+import { PageHead } from '../components/PageHead'
 import { PixelButton } from '../components/PixelButton'
+import { StepTrail } from '../components/StepTrail'
 import type { PracticeTask } from '../content/practice'
 import { useProgress } from '../game/ProgressContext'
 import { unlockedCommands } from '../game/progress'
 import { daysUntilNext, dueCommands, pickReviewTasks, recordReview, REVIEW_DAYS, syncReview } from '../game/review'
 import { onSavedDataChanged } from '../game/savedData'
-import { TaskRunner } from './PracticePage'
+import { EmptyRound, RoundClear, TaskRunner } from './PracticePage'
 import styles from './PracticePage.module.css'
 
 const SCHEDULE = `${REVIEW_DAYS.slice(0, -1).join(', ')} and ${REVIEW_DAYS.at(-1)} days`
@@ -45,20 +47,15 @@ export function ReviewPage() {
   if (tasks.length === 0) {
     return (
       <Page>
-        <h1 className={styles.title}>REVIEW</h1>
-        <Panel className={styles.card}>
-          <p className={styles.lead}>
-            Nothing to review right now.{' '}
-            {round.nextInDays === null
-              ? `Clear a terminal level, and its commands come back here for a quick task after ${SCHEDULE}.`
-              : round.nextInDays === 1
-                ? 'Your next review is ready within a day.'
-                : `Your next review is ready in about ${round.nextInDays} days.`}
-          </p>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </Panel>
+        <PageHead title="Review" />
+        <EmptyRound>
+          Nothing to review right now.{' '}
+          {round.nextInDays === null
+            ? `Clear a terminal level, and its commands come back here for a quick task after ${SCHEDULE}.`
+            : round.nextInDays === 1
+              ? 'Your next review is ready within a day.'
+              : `Your next review is ready in about ${round.nextInDays} days.`}
+        </EmptyRound>
       </Page>
     )
   }
@@ -76,32 +73,26 @@ export function ReviewPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>REVIEW</h1>
-        <span className={styles.meta}>
-          TASK {Math.min(index + 1, tasks.length)} OF {tasks.length}
-        </span>
-      </div>
-      <p className={styles.lead}>
-        Commands you learned a while ago, back for one quick task each. Every command returns after {SCHEDULE}, because
-        coming back after a gap helps you remember.
-      </p>
+      <PageHead
+        title="Review"
+        line={`Commands you learned a while ago, back for one quick task each. Every command returns after ${SCHEDULE}, because coming back after a gap helps you remember.`}
+        aside={roundDone ? null : <Link to="/map" className={styles.plainLink}>Back to map</Link>}
+      />
 
       {roundDone ? (
-        <div className={styles.clear} role="status">
-          <div>
-            <p className={styles.clearTitle}>REVIEW DONE!</p>
-            <p className={styles.clearText}>
-              {round.waiting > 0
-                ? `Nicely remembered. ${round.waiting} more ${round.waiting === 1 ? 'command is' : 'commands are'} waiting on the map.`
-                : 'Nicely remembered. These commands come back later, a little further apart each time.'}
-            </p>
-          </div>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </div>
+        <RoundClear title="Review done!">
+          {round.waiting > 0
+            ? `Nicely remembered. ${round.waiting} more ${round.waiting === 1 ? 'command is' : 'commands are'} waiting on the map.`
+            : 'Nicely remembered. These commands come back later, a little further apart each time.'}
+        </RoundClear>
       ) : null}
+
+      <StepTrail
+        total={tasks.length}
+        current={roundDone ? -1 : index}
+        done={tasks.map((_, i) => i < cleared)}
+        label={`Task ${Math.min(index + 1, tasks.length)} of ${tasks.length}`}
+      />
 
       <TaskRunner
         key={task.id}
@@ -115,7 +106,7 @@ export function ReviewPage() {
 
       {taskDone && index < tasks.length - 1 ? (
         <div className={styles.buttons}>
-          <PixelButton onClick={() => setIndex((i) => i + 1)}>NEXT TASK</PixelButton>
+          <PixelButton onClick={() => setIndex((i) => i + 1)}>Next task</PixelButton>
         </div>
       ) : null}
     </Page>

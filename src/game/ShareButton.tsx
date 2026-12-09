@@ -36,7 +36,7 @@ export function ShareButton({ text, variant = 'secondary', failedMessage }: Shar
   return (
     <>
       <PixelButton onClick={() => void onShare()} variant={variant}>
-        SHARE
+        Share
       </PixelButton>
       <p className={styles.status} role="status">
         {shown}

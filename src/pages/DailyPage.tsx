@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
-import { PixelButton } from '../components/PixelButton'
+import { PageHead } from '../components/PageHead'
 import { DAILY_COMMANDS } from '../content/dailyPuzzles'
 import type { ChallengeTest } from '../content/types'
 import { ChallengePlayer } from '../game/ChallengePlayer'
@@ -20,7 +22,7 @@ import { dailyShareText } from '../game/share'
 import { ShareButton } from '../game/ShareButton'
 import styles from './DailyPage.module.css'
 
-const days = (n: number) => `${n} ${n === 1 ? 'DAY' : 'DAYS'}`
+const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
 
 /** The Daily Terminal: today's puzzle (UTC), the same for everyone, and a streak kept in this browser. */
 export function DailyPage() {
@@ -52,64 +54,64 @@ export function DailyPage() {
     setRecord(next)
   }
 
-  const banner = (
-    <>
+  const result = (
+    <section className={styles.card} aria-labelledby="daily-card-title">
+      <h2 id="daily-card-title" className={styles.cardTitle}>
+        Your result
+      </h2>
       <div className={styles.solved} role="status">
-        <div>
-          <p className={styles.solvedTitle}>SOLVED! STREAK: {days(streak)}</p>
-          <p className={styles.solvedText}>Come back tomorrow for a new puzzle.</p>
-        </div>
-        <PixelButton to="/map">BACK TO MAP</PixelButton>
+        <p className={styles.solvedTitle}>
+          <Icon name="star" size={36} />
+          <span>Solved! Streak: {days(streak)}</span>
+        </p>
+        <p className={styles.solvedText}>Come back tomorrow for a new puzzle.</p>
       </div>
-      <section className={styles.card} aria-labelledby="daily-card-title">
-        <h2 id="daily-card-title" className={styles.cardTitle}>
-          YOUR RESULT
-        </h2>
-        <dl className={styles.cardFacts}>
-          <div className={styles.cardFact}>
-            <dt className={styles.cardLabel}>DATE</dt>
-            <dd className={styles.cardValue}>{formatDay(today)}</dd>
-          </div>
-          <div className={styles.cardFact}>
-            <dt className={styles.cardLabel}>RESULT</dt>
-            <dd className={styles.cardValue}>SOLVED</dd>
-          </div>
-          <div className={styles.cardFact}>
-            <dt className={styles.cardLabel}>STREAK</dt>
-            <dd className={styles.cardValue}>{days(streak)}</dd>
-          </div>
-        </dl>
-        <p className={styles.cardText}>Share your result. It does not give the puzzle away.</p>
-        <div className={styles.cardButtons}>
-          <ShareButton text={dailyShareText(formatDay(today), streak)} variant="primary" />
+      <dl className={styles.cardFacts}>
+        <div className={styles.cardFact}>
+          <dt className={styles.cardLabel}>Date</dt>
+          <dd className={styles.cardValue}>{formatDay(today)}</dd>
         </div>
-      </section>
-    </>
+        <div className={styles.cardFact}>
+          <dt className={styles.cardLabel}>Result</dt>
+          <dd className={styles.cardValue}>Solved</dd>
+        </div>
+        <div className={styles.cardFact}>
+          <dt className={styles.cardLabel}>Streak</dt>
+          <dd className={styles.cardValue}>{days(streak)}</dd>
+        </div>
+      </dl>
+      <p className={styles.cardText}>Share your result. It does not give the puzzle away.</p>
+      <div className={styles.cardButtons}>
+        <ShareButton text={dailyShareText(formatDay(today), streak)} variant="primary" />
+        <Link to="/map" className={styles.plainLink}>
+          Back to map
+        </Link>
+      </div>
+    </section>
   )
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>DAILY TERMINAL</h1>
-        <span className={styles.meta}>{formatDay(today)} UTC</span>
-      </div>
-      <p className={styles.lead}>
-        One short terminal puzzle a day, the same for everyone. Solve it on days in a row to grow your streak.
-      </p>
+      <PageHead
+        title="Daily Terminal"
+        line="One short terminal puzzle a day, the same for everyone. Solve it on days in a row to grow your streak."
+        aside={<span>{formatDay(today)} UTC</span>}
+      />
 
       {solved ? (
-        banner
+        result
       ) : (
-        <div className={styles.streak}>
-          <span className={styles.streakChip}>STREAK: {days(streak)}</span>
-          <span className={styles.streakText}>
+        <p className={styles.streak}>
+          <Icon name="star" size={24} />
+          <strong className={styles.streakCount}>Streak: {days(streak)}</strong>
+          <span>
             {lapsed
               ? 'Your streak reset after a missed day. Today is a fresh start!'
               : streak === 0
                 ? 'Solve today’s puzzle to start a streak.'
                 : 'Solve today’s puzzle to keep it going.'}
           </span>
-        </div>
+        </p>
       )}
 
       <ChallengePlayer
@@ -117,7 +119,7 @@ export function DailyPage() {
         test={test}
         levelId={`daily-${today}`}
         world={2}
-        clearBanner={<p className={styles.again}>Nice work! RESTART LEVEL plays it again. Today already counts for your streak.</p>}
+        clearBanner={<p className={styles.again}>Nice work! Restart level plays it again. Today already counts for your streak.</p>}
         onCompleted={onCompleted}
       />
     </Page>

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
@@ -18,13 +19,13 @@ export const EXAMPLES = [
 ]
 
 const KIND_LABEL: Record<PartKind, string> = {
-  command: 'COMMAND',
-  sudo: 'SUDO',
-  option: 'OPTION',
-  argument: 'ARGUMENT',
-  end: 'END OF OPTIONS',
-  operator: 'SHELL OPERATOR',
-  unknown: 'UNKNOWN',
+  command: 'Command',
+  sudo: 'Sudo',
+  option: 'Option',
+  argument: 'Argument',
+  end: 'End of options',
+  operator: 'Shell operator',
+  unknown: 'Unknown',
 }
 
 const KIND_CLASS: Record<PartKind, string> = {
@@ -70,17 +71,14 @@ export function ExplainPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>EXPLAIN A COMMAND</h1>
-      </div>
-      <p className={styles.lead}>
-        Type or paste a command, and Pip breaks it into parts: the command, each option, each argument, quotes and *
-        patterns. Nothing you type here is saved or sent anywhere.
-      </p>
+      <PageHead
+        title="Explain a command"
+        line="Type or paste a command and Pip takes it apart. Nothing you type here is saved or sent anywhere."
+      />
 
       <form className={styles.form} onSubmit={onSubmit}>
         <label htmlFor="explain-input" className={styles.label}>
-          COMMAND
+          Command
         </label>
         <div className={styles.row}>
           <input
@@ -96,12 +94,12 @@ export function ExplainPage() {
             placeholder='find . -name "*.log"'
             onChange={(e) => setInput(e.target.value)}
           />
-          <PixelButton type="submit">EXPLAIN</PixelButton>
+          <PixelButton type="submit">Explain</PixelButton>
         </div>
       </form>
 
       <div className={styles.examples}>
-        <span className={styles.examplesLabel}>TRY ONE:</span>
+        <span className={styles.examplesLabel}>Try one:</span>
         {EXAMPLES.map((line) => (
           <button key={line} type="button" className={styles.example} onClick={() => tryExample(line)}>
             {line}
@@ -113,8 +111,12 @@ export function ExplainPage() {
         {shown && result ? (
           <>
             <div className={styles.pipRow}>
-              <Pip size={72} mood={result.ok && result.parts.every((p) => p.kind !== 'unknown') ? 'happy' : 'think'} />
-              <SpeechBubble label="PIP SAYS" className={styles.bubble}>
+              <Pip
+                size={72}
+                mood={result.ok && result.parts.every((p) => p.kind !== 'unknown') ? 'happy' : 'think'}
+                className="pip-bob"
+              />
+              <SpeechBubble label="Pip says" className={styles.bubble}>
                 {pipSays(result)}
               </SpeechBubble>
             </div>
@@ -128,18 +130,18 @@ export function ExplainPage() {
               <ol className={styles.parts}>
                 {result.parts.map((p, i) => (
                   <li key={`${i}-${p.text}`} className={styles.part}>
-                    <div className={styles.partHead}>
-                      <span className={`${styles.kind} ${KIND_CLASS[p.kind]}`}>{KIND_LABEL[p.kind]}</span>
+                    <span className={`${styles.kind} ${KIND_CLASS[p.kind]}`}>{KIND_LABEL[p.kind]}</span>
+                    <div className={styles.partBody}>
                       <code className={styles.code}>{p.text}</code>
+                      <p className={styles.explanation}>{p.explanation}</p>
+                      {p.notes.length > 0 ? (
+                        <ul className={styles.notes}>
+                          {p.notes.map((n) => (
+                            <li key={n}>{n}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
-                    <p className={styles.explanation}>{p.explanation}</p>
-                    {p.notes.length > 0 ? (
-                      <ul className={styles.notes}>
-                        {p.notes.map((n) => (
-                          <li key={n}>{n}</li>
-                        ))}
-                      </ul>
-                    ) : null}
                   </li>
                 ))}
               </ol>

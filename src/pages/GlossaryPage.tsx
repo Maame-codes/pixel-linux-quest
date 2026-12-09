@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 
 import { Markdown, type GlossaryLinkState } from '../components/Markdown'
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { PixelButton } from '../components/PixelButton'
 import { GLOSSARY, glossaryId, searchGlossary } from '../content/glossary'
 import styles from './GlossaryPage.module.css'
@@ -32,22 +33,21 @@ export function GlossaryPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>PIP'S GLOSSARY</h1>
-        {backTo ? (
-          <PixelButton to={backTo} variant="secondary">
-            &lt; BACK TO THE LESSON
-          </PixelButton>
-        ) : null}
-      </div>
-      <p className={styles.lead}>
-        Linux has a lot of new words. Here is what they mean, in plain English. Bold words in the lessons bring you
-        here.
-      </p>
+      <PageHead
+        title="Pip's glossary"
+        line="Linux words in plain English. Bold words in the lessons bring you here."
+        aside={
+          backTo ? (
+            <PixelButton to={backTo} variant="secondary">
+              Back to the lesson
+            </PixelButton>
+          ) : null
+        }
+      />
 
       <div className={styles.search}>
         <label htmlFor="glossary-search" className={styles.label}>
-          FIND A WORD
+          Find a word
         </label>
         <input
           id="glossary-search"

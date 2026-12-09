@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
@@ -20,49 +22,57 @@ export function RecapPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>WHAT YOU LEARNED</h1>
-        <span className={styles.meta}>
-          {cleared} / {total} recaps
-        </span>
-      </div>
-      <p className={styles.lead}>
-        A short recap of every level you have cleared. A level adds its recap here when you clear it.
-      </p>
+      <PageHead
+        title="What you learned"
+        line="A short recap of every level you have cleared."
+        aside={
+          <span>
+            {cleared} / {total} recaps
+          </span>
+        }
+      />
 
       {cleared === 0 ? (
         <div className={styles.pipRow}>
-          <Pip size={72} mood="happy" />
-          <SpeechBubble label="PIP SAYS">
+          <Pip size={72} mood="happy" className="pip-bob" />
+          <SpeechBubble label="Pip says">
             Nothing here yet. Clear your first level and its recap lands on this page.
           </SpeechBubble>
         </div>
       ) : null}
 
       {worlds.map(({ world, entries, cleared: worldCleared }) => (
-        <section key={world.num} className={styles.world} aria-labelledby={`recap-world-${world.num}`}>
+        <section
+          key={world.num}
+          className={styles.world}
+          style={{ borderTopColor: world.color }}
+          aria-labelledby={`recap-world-${world.num}`}
+        >
           <div className={styles.worldHead}>
+            <Icon name={world.icon} size={36} />
             <h2 id={`recap-world-${world.num}`} className={styles.worldTitle}>
-              WORLD {world.num}: {world.name.toUpperCase()}
+              World {world.num}: {world.name}
             </h2>
             <span className={styles.worldMeta}>
               {worldCleared} of {entries.length} cleared
             </span>
           </div>
-          <div className={styles.grid}>
+          <div className={styles.list}>
             {entries.map(({ level, recap }) =>
               recap ? (
-                <RecapCard
-                  key={level.id}
-                  as="h3"
-                  heading={`LEVEL ${level.level}: ${level.title.toUpperCase()}`}
-                  recap={recap}
-                  footer={<Link to={`/level/${level.id}`}>Play this level again</Link>}
-                />
+                <div key={level.id} className={styles.entry}>
+                  <RecapCard
+                    as="h3"
+                    heading={`Level ${level.level}: ${level.title}`}
+                    recap={recap}
+                    footer={<Link to={`/level/${level.id}`}>Play this level again</Link>}
+                  />
+                </div>
               ) : (
-                <div key={level.id} className={styles.locked}>
+                <div key={level.id} className={`${styles.entry} ${styles.locked}`}>
+                  <Icon name="lock" size={24} />
                   <h3 className={styles.lockedTitle}>
-                    LEVEL {level.level}: {level.title.toUpperCase()}
+                    Level {level.level}: {level.title}
                   </h3>
                   <p className={styles.lockedText}>Clear this level to see its recap.</p>
                 </div>
@@ -73,10 +83,10 @@ export function RecapPage() {
       ))}
 
       <div className={styles.buttons}>
-        {next ? <PixelButton to={`/level/${next}`}>{cleared > 0 ? 'CONTINUE' : 'START LEVEL 1'}</PixelButton> : null}
-        <PixelButton to="/map" variant="secondary">
-          BACK TO MAP
-        </PixelButton>
+        {next ? <PixelButton to={`/level/${next}`}>{cleared > 0 ? 'Continue' : 'Start level 1'}</PixelButton> : null}
+        <Link to="/map" className={styles.back}>
+          Back to map
+        </Link>
       </div>
     </Page>
   )

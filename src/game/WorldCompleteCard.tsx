@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { PixelButton } from '../components/PixelButton'
+import { getWorld } from '../content/worlds'
 import { CARD_H, CARD_SCALE, CARD_W, drawWorldCard } from './pixelArt/worldCard'
 import { saveCanvas } from './saveCanvas'
 import { worldShareText } from './share'
@@ -28,7 +29,7 @@ export function WorldCompleteCard({ data }: { data: WorldCardData }) {
     draw()
     // The pixel font may still be loading: draw again once it is ready.
     if (typeof document.fonts?.load === 'function') {
-      void Promise.all([document.fonts.load('48px "Press Start 2P"'), document.fonts.ready]).then(draw, draw)
+      void Promise.all([document.fonts.load('48px "Pixelify Sans"'), document.fonts.ready]).then(draw, draw)
     }
     return () => {
       live = false
@@ -41,7 +42,11 @@ export function WorldCompleteCard({ data }: { data: WorldCardData }) {
   }
 
   return (
-    <section className={styles.card} aria-labelledby="world-card-title">
+    <section
+      className={styles.card}
+      style={{ '--world': getWorld(data.world)?.color } as CSSProperties}
+      aria-labelledby="world-card-title"
+    >
       <h2 id="world-card-title" ref={headingRef} tabIndex={-1} className="sr-only">
         World complete: {data.name}
       </h2>
@@ -58,13 +63,10 @@ export function WorldCompleteCard({ data }: { data: WorldCardData }) {
         {data.caption}
       </p>
       <div className={styles.actions}>
-        <ShareButton
-          text={worldShareText(data.name)}
-          variant="primary"
-          failedMessage="Could not copy. Try SAVE IMAGE instead!"
-        />
+        {/* Both outlined: the level clear banner beside this card owns the yellow button. */}
+        <ShareButton text={worldShareText(data.name)} failedMessage="Could not copy. Try Save image instead!" />
         <PixelButton variant="secondary" onClick={() => void onSave()}>
-          SAVE IMAGE
+          Save image
         </PixelButton>
       </div>
       {saveFailed ? (

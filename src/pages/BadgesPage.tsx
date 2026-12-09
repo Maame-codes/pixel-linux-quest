@@ -1,11 +1,17 @@
+import { Link } from 'react-router-dom'
+
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
-import { Pip } from '../components/Pip'
-import { PixelButton } from '../components/PixelButton'
-import { ProgressPips } from '../components/ProgressPips'
+import { PageHead } from '../components/PageHead'
+import { getWorld } from '../content/worlds'
 import { useProgress } from '../game/ProgressContext'
 import { badges, secretBadges } from '../game/progress'
 import { WardrobePicker } from '../game/WardrobePicker'
 import styles from './BadgesPage.module.css'
+
+// The grey of a badge that is not earned yet, and the darker grey of a world still to come.
+const GREY = '#94b0c2'
+const DIM = '#566c86'
 
 export function BadgesPage() {
   const { progress } = useProgress()
@@ -16,69 +22,55 @@ export function BadgesPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>BADGES</h1>
-        <span className={styles.meta}>
-          {earnedCount} / {totalCount} earned
-        </span>
-      </div>
+      <PageHead title="Badges" aside={`${earnedCount} of ${totalCount} earned`} />
 
-      <div className={styles.grid}>
+      <ul className={styles.badges} aria-label="Badges">
         {list.map((badge) => {
+          const world = getWorld(badge.world)
           const comingSoon = badge.total === 0
-          const state = badge.earned ? styles.earned : comingSoon ? styles.soon : styles.inProgress
+          // Only a badge that is really earned gets colour and the yellow border.
+          const state = badge.earned ? 'earned' : comingSoon ? 'soon' : 'open'
           return (
-            <div key={badge.world} className={`${styles.badge} ${state}`}>
-              <div className={styles.medal} aria-hidden="true">
-                <Pip size={56} mood={badge.earned ? 'cheer' : 'happy'} />
-              </div>
-              <div className={styles.info}>
-                <span className={styles.worldNum}>WORLD {badge.world}</span>
-                <h2 className={styles.name}>{badge.name}</h2>
-                {comingSoon ? (
-                  <span className={styles.statusText}>Coming soon</span>
-                ) : (
-                  <>
-                    <ProgressPips
-                      total={badge.total}
-                      cleared={badge.cleared}
-                      label={`${badge.cleared} of ${badge.total} levels cleared`}
-                    />
-                    <span className={styles.statusText}>
-                      {badge.earned
-                        ? 'Badge earned!'
-                        : `${badge.cleared} / ${badge.total} levels cleared`}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
+            <li key={badge.world} className={`${styles.badge} ${styles[state]}`} data-state={state}>
+              <span className={styles.tile}>
+                {world ? (
+                  <Icon name={world.icon} size={60} mono={badge.earned ? undefined : comingSoon ? DIM : GREY} />
+                ) : null}
+              </span>
+              <h2 className={styles.name}>
+                <span className="sr-only">World {badge.world}: </span>
+                {badge.name}
+              </h2>
+              <span className={styles.status}>
+                {badge.earned
+                  ? 'Earned'
+                  : comingSoon
+                    ? 'Coming soon'
+                    : `${badge.cleared} of ${badge.total} levels`}
+              </span>
+            </li>
           )
         })}
         {secrets.map((secret) => (
-          <div
+          <li
             key={secret.id}
-            className={`${styles.badge} ${secret.earned ? styles.secretEarned : styles.secretHidden}`}
+            className={`${styles.badge} ${secret.earned ? styles.earned : styles.secret}`}
+            data-state={secret.earned ? 'earned' : 'secret'}
           >
-            <div className={`${styles.medal} ${styles.secretMedal}`} aria-hidden="true">
-              {secret.earned ? <Pip size={56} mood="cheer" /> : <span className={styles.mystery}>?</span>}
-            </div>
-            <div className={styles.info}>
-              <span className={styles.worldNum}>SECRET BADGE</span>
-              <h2 className={styles.name}>{secret.earned ? secret.name.toUpperCase() : '???'}</h2>
-              <span className={styles.statusText}>{secret.earned ? secret.how : 'Not found yet.'}</span>
-            </div>
-          </div>
+            <span className={styles.tile}>
+              {secret.earned ? <Icon name="star" size={60} /> : <span className={styles.mystery}>?</span>}
+            </span>
+            <h2 className={styles.name}>{secret.earned ? secret.name : 'Secret badge'}</h2>
+            <span className={styles.status}>{secret.earned ? secret.how : 'Not found yet'}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <WardrobePicker />
 
-      <div>
-        <PixelButton variant="secondary" to="/certificate">
-          CERTIFICATE
-        </PixelButton>
-      </div>
+      <p className={styles.more}>
+        <Link to="/certificate">View your certificate</Link>
+      </p>
     </Page>
   )
 }

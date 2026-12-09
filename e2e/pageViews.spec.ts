@@ -20,8 +20,12 @@ test('the first page is counted, and every level under one route', async ({ page
 
 test('page changes inside the app are counted without reloading, and no cookie is set', async ({ page }) => {
   await page.goto('/map')
-  await page.getByRole('link', { name: 'GLOSSARY' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('GLOSSARY')
+  // The Glossary link is in the Tools menu, which on a phone sits behind the Menu button.
+  const fold = page.getByRole('button', { name: 'Menu', exact: true })
+  if (await fold.isVisible()) await fold.click()
+  await page.getByRole('button', { name: /^Tools/ }).click()
+  await page.getByRole('link', { name: 'Glossary' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText("Pip's glossary")
   expect(await queuedPageViews(page)).toEqual([
     { route: '/map', path: '/map' },
     { route: '/glossary', path: '/glossary' },

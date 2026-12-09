@@ -45,12 +45,12 @@ describe('WorldCompleteCard', () => {
     expect(screen.getByRole('heading', { name: 'World complete: File Forest' })).toHaveFocus()
   })
 
-  it('SHARE copies the brag text with the world name', async () => {
+  it('Share copies the brag text with the world name', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     render(<WorldCompleteCard data={data} />)
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SHARE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Share' }))
     })
     expect(writeText).toHaveBeenCalledWith(
       `I just finished File Forest in Pixel Linux Quest! Can you beat it? ${SITE_URL}`,
@@ -58,7 +58,7 @@ describe('WorldCompleteCard', () => {
     expect(screen.getByText('Copied!')).toBeInTheDocument()
   })
 
-  it('SAVE IMAGE downloads the card as a PNG named after the world', async () => {
+  it('Save image downloads the card as a PNG named after the world', async () => {
     HTMLCanvasElement.prototype.toBlob = function (cb: BlobCallback, type?: string) {
       cb(new Blob(['png'], { type }))
     }
@@ -72,7 +72,7 @@ describe('WorldCompleteCard', () => {
 
     render(<WorldCompleteCard data={data} />)
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SAVE IMAGE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
     expect(createObjectURL).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/png' }))
     expect(clicked).toEqual([{ href: 'blob:card', download: 'pixel-linux-quest-world-3-file-forest.png' }])
@@ -85,7 +85,7 @@ describe('WorldCompleteCard', () => {
     }
     render(<WorldCompleteCard data={data} />)
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SAVE IMAGE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
     expect(screen.getByRole('alert')).toHaveTextContent('Could not save the image')
   })
@@ -114,29 +114,29 @@ describe('on the level page', () => {
         </ProgressProvider>
       </MemoryRouter>,
     )
-    while (!screen.queryByRole('button', { name: 'TAKE THE QUIZ' })) {
-      fireEvent.click(screen.getByRole('button', { name: 'NEXT' }))
+    while (!screen.queryByRole('button', { name: 'Take the quiz' })) {
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     }
-    fireEvent.click(screen.getByRole('button', { name: 'TAKE THE QUIZ' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Take the quiz' }))
     if (level.test.kind !== 'quiz') throw new Error('expected a quiz')
     const questions = level.test.questions
     questions.forEach((q, i) => {
       fireEvent.click(screen.getByText(q.options[q.correct]))
-      fireEvent.click(screen.getByRole('button', { name: i === questions.length - 1 ? 'SEE RESULTS' : 'NEXT' }))
+      fireEvent.click(screen.getByRole('button', { name: i === questions.length - 1 ? 'See results' : 'Next' }))
     })
   }
 
   it('shows the card when the last level of a world is cleared', () => {
     const last = world1[world1.length - 1]
     playQuiz(last, world1.slice(0, -1).map((l) => l.id))
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /World complete card: World 1, Penguin Island/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'SAVE IMAGE' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save image' })).toBeInTheDocument()
   })
 
   it('does not show it for any other level', () => {
     playQuiz(world1[0], [])
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: /World complete card/ })).not.toBeInTheDocument()
   })
 })

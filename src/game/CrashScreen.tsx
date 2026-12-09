@@ -28,9 +28,9 @@ type CrashScreenProps = {
 }
 
 const TITLES: Record<ShellEvent, string> = {
-  destroyed: 'SYSTEM DESTROYED',
-  frozen: 'SYSTEM FROZEN',
-  'home-wiped': 'HOME FOLDER WIPED',
+  destroyed: 'System destroyed',
+  frozen: 'System frozen',
+  'home-wiped': 'Home folder wiped',
 }
 
 function explanation(kind: ShellEvent): string[] {
@@ -93,7 +93,7 @@ export function CrashScreen({ kind, command, newBadge, stats, onReset }: CrashSc
       ) : null}
 
       {home ? (
-        <SpeechBubble label="PIP SAYS" className={styles.bubble}>
+        <SpeechBubble label="Pip says" className={styles.bubble}>
           {text.map((t) => (
             <p key={t} className={styles.bubbleText}>
               {t}
@@ -110,23 +110,23 @@ export function CrashScreen({ kind, command, newBadge, stats, onReset }: CrashSc
 
       {newBadge && !home ? (
         <p className={styles.badge} role="status">
-          SECRET BADGE: CHAOS PENGUIN
+          Secret badge: Chaos Penguin
         </p>
       ) : null}
 
       <div className={styles.actions}>
-        <PixelButton onClick={onReset}>RESET</PixelButton>
+        <PixelButton onClick={onReset}>Reset</PixelButton>
         {kind === 'home-wiped' ? null : (
           <>
             <PixelButton to="/badges" variant="secondary">
-              BADGES
+              Badges
             </PixelButton>
             <ShareButton text={crashShareText(command, kind)} />
           </>
         )}
       </div>
 
-      <p className={styles.credit}>PIXEL LINUX QUEST · BREAK IT SANDBOX</p>
+      <p className={styles.credit}>Pixel Linux Quest · Break It sandbox</p>
     </section>
   )
 }

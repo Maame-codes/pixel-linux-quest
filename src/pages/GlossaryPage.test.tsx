@@ -25,7 +25,7 @@ function renderAt(path: string) {
 describe('GlossaryPage', () => {
   it('lists every word with its meaning', () => {
     renderAt('/glossary')
-    expect(screen.getByRole('heading', { level: 1, name: "PIP'S GLOSSARY" })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: "Pip's glossary" })).toBeInTheDocument()
     expect(screen.getAllByRole('term')).toHaveLength(GLOSSARY.length)
     const kernel = document.getElementById('word-kernel')!
     expect(within(kernel).getByText('kernel')).toBeInTheDocument()
@@ -35,7 +35,7 @@ describe('GlossaryPage', () => {
 
   it('narrows the list as you type, and says so when nothing matches', () => {
     renderAt('/glossary')
-    const search = screen.getByLabelText('FIND A WORD')
+    const search = screen.getByLabelText('Find a word')
     fireEvent.change(search, { target: { value: 'distro' } })
     expect(screen.getAllByRole('term').map((t) => t.textContent)).toEqual(['distribution'])
     expect(screen.getByRole('status')).toHaveTextContent(`1 of ${GLOSSARY.length} words`)
@@ -47,26 +47,27 @@ describe('GlossaryPage', () => {
   it('moves to the word named in the address', () => {
     renderAt('/glossary#word-home-directory')
     expect(document.getElementById('word-home-directory')).toHaveFocus()
-    expect(screen.queryByRole('link', { name: /BACK TO THE LESSON/ })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Back to the lesson/ })).toBeNull()
   })
 
   it('is linked from the map', () => {
     renderAt('/map')
-    fireEvent.click(screen.getByRole('link', { name: 'GLOSSARY' }))
-    expect(screen.getByRole('heading', { name: "PIP'S GLOSSARY" })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Tools' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Glossary' }))
+    expect(screen.getByRole('heading', { name: "Pip's glossary" })).toBeInTheDocument()
   })
 
   it('opens from a bold word in a lesson, and goes back to the same lesson page', () => {
     renderAt('/level/w1-l1-what-is-linux')
-    fireEvent.click(screen.getByRole('button', { name: 'NEXT' }))
-    expect(screen.getByText('2 / 4')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByText('The lesson, 2 of 4')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'GNU/Linux' })).toHaveAttribute('href', '/glossary#word-gnu-linux')
     fireEvent.click(screen.getByRole('link', { name: 'kernel' }))
 
-    expect(screen.getByRole('heading', { name: "PIP'S GLOSSARY" })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: "Pip's glossary" })).toBeInTheDocument()
     expect(document.getElementById('word-kernel')).toHaveFocus()
-    fireEvent.click(screen.getByRole('link', { name: /BACK TO THE LESSON/ }))
-    expect(screen.getByText('2 / 4')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: /Back to the lesson/ }))
+    expect(screen.getByText('The lesson, 2 of 4')).toBeInTheDocument()
   })
 
   it('leaves bold words that are not in the glossary as plain text', () => {

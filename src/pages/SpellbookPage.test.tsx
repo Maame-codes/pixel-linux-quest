@@ -39,7 +39,7 @@ describe('spellbook model', () => {
 
   it('starts with only the always-on commands unlocked', () => {
     const groups = spellbook(defaultProgress())
-    expect(groups[0].title).toBe('ALWAYS AT HAND')
+    expect(groups[0].title).toBe('Always at hand')
     expect(groups[0].spells.map((s) => s.name)).toEqual(['clear', 'explain', 'help', 'type'])
     expect(groups[0].spells.every((s) => s.unlocked)).toBe(true)
     expect(groups.slice(1).flatMap((g) => g.spells).every((s) => !s.unlocked)).toBe(true)
@@ -58,7 +58,7 @@ describe('spellbook model', () => {
   it('groups commands by the world that teaches them, with a hint for locked ones', () => {
     const groups = spellbook(defaultProgress())
     const world3 = groups.find((g) => g.world === 3)!
-    expect(world3.title).toBe('WORLD 3: FILE FOREST')
+    expect(world3.title).toBe('World 3: File Forest')
     expect(world3.lockedHint).toBe('Unlocks in World 3, File Forest.')
     expect(world3.spells.map((s) => s.name)).toContain('chmod')
     expect(worldOfCommand('ls')).toBe(2)
@@ -80,16 +80,16 @@ describe('spellbook model', () => {
 describe('spellbook page', () => {
   it('shows unlocked commands in full and locked ones as ???', () => {
     renderAt('/spellbook')
-    expect(screen.getByRole('heading', { level: 1, name: 'COMMAND SPELLBOOK' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Command spellbook' })).toBeInTheDocument()
     expect(screen.getByText(`4 / ${ALL_COMMANDS.length} commands`)).toBeInTheDocument()
 
-    const always = screen.getByRole('region', { name: 'ALWAYS AT HAND' })
+    const always = screen.getByRole('region', { name: 'Always at hand' })
     expect(within(always).getByRole('heading', { level: 3, name: 'clear' })).toBeInTheDocument()
     expect(within(always).getByText('Clear the terminal screen.')).toBeInTheDocument()
     expect(within(always).getByText('help [NAME]')).toBeInTheDocument()
     expect(within(always).getByText('Says whether cd is built into the shell or a program file.')).toBeInTheDocument()
 
-    const world3 = screen.getByRole('region', { name: 'WORLD 3: FILE FOREST' })
+    const world3 = screen.getByRole('region', { name: 'World 3: File Forest' })
     expect(within(world3).queryByRole('heading', { level: 3, name: 'chmod' })).toBeNull()
     expect(within(world3).queryByText(/chmod/)).toBeNull()
     expect(within(world3).getAllByText('???').length).toBeGreaterThan(0)
@@ -103,7 +103,7 @@ describe('spellbook page', () => {
       JSON.stringify({ version: 1, completed: Object.fromEntries(LEVELS.map((l) => [l.id, true])), introSeen: true }),
     )
     renderAt('/spellbook')
-    const world3 = screen.getByRole('region', { name: 'WORLD 3: FILE FOREST' })
+    const world3 = screen.getByRole('region', { name: 'World 3: File Forest' })
     expect(within(world3).getByRole('heading', { level: 3, name: 'chmod' })).toBeInTheDocument()
     expect(within(world3).getByText('chmod u+x script.sh')).toBeInTheDocument()
     expect(within(world3).getByText('Lets the owner of script.sh run it.')).toBeInTheDocument()
@@ -113,8 +113,9 @@ describe('spellbook page', () => {
   it('has a print button, and is linked from the map', () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {})
     renderAt('/map')
-    fireEvent.click(screen.getByRole('link', { name: 'SPELLBOOK' }))
-    fireEvent.click(screen.getByRole('button', { name: 'PRINT MY SPELLBOOK' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tools' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Spellbook' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Print my spellbook' }))
     expect(print).toHaveBeenCalledTimes(1)
   })
 })

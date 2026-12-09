@@ -1,25 +1,18 @@
-.head {
+/* The break timer: a small clock, minute steps and quick choices, all outlined. */
+.timerBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  color: var(--white);
+  gap: var(--space-2);
 }
 
 .clock {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
   background: var(--deep);
-  border: var(--border-thin);
-  padding: 8px 12px;
 }
 
 .clockIcon {
@@ -29,181 +22,33 @@
 
 .clockText {
   font-family: var(--font-head);
-  font-size: 16px;
+  font-weight: 600;
+  font-size: 22px;
   color: var(--yellow);
   min-width: 5ch;
-}
-
-.back {
-  padding: 12px 14px;
-}
-
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
-}
-
-.prompt {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  background: var(--white);
-  color: var(--bg);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
-  text-align: left;
-}
-
-.promptBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.promptText {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  font-weight: 700;
-}
-
-.promptButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.scene {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: var(--border);
-  box-shadow: var(--shadow-lg);
-  line-height: 0;
-  background: var(--deep);
-}
-
-.hits {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.hit {
-  fill: transparent;
-  cursor: pointer;
-}
-
-.hit:hover {
-  fill: rgba(255, 205, 117, 0.18);
-}
-
-.hitOff {
-  fill: transparent;
-}
-
-.games {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-4);
-}
-
-.game {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  text-align: left;
-  background: var(--panel);
-  color: var(--white);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
-  cursor: pointer;
-  font: inherit;
-}
-
-.game:hover:not(:disabled) {
-  border-color: var(--yellow);
-}
-
-.game:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-
-.gameOpen {
-  border-color: var(--yellow);
-}
-
-.gameName {
-  font-family: var(--font-head);
-  font-size: 13px;
-  color: var(--yellow);
-}
-
-.gameBlurb {
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--soft-text);
-}
-
-.gameBest {
-  font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--cyan);
-}
-
-.promptSub {
-  margin: 0 0 var(--space-3);
-  font-size: 16px;
-  line-height: 1.5;
-  /* Dark text: the prompt is a white bubble. */
-  color: var(--panel);
-}
-
-/* The break timer: - clock +, then quick choices. Wraps on phones. */
-.timerBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
 }
 
 .step,
 .quickBtn {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 10px;
-  font-family: var(--font-head);
-  font-size: 14px;
-  color: var(--white);
-  background: var(--panel);
-  border: var(--border-thin);
-  cursor: pointer;
-}
-
-.step {
+  padding: 0 var(--space-3);
+  font-family: var(--font-read);
   font-size: 18px;
+  color: var(--white);
+  background: transparent;
+  border: var(--outline);
+  cursor: pointer;
 }
 
 .step:hover:not(:disabled),
 .quickBtn:hover {
-  color: var(--yellow);
+  border-color: var(--white);
 }
 
 .step:disabled {
   color: var(--slate);
+  border-style: dashed;
   cursor: not-allowed;
 }
 
@@ -213,12 +58,160 @@
   gap: var(--space-2);
 }
 
-.quickBtn {
-  font-size: 12px;
+/* "Ready to jump back in?": a quiet panel with a yellow bar. */
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--surface);
+  border-left: 6px solid var(--yellow);
+  padding: var(--space-4);
+  text-align: left;
 }
 
-.noTimer {
-  font-family: var(--font-head);
-  font-size: 12px;
+.promptBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.promptText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.promptSub {
+  margin: 0 0 var(--space-3);
+  font-size: 16px;
+  line-height: 1.5;
   color: var(--soft-text);
+}
+
+.promptButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* The room: one dusky panel with a cabinet for each game, and Pip dozing in the corner. */
+.room {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  background: #3a2140;
+  border-top: 8px solid var(--purple);
+  border-bottom: 16px solid var(--night);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+}
+
+.games {
+  flex: 1 1 auto;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-6) var(--space-5);
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.cabinet {
+  transition: transform 0.12s steps(2, end);
+}
+
+.game:hover .cabinet,
+.gameOpen .cabinet {
+  transform: translateY(-4px);
+}
+
+.gameName {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.gameBlurb {
+  margin: 0;
+  max-width: 280px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--soft-text);
+}
+
+.gameBest {
+  margin: var(--space-2) 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 16px;
+  color: var(--soft-text);
+}
+
+.play {
+  min-width: 80px;
+  padding: 8px 22px;
+}
+
+.dozing {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.zzz {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--grey);
+  animation: doze 2.4s steps(2, jump-none) infinite;
+}
+
+@keyframes doze {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zzz {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .room {
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+
+  .games {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cabinet {
+    width: 96px;
+    height: 96px;
+  }
 }

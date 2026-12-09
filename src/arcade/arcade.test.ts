@@ -60,7 +60,7 @@ describe('break timer', () => {
     expect(canStep(noTimer(), 1)).toBe(false)
   })
 
-  it('quick choices and SET A TIMER set the clock to exactly that', () => {
+  it('quick choices and Set a timer set the clock to exactly that', () => {
     expect(setBreak(15).remainingMs).toBe(15 * MINUTE_MS)
     expect(setBreak(5).remainingMs).toBe(5 * MINUTE_MS)
   })
@@ -75,7 +75,7 @@ describe('break timer', () => {
     }
   })
 
-  it('NO TIMER removes the timer, even when time is up', () => {
+  it('No timer removes the timer, even when time is up', () => {
     expect(isBreakOver(noTimer())).toBe(false)
     expect(noTimer().remainingMs).toBeNull()
   })

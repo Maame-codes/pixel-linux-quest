@@ -1,51 +1,27 @@
-.head {
+.search {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--white);
-}
-
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
-  max-width: 760px;
-}
-
-.search {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  max-width: 480px;
+  gap: var(--space-2) var(--space-4);
 }
 
 .label {
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 18px;
   line-height: 1.5;
-  color: var(--cyan);
+  color: var(--soft-text);
 }
 
 .input {
+  flex: 0 1 360px;
   min-width: 0;
+  min-height: 48px;
   font-family: var(--font-read);
   font-size: 20px;
   color: var(--white);
   background: var(--deep);
-  border: var(--border);
+  border: var(--outline);
   border-radius: 0;
-  box-shadow: var(--shadow);
-  padding: 12px 14px;
+  padding: 8px 14px;
   caret-color: var(--lime);
   appearance: none;
 }
@@ -58,7 +34,7 @@
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--soft-text);
+  color: var(--grey);
 }
 
 .none {
@@ -68,47 +44,67 @@
   color: var(--white);
 }
 
+/* The words: a list with thin lines, the word on the left and its meaning beside it. */
 .list {
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: var(--space-5);
+  border-top: var(--line);
 }
 
 .entry {
   min-width: 0;
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-4);
+  border-bottom: var(--line);
+  border-left: 6px solid transparent;
   scroll-margin: var(--space-6);
 }
 
+/* The word a lesson link asked for. */
 .wanted {
-  border-color: var(--yellow);
+  background: var(--surface);
+  border-left-color: var(--yellow);
 }
 
 .term {
-  font-family: var(--font-head);
-  font-size: 14px;
+  font-size: 20px;
+  font-weight: 700;
   line-height: 1.5;
-  color: var(--yellow);
+  color: var(--white);
   overflow-wrap: anywhere;
 }
 
 .meaning {
   margin: 0;
+  min-width: 0;
+  max-width: 760px;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.meaning p {
+  color: var(--soft-text);
 }
 
 .also {
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--soft-text);
+}
+
+.meaning .also {
+  color: var(--grey);
+}
+
+@media (max-width: 760px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .input {
+    flex-basis: 100%;
+  }
 }

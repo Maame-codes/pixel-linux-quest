@@ -1,109 +1,97 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.title {
+/* Badges are icon tiles in a row, each with its name and state under it. */
+.badges {
+  list-style: none;
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  color: var(--white);
-}
-
-.meta {
-  font-family: var(--font-read);
-  font-size: 20px;
-  color: var(--grey);
-}
-
-.grid {
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--space-5) var(--space-4);
 }
 
 .badge {
   display: flex;
-  gap: var(--space-4);
-  align-items: flex-start;
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 20px;
-}
-
-.earned {
-  border-color: var(--green);
-}
-
-.inProgress {
-  border-color: var(--yellow);
-}
-
-.soon {
-  opacity: 0.8;
-}
-
-.medal {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--panel-2);
-  border: var(--border-thin);
-}
-
-.info {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  align-items: center;
+  text-align: center;
   min-width: 0;
 }
 
-.worldNum {
-  font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--soft-text);
+.tile {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 4px solid var(--slate);
+  transition: transform 0.12s steps(2, end);
 }
 
-.name {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--white);
+.badge:hover .tile {
+  transform: translateY(-4px);
 }
 
-.statusText {
-  font-family: var(--font-read);
-  font-size: 18px;
-  color: var(--soft-text);
+/* Earned: full colour and a yellow border. Nothing else looks like this. */
+.earned .tile {
+  background: var(--night);
+  border-color: var(--yellow);
 }
 
-.secretHidden {
-  border-style: dashed;
-  border-color: var(--slate);
+.soon .tile {
+  border-color: var(--panel);
 }
 
-.secretEarned {
-  border-color: var(--orange);
-}
-
-.secretMedal {
-  background: var(--deep);
-}
-
-.secretEarned .secretMedal {
-  background: var(--orange);
+.secret .tile {
+  background: transparent;
+  border: 4px dashed var(--slate);
 }
 
 .mystery {
   font-family: var(--font-head);
-  font-size: 28px;
-  color: var(--slate);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--grey);
+}
+
+.name {
+  margin: var(--space-3) 0 2px;
+  font-family: var(--font-read);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft-text);
+  overflow-wrap: anywhere;
+}
+
+.earned .name {
+  font-weight: 700;
+  color: var(--white);
+}
+
+.status {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--soft-text);
+}
+
+.earned .status {
+  color: var(--lime);
+}
+
+.soon .name,
+.soon .status,
+.secret .status {
+  color: var(--grey);
+}
+
+.more {
+  margin: 0;
+  font-size: 18px;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

@@ -1,10 +1,23 @@
+import { Link } from 'react-router-dom'
+
+import { Icon } from '../components/Icon'
+import type { IconName } from '../components/iconData'
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { PixelButton } from '../components/PixelButton'
+import { getWorld } from '../content/worlds'
 import { useProgress } from '../game/ProgressContext'
-import { spellbook, spellCount, type Spell } from '../game/spellbook'
+import { spellbook, spellCount, type Spell, type SpellGroup } from '../game/spellbook'
 import styles from './SpellbookPage.module.css'
 
-function SpellCard({ spell, lockedHint }: { spell: Spell; lockedHint: string }) {
+/** The icon and bar colour of a group: its world's, or a star for the groups outside the worlds. */
+function groupLook(group: SpellGroup, index: number): { icon: IconName; colour: string } {
+  const world = group.world === null ? undefined : getWorld(group.world)
+  if (world) return { icon: world.icon, colour: world.color }
+  return index === 0 ? { icon: 'star', colour: 'var(--blue)' } : { icon: 'flag', colour: 'var(--purple)' }
+}
+
+function SpellRow({ spell, lockedHint }: { spell: Spell; lockedHint: string }) {
   if (!spell.unlocked) {
     return (
       <li className={`${styles.spell} ${styles.locked}`}>
@@ -21,13 +34,13 @@ function SpellCard({ spell, lockedHint }: { spell: Spell; lockedHint: string }) 
       <p className={styles.text}>{spell.summary}</p>
       <dl className={styles.facts}>
         <div className={styles.fact}>
-          <dt className={styles.label}>USAGE</dt>
+          <dt className={styles.label}>Usage</dt>
           <dd className={styles.value}>
             <code className={styles.code}>{spell.usage}</code>
           </dd>
         </div>
         <div className={styles.fact}>
-          <dt className={styles.label}>EXAMPLE</dt>
+          <dt className={styles.label}>Example</dt>
           <dd className={styles.value}>
             <code className={styles.code}>{spell.example.line}</code>
             <span className={styles.does}>{spell.example.does}</span>
@@ -46,35 +59,47 @@ export function SpellbookPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>COMMAND SPELLBOOK</h1>
-        <span className={styles.meta}>
-          {unlocked} / {total} commands
-        </span>
-      </div>
-      <p className={styles.lead}>
-        Every command you have unlocked, on one page. New ones fill in as you play. In the terminal, add{' '}
-        <code className={styles.code}>--help</code> to a command to see its options.
+      <PageHead
+        title="Command spellbook"
+        line={
+          <>
+            Every command you have unlocked. In the terminal, add <code className={styles.code}>--help</code> to a
+            command to see its options.
+          </>
+        }
+        aside={<PixelButton onClick={() => window.print()}>Print my spellbook</PixelButton>}
+      />
+      <p className={styles.meta}>
+        {unlocked} / {total} commands
       </p>
-      <div className={`${styles.buttons} no-print`}>
-        <PixelButton onClick={() => window.print()}>PRINT MY SPELLBOOK</PixelButton>
-        <PixelButton to="/map" variant="secondary">
-          BACK TO MAP
-        </PixelButton>
-      </div>
 
-      {groups.map((group, i) => (
-        <section key={group.title} className={styles.group} aria-labelledby={`spells-${i}`}>
-          <h2 id={`spells-${i}`} className={styles.groupTitle}>
-            {group.title}
-          </h2>
-          <ul className={styles.grid}>
-            {group.spells.map((spell) => (
-              <SpellCard key={spell.name} spell={spell} lockedHint={group.lockedHint} />
-            ))}
-          </ul>
-        </section>
-      ))}
+      {groups.map((group, i) => {
+        const look = groupLook(group, i)
+        return (
+          <section
+            key={group.title}
+            className={styles.group}
+            style={{ borderTopColor: look.colour }}
+            aria-labelledby={`spells-${i}`}
+          >
+            <div className={styles.groupHead}>
+              <Icon name={look.icon} size={36} />
+              <h2 id={`spells-${i}`} className={styles.groupTitle}>
+                {group.title}
+              </h2>
+            </div>
+            <ul className={styles.list}>
+              {group.spells.map((spell) => (
+                <SpellRow key={spell.name} spell={spell} lockedHint={group.lockedHint} />
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+
+      <p className={`${styles.back} no-print`}>
+        <Link to="/map">Back to map</Link>
+      </p>
     </Page>
   )
 }

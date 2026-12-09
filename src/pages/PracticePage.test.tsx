@@ -49,13 +49,13 @@ describe('weak spots on the world map', () => {
     saveProgress(W1)
     saveWeak({ cd: 2 })
     renderAt('/map')
-    expect(screen.queryByRole('heading', { name: 'PRACTICE YOUR WEAK SPOTS' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Practice your weak spots' })).not.toBeInTheDocument()
   })
 
   it('ignores mistakes with commands that are not unlocked yet', () => {
     saveWeak({ cd: 5 })
     renderAt('/map')
-    expect(screen.queryByRole('heading', { name: 'PRACTICE YOUR WEAK SPOTS' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Practice your weak spots' })).not.toBeInTheDocument()
   })
 
   it('shows the card at 3 mistakes, naming the weakest commands', () => {
@@ -63,9 +63,9 @@ describe('weak spots on the world map', () => {
     // World 2 level 1 is open: pwd, ls and friends, but not cd yet.
     saveWeak({ ls: 2, pwd: 1, cd: 9 })
     renderAt('/map')
-    const card = screen.getByRole('region', { name: 'PRACTICE YOUR WEAK SPOTS' })
+    const card = screen.getByRole('heading', { name: 'Practice your weak spots' }).closest('li') as HTMLElement
     expect(card).toHaveTextContent('ls, pwd.')
-    expect(within(card).getByRole('link', { name: 'START PRACTICE' })).toHaveAttribute('href', '/practice')
+    expect(within(card).getByRole('link', { name: 'Start practice' })).toHaveAttribute('href', '/practice')
   })
 })
 
@@ -79,15 +79,15 @@ describe('practice round', () => {
     saveProgress(W1)
     saveWeak({ whoami: 3 })
     renderAt('/practice')
-    expect(screen.getByText('TASK 1 OF 3')).toBeInTheDocument()
+    expect(screen.getByText('Task 1 of 3')).toBeInTheDocument()
     // whoami has two tasks, so the round is topped up with another command.
     for (let i = 0; i < 3; i++) {
-      fireEvent.click(screen.getByRole('button', { name: 'SHOW ANSWER' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
       const answer = document.querySelector('code')?.textContent ?? ''
       type(answer)
-      if (i < 2) fireEvent.click(screen.getByRole('button', { name: 'NEXT TASK' }))
+      if (i < 2) fireEvent.click(screen.getByRole('button', { name: 'Next task' }))
     }
-    expect(screen.getByText('ROUND CLEAR! +10 XP')).toBeInTheDocument()
+    expect(screen.getByText('Round clear! +10 XP')).toBeInTheDocument()
     expect(loadWeakSpots()).toEqual({ whoami: 1 })
     expect(JSON.parse(localStorage.getItem('plq.progress') ?? '{}').bonusXp).toBe(10)
   })
@@ -112,23 +112,23 @@ describe('Clear my saved data', () => {
     localStorage.setItem('other.site', 'keep me')
     setSetting('breakMinutes', 10)
     renderAt('/map')
-    expect(screen.getAllByText('130')[0]).toBeInTheDocument()
+    expect(screen.getAllByText(/, 130 XP$/)[0]).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-    fireEvent.click(screen.getByRole('button', { name: 'CLEAR MY SAVED DATA' }))
-    fireEvent.click(screen.getByRole('button', { name: 'CANCEL' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my saved data' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(localStorage.getItem('plq.weakSpots')).not.toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: 'CLEAR MY SAVED DATA' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear my saved data' }))
     expect(screen.getByText(/cannot be undone/)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'YES, DELETE IT' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, delete it' }))
 
     expect(screen.getByText('All cleared. You are starting fresh.')).toBeInTheDocument()
     for (const key of ['plq.progress', 'plq.weakSpots', 'plq.highScores', 'plq.settings', 'plq.daily']) {
       expect(localStorage.getItem(key), key).toBeNull()
     }
     expect(localStorage.getItem('other.site')).toBe('keep me')
-    expect(screen.queryByRole('heading', { name: 'PRACTICE YOUR WEAK SPOTS' })).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'START LEVEL 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Practice your weak spots' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Start level 1' })).toBeInTheDocument()
   })
 })

@@ -18,17 +18,19 @@ import {
   type BreakTimer,
 } from '../arcade/breakTimer'
 import { getSettings } from '../arcade/settings'
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { cameFromLevel } from '../game/breakEntry'
-import { IntroArt } from '../game/IntroArt'
-import { CABINETS } from '../game/pixelArt/scenes/break-room'
-import { SCENE_H, SCENE_W } from '../game/pixelArt/scene'
 import { useProgress } from '../game/ProgressContext'
 import { resetNudgeClock } from '../game/nudgeClock'
 import { questReturnPath } from '../game/returnTo'
 import styles from './BreakRoomPage.module.css'
+
+// Each cabinet has its own colour, in cabinet order (left to right).
+const CABINET_COLOURS = ['#41a6f6', '#ef7d57', '#38b764', '#ffcd75', '#73eff7'] as const
 
 /** A tiny pixel clock face for the break timer. */
 function ClockIcon() {
@@ -92,7 +94,9 @@ export function BreakRoomPage() {
         <p className={styles.promptText}>Ready to jump back in?</p>
         <p className={styles.promptSub}>Or take a few more minutes, or carry on with no timer.</p>
         <div className={styles.promptButtons}>
-          <PixelButton onClick={backToQuest}>BACK TO MY QUEST</PixelButton>
+          <PixelButton variant="secondary" onClick={backToQuest}>
+            Back to my quest
+          </PixelButton>
           {QUICK_MINUTES.map((m) => (
             <PixelButton
               key={m}
@@ -104,7 +108,7 @@ export function BreakRoomPage() {
             </PixelButton>
           ))}
           <PixelButton variant="secondary" onClick={() => setTimer(noTimer())}>
-            NO TIMER
+            No timer
           </PixelButton>
         </div>
       </div>
@@ -151,20 +155,14 @@ export function BreakRoomPage() {
               </button>
             ))}
             <button type="button" className={styles.quickBtn} onClick={() => setTimer(noTimer())}>
-              NO TIMER
+              No timer
             </button>
           </div>
         </>
       ) : (
-        <>
-          <div className={styles.clock}>
-            <ClockIcon />
-            <span className={styles.noTimer}>NO TIMER</span>
-          </div>
-          <PixelButton variant="secondary" onClick={() => setTimer(setBreak(getSettings().breakMinutes))}>
-            SET A TIMER
+        <PixelButton variant="secondary" onClick={() => setTimer(setBreak(getSettings().breakMinutes))}>
+            Set a timer
           </PixelButton>
-        </>
       )}
     </div>
   )
@@ -173,64 +171,57 @@ export function BreakRoomPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>BREAK ROOM</h1>
-        <PixelButton variant="secondary" onClick={backToQuest} className={styles.back}>
-          BACK TO MY QUEST
-        </PixelButton>
-      </div>
-
-      {controls}
-
-      <p className={styles.lead}>
-        A short breather. Play a round or two, then hop back into your quest. Your progress is safe.
-      </p>
+      <PageHead
+        title="Break room"
+        line="A short breather. Play a round or two, then hop back into your quest. Your progress is safe."
+        aside={controls}
+      />
 
       {showPrompt ? prompt : null}
 
-      <div className={styles.scene}>
-        <IntroArt sceneId="break-room" />
-        <svg
-          className={styles.hits}
-          viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          {CABINETS.map((c, i) => {
-            const game = ARCADE_GAMES[i]
+      <section className={styles.room} aria-label="Games">
+        <ul className={styles.games}>
+          {ARCADE_GAMES.map((game, i) => {
+            const playable = Boolean(game.Play) && !timeUp
             return (
-              <rect
+              <li
                 key={game.id}
-                x={c.x - 1}
-                y={c.y}
-                width={c.w + 2}
-                height={c.h}
-                className={game.Play && !timeUp ? styles.hit : styles.hitOff}
-                onClick={() => openGame(game)}
-              />
+                className={open?.id === game.id ? `${styles.game} ${styles.gameOpen}` : styles.game}
+                data-game={game.id}
+              >
+                <Icon name="cab" size={120} colour={CABINET_COLOURS[i % CABINET_COLOURS.length]} className={styles.cabinet} />
+                <h2 className={styles.gameName}>{game.name}</h2>
+                <p className={styles.gameBlurb}>{game.blurb}</p>
+                <p className={styles.gameBest}>
+                  {game.Play ? (
+                    <>
+                      <Icon name="star" size={24} />
+                      High score {getHighScore(game.id)}
+                    </>
+                  ) : (
+                    'Coming soon'
+                  )}
+                </p>
+                <PixelButton
+                  variant="secondary"
+                  onClick={() => openGame(game)}
+                  disabled={!playable}
+                  aria-label={`Play ${game.name}`}
+                  className={styles.play}
+                >
+                  Play
+                </PixelButton>
+              </li>
             )
           })}
-        </svg>
-      </div>
-
-      <ul className={styles.games} aria-label="Games">
-        {ARCADE_GAMES.map((game) => (
-          <li key={game.id}>
-            <button
-              type="button"
-              className={`${styles.game} ${open?.id === game.id ? styles.gameOpen : ''}`}
-              onClick={() => openGame(game)}
-              disabled={!game.Play || timeUp}
-            >
-              <span className={styles.gameName}>{game.name.toUpperCase()}</span>
-              <span className={styles.gameBlurb}>{game.blurb}</span>
-              <span className={styles.gameBest}>
-                {game.Play ? `HIGH SCORE ${getHighScore(game.id)}` : 'COMING SOON'}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
+        </ul>
+        <div className={styles.dozing} role="img" aria-label="Pip is dozing in the corner">
+          <span className={styles.zzz} aria-hidden="true">
+            z z z
+          </span>
+          <Pip size={88} title="" />
+        </div>
+      </section>
 
       <div ref={gameRef}>
         {Play && open ? (
@@ -245,6 +236,10 @@ export function BreakRoomPage() {
             }}
           />
         ) : null}
+      </div>
+
+      <div>
+        <PixelButton onClick={backToQuest}>Back to my quest</PixelButton>
       </div>
     </Page>
   )

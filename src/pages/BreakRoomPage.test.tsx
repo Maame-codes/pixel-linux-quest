@@ -38,19 +38,26 @@ describe('BreakRoomPage', () => {
   })
   afterEach(() => vi.useRealTimers())
 
-  it('shows the arcade scene and the games as buttons', () => {
+  it('shows each game as an arcade cabinet with its high score and a Play button, and Pip dozing', () => {
     renderRoom()
-    expect(screen.getByRole('heading', { name: 'BREAK ROOM' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /The Break Room/ })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /PACKET SNAKE|BUG SMASH|BIT BREAKER/ })).toHaveLength(3)
+    expect(screen.getByRole('heading', { name: 'Break room' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^Play (Packet Snake|Bug Smash|Bit Breaker)$/ })).toHaveLength(3)
+    for (const name of ['Packet Snake', 'Bug Smash', 'Bit Breaker']) {
+      const game = screen.getByRole('heading', { name }).closest('li') as HTMLElement
+      expect(game.querySelector('svg[data-icon="cab"]')).not.toBeNull()
+      expect(within(game).getByText(/High score 0/)).toBeInTheDocument()
+    }
+    expect(screen.getByRole('img', { name: 'Pip is dozing in the corner' })).toBeInTheDocument()
+    // Back to my quest is always there.
+    expect(screen.getByRole('button', { name: 'Back to my quest' })).toBeInTheDocument()
   })
 
-  it('opened from the map, title or nav: no timer, and SET A TIMER uses the break length', () => {
+  it('opened from the map, title or nav: no timer, and Set a timer uses the break length', () => {
     setSetting('breakMinutes', 10)
     renderRoom()
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
-    expect(within(timerBar()).getByText('NO TIMER')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'SET A TIMER' }))
+    expect(within(timerBar()).queryByRole('button', { name: 'No timer' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Set a timer' }))
     expect(clock()).toHaveTextContent('10:00')
   })
 
@@ -74,16 +81,16 @@ describe('BreakRoomPage', () => {
     expect(within(bar).getByRole('button', { name: 'One minute more' })).toBeDisabled()
   })
 
-  it('quick choices set the timer, and NO TIMER removes it', () => {
+  it('quick choices set the timer, and No timer removes it', () => {
     renderRoom(true)
     const bar = timerBar()
     fireEvent.click(within(bar).getByRole('button', { name: '10 minutes' }))
     expect(clock()).toHaveTextContent('10:00')
     fireEvent.click(within(bar).getByRole('button', { name: '5 minutes' }))
     expect(clock()).toHaveTextContent('5:00')
-    fireEvent.click(within(bar).getByRole('button', { name: 'NO TIMER' }))
+    fireEvent.click(within(bar).getByRole('button', { name: 'No timer' }))
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'SET A TIMER' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Set a timer' })).toBeInTheDocument()
   })
 
   it('with no timer, time never runs out', () => {
@@ -93,13 +100,13 @@ describe('BreakRoomPage', () => {
     expect(screen.queryByText('Ready to jump back in?')).not.toBeInTheDocument()
   })
 
-  it('when time is up: BACK TO MY QUEST, +5, +10, +15 and NO TIMER, as often as the player likes', () => {
+  it('when time is up: Back to my quest, +5, +10, +15 and No timer, as often as the player likes', () => {
     vi.useFakeTimers()
     renderRoom(true)
     minutes(5)
     expect(screen.getByText('Ready to jump back in?')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'STAY A BIT LONGER' })).not.toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: 'BACK TO MY QUEST' }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('button', { name: 'Stay a bit longer' })).not.toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Back to my quest' }).length).toBeGreaterThan(0)
 
     for (const m of [5, 10, 15, 5]) {
       fireEvent.click(screen.getByRole('button', { name: `${m} more minutes` }))
@@ -110,7 +117,7 @@ describe('BreakRoomPage', () => {
     }
 
     const prompt = screen.getByText('Ready to jump back in?').closest('[role="status"]') as HTMLElement
-    fireEvent.click(within(prompt).getByRole('button', { name: 'NO TIMER' }))
+    fireEvent.click(within(prompt).getByRole('button', { name: 'No timer' }))
     expect(screen.queryByText('Ready to jump back in?')).not.toBeInTheDocument()
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
   })
@@ -127,21 +134,21 @@ describe('BreakRoomPage', () => {
   it('timer choices are not saved: settings stay as they were', () => {
     renderRoom(true)
     fireEvent.click(within(timerBar()).getByRole('button', { name: '15 minutes' }))
-    fireEvent.click(within(timerBar()).getByRole('button', { name: 'NO TIMER' }))
+    fireEvent.click(within(timerBar()).getByRole('button', { name: 'No timer' }))
     expect(localStorage.getItem('plq.settings')).toBeNull()
     expect(Object.keys(localStorage).filter((k) => k.startsWith('plq.') && k !== 'plq.progress')).toEqual([])
   })
 
-  it('BACK TO MY QUEST returns to the page the learner came from', () => {
+  it('Back to my quest returns to the page the learner came from', () => {
     rememberPage('/badges')
     renderRoom()
-    fireEvent.click(screen.getByRole('button', { name: 'BACK TO MY QUEST' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Back to my quest' }))
     expect(screen.getByText('badges page')).toBeInTheDocument()
   })
 
-  it('BACK TO MY QUEST goes to the next level when there is nowhere to return to', () => {
+  it('Back to my quest goes to the next level when there is nowhere to return to', () => {
     renderRoom()
-    fireEvent.click(screen.getByRole('button', { name: 'BACK TO MY QUEST' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Back to my quest' }))
     expect(screen.getByText('level page')).toBeInTheDocument()
   })
 })
@@ -160,16 +167,16 @@ describe('ways into the Break Room', () => {
     )
   }
 
-  it('the BREAK ROOM link in a level starts a timed break', () => {
+  it('the Break room link in a level starts a timed break', () => {
     renderApp('/level/w1-l1-what-is-linux')
-    fireEvent.click(screen.getByRole('link', { name: 'BREAK ROOM' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Break room' }))
     expect(screen.getByRole('timer')).toHaveTextContent('5:00')
   })
 
-  it('the BREAK ROOM link in the site header opens it with no timer', () => {
+  it('the Break room link in the site header opens it with no timer', () => {
     renderApp('/map')
-    fireEvent.click(screen.getByRole('link', { name: 'BREAK ROOM' }))
-    expect(screen.getByRole('heading', { name: 'BREAK ROOM' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: 'Break room' }))
+    expect(screen.getByRole('heading', { name: 'Break room' })).toBeInTheDocument()
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
   })
 })
