@@ -7,6 +7,7 @@ import { WORLDS } from '../content/worlds'
 import { PRACTISABLE } from '../content/practice'
 import { IntroArt } from '../game/IntroArt'
 import { Pip } from '../components/Pip'
+import { dueCommands, syncReview } from '../game/review'
 import { loadWeakSpots, PRACTICE_THRESHOLD, weakestCommands, weakTotal } from '../game/weakSpots'
 import { useProgress } from '../game/ProgressContext'
 import { canSkipTo } from '../game/skipAhead'
@@ -40,6 +41,10 @@ export function MapPage() {
   const weakCounts = loadWeakSpots()
   const showPractice = weakTotal(weakCounts, eligible) >= PRACTICE_THRESHOLD
   const weakNames = weakestCommands(weakCounts, eligible).slice(0, 3)
+
+  // Spaced review: commands learned 1, 3 or 7 days ago that are due for a quick task.
+  const now = new Date()
+  const reviewDue = dueCommands(syncReview(progress, now), now)
 
   return (
     <Page>
@@ -98,6 +103,24 @@ export function MapPage() {
           <SpeechBubble>Hi, I’m Pip! Pick a world and let’s dig in.</SpeechBubble>
         </div>
       </section>
+
+      {reviewDue.length > 0 ? (
+        <section className={styles.practice} aria-labelledby="review-title">
+          <Pip size={56} />
+          <div className={styles.practiceText}>
+            <h2 id="review-title" className={styles.practiceTitle}>
+              REVIEW DUE
+            </h2>
+            <p className={styles.practiceBody}>
+              {reviewDue.length === 1
+                ? `One command you learned is ready for a quick review: ${reviewDue[0]}.`
+                : `${reviewDue.length} commands you learned are ready for a quick review: ${reviewDue.slice(0, 3).join(', ')}${reviewDue.length > 3 ? ' and more' : ''}.`}{' '}
+              One short task each.
+            </p>
+          </div>
+          <PixelButton to="/review">START REVIEW</PixelButton>
+        </section>
+      ) : null}
 
       {showPractice ? (
         <section className={styles.practice} aria-labelledby="practice-title">

@@ -35,6 +35,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Pip's glossary.** Linux words (kernel, distro, shell, root, path, permissions and more) in one or two plain English sentences each. Bold words in the lessons link straight to their entry.
 - **Daily Terminal.** One short terminal puzzle a day, the same for everyone (picked from the UTC date), from a pool of original puzzles that need only the World 2 commands. Solve it on days in a row to grow a streak, kept only in your browser, and share your result without spoiling the puzzle.
 - **Practice your weak spots.** Pixel Linux Quest counts which commands trip you up (only the command name and a count, never what you typed) and offers a short round of practice tasks for them.
+- **Spaced review.** Every command you learn comes back as one quick task 1, 3 and 7 days later, because returning to something after a gap helps you remember it. The map says "Review due" when one is ready.
 - **Intro story.** A short pixel art cutscene about how Unix, GNU and Linux came to be.
 - **Break It sandbox.** Every command, a realistic pretend system where root owns the system files, and no rules. Try `sudo rm -rf /` and see what happens (and find the secret badge).
 - **Break Room.** A tiny pixel arcade with mini games for a short break: Packet Snake, Bug Smash and Bit Breaker. Every game over screen has a true Linux tip.
@@ -54,7 +55,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 
 Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.
 
-- **Saved in your browser** (`localStorage`): progress, XP, badges, high scores, settings, weak spots and your daily streak. None of it leaves your browser, and **Settings > Clear my saved data** deletes all of it.
+- **Saved in your browser** (`localStorage`): progress, XP, badges, high scores, settings, weak spots, review dates and your daily streak. None of it leaves your browser, and **Settings > Clear my saved data** deletes all of it.
 - **Page visits** are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics): which page was opened, with no cookies and nothing that identifies you. What you type in the terminal is never sent anywhere.
 - There are no accounts.
 

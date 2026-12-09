@@ -16,6 +16,15 @@ const FULL_SAVE: Record<string, string> = {
   'plq.weakSpots': JSON.stringify({ version: 1, counts: { ls: 3, cd: 2, mkdir: 2 } }),
 }
 
+/** The same save, with two commands whose spaced review is due. */
+const REVIEW_SAVE: Record<string, string> = {
+  ...FULL_SAVE,
+  'plq.review': JSON.stringify({
+    version: 1,
+    commands: { ls: { stage: 0, from: '2026-01-01T00:00:00.000Z' }, cd: { stage: 1, from: '2026-01-01T00:00:00.000Z' } },
+  }),
+}
+
 type PageCheck = {
   name: string
   path: string
@@ -108,6 +117,9 @@ const PAGES: PageCheck[] = [
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
+  { name: 'world map, review due', path: '/map', save: REVIEW_SAVE, shows: /REVIEW DUE/ },
+  { name: 'review, nothing due', path: '/review', shows: /Nothing to review/ },
+  { name: 'review round', path: '/review', save: REVIEW_SAVE, shows: /TASK 1 OF 2/ },
   { name: 'daily terminal', path: '/daily', shows: /pip@/ },
   {
     name: 'daily terminal, solved',
