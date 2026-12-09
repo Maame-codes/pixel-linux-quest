@@ -25,6 +25,11 @@ const REVIEW_SAVE: Record<string, string> = {
   }),
 }
 
+/** The largest text size and reduced motion, as the settings panel saves them. */
+const LARGEST_TEXT: Record<string, string> = {
+  'plq.settings': JSON.stringify({ textSize: 'xlarge', reduceMotion: true }),
+}
+
 type PageCheck = {
   name: string
   path: string
@@ -95,6 +100,38 @@ const PAGES: PageCheck[] = [
       await page.getByRole('button', { name: 'Check code' }).click()
       await expect(page.getByRole('alert')).toBeVisible()
     },
+  },
+  {
+    name: 'settings, text size and reduce motion',
+    path: '/map',
+    shows: /Penguin Island/i,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('button', { name: 'Extra large' }).click()
+      await page.getByRole('switch', { name: /Reduce motion/ }).click()
+      await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge')
+      await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduce')
+    },
+  },
+  // The largest text size, with motion reduced: layouts must still fit a phone.
+  { name: 'extra large text, title screen', path: '/', save: LARGEST_TEXT, shows: /Press start/ },
+  { name: 'extra large text, intro story', path: '/intro', save: LARGEST_TEXT, shows: /1969/ },
+  { name: 'extra large text, world map', path: '/map', save: { ...FULL_SAVE, ...LARGEST_TEXT }, shows: /weak spots/i },
+  { name: 'extra large text, sandbox', path: '/sandbox', save: LARGEST_TEXT, shows: /pip@/ },
+  { name: 'extra large text, a lesson', path: '/level/w2-l4-dig-a-folder', save: LARGEST_TEXT, shows: /Dig a folder/i },
+  {
+    name: 'extra large text, a challenge level',
+    path: '/level/w2-l4-dig-a-folder',
+    save: LARGEST_TEXT,
+    shows: /Dig a folder/i,
+    open: startTest,
+  },
+  {
+    name: 'extra large text, a quiz',
+    path: `/level/${LEVELS[0].id}`,
+    save: LARGEST_TEXT,
+    shows: new RegExp(LEVELS[0].title, 'i'),
+    open: startTest,
   },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
   { name: 'try it for real, World 1', path: '/try/1', shows: /Safe commands from Penguin Island/ },

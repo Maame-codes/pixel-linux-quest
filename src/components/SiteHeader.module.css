@@ -149,6 +149,9 @@
 
   .title {
     font-size: 19px;
+    /* The site's name is one line next to the Menu and settings buttons, so
+       on a phone it keeps its size at every "Text size" setting. */
+    --text-scale: 1;
   }
 
   .brand {
