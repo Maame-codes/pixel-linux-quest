@@ -1,3 +1,4 @@
+import { getWardrobeItem, useWearing } from '../game/wardrobe'
 import styles from './Pip.module.css'
 
 export type PipMood = 'happy' | 'think' | 'cheer'
@@ -34,9 +35,17 @@ type PipProps = {
   mood?: PipMood
   title?: string
   className?: string
+  /**
+   * What Pip wears, from the wardrobe (src/game/wardrobe.ts). Left out, Pip
+   * wears what the player chose on the badges page. An item id shows that
+   * item, and null shows Pip with nothing on (the wardrobe's own previews).
+   */
+  wear?: string | null
 }
 
-export function Pip({ size = 48, mood = 'happy', title = 'Pip the penguin', className }: PipProps) {
+export function Pip({ size = 48, mood = 'happy', title = 'Pip the penguin', className, wear }: PipProps) {
+  const chosen = useWearing()
+  const item = getWardrobeItem(wear === undefined ? chosen : wear)
   return (
     <svg
       className={className ? `${styles.pip} ${className}` : styles.pip}
@@ -44,11 +53,16 @@ export function Pip({ size = 48, mood = 'happy', title = 'Pip the penguin', clas
       height={size}
       viewBox="0 0 16 16"
       role="img"
-      aria-label={title}
+      aria-label={item ? `${title}, wearing the ${item.name.toLowerCase()}` : title}
       data-mood={mood}
+      data-wearing={item?.id}
     >
       {SPRITE.map(([x, y, w, h, fill], i) => (
         <rect key={i} x={x} y={y} width={w} height={h} fill={fill} />
+      ))}
+      {/* A hat may sit up to 3 rows above the sprite: the svg lets it show (overflow in the CSS). */}
+      {item?.pixels.map(([x, y, w, h, fill], i) => (
+        <rect key={`wear-${i}`} x={x} y={y} width={w} height={h} fill={fill} />
       ))}
     </svg>
   )

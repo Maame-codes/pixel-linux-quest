@@ -114,6 +114,12 @@ const PAGES: PageCheck[] = [
   },
   { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
   { name: 'badges, everything earned', path: '/badges', save: FULL_SAVE, shows: /Chaos Penguin/i },
+  {
+    name: 'badges, Pip wearing a hat',
+    path: '/badges',
+    save: { ...FULL_SAVE, 'plq.wardrobe': JSON.stringify({ version: 1, wearing: 'bobble-hat' }) },
+    shows: /Pip is wearing it/,
+  },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },

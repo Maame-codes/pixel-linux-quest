@@ -132,7 +132,7 @@ export function SaveCodeSettings() {
       <div className={styles.confirm} role="group" aria-label="Import save code">
         <p className={styles.confirmText}>
           This code holds {stage.levels} cleared {stage.levels === 1 ? 'level' : 'levels'}. Loading it replaces
-          everything saved in this browser: progress, XP, badges, high scores, settings, weak spots, review dates and daily streak.
+          everything saved in this browser: progress, XP, badges, high scores, settings, weak spots, review dates, Pip's outfit and daily streak.
           It cannot be undone.
         </p>
         <div className={styles.confirmRow}>

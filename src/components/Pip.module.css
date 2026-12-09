@@ -3,3 +3,8 @@
   flex-shrink: 0;
   shape-rendering: crispEdges;
 }
+
+/* A hat from the wardrobe is drawn a few pixel rows above the sprite's own box. */
+.pip {
+  overflow: visible;
+}
