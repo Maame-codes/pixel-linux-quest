@@ -1,0 +1,170 @@
+.title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 20px;
+  color: var(--white);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 860px;
+  background: var(--panel);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+}
+
+.pipLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.body {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.small {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label,
+.subtitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--yellow);
+}
+
+.input {
+  width: 100%;
+  max-width: 520px;
+  min-height: 48px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 20px;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--border);
+  border-color: var(--slate);
+  border-radius: 0;
+}
+
+/* The canvas is 1200x630; it scales down to fit, pixels kept crisp. */
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border: var(--border-thin);
+  image-rendering: pixelated;
+}
+
+.caption {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.error {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--orange);
+}
+
+.linkedin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--panel-2);
+  border: var(--border-thin);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.details dt {
+  color: var(--soft-text);
+}
+
+.details dd {
+  margin: 0;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.worlds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.worlds li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: var(--border-thin);
+}
+
+.worldName {
+  color: var(--white);
+}
+
+.done {
+  color: var(--lime);
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: var(--space-3);
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .details dd {
+    margin-bottom: var(--space-2);
+  }
+}

@@ -1,5 +1,6 @@
 import { Page } from '../components/Page'
 import { Pip } from '../components/Pip'
+import { PixelButton } from '../components/PixelButton'
 import { ProgressPips } from '../components/ProgressPips'
 import { useProgress } from '../game/ProgressContext'
 import { badges, secretBadges } from '../game/progress'
@@ -72,6 +73,12 @@ export function BadgesPage() {
       </div>
 
       <WardrobePicker />
+
+      <div>
+        <PixelButton variant="secondary" to="/certificate">
+          CERTIFICATE
+        </PixelButton>
+      </div>
     </Page>
   )
 }

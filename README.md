@@ -30,6 +30,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Live folder map.** A pixel map of the folders sits next to the terminal, with Pip standing wherever you are.
 - **World map, XP and badges.** Worlds unlock in order. Progress is saved in your browser.
 - **Pip's wardrobe.** Badges unlock hats and a scarf for Pip (a bobble hat, a cave helmet, a forest scarf and one secret item). Pick one on the Badges page and Pip wears it all over the site.
+- **Certificate of completion.** Finish every world, type your name, and save or share a pixel art certificate, or add it to your LinkedIn profile. It is a certificate of completion, not an exam, and your name never leaves your browser.
 - **Skip ahead.** Already know some Linux? A short test (quiz questions, plus terminal tasks for World 3) unlocks World 2 or World 3 straight away. It gives no XP or badges, and the skipped levels stay open to play.
 - **Explain a Command.** Type or paste a command and Pip breaks it into parts: the command, each option, each argument, quotes and * patterns, using the same option docs as `man` and `--help`. Anything Pip's shell does not know, Pip says so instead of guessing.
 - **`explain` in the terminal.** Put `explain` in front of any command line, like `explain ls -la`, and Pip says what each part does without running it. It is Pip's own helper, not a real Linux command.
