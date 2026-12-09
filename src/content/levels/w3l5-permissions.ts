@@ -1,3 +1,4 @@
+import { lineWhere } from '../checks'
 import { dir, file, getNode } from '../../shell'
 import { ran, wordsOf } from '../checks'
 import type { Level } from '../types'
@@ -47,6 +48,13 @@ export const permissions: Level = {
       {
         id: 'look',
         label: 'Look at the permissions of everything here with ls -l',
+        predict: {
+          prompt: 'In the long listing, each line starts with a letter or a dash. Which line do you think will start with d?',
+          options: ['diary.txt, because d is for diary', 'site, because it is a directory', 'None of them'],
+          correct: 1,
+          proof: (_s, last) => lineWhere(last, (line) => line.startsWith('d')),
+          explain: 'The first character is the type: d for a directory, and a dash for a normal file.',
+        },
         hint: 'ls with the -l option shows the long listing.',
         answer: 'ls -l',
         check: (_s, last) => ran(last, 'ls') && wordsOf(last).some((w) => /^-[a-zA-Z]*l/.test(w)),

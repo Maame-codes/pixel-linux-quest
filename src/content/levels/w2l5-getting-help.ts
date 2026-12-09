@@ -1,3 +1,4 @@
+import { lastLine } from '../checks'
 import { dir, file } from '../../shell'
 import type { Level } from '../types'
 
@@ -50,6 +51,13 @@ export const gettingHelp: Level = {
       {
         id: 'history',
         label: 'List the commands you have typed with history',
+        predict: {
+          prompt: 'What do you think the last line of the history list will be?',
+          options: ['The first command you typed', 'A blank line', 'The history command itself'],
+          correct: 2,
+          proof: (_s, last) => lastLine(last),
+          explain: 'history lists your commands in order, each with a number. The one you just ran is already on the list, at the end.',
+        },
         hint: 'Type history to see everything you have run so far.',
         answer: 'history',
         check: (_s, last) => last.input.trim() === 'history' && last.code === 0,

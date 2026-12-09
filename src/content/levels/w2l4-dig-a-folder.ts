@@ -1,3 +1,4 @@
+import { firstLine } from '../checks'
 import { dir, file, getNode, isDir, isFile } from '../../shell'
 import type { Level } from '../types'
 
@@ -36,6 +37,13 @@ export const digAFolder: Level = {
       {
         id: 'look',
         label: 'Look around with ls',
+        predict: {
+          prompt: 'Pip left a file and a folder here. Do you think ls will show both?',
+          options: ['Only the file', 'Yes, files and folders together', 'Only the folder'],
+          correct: 1,
+          proof: (_s, last) => firstLine(last),
+          explain: 'ls lists everything in a folder, files and folders alike. Here, snacks is the folder.',
+        },
         hint: 'First, look around. Type ls and press Enter.',
         answer: 'ls',
         check: (_shell, last) => last.input.trim().split(/\s+/)[0] === 'ls' && last.code === 0,

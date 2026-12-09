@@ -100,6 +100,13 @@ type ChallengeTest = {
     answer: string;        // revealed by SHOW ANSWER
     check: (shell: ShellState, last: CommandResult) => boolean;
     recall?: boolean;      // earlier command, no hint ("You learned this in World 2."), SHOW ANSWER after 3 tries
+    predict?: {            // "Predict, then run", see below
+      prompt: string;                     // Pip's question, never gives the command away
+      options: [string, string, string];
+      correct: 0 | 1 | 2;
+      proof: (shell: ShellState, last: CommandResult) => string; // the line on screen that shows the answer
+      explain: string;
+    };
   }[];
   boss?: { timeLimitSec: number };            // timed boss level, SHOW ANSWER after 3 tries
   failure?: (shell: ShellState) => string | null; // e.g. an important file was deleted: stop, RESTART LEVEL
@@ -110,6 +117,8 @@ type QuizTest = {
   questions: { prompt: string; options: string[]; correct: number; explain: string }[];
 };
 ```
+
+**Predict, then run.** An objective can carry a `predict` question. While that objective is the current one, a PIP ASKS card above the terminal asks what the player thinks will happen, with three choices (`src/game/PredictCard.tsx`). It is not graded, any answer is fine, the guess can be changed, and the terminal is never blocked: with no guess the command just runs. When the command that completes the objective runs, Pip says whether the guess was right, quotes the line on screen that shows it (`proof`: a line of the output, or the new prompt for a command that prints nothing, built with `firstLine`, `lastLine`, `lineWhere` and `promptLine` from `src/content/checks.ts`) and explains why. The answer stays until the next command. Every World 2 and World 3 challenge level has at least one, and new challenge levels should too. Never on a recall objective, and the question must not name a command that the objective's label and hint do not name (`src/content/levels/predict.test.ts` checks this and that every proof line is really on screen).
 
 A quiz clears the level at 80% or more correct answers (`src/game/quizScore.ts`). With 4 questions that still means 4 out of 4, so quizzes have 5 (or 10) questions: then one mistake in five is allowed. The World 1 quizzes have 5.
 

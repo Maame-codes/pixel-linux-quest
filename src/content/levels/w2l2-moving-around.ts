@@ -1,3 +1,4 @@
+import { promptLine } from '../checks'
 import { dir, file } from '../../shell'
 import type { Level } from '../types'
 
@@ -40,6 +41,13 @@ export const movingAround: Level = {
       {
         id: 'cave',
         label: 'Walk into the cave',
+        predict: {
+          prompt: 'cd prints nothing when it works. So what do you think will change on screen?',
+          options: ['Nothing at all', 'A list of what is in the cave will appear', 'The prompt: it will show the cave'],
+          correct: 2,
+          proof: (s) => promptLine(s),
+          explain: 'The prompt always shows the folder you are in. ~ is your home, so ~/cave is the cave inside it.',
+        },
         hint: 'Type cd cave to enter the cave.',
         answer: 'cd cave',
         check: (s) => s.cwd === '/home/pip/cave',
