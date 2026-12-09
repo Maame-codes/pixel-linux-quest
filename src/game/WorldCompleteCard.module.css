@@ -90,6 +90,11 @@
   }
 }
 
+/* On its own page the card is simply there: it pops in only as a surprise after the last level. */
+.still {
+  animation: none;
+}
+
 /* No pop-in under reduced motion: the card is simply there. */
 @media (prefers-reduced-motion: reduce) {
   .card {

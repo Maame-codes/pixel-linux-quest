@@ -66,7 +66,7 @@ export function WorldCompleteCard({ data: card, announce = true }: WorldComplete
 
   return (
     <section
-      className={styles.card}
+      className={announce ? styles.card : `${styles.card} ${styles.still}`}
       style={{ '--world': getWorld(data.world)?.color } as CSSProperties}
       aria-labelledby="world-card-title"
     >
