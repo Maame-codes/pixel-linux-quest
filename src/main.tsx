@@ -7,6 +7,17 @@ import './styles/tokens.css'
 import './styles/global.css'
 
 import { App } from './App'
+import { installer } from './pwa/install'
+import { updater } from './pwa/update'
+
+// Install as an app: keep the browser's offer for the INSTALL button, and on the
+// built site start the service worker that makes the site open offline.
+installer.listen(window)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void updater.start(navigator.serviceWorker, () => window.location.reload(), document)
+  })
+}
 
 const rootEl = document.getElementById('root')
 if (!rootEl) throw new Error('Root element #root not found')
