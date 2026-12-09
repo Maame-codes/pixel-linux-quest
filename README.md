@@ -18,7 +18,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 
 ## Features
 
-- **Short lessons, then a test.** Each level is 2 to 4 tiny lesson pages, then a terminal challenge or a quiz.
+- **Short lessons, then a test.** Each level is 2 to 4 tiny lesson pages, then a terminal challenge, a quiz, or spot the mistake: a command that failed, with its real error, and you pick what went wrong.
 - **Three worlds so far.** Penguin Island (what Linux is, distros, booting), Command Caves (your first commands and moving around) and File Forest (copy, move, delete, read logs, find files and permissions).
 - **Real-world missions.** From World 3, every level is a job to do: back up a config before an update, clear a full disk without deleting what matters, find the error in a web server's log, lock your diary with `chmod 600`.
 - **Boss levels.** Every world from File Forest ends with a timed boss that mixes everything, plus commands from earlier worlds with no hints. Retry as often as you like; the timer can be switched off.

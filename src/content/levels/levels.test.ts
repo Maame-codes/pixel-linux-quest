@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { createShellState, runCommand } from '../../shell'
+import { ALL_COMMANDS, createShellState, runCommand } from '../../shell'
+import { spotTranscript } from '../../game/spot'
 import { quizPassed } from '../../game/quizScore'
 import { LEVELS } from './index'
 
@@ -43,6 +44,63 @@ describe('level content', () => {
         expect(q.correct).toBeLessThan(q.options.length)
         expect(q.explain.length).toBeGreaterThan(0)
       }
+    })
+  }
+})
+
+describe('spot the mistake levels', () => {
+  const spots = LEVELS.filter((l) => l.test.kind === 'spot')
+
+  it('there is at least one', () => {
+    expect(spots.length).toBeGreaterThanOrEqual(1)
+  })
+
+  for (const lvl of spots) {
+    const test = lvl.test
+    if (test.kind !== 'spot') continue
+
+    it(`"${lvl.id}" allows one mistake under the 80% rule`, () => {
+      const total = test.cases.length
+      expect(total).toBeGreaterThanOrEqual(5)
+      expect(quizPassed(total - 1, total)).toBe(true)
+    })
+
+    test.cases.forEach((spot, index) => {
+      describe(`"${lvl.id}" case ${index + 1}`, () => {
+        it('has a goal, three or more different options, a valid answer and an explanation', () => {
+          expect(spot.goal.length).toBeGreaterThan(10)
+          expect(spot.options.length).toBeGreaterThanOrEqual(3)
+          expect(new Set(spot.options).size).toBe(spot.options.length)
+          expect(Number.isInteger(spot.correct)).toBe(true)
+          expect(spot.correct).toBeGreaterThanOrEqual(0)
+          expect(spot.correct).toBeLessThan(spot.options.length)
+          expect(spot.explain.length).toBeGreaterThan(20)
+        })
+
+        it('really fails in the terminal, printing its error line word for word', () => {
+          let state = createShellState({ seedFs: spot.seedFs, cwd: spot.startDir })
+          const failed: string[] = []
+          for (const command of spot.commands) {
+            const result = runCommand(state, command, { commands: ALL_COMMANDS })
+            state = result.state
+            if (result.code !== 0) failed.push(...result.stderr.split('\n'))
+          }
+          // Exactly one command fails, so there is one mistake to spot.
+          expect(failed.length).toBeGreaterThan(0)
+          expect(failed).toContain(spot.error)
+          // And the learner sees that line, as an error.
+          expect(spotTranscript(spot)).toContainEqual({ text: spot.error, tone: 'err' })
+        })
+
+        it('does not give the answer away in the goal', () => {
+          expect(spot.options.map((o) => o.toLowerCase())).not.toContain(spot.goal.toLowerCase())
+          expect(spot.goal).not.toMatch(/-r\b|quotes|capital|permission|root/i)
+        })
+      })
+    })
+
+    it(`"${lvl.id}" does not always put the answer in the same place`, () => {
+      expect(new Set(test.cases.map((c) => c.correct)).size).toBeGreaterThan(1)
     })
   }
 })

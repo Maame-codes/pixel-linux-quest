@@ -6,7 +6,9 @@ import { getLevelsByWorld } from './index'
 import { cleanUp } from './w3l2-clean-up'
 import { forestFire } from './w3l6-forest-fire'
 
-const WORLD3 = getLevelsByWorld(3)
+const ALL_OF_WORLD3 = getLevelsByWorld(3)
+/** The terminal levels. What Went Wrong? (spot the mistake) has its own test file. */
+const WORLD3 = ALL_OF_WORLD3.filter((l) => l.test.kind === 'challenge')
 
 function challenge(level: Level): ChallengeTest {
   if (level.test.kind !== 'challenge') throw new Error(`${level.id} is not a challenge`)
@@ -41,8 +43,11 @@ function screenText(level: Level): string[] {
 }
 
 describe('World 3: File Forest', () => {
-  it('has 6 levels, in order, the last one a boss', () => {
-    expect(WORLD3.map((l) => l.level)).toEqual([1, 2, 3, 4, 5, 6])
+  it('has 7 levels, in order, the last one a boss', () => {
+    expect(ALL_OF_WORLD3.map((l) => l.level)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(ALL_OF_WORLD3[5].test.kind).toBe('spot')
+    expect(ALL_OF_WORLD3[6]).toBe(WORLD3[5])
+    expect(WORLD3.map((l) => l.level)).toEqual([1, 2, 3, 4, 5, 7])
     expect(challenge(WORLD3[5]).boss).toBeDefined()
     expect(WORLD3.slice(0, 5).every((l) => !challenge(l).boss)).toBe(true)
   })

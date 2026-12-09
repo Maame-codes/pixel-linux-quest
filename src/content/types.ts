@@ -80,7 +80,48 @@ export type QuizTest = {
   questions: QuizQuestion[]
 }
 
-export type Test = ChallengeTest | QuizTest
+/**
+ * One step of a spot the mistake test: a short terminal session in which
+ * the last command failed, and a multiple choice question about why.
+ *
+ * The session is not typed out here. The level player runs `commands` in
+ * the shell engine and shows what it prints, so the output is always what
+ * the terminal really says.
+ */
+export type SpotCase = {
+  /** One short sentence: what the person was trying to do. It must not give the answer away. */
+  goal: string
+  /** Starting filesystem (root node) for this case. */
+  seedFs: DirNode
+  /** Absolute directory the commands are run in. */
+  startDir: string
+  /**
+   * The command lines, run in order and shown with their output. Earlier
+   * ones (an `ls`, say) can hold clues. One of them must fail.
+   */
+  commands: string[]
+  /**
+   * The line that reports the mistake, exactly as real GNU tools and bash
+   * print it. A test checks that the terminal prints this very line.
+   */
+  error: string
+  /** The question under the session. Left out, it is "What went wrong?". */
+  prompt?: string
+  /** Three or more causes to choose from. */
+  options: string[]
+  /** Index into options of the real cause. */
+  correct: number
+  /** One or two short sentences: where the clue is, and what would have worked. */
+  explain: string
+}
+
+/** Spot the mistake. Scored like a quiz: 80% to clear, so use 5 (or 10) cases. */
+export type SpotTest = {
+  kind: 'spot'
+  cases: SpotCase[]
+}
+
+export type Test = ChallengeTest | QuizTest | SpotTest
 
 export type Level = {
   /** Stable id, e.g. "w2-l4-dig-a-folder". */

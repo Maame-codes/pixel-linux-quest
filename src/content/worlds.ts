@@ -24,7 +24,7 @@ export const WORLDS: World[] = [
     num: 3,
     name: 'File Forest',
     topic: 'Copy, move and delete files, read logs, find lost files and lock them with permissions. Ends with a boss level.',
-    levelCount: 6,
+    levelCount: 7,
   },
   {
     num: 4,

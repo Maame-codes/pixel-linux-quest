@@ -64,7 +64,8 @@ const W2 = 'You learned this in World 2.'
 export const forestFire: Level = {
   id: 'w3-l6-forest-fire',
   world: 3,
-  level: 6,
+  // The id says l6 because the boss was level 6 when it was released. Ids never change.
+  level: 7,
   title: 'Forest Fire',
   blurb: 'The server room is on fire! Everything from File Forest, against the clock.',
   xp: 150,

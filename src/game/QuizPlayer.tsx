@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 import { Panel } from '../components/Panel'
 import { Pip } from '../components/Pip'
@@ -19,6 +19,14 @@ type QuizPlayerProps = {
   nextHref: string | null
   onReviewLesson: () => void
   onCompleted: () => void
+  /** The label in the corner of the card. */
+  heading?: string
+  /** What one step is called in "Question 2 / 5". */
+  itemWord?: string
+  /** Something to read above a question (spot the mistake shows a terminal session here). */
+  above?: (index: number) => ReactNode
+  /** Pip's line under the card. */
+  pipLine?: string
 }
 
 export function QuizPlayer({
@@ -29,6 +37,10 @@ export function QuizPlayer({
   nextHref,
   onReviewLesson,
   onCompleted,
+  heading = 'QUIZ',
+  itemWord = 'Question',
+  above,
+  pipLine = 'Pick the answer you think is right. I’ll tell you how it went!',
 }: QuizPlayerProps) {
   const questions = test.questions
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null))
@@ -104,12 +116,13 @@ export function QuizPlayer({
     <div className={styles.wrap}>
       <Panel className={styles.panel}>
         <div className={styles.head}>
-          <h2 className={styles.heading}>QUIZ</h2>
+          <h2 className={styles.heading}>{heading}</h2>
           <span className={styles.count}>
-            Question {index + 1} / {questions.length}
+            {itemWord} {index + 1} / {questions.length}
           </span>
         </div>
 
+        {above?.(index)}
         <QuizCard question={current} selected={selected} locked={locked} onSelect={choose} />
 
         <div className={styles.actions}>
@@ -124,9 +137,7 @@ export function QuizPlayer({
 
       <div className={styles.pipRow}>
         <Pip size={72} mood="think" />
-        <SpeechBubble label="PIP SAYS">
-          Pick the answer you think is right. I’ll tell you how it went!
-        </SpeechBubble>
+        <SpeechBubble label="PIP SAYS">{pipLine}</SpeechBubble>
       </div>
     </div>
   )
