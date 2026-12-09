@@ -164,7 +164,7 @@ describe('saving the streak', () => {
     }
   })
 
-  it('is removed by CLEAR MY SAVED DATA', () => {
+  it('is removed by Clear my saved data', () => {
     saveDaily({ lastSolved: '2026-12-08', streak: 3 })
     clearSavedData()
     expect(localStorage.getItem(DAILY_KEY)).toBeNull()

@@ -15,33 +15,35 @@ function renderAt(path: string) {
 describe('App routing', () => {
   it('shows the title screen with tagline and start button at /', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { name: 'PIXEL LINUX QUEST' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Pixel Linux Quest' })).toBeInTheDocument()
     expect(screen.getByText('A cool, brief introduction to Linux')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /press start/i })).toBeInTheDocument()
   })
 
-  it('renders the world map placeholder at /map', () => {
+  it('renders the world map at /map', () => {
     renderAt('/map')
-    expect(screen.getByRole('heading', { name: 'WORLD MAP' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Your journey' })).toBeInTheDocument()
   })
 
   it('resolves a deep-linked level and opens its lesson', () => {
     renderAt('/level/w2-l4-dig-a-folder')
-    expect(screen.getByRole('heading', { name: 'THE LESSON' })).toBeInTheDocument()
-    expect(screen.getByText(/LEVEL 4: DIG A FOLDER/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'The lesson' })).toBeInTheDocument()
+    expect(screen.getByText('Level 4')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Dig a Folder' })).toBeInTheDocument()
+    expect(screen.getByText(/^The lesson, 1 of \d$/)).toBeInTheDocument()
   })
 
   it('shows a not-found message for an unknown level', () => {
     renderAt('/level/does-not-exist')
-    expect(screen.getByRole('heading', { name: 'LEVEL NOT FOUND' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Level not found' })).toBeInTheDocument()
   })
 
   it('shows a pixel 404 page for unknown routes, with links to the map and title screen', () => {
     renderAt('/nope/not/a/page')
     expect(screen.getByRole('heading', { name: 'This folder does not exist' })).toBeInTheDocument()
     expect(screen.getByText(/bash: cd: \/nope\/not\/a\/page: No such file or directory/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'GO TO THE MAP' })).toHaveAttribute('href', '/map')
-    expect(screen.getByRole('link', { name: 'TITLE SCREEN' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Go to the map' })).toHaveAttribute('href', '/map')
+    expect(screen.getByRole('link', { name: 'Title screen' })).toHaveAttribute('href', '/')
   })
 
   it('links to the issue picker from the footer', () => {

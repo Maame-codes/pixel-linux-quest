@@ -47,7 +47,7 @@ describe('the save format', () => {
     expect(clearedDate(cleared, L2)).toBeNull()
   })
 
-  it('writes dates as ISO 8601 in UTC, whatever the time zone of the moment given', () => {
+  it('writes dates as Iso 8601 in UTC, whatever the time zone of the moment given', () => {
     expect(isoUtc(new Date('2026-12-08T19:00:00-05:00'))).toBe('2026-12-09T00:00:00.000Z')
     expect(isIsoUtc('2026-12-09T00:00:00.000Z')).toBe(true)
     expect(isIsoUtc('2026-12-09T00:00:00Z')).toBe(true)

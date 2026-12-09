@@ -56,12 +56,12 @@ export function spellbook(progress: Progress): SpellGroup[] {
   const names = [...ALL_COMMANDS].sort((a, b) => Number(usable.has(b)) - Number(usable.has(a)) || a.localeCompare(b))
   const groups: SpellGroup[] = []
   const always = names.filter((n) => ALWAYS.includes(n))
-  groups.push({ world: null, title: 'ALWAYS AT HAND', lockedHint: '', spells: always.map(spellOf) })
+  groups.push({ world: null, title: 'Always at hand', lockedHint: '', spells: always.map(spellOf) })
 
   const rest = names.filter((n) => !ALWAYS.includes(n))
   const worlds = [...new Set(rest.map(worldOfCommand).filter((w): w is number => w !== null))].sort((a, b) => a - b)
   for (const world of worlds) {
-    const title = `WORLD ${world}: ${(WORLD_NAMES[world] ?? '').toUpperCase()}`
+    const title = `World ${world}: ${(WORLD_NAMES[world] ?? '')}`
     const lockedHint = `Unlocks in World ${world}, ${WORLD_NAMES[world] ?? ''}.`
     groups.push({ world, title, lockedHint, spells: rest.filter((n) => worldOfCommand(n) === world).map(spellOf) })
   }
@@ -70,7 +70,7 @@ export function spellbook(progress: Progress): SpellGroup[] {
   if (extras.length > 0) {
     groups.push({
       world: null,
-      title: 'SANDBOX SECRETS',
+      title: 'Sandbox secrets',
       lockedHint: 'No level teaches this one. Go looking in the Break It sandbox.',
       spells: extras.map(spellOf),
     })

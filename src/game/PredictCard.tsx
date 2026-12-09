@@ -27,7 +27,7 @@ export function PredictCard({ predict, guess, onGuess }: PredictCardProps) {
   const promptId = useId()
   return (
     <section className={styles.card} aria-labelledby={promptId}>
-      <p className={styles.label}>PIP ASKS: PREDICT, THEN RUN</p>
+      <p className={styles.label}>Pip asks: Predict, then run</p>
       <p id={promptId} className={styles.prompt}>
         {predict.prompt}
       </p>
@@ -61,7 +61,7 @@ export function PredictResult({ verdict }: { verdict: PredictVerdict }) {
   const right = guess === predict.correct
   return (
     <section className={right ? `${styles.card} ${styles.right}` : styles.card} role="status" aria-label="Your prediction">
-      <p className={styles.label}>YOUR PREDICTION</p>
+      <p className={styles.label}>Your prediction</p>
       <p className={styles.prompt}>
         {right ? 'You guessed it!' : 'Not this time, and that is fine. Guessing first is what makes it stick.'}
       </p>

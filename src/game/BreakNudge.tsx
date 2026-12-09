@@ -64,13 +64,14 @@ export function BreakNudge() {
       <p className={styles.text}>You&apos;ve been at it for a while. Want a quick break?</p>
       <div className={styles.buttons}>
         <PixelButton
+          variant="secondary"
           className={styles.btn}
           onClick={() => {
             resetNudgeClock()
             navigate('/break', { state: FROM_LEVEL })
           }}
         >
-          TAKE A BREAK
+          Take a break
         </PixelButton>
         <PixelButton
           variant="secondary"
@@ -80,7 +81,7 @@ export function BreakNudge() {
             setShow(false)
           }}
         >
-          NOT NOW
+          Not now
         </PixelButton>
       </div>
     </div>

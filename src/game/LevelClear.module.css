@@ -1,9 +1,8 @@
+/* Level clear: a quiet panel with a green bar on top, never a green box. */
 .banner {
-  background: var(--green);
-  color: var(--deep);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 22px 24px;
+  background: var(--surface);
+  border-top: 8px solid var(--green);
+  padding: var(--space-5);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -14,18 +13,26 @@
 .text {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  min-width: 0;
 }
 
 .title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
   font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.4;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--lime);
 }
 
 .message {
   font-size: 20px;
   line-height: 1.4;
+  color: var(--soft-text);
 }
 
 .actions {

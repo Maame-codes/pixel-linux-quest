@@ -17,7 +17,7 @@ function type(command: string) {
 }
 
 describe('ChallengePlayer', () => {
-  it('shows LEVEL CLEAR after the objectives are completed', () => {
+  it('shows Level clear after the objectives are completed', () => {
     const onCompleted = vi.fn()
     render(
       <MemoryRouter>
@@ -33,14 +33,14 @@ describe('ChallengePlayer', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.queryByText(/LEVEL CLEAR/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Level clear/)).not.toBeInTheDocument()
 
     type('ls')
     type('mkdir treasure')
     type('cd treasure')
     type('touch map.txt')
 
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })
 
@@ -83,7 +83,7 @@ describe('ChallengePlayer', () => {
         />
       </MemoryRouter>,
     )
-    const map = screen.getByRole('region', { name: 'MAP' })
+    const map = screen.getByRole('region', { name: 'Map' })
     expect(map).toHaveTextContent('/home/pip, folder (you are here)')
 
     type('mkdir treasure')
@@ -91,11 +91,11 @@ describe('ChallengePlayer', () => {
     expect(map).toHaveTextContent('treasure, folder, in /home/pip (you are here)')
     expect(screen.getByText('You are in /home/pip/treasure')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'HIDE MAP' }))
-    expect(screen.queryByRole('region', { name: 'MAP' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Hide map' }))
+    expect(screen.queryByRole('region', { name: 'Map' })).not.toBeInTheDocument()
     expect(localStorage.getItem('plq.showMap')).toBe('hidden')
-    fireEvent.click(screen.getByRole('button', { name: 'SHOW MAP' }))
-    expect(screen.getByRole('region', { name: 'MAP' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Show map' }))
+    expect(screen.getByRole('region', { name: 'Map' })).toBeInTheDocument()
   })
 
   it('keeps the real error and adds an explanation from Pip', () => {
@@ -144,10 +144,10 @@ describe('ChallengePlayer', () => {
     expect(screen.getByText('pip@island:~$ mkdir treasure')).toBeInTheDocument()
     type('cd treasure')
     type('touch map.txt')
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
   })
 
-  it('runs preRun commands first, so history shows them, and again after RESTART LEVEL', () => {
+  it('runs preRun commands first, so history shows them, and again after Restart level', () => {
     const withHistory: ChallengeTest = {
       ...challenge,
       commands: ['cd', 'history', 'ls'],
@@ -165,13 +165,13 @@ describe('ChallengePlayer', () => {
     expect(screen.getByText(/1\s+ls/)).toBeInTheDocument()
     expect(screen.getByText(/2\s+cd \/home\/pip/)).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'RESTART LEVEL' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Restart level' }))
     type('history')
     expect(screen.getByText(/2\s+cd \/home\/pip/)).toBeInTheDocument()
     expect(screen.queryByText(/4\s+history/)).not.toBeInTheDocument()
   })
 
-  it('with no xp and no lesson: no XP chip, no REVIEW LESSON, and the given clear banner', () => {
+  it('with no xp and no lesson: no XP chip, no Review lesson, and the given clear banner', () => {
     render(
       <MemoryRouter>
         <ChallengePlayer
@@ -182,13 +182,13 @@ describe('ChallengePlayer', () => {
         />
       </MemoryRouter>,
     )
-    expect(screen.queryByRole('button', { name: 'REVIEW LESSON' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Review lesson' })).not.toBeInTheDocument()
     expect(screen.queryByText(/^\+\d+ XP$/)).not.toBeInTheDocument()
     type('ls')
     type('mkdir treasure')
     type('cd treasure')
     type('touch map.txt')
     expect(screen.getByText('All done for today.')).toBeInTheDocument()
-    expect(screen.queryByText(/LEVEL CLEAR/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Level clear/)).not.toBeInTheDocument()
   })
 })

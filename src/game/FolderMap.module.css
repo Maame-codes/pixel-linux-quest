@@ -1,8 +1,7 @@
+/* A quiet side panel: night blue, no border, no shadow. */
 .map {
-  background: var(--panel-2);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  padding: 14px 14px 18px;
+  background: var(--night);
+  padding: var(--space-4) var(--space-4) var(--space-5);
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -13,13 +12,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: space-between;
   gap: var(--space-2) var(--space-3);
 }
 
 .title {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 13px;
+  font-weight: 500;
+  font-size: 18px;
   color: var(--yellow);
 }
 
@@ -40,26 +41,6 @@
   position: absolute;
   left: 0;
   right: 0;
-}
-
-/* Tree lines: 2px pixel lines in slate. */
-.vline {
-  position: absolute;
-  top: -5px;
-  bottom: 0;
-  width: 2px;
-  background: var(--slate);
-}
-
-.vlineHalf {
-  bottom: 50%;
-}
-
-.hline {
-  position: absolute;
-  top: calc(50% - 1px);
-  height: 2px;
-  background: var(--slate);
 }
 
 .iconSlot {
@@ -92,19 +73,18 @@
 }
 
 .dirName {
-  color: var(--cyan);
+  color: var(--white);
 }
 
 .here {
-  background: var(--yellow);
-  color: var(--deep);
+  color: var(--yellow);
 }
 
 .more {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  font-family: var(--font-read);
+  font-family: var(--font-mono);
   font-size: 16px;
   color: var(--grey);
   white-space: nowrap;
@@ -116,7 +96,9 @@
   top: 0;
   left: 0;
   line-height: 0;
-  transition: transform 0.6s steps(6, end);
+  transition:
+    left 0.6s steps(6, end),
+    top 0.6s steps(6, end);
   animation: waddle 0.8s steps(1, end) infinite;
 }
 

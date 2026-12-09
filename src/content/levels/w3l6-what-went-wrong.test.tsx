@@ -73,8 +73,8 @@ describe('What Went Wrong? (World 3, level 6)', () => {
 
   it('shows the goal and the terminal session above the question', () => {
     renderLevel()
-    expect(screen.getByRole('heading', { name: 'SPOT THE MISTAKE' })).toBeInTheDocument()
-    expect(screen.getByText('Mistake 1 / 5')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Spot the mistake' })).toBeInTheDocument()
+    expect(screen.getByText('Spot the mistake: mistake 1 of 5')).toBeInTheDocument()
     expect(screen.getByText(test.cases[0].goal)).toBeInTheDocument()
     const session = screen.getByRole('group', { name: 'What the terminal showed' })
     expect([...session.children].map((line) => line.textContent)).toEqual(SESSIONS[0])
@@ -90,19 +90,19 @@ describe('What Went Wrong? (World 3, level 6)', () => {
 
   it('clears the level when every mistake is spotted', () => {
     const onCompleted = renderLevel()
-    test.cases.forEach((c, i) => answer(c.options[c.correct], i === test.cases.length - 1 ? 'SEE RESULTS' : 'NEXT'))
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    test.cases.forEach((c, i) => answer(c.options[c.correct], i === test.cases.length - 1 ? 'See results' : 'Next'))
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })
 
   it('still clears with one wrong answer, and not with two', () => {
     const wrong = (i: number) => test.cases[i].options[(test.cases[i].correct + 1) % test.cases[i].options.length]
     const onCompleted = renderLevel()
-    test.cases.forEach((c, i) => answer(i === 0 ? wrong(i) : c.options[c.correct], i === 4 ? 'SEE RESULTS' : 'NEXT'))
+    test.cases.forEach((c, i) => answer(i === 0 ? wrong(i) : c.options[c.correct], i === 4 ? 'See results' : 'Next'))
     expect(onCompleted).toHaveBeenCalledTimes(1)
 
-    fireEvent.click(screen.getByRole('button', { name: /PLAY AGAIN|REPLAY/ }))
-    test.cases.forEach((c, i) => answer(i < 2 ? wrong(i) : c.options[c.correct], i === 4 ? 'SEE RESULTS' : 'NEXT'))
+    fireEvent.click(screen.getByRole('button', { name: /Play again|Replay/ }))
+    test.cases.forEach((c, i) => answer(i < 2 ? wrong(i) : c.options[c.correct], i === 4 ? 'See results' : 'Next'))
     expect(screen.getByText('You scored 3 / 5')).toBeInTheDocument()
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })

@@ -102,7 +102,7 @@ describe('what skipping ahead unlocks', () => {
     expect(commands).not.toContain('chmod')
   })
 
-  it('sends CONTINUE to the world skipped to, then on to earlier levels when it is cleared', () => {
+  it('sends Continue to the world skipped to, then on to earlier levels when it is cleared', () => {
     expect(nextPlayableLevel(done([], 3))).toBe(ids(3)[0])
     expect(nextPlayableLevel(done([ids(3)[0]], 3))).toBe(ids(3)[1])
     expect(nextPlayableLevel(done([], 2))).toBe(ids(2)[0])
