@@ -10,6 +10,11 @@ export type Transfer = {
   sources: { shown: string; abs: string }[]
   /** Where each source goes: inside the destination directory, or the destination itself. */
   targetFor: (src: { shown: string; abs: string }) => { shown: string; abs: string }
+  /**
+   * DEST was typed with a slash at the end ("reports/") but is not a directory.
+   * The slash says "this is a directory", so only a directory may go there.
+   */
+  slashOnNonDir: boolean
 }
 
 /**
@@ -34,6 +39,7 @@ export function planTransfer(cmd: string, operands: string[], state: ShellState)
   }
   return {
     sources,
+    slashOnNonDir: !intoDir && dest.length > 1 && dest.endsWith('/'),
     targetFor: (src) =>
       intoDir
         ? { shown: joinShown(dest, basename(src.abs)), abs: joinPath(destAbs, basename(src.abs)) }
@@ -189,6 +195,16 @@ export const cp: Command = {
       }
       if (src.abs === target.abs) {
         ctx.errors.push(`cp: '${src.shown}' and '${target.shown}' are the same file`)
+        continue
+      }
+      if (plan.slashOnNonDir) {
+        // "NAME/" must be a directory: a file cannot be made there, nor a file of that name replaced.
+        const there = lookup(state, target.abs).node
+        ctx.errors.push(
+          there
+            ? `cp: cannot stat '${target.shown}': ${ERRNO_TEXT.ENOTDIR}`
+            : `cp: cannot create regular file '${target.shown}': ${ERRNO_TEXT.ENOTDIR}`,
+        )
         continue
       }
       copyFile(ctx, src.abs, found.node, src.shown, target)

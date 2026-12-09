@@ -23,6 +23,14 @@ describe('page view names', () => {
     expect(routeOf('/skip/banana')).toBe('/[not-found]')
   })
 
+  it('counts the try it for real pages under one route', () => {
+    expect(routeOf('/try/1')).toBe('/try/[world]')
+    expect(countedPath('/try/3')).toBe('/try/3')
+    expect(routeOf('/try/3/')).toBe('/try/[world]')
+    expect(routeOf('/try/4')).toBe('/[not-found]')
+    expect(routeOf('/try/banana')).toBe('/[not-found]')
+  })
+
   it('counts every world card under one route', () => {
     expect(routeOf('/card/3')).toBe('/card/[world]')
     expect(countedPath('/card/1')).toBe('/card/1')

@@ -21,7 +21,7 @@ export const help: Command = {
         code: 1,
       }
     }
-    const names = Array.from(new Set([...unlocked, 'help', 'clear', 'explain'])).sort((a, b) =>
+    const names = Array.from(new Set([...unlocked, 'help', 'clear', 'explain', 'pipsay'])).sort((a, b) =>
       a.localeCompare(b),
     )
     const lines = names.map((name) => {

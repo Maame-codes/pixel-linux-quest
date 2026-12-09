@@ -10,8 +10,9 @@ import { ProgressProvider } from './ProgressContext'
 import { worldCardData } from './worldCard'
 import { WorldCompleteCard } from './WorldCompleteCard'
 
-const data = worldCardData(3, new Date(2026, 11, 8))
-if (!data) throw new Error('expected World 3 to have a card')
+const made = worldCardData(3, new Date(2026, 11, 8))
+if (!made) throw new Error('expected World 3 to have a card')
+const data = made
 
 const fillText = vi.fn()
 const originalGetContext = HTMLCanvasElement.prototype.getContext
@@ -33,9 +34,23 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+/** The card links to another page, so it needs a router around it. */
+function renderCard(announce = true) {
+  return render(
+    <MemoryRouter>
+      <WorldCompleteCard data={data} announce={announce} />
+    </MemoryRouter>,
+  )
+}
+
 describe('WorldCompleteCard', () => {
+  it('links to the try it on a real computer page of its world', () => {
+    renderCard()
+    expect(screen.getByRole('link', { name: 'Try it on a real computer' })).toHaveAttribute('href', '/try/3')
+  })
+
   it('draws the card on a canvas described for screen readers, and moves focus to it', () => {
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     const img = screen.getByRole('img', { name: /World complete card: World 3, File Forest/ })
     expect(img.tagName).toBe('CANVAS')
     expect(img).toHaveAttribute('width', '1200')
@@ -48,7 +63,7 @@ describe('WorldCompleteCard', () => {
   it('Share copies the brag text with the world name', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Share' }))
     })
@@ -70,7 +85,7 @@ describe('WorldCompleteCard', () => {
       clicked.push({ href: this.href, download: this.download })
     })
 
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
@@ -84,7 +99,7 @@ describe('WorldCompleteCard', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     // Everything works with no name.
     expect(screen.getByRole('button', { name: 'Save image' })).toBeEnabled()
     expect(fillText).not.toHaveBeenCalledWith('CLEARED BY', expect.any(Number), expect.any(Number))
@@ -109,7 +124,7 @@ describe('WorldCompleteCard', () => {
 
   it('starts with the name typed earlier, and cuts a long one at 40 characters', () => {
     localStorage.setItem('plq.certificate', JSON.stringify({ version: 1, name: 'Grace' }))
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     const input = screen.getByLabelText('Your name on the card (optional)')
     expect(input).toHaveValue('Grace')
     fireEvent.change(input, { target: { value: 'x'.repeat(60) } })
@@ -119,7 +134,7 @@ describe('WorldCompleteCard', () => {
   })
 
   it('is a fun card: the words "certificate" and "certified" are nowhere on it', () => {
-    const { container } = render(<WorldCompleteCard data={data} />)
+    const { container } = renderCard()
     fireEvent.change(screen.getByLabelText('Your name on the card (optional)'), { target: { value: 'Ada' } })
     expect(container.textContent).not.toMatch(/certif/i)
     expect(screen.getByRole('img').getAttribute('aria-label')).not.toMatch(/certif/i)
@@ -127,7 +142,7 @@ describe('WorldCompleteCard', () => {
   })
 
   it('leaves focus alone on its own page', () => {
-    render(<WorldCompleteCard data={data} announce={false} />)
+    renderCard(false)
     expect(screen.getByRole('heading', { name: 'World complete: File Forest' })).not.toHaveFocus()
   })
 
@@ -135,7 +150,7 @@ describe('WorldCompleteCard', () => {
     HTMLCanvasElement.prototype.toBlob = function (cb: BlobCallback) {
       cb(null)
     }
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 
 import { Pip } from '../components/Pip'
+import { prefersReducedMotion } from '../game/motion'
 import { PixelButton } from '../components/PixelButton'
 import { getHighScore, recordScore } from './highScores'
 import { controlForKey, isPauseKey, swipeDirection } from './input'
@@ -23,14 +24,6 @@ export type GameFrameProps<S> = {
   onClose: () => void
 }
 
-function prefersReducedMotion(): boolean {
-  try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  } catch {
-    return false
-  }
-}
-
 /** Keys that would scroll the page or click a focused button. */
 const isTypingTarget = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'INPUT')
@@ -51,6 +44,11 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
   const shake = useRef(0)
   const hudText = useRef('')
   const reduced = useRef(prefersReducedMotion())
+  // The "Reduce motion" setting can change while a game is open.
+  const [reduceMotion] = useSetting('reduceMotion')
+  useEffect(() => {
+    reduced.current = prefersReducedMotion()
+  }, [reduceMotion])
 
   const [phase, setPhaseState] = useState<Phase>('ready')
   const [hud, setHud] = useState(() => game.hud(stateRef.current))

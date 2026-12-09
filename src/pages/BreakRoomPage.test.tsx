@@ -41,8 +41,8 @@ describe('BreakRoomPage', () => {
   it('shows each game as an arcade cabinet with its high score and a Play button, and Pip dozing', () => {
     renderRoom()
     expect(screen.getByRole('heading', { name: 'Break room' })).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /^Play (Packet Snake|Bug Smash|Bit Breaker)$/ })).toHaveLength(3)
-    for (const name of ['Packet Snake', 'Bug Smash', 'Bit Breaker']) {
+    expect(screen.getAllByRole('button', { name: /^Play (Packet Snake|Bug Smash|Bit Breaker|Pip's Fishing)$/ })).toHaveLength(4)
+    for (const name of ['Packet Snake', 'Bug Smash', 'Bit Breaker', "Pip's Fishing"]) {
       const game = screen.getByRole('heading', { name }).closest('li') as HTMLElement
       expect(game.querySelector('svg[data-icon="cab"]')).not.toBeNull()
       expect(within(game).getByText(/High score 0/)).toBeInTheDocument()

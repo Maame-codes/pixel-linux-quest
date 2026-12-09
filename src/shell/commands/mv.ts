@@ -53,6 +53,12 @@ export const mv: Command = {
       const fail = (errno: keyof typeof ERRNO_TEXT) =>
         errors.push(`mv: cannot move '${src.shown}' to '${target.shown}': ${ERRNO_TEXT[errno]}`)
 
+      // "NAME/" says NAME is a directory. A file cannot be renamed to that (a directory can).
+      if (plan.slashOnNonDir && !isDir(node)) {
+        fail('ENOTDIR')
+        continue
+      }
+
       const destParentAbs = dirname(target.abs)
       const destParent = lookup(state, destParentAbs)
       if (destParent.error) {

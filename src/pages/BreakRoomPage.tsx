@@ -30,7 +30,7 @@ import { questReturnPath } from '../game/returnTo'
 import styles from './BreakRoomPage.module.css'
 
 // Each cabinet has its own colour, in cabinet order (left to right).
-const CABINET_COLOURS = ['#41a6f6', '#ef7d57', '#38b764', '#ffcd75', '#73eff7'] as const
+const CABINET_COLOURS = ['#41a6f6', '#ef7d57', '#38b764', '#73eff7', '#ffcd75'] as const
 
 /** A tiny pixel clock face for the break timer. */
 function ClockIcon() {

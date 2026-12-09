@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { BREAK_CHOICES, NUDGE_CHOICES, useSetting } from '../arcade/settings'
+import { BREAK_CHOICES, NUDGE_CHOICES, TEXT_SIZES, useSetting, type TextSize } from '../arcade/settings'
 import { clearSavedData } from '../game/savedData'
 import { FeedbackLink } from './FeedbackLink'
 import { InstallSettings } from './InstallSettings'
@@ -28,8 +28,10 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   )
 }
 
+const TEXT_SIZE_NAMES: Record<TextSize, string> = { normal: 'Normal', large: 'Large', xlarge: 'Extra large' }
+
 /** A row of pixel buttons, one pressed: a small accessible choice group. */
-function Choice<T extends number>({
+function Choice<T extends number | string>({
   label,
   choices,
   value,
@@ -124,6 +126,8 @@ export function SettingsMenu() {
   const [nudgeMinutes, setNudgeMinutes] = useSetting('nudgeMinutes')
   const [breakMinutes, setBreakMinutes] = useSetting('breakMinutes')
   const [bossTimer, setBossTimer] = useSetting('bossTimer')
+  const [textSize, setTextSize] = useSetting('textSize')
+  const [reduceMotion, setReduceMotion] = useSetting('reduceMotion')
   const panelId = useId()
   const wrapRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -188,6 +192,15 @@ export function SettingsMenu() {
           </p>
           <Toggle label="Sound" on={sound} onChange={setSound} />
           <Toggle label="Boss level timer" on={bossTimer} onChange={setBossTimer} />
+          <Choice
+            label="Text size"
+            choices={TEXT_SIZES}
+            value={textSize}
+            onChange={setTextSize}
+            text={(s) => TEXT_SIZE_NAMES[s]}
+            spoken={(s) => TEXT_SIZE_NAMES[s]}
+          />
+          <Toggle label="Reduce motion" on={reduceMotion} onChange={setReduceMotion} />
           <InstallSettings />
           <SaveCodeSettings />
           <ClearData />

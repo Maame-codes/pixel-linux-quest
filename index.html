@@ -45,6 +45,16 @@
       name="twitter:image:alt"
       content="Pip the pixel penguin next to the words Pixel Linux Quest and a small terminal"
     />
+    <!-- Text size and reduce motion (settings panel), put on <html> before the first paint.
+         src/game/displaySettings.ts keeps them in step afterwards. -->
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('plq.settings') || '{}')
+        var d = document.documentElement
+        if (s.textSize === 'large' || s.textSize === 'xlarge') d.setAttribute('data-text-size', s.textSize)
+        if (s.reduceMotion === true) d.setAttribute('data-motion', 'reduce')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
