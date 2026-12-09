@@ -62,6 +62,27 @@ Your progress is saved only in your browser. We count anonymous page visits to s
 - **Page visits** are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics): which page was opened, with no cookies and nothing that identifies you. What you type in the terminal is never sent anywhere.
 - There are no accounts.
 
+## Embed a mini terminal
+
+Teachers and bloggers can put one practice task, with a working terminal, in their own page:
+
+```html
+<iframe
+  src="https://pixel-linux-quest.vercel.app/embed"
+  title="Pixel Linux Quest mini terminal: try a Linux command"
+  width="480"
+  height="460"
+  loading="lazy"
+  style="border: 0; max-width: 100%"
+></iframe>
+```
+
+- It works from 320 by 420 pixels up. The terminal fills whatever height you give the frame.
+- **Choose the task** with the address: `/embed?command=cd` shows the first task for that command, and `/embed?task=cd-2` shows one task by its id (the ids are in [`src/content/practice.ts`](src/content/practice.ts), such as `pwd-1`, `ls-2` or `mkdir-1`). Anything unknown shows the default task, which is about `ls`.
+- The reader gets the commands of the world that teaches the task's command, and the earlier ones. Once the task is solved, "Try another" gives the next task for the same command.
+- The embed saves nothing in the reader's browser: no progress, no scores, no offline copy. Its visits are counted like any other page of the site, as visits to `/embed`.
+- "Learn more at Pixel Linux Quest" opens the site in a new tab.
+
 ## Run it locally
 
 You need [Node.js](https://nodejs.org/) (the version in `.nvmrc`).

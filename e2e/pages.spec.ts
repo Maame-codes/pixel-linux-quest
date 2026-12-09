@@ -149,6 +149,18 @@ const PAGES: PageCheck[] = [
     shows: /Add to LinkedIn/,
   },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
+  { name: 'embed, the default task', path: '/embed', shows: /Learn more at Pixel Linux Quest/ },
+  {
+    name: 'embed, solved',
+    path: '/embed?command=pwd',
+    shows: /Learn more at Pixel Linux Quest/,
+    open: async (page) => {
+      await page.getByRole('textbox').fill('pwd')
+      await page.getByRole('textbox').press('Enter')
+      await expect(page.getByText('Solved!')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Try another' })).toBeVisible()
+    },
+  },
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
   { name: 'world map, review due', path: '/map', save: REVIEW_SAVE, shows: /Review due/ },

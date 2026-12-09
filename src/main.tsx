@@ -7,13 +7,16 @@ import './styles/tokens.css'
 import './styles/global.css'
 
 import { App } from './App'
+import { isEmbedded } from './game/embed'
 import { installer } from './pwa/install'
 import { updater } from './pwa/update'
 
 // Install as an app: keep the browser's offer for the INSTALL button, and on the
 // built site start the service worker that makes the site open offline.
+// The embed page (/embed) sits in someone else's page, so it starts no
+// service worker and keeps no offline copy there.
 installer.listen(window)
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !isEmbedded()) {
   window.addEventListener('load', () => {
     void updater.start(navigator.serviceWorker, () => window.location.reload(), document)
   })

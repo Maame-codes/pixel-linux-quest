@@ -282,3 +282,38 @@
     min-height: 44px;
   }
 }
+
+/* Compact: the small terminal of the embed page. It fills the height it is
+   given, and its screen scrolls inside. */
+.compact {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.compact .bar {
+  padding: 6px 10px;
+}
+
+.compact .screen {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  padding: 10px 12px;
+  font-size: 16px;
+}
+
+.compact .inputRow {
+  gap: 6px;
+}
+
+.compact .input {
+  flex-basis: 120px;
+  font-size: 16px;
+}
+
+/* Narrow enough for the touch keys and Run to share one row at 320px. */
+.compact .run {
+  min-width: 56px;
+  padding: 8px 10px;
+}
