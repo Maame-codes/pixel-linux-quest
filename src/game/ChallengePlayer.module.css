@@ -12,11 +12,11 @@
 }
 
 .side {
-  flex: 1 1 340px;
+  flex: 1 1 300px;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
 .main {
@@ -27,10 +27,13 @@
   gap: var(--space-5);
 }
 
+/* Quest and commands are lists on the page, each under a thin line. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  border-top: var(--line);
+  padding-top: var(--space-4);
 }
 
 .cardHead {
@@ -42,18 +45,14 @@
 
 .cardTitle {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 13px;
-  color: var(--yellow);
+  font-size: 22px;
+  color: var(--white);
 }
 
 .xpChip {
-  font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--bg);
-  background: var(--yellow);
-  padding: 6px 8px;
-  border: var(--border-thin);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--yellow);
 }
 
 .cmdList {
@@ -67,9 +66,9 @@
 
 .cmdRow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px var(--space-3);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .cmdCode {
@@ -81,51 +80,62 @@
   color: var(--lime);
   background: var(--deep);
   padding: 2px 8px;
-  min-width: 120px;
 }
 
 .cmdText {
-  flex: 1 1 160px;
   font-size: 18px;
   color: var(--soft-text);
 }
 
 .pipRow {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
 .hint {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   background: var(--white);
   color: var(--bg);
-  border: var(--border);
-  padding: 14px 16px;
+  border: 3px solid var(--deep);
+  padding: var(--space-2) var(--space-4) var(--space-3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-3) var(--space-5);
+}
+
+/* An outlined button on the white bubble needs dark ink. */
+.hint button {
+  color: var(--bg);
+  border-color: var(--bg);
+}
+
+.hint button:hover:not(:disabled) {
+  color: var(--bg);
+  border-color: var(--blue);
 }
 
 .hintText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 2px;
+  min-width: 0;
 }
 
 .hintLabel {
   font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--panel-2);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--night);
 }
 
 .hintBody {
-  font-family: var(--font-read);
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.45;
 }
 
 .answer {
@@ -143,35 +153,31 @@
 }
 
 .tries {
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--panel-2);
+  color: var(--night);
 }
 
 .bossBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  padding: 12px 14px;
-  background: var(--panel-2);
-  border: var(--border);
-  box-shadow: var(--shadow);
+  gap: var(--space-3) var(--space-4);
+  border-left: 6px solid var(--orange);
+  padding-left: var(--space-4);
 }
 
 .bossChip {
   font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--deep);
-  background: var(--orange);
-  padding: 6px 8px;
-  border: var(--border-thin);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--orange);
 }
 
 .clock {
   font-family: var(--font-head);
-  font-size: 16px;
+  font-weight: 600;
+  font-size: 22px;
   color: var(--yellow);
   background: var(--deep);
   padding: 8px 10px;
@@ -190,24 +196,25 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: 16px;
-  background: var(--orange);
-  color: var(--deep);
-  border: var(--border);
-  box-shadow: var(--shadow);
+  padding: var(--space-5);
+  background: var(--surface);
+  border-top: 8px solid var(--orange);
 }
 
 .stopTitle {
   margin: 0 0 6px;
   font-family: var(--font-head);
-  font-size: 16px;
-  line-height: 1.5;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--orange);
 }
 
 .stopText {
   margin: 0;
   font-size: 20px;
   line-height: 1.5;
+  color: var(--soft-text);
 }
 
 .stopButtons {

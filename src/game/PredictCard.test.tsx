@@ -82,7 +82,7 @@ describe('predict, then run (World 2, first commands: the question is on pwd)', 
 
     type('ls')
     expect(onCompleted).toHaveBeenCalledTimes(1)
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
   })
 
   it('lets the player change the guess before running, and waits through other commands', () => {
@@ -113,14 +113,14 @@ describe('predict, then run (World 2, first commands: the question is on pwd)', 
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })
 
-  it('starts again with RESTART LEVEL', () => {
+  it('starts again with Restart level', () => {
     play(test, 2)
     type('whoami')
     fireEvent.click(within(question()!).getAllByRole('radio')[predict.correct])
     type('pwd')
     expect(verdict()).not.toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: 'RESTART LEVEL' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Restart level' }))
     expect(verdict()).toBeNull()
     type('whoami')
     for (const option of within(question()!).getAllByRole('radio')) expect(option).toHaveAttribute('aria-checked', 'false')
@@ -144,7 +144,7 @@ describe('predict, then run (World 3, clean up: a command that prints nothing)',
 
     // Deleting something important stops the mission: no question is left hanging.
     type('rm thesis.txt')
-    expect(screen.getByText('MISSION FAILED')).toBeInTheDocument()
+    expect(screen.getByText('Mission failed')).toBeInTheDocument()
     expect(question()).toBeNull()
   })
 })

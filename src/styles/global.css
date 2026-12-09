@@ -27,11 +27,12 @@ svg {
 }
 
 a {
-  color: var(--yellow);
+  color: var(--white);
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--white);
+  color: var(--yellow);
 }
 
 h1,
@@ -39,8 +40,15 @@ h2,
 h3,
 h4 {
   font-family: var(--font-head);
-  font-weight: 400;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-read);
 }
 
 p {
@@ -58,13 +66,28 @@ p {
   outline-offset: 2px;
 }
 
+/* Shared movement. Everything steps, so it feels pixel. The reduced-motion
+   rule below stops all of it. */
+@keyframes pip-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.pip-bob {
+  animation: pip-bob 1.6s steps(2, jump-none) infinite;
+}
+
 /* Respect reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

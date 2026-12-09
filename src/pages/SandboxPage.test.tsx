@@ -47,27 +47,27 @@ describe('SandboxPage', () => {
     expect(screen.getByText(/safety check built in/)).toBeInTheDocument()
   })
 
-  it('rm -rf /* destroys the system, earns Chaos Penguin, and RESET restores it', () => {
+  it('rm -rf /* destroys the system, earns Chaos Penguin, and Reset restores it', () => {
     setReducedMotion(true)
     renderPage()
     type('sudo rm -rf /*')
-    expect(screen.getByRole('heading', { name: 'SYSTEM DESTROYED' })).toBeInTheDocument()
-    expect(screen.getByText('SECRET BADGE: CHAOS PENGUIN')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'System destroyed' })).toBeInTheDocument()
+    expect(screen.getByText('Secret badge: Chaos Penguin')).toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('plq.progress') ?? '{}').secrets).toEqual({ 'chaos-penguin': true })
 
-    fireEvent.click(screen.getByRole('button', { name: 'RESET' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     type('ls /')
     expect(screen.getByText(/^bin\s+boot/)).toBeInTheDocument()
   })
 
-  it('SHARE copies the brag text with the command and shows Copied!', async () => {
+  it('Share copies the brag text with the command and shows Copied!', async () => {
     setReducedMotion(true)
     const writeText = vi.fn(() => Promise.resolve())
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     renderPage()
     type('sudo rm -rf /*')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SHARE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Share' }))
     })
     expect(writeText).toHaveBeenCalledWith(
       expect.stringMatching(
@@ -82,12 +82,12 @@ describe('SandboxPage', () => {
     setReducedMotion(false)
     renderPage()
     type('sudo rm -rf --no-preserve-root /')
-    expect(screen.queryByRole('heading', { name: 'SYSTEM DESTROYED' })).not.toBeInTheDocument()
-    expect(screen.getByText('Uh oh. Uh oh! UH OH!')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'System destroyed' })).not.toBeInTheDocument()
+    expect(screen.getByText('Uh oh. Uh oh! Uh oh!')).toBeInTheDocument()
     act(() => {
       vi.advanceTimersByTime(3000)
     })
-    expect(screen.getByRole('heading', { name: 'SYSTEM DESTROYED' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'System destroyed' })).toBeInTheDocument()
   })
 
   it.each(['rm -rf --no-preserve-root /', 'rm -rf /*'])(
@@ -96,38 +96,38 @@ describe('SandboxPage', () => {
       setReducedMotion(true)
       renderPage()
       type(line)
-      expect(screen.getByRole('heading', { name: 'HOME FOLDER WIPED' })).toBeInTheDocument()
-      expect(screen.queryByRole('heading', { name: 'SYSTEM DESTROYED' })).not.toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Home folder wiped' })).toBeInTheDocument()
+      expect(screen.queryByRole('heading', { name: 'System destroyed' })).not.toBeInTheDocument()
       expect(screen.getByText(/system files protected by permissions/)).toBeInTheDocument()
       expect(screen.getByText(/That is what makes this command destroy everything/)).toBeInTheDocument()
-      expect(screen.queryByText('SECRET BADGE: CHAOS PENGUIN')).not.toBeInTheDocument()
-      expect(screen.queryByRole('button', { name: 'SHARE' })).not.toBeInTheDocument()
+      expect(screen.queryByText('Secret badge: Chaos Penguin')).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument()
       expect(JSON.parse(localStorage.getItem('plq.progress') ?? '{}').secrets ?? {}).toEqual({})
 
-      fireEvent.click(screen.getByRole('button', { name: 'RESET' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
       type('cat notes.txt')
       expect(screen.getByText('Things to try in the sandbox:')).toBeInTheDocument()
     },
   )
 
-  it('without sudo, the real Permission denied lines show before the HOME FOLDER WIPED screen', () => {
+  it('without sudo, the real Permission denied lines show before the Home folder wiped screen', () => {
     vi.useFakeTimers()
     setReducedMotion(false)
     renderPage()
     type('rm -rf /*')
     expect(screen.getByText("rm: cannot remove '/bin/bash': Permission denied")).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'HOME FOLDER WIPED' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Home folder wiped' })).not.toBeInTheDocument()
     act(() => {
       vi.advanceTimersByTime(3000)
     })
-    expect(screen.getByRole('heading', { name: 'HOME FOLDER WIPED' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Home folder wiped' })).toBeInTheDocument()
   })
 
   it('the fork bomb freezes the system', () => {
     setReducedMotion(true)
     renderPage()
     type(':(){ :|:& };:')
-    expect(screen.getByRole('heading', { name: 'SYSTEM FROZEN' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'System frozen' })).toBeInTheDocument()
   })
 
   it('the first sudo gets a note about the password a real system would ask for, once', () => {

@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
+import { SpeechBubble } from '../components/SpeechBubble'
+import { StepTrail } from '../components/StepTrail'
 import { INTRO_SCENES } from '../content/intro'
 import { IntroArt } from '../game/IntroArt'
 import { useProgress } from '../game/ProgressContext'
@@ -30,38 +32,36 @@ export function IntroPage() {
   return (
     <main className={styles.screen}>
       <div className={styles.stage}>
-        <h1 className={styles.kicker}>THE STORY OF LINUX</h1>
+        <h1 className={styles.title}>The story of Linux</h1>
 
         <div className={styles.artFrame}>
           <IntroArt sceneId={current.id} />
         </div>
 
-        <div className={styles.dots} aria-hidden="true">
-          {INTRO_SCENES.map((s, i) => (
-            <span key={s.id} className={i === scene ? styles.dotOn : styles.dot} />
-          ))}
-        </div>
+        <StepTrail total={total} current={scene} label={`Scene ${scene + 1} of ${total}`} className={styles.trail} />
 
         <div className={styles.speech}>
-          <Pip size={72} mood={isLast ? 'cheer' : 'happy'} />
+          <Pip size={72} mood={isLast ? 'cheer' : 'happy'} className="pip-bob" />
           <div className={styles.bubble} aria-live="polite">
-            {current.text}
+            <SpeechBubble label="Pip says">
+              <span className={styles.sceneText}>{current.text}</span>
+            </SpeechBubble>
           </div>
         </div>
 
         <div className={styles.controls}>
-          <PixelButton variant="secondary" onClick={finish} aria-label="Skip the story">
-            SKIP
-          </PixelButton>
+          <button type="button" className={styles.skip} onClick={finish} aria-label="Skip the story">
+            Skip
+          </button>
           <div className={styles.rightControls}>
             <PixelButton
               variant="secondary"
               onClick={() => setScene((s) => Math.max(0, s - 1))}
               disabled={scene === 0}
             >
-              BACK
+              Back
             </PixelButton>
-            <PixelButton onClick={next}>{isLast ? 'ENTER THE MAP' : 'NEXT'}</PixelButton>
+            <PixelButton onClick={next}>{isLast ? 'Enter the map' : 'Next'}</PixelButton>
           </div>
         </div>
       </div>

@@ -13,6 +13,7 @@ type SpotPlayerProps = {
   nextHref: string | null
   onReviewLesson: () => void
   onCompleted: () => void
+  colour?: string
 }
 
 /** What the person wanted, then the terminal session in which it went wrong. Read only. */
@@ -39,7 +40,7 @@ export function SpotPlayer({ test, ...rest }: SpotPlayerProps) {
     <QuizPlayer
       {...rest}
       test={quiz}
-      heading="SPOT THE MISTAKE"
+      heading="Spot the mistake"
       itemWord="Mistake"
       above={(index) => <SpotSession spot={test.cases[index]} />}
       pipLine="Find the line where a command complains, and read it slowly. The commands around it can hold a clue too."

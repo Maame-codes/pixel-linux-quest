@@ -38,9 +38,9 @@ function openSettings() {
 }
 
 function paste(code: string) {
-  fireEvent.click(screen.getByRole('button', { name: 'IMPORT SAVE CODE' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Import save code' }))
   fireEvent.change(screen.getByLabelText('Paste your save code'), { target: { value: code } })
-  fireEvent.click(screen.getByRole('button', { name: 'CHECK CODE' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Check code' }))
 }
 
 beforeEach(() => {
@@ -49,13 +49,13 @@ beforeEach(() => {
 })
 
 describe('save code in settings', () => {
-  it('EXPORT shows a code with the saved data and copies it', async () => {
+  it('Export shows a code with the saved data and copies it', async () => {
     localStorage.setItem('plq.progress', PROGRESS)
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     openSettings()
 
-    fireEvent.click(screen.getByRole('button', { name: 'EXPORT SAVE CODE' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Export save code' }))
     const field = screen.getByLabelText(/Your save code/) as HTMLTextAreaElement
     expect(field).toHaveFocus()
     expect(field.readOnly).toBe(true)
@@ -63,12 +63,12 @@ describe('save code in settings', () => {
     // The version 1 save was migrated when the page loaded it: the code holds the current format.
     expect(read.ok && read.data['plq.progress']).toBe(MIGRATED)
 
-    fireEvent.click(screen.getByRole('button', { name: 'COPY' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }))
     await waitFor(() => expect(screen.getByText('Copied.')).toBeInTheDocument())
     expect(writeText).toHaveBeenCalledWith(field.value)
 
-    fireEvent.click(screen.getByRole('button', { name: 'DONE' }))
-    expect(screen.getByRole('button', { name: 'EXPORT SAVE CODE' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    expect(screen.getByRole('button', { name: 'Export save code' })).toBeInTheDocument()
   })
 
   it('says so when the browser will not copy', async () => {
@@ -77,12 +77,12 @@ describe('save code in settings', () => {
       configurable: true,
     })
     openSettings()
-    fireEvent.click(screen.getByRole('button', { name: 'EXPORT SAVE CODE' }))
-    fireEvent.click(screen.getByRole('button', { name: 'COPY' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Export save code' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Copy' }))
     await waitFor(() => expect(screen.getByText(/Could not copy for you/)).toBeInTheDocument())
   })
 
-  it('IMPORT asks first, in the page, then loads the save', () => {
+  it('Import asks first, in the page, then loads the save', () => {
     const confirm = vi.spyOn(window, 'confirm')
     openSettings()
     expect(screen.getByText('cleared: 0')).toBeInTheDocument()
@@ -90,25 +90,25 @@ describe('save code in settings', () => {
     paste(CODE)
     expect(screen.getByText(/This code holds 3 cleared levels/)).toBeInTheDocument()
     expect(screen.getByText(/It cannot be undone/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'YES, REPLACE IT' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Yes, replace it' })).toHaveFocus()
     // Nothing is loaded until the player says yes.
     expect(localStorage.getItem('plq.progress')).not.toBe(PROGRESS)
 
-    fireEvent.click(screen.getByRole('button', { name: 'YES, REPLACE IT' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, replace it' }))
     expect(screen.getByText('Save code loaded. Welcome back!')).toBeInTheDocument()
     expect(screen.getByText('cleared: 3')).toBeInTheDocument()
     expect(localStorage.getItem('plq.progress')).toBe(MIGRATED)
     expect(confirm).not.toHaveBeenCalled()
   })
 
-  it('CANCEL at the confirm step changes nothing', () => {
+  it('Cancel at the confirm step changes nothing', () => {
     localStorage.setItem('plq.daily', '{"lastSolved":"2026-12-07","streak":4}')
     openSettings()
     paste(CODE)
-    fireEvent.click(screen.getByRole('button', { name: 'CANCEL' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(screen.getByText('cleared: 0')).toBeInTheDocument()
     expect(localStorage.getItem('plq.daily')).toBe('{"lastSolved":"2026-12-07","streak":4}')
-    expect(screen.getByRole('button', { name: 'IMPORT SAVE CODE' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Import save code' })).toBeInTheDocument()
   })
 
   it('refuses a broken code with a friendly message and changes nothing', () => {
@@ -117,12 +117,12 @@ describe('save code in settings', () => {
 
     paste(CODE.slice(0, -4))
     expect(screen.getByRole('alert')).toHaveTextContent(PROBLEM_TEXT.damaged)
-    expect(screen.queryByRole('button', { name: 'YES, REPLACE IT' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Yes, replace it' })).toBeNull()
     expect(screen.getByLabelText('Paste your save code')).toHaveAttribute('aria-invalid', 'true')
 
     fireEvent.change(screen.getByLabelText('Paste your save code'), { target: { value: 'my progress please' } })
     expect(screen.queryByRole('alert')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'CHECK CODE' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Check code' }))
     expect(screen.getByRole('alert')).toHaveTextContent(PROBLEM_TEXT['not-a-code'])
 
     expect(localStorage.getItem('plq.daily')).toBe('{"lastSolved":"2026-12-07","streak":4}')

@@ -11,58 +11,38 @@
   max-width: 760px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.kicker {
+.title {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--cyan);
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--white);
 }
 
+/* The art panel: a picture with a thin frame, no shadow. */
 .artFrame {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: var(--border);
-  box-shadow: var(--shadow-lg);
   overflow: hidden;
   background: var(--deep);
-}
-
-.dots {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.dot,
-.dotOn {
-  width: 12px;
-  height: 12px;
-  border: var(--border-thin);
-  background: var(--bg);
-}
-
-.dotOn {
-  background: var(--yellow);
 }
 
 .speech {
   display: flex;
   align-items: flex-start;
   gap: var(--space-4);
-  min-height: 120px;
+  min-height: 132px;
 }
 
 .bubble {
   flex: 1 1 auto;
   min-width: 0;
-  background: var(--white);
-  color: var(--bg);
-  border: var(--border);
-  padding: var(--space-4) var(--space-4);
-  font-family: var(--font-read);
+}
+
+.sceneText {
   font-size: 22px;
   line-height: 1.5;
 }
@@ -77,5 +57,42 @@
 
 .rightControls {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+/* Skip is a plain link-like button: Next is the page's one yellow button. */
+.skip {
+  min-height: 44px;
+  padding: 0;
+  font-size: 18px;
+  color: var(--white);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.skip:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 520px) {
+  .screen {
+    align-items: flex-start;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .speech {
+    min-height: 220px;
+  }
+
+  /* Seven squares on one line. */
+  .trail.trail li + li::before {
+    width: 12px;
+  }
+
+  .sceneText {
+    font-size: 20px;
+  }
 }

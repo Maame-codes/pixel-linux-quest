@@ -36,23 +36,44 @@ type PageCheck = {
   open?: (page: Page) => Promise<void>
 }
 
-const FINISH_LESSON = /^(START QUEST|TAKE THE QUIZ|SPOT THE MISTAKE)$/
-const LESSON_BUTTONS = /NEXT|START QUEST|TAKE THE QUIZ|SPOT THE MISTAKE/
+const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake)$/
+const LESSON_BUTTONS = /Next|Start quest|Take the quiz|Spot the mistake/
 
 /** Click NEXT through the lesson pages, then start the quest or quiz. */
 async function startTest(page: Page): Promise<void> {
   const finish = page.getByRole('button', { name: FINISH_LESSON })
-  const next = page.getByRole('button', { name: 'NEXT', exact: true })
+  const next = page.getByRole('button', { name: 'Next', exact: true })
   for (let i = 0; i < 12 && !(await finish.isVisible()); i++) await next.click()
   await finish.click()
   await expect(finish).toBeHidden()
 }
 
 const PAGES: PageCheck[] = [
-  { name: 'title screen', path: '/', shows: /PRESS START/ },
+  { name: 'title screen', path: '/', shows: /Press start/ },
   { name: 'intro story', path: '/intro', shows: /1969/ },
   { name: 'world map, first visit', path: '/map', shows: /Penguin Island/i },
   { name: 'world map, everything cleared', path: '/map', save: FULL_SAVE, shows: /weak spots/i },
+  {
+    name: 'world map, a locked world selected',
+    path: '/map',
+    shows: /Penguin Island/i,
+    open: async (page) => {
+      await page.getByRole('button', { name: /File Forest/ }).click()
+      await expect(page.getByRole('link', { name: 'Skip ahead to File Forest' })).toBeVisible()
+    },
+  },
+  ...(['Practice', 'Tools'] as const).map((menu) => ({
+    name: `top menu, ${menu} open`,
+    path: '/map',
+    shows: /Penguin Island/i,
+    open: async (page: Page) => {
+      // On a phone the links sit behind the Menu button.
+      const fold = page.getByRole('button', { name: 'Menu', exact: true })
+      if (await fold.isVisible()) await fold.click()
+      await page.getByRole('button', { name: new RegExp(`^${menu}`) }).click()
+      await expect(page.getByRole('list', { name: menu })).toBeVisible()
+    },
+  })),
   {
     name: 'settings, export save code',
     path: '/map',
@@ -60,7 +81,7 @@ const PAGES: PageCheck[] = [
     shows: /Penguin Island/i,
     open: async (page) => {
       await page.getByRole('button', { name: 'Settings' }).click()
-      await page.getByRole('button', { name: 'EXPORT SAVE CODE' }).click()
+      await page.getByRole('button', { name: 'Export save code' }).click()
     },
   },
   {
@@ -69,47 +90,47 @@ const PAGES: PageCheck[] = [
     shows: /Penguin Island/i,
     open: async (page) => {
       await page.getByRole('button', { name: 'Settings' }).click()
-      await page.getByRole('button', { name: 'IMPORT SAVE CODE' }).click()
+      await page.getByRole('button', { name: 'Import save code' }).click()
       await page.getByLabel('Paste your save code').fill('not a save code')
-      await page.getByRole('button', { name: 'CHECK CODE' }).click()
+      await page.getByRole('button', { name: 'Check code' }).click()
       await expect(page.getByRole('alert')).toBeVisible()
     },
   },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
-  { name: 'skip ahead, before the test', path: '/skip/3', shows: /SKIP AHEAD TO WORLD 3/ },
+  { name: 'skip ahead, before the test', path: '/skip/3', shows: /Skip ahead to World 3/ },
   {
     name: 'skip ahead, a question',
     path: '/skip/2',
-    shows: /SKIP AHEAD TO WORLD 2/,
+    shows: /Skip ahead to World 2/,
     open: async (page) => {
-      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      await page.getByRole('button', { name: 'Start the test' }).click()
       await page.getByRole('radio').first().click()
     },
   },
   {
     name: 'skip ahead, a terminal task and the result',
     path: '/skip/3',
-    shows: /SKIP AHEAD TO WORLD 3/,
+    shows: /Skip ahead to World 3/,
     open: async (page) => {
-      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      await page.getByRole('button', { name: 'Start the test' }).click()
       for (let i = 0; i < 4; i++) {
         await page.getByRole('radio').first().click()
-        await page.getByRole('button', { name: 'NEXT', exact: true }).click()
+        await page.getByRole('button', { name: 'Next', exact: true }).click()
       }
-      await expect(page.getByText('TERMINAL TASK 5 OF 9')).toBeVisible()
+      await expect(page.getByText('Terminal task 5 of 9')).toBeVisible()
     },
   },
   {
     name: 'skip ahead, not passed',
     path: '/skip/2',
-    shows: /SKIP AHEAD TO WORLD 2/,
+    shows: /Skip ahead to World 2/,
     open: async (page) => {
-      await page.getByRole('button', { name: 'START THE TEST' }).click()
+      await page.getByRole('button', { name: 'Start the test' }).click()
       for (let i = 0; i < 6; i++) {
         await page.getByRole('radio').first().click()
-        await page.getByRole('button', { name: /^(NEXT|SEE RESULT)$/ }).click()
+        await page.getByRole('button', { name: /^(Next|See result)$/ }).click()
       }
-      await expect(page.getByText('TOPICS TO REVIEW')).toBeVisible()
+      await expect(page.getByText('Topics to review')).toBeVisible()
     },
   },
   { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
@@ -118,37 +139,37 @@ const PAGES: PageCheck[] = [
     name: 'badges, Pip wearing a hat',
     path: '/badges',
     save: { ...FULL_SAVE, 'plq.wardrobe': JSON.stringify({ version: 1, wearing: 'bobble-hat' }) },
-    shows: /Pip is wearing it/,
+    shows: /Pip in the bobble hat/,
   },
   { name: 'certificate, not earned yet', path: '/certificate', shows: /Finish every world/i },
   {
     name: 'certificate, earned',
     path: '/certificate',
     save: { ...FULL_SAVE, 'plq.certificate': JSON.stringify({ version: 1, name: 'Ada Lovelace' }) },
-    shows: /ADD TO LINKEDIN/,
+    shows: /Add to LinkedIn/,
   },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
-  { name: 'world map, review due', path: '/map', save: REVIEW_SAVE, shows: /REVIEW DUE/ },
+  { name: 'world map, review due', path: '/map', save: REVIEW_SAVE, shows: /Review due/ },
   { name: 'review, nothing due', path: '/review', shows: /Nothing to review/ },
-  { name: 'review round', path: '/review', save: REVIEW_SAVE, shows: /TASK 1 OF 2/ },
+  { name: 'review round', path: '/review', save: REVIEW_SAVE, shows: /Task 1 of 2/ },
   { name: 'daily terminal', path: '/daily', shows: /pip@/ },
   {
     name: 'daily terminal, solved',
     path: '/daily',
     save: { 'plq.daily': JSON.stringify({ lastSolved: new Date().toISOString().slice(0, 10), streak: 3 }) },
-    shows: /YOUR RESULT/,
+    shows: /Your result/,
   },
   { name: 'explain a command', path: '/explain', shows: /explain/i },
-  { name: 'recaps, nothing cleared', path: '/recap', shows: /WHAT YOU LEARNED/ },
+  { name: 'recaps, nothing cleared', path: '/recap', shows: /What you learned/ },
   { name: 'recaps, everything cleared', path: '/recap', save: FULL_SAVE, shows: /absolute path/ },
   { name: 'glossary', path: '/glossary', shows: /kernel/ },
   { name: 'glossary, one word', path: '/glossary#word-root', shows: /kernel/ },
-  { name: 'spellbook, first visit', path: '/spellbook', shows: /COMMAND SPELLBOOK/ },
+  { name: 'spellbook, first visit', path: '/spellbook', shows: /Command spellbook/ },
   { name: 'spellbook, everything unlocked', path: '/spellbook', save: FULL_SAVE, shows: /chmod u\+x script\.sh/ },
   { name: 'page not found', path: '/no-such-page', shows: /./ },
-  { name: 'level not found', path: '/level/no-such-level', shows: /LEVEL NOT FOUND/ },
+  { name: 'level not found', path: '/level/no-such-level', shows: /Level not found/ },
   {
     name: "predict, then run: Pip's answer to a guess",
     path: '/level/w2-l4-dig-a-folder',

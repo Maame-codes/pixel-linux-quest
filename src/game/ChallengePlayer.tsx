@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { formatClock } from '../arcade/breakTimer'
 import { useSetting } from '../arcade/settings'
-import { Panel } from '../components/Panel'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { QuestList } from '../components/QuestList'
+import { StepTrail } from '../components/StepTrail'
 import { explainMistake, lookupCommand, shortenPath } from '../shell'
 import type { ChallengeTest } from '../content/types'
 import { useShellSession } from './useShellSession'
@@ -39,6 +39,8 @@ type ChallengePlayerProps = {
   recap?: string[]
   /** Fired once, the first time every objective is complete. */
   onCompleted: () => void
+  /** The world's colour, for the current square of the step trail. */
+  colour?: string
 }
 
 export function ChallengePlayer({
@@ -52,6 +54,7 @@ export function ChallengePlayer({
   clearBanner,
   recap,
   onCompleted,
+  colour,
 }: ChallengePlayerProps) {
   // An unfinished run from earlier in this visit, if the learner popped out.
   const [snapshot] = useState(() => (levelId ? loadSnapshot(levelId) : null))
@@ -203,6 +206,20 @@ export function ChallengePlayer({
 
   return (
     <div className={styles.wrap}>
+      {objectives.length > 1 ? (
+        <StepTrail
+          total={objectives.length}
+          current={complete ? -1 : currentStep}
+          done={done}
+          label={
+            complete
+              ? `The quest, all ${objectives.length} steps done`
+              : `The quest, step ${currentStep + 1} of ${objectives.length}`
+          }
+          colour={colour}
+        />
+      ) : null}
+
       {complete
         ? (clearBanner ??
           (xp !== undefined ? (
@@ -212,7 +229,7 @@ export function ChallengePlayer({
 
       {test.boss ? (
         <div className={styles.bossBar}>
-          <span className={styles.bossChip}>BOSS LEVEL</span>
+          <span className={styles.bossChip}>Boss level</span>
           {timed ? (
             <span className={styles.clock} role="timer" aria-label={`Time left: ${formatClock(timeLeft)}`}>
               {formatClock(timeLeft)}
@@ -221,7 +238,7 @@ export function ChallengePlayer({
             <span className={styles.noClock}>No timer. Take your time.</span>
           )}
           <PixelButton variant="secondary" onClick={() => setTimerOn(!timerOn)}>
-            {timerOn ? 'TIMER: ON' : 'TIMER: OFF'}
+            {timerOn ? 'Timer: On' : 'Timer: Off'}
           </PixelButton>
         </div>
       ) : null}
@@ -229,23 +246,23 @@ export function ChallengePlayer({
       {failure ? (
         <div className={styles.stopBanner} role="alert">
           <div>
-            <p className={styles.stopTitle}>MISSION FAILED</p>
+            <p className={styles.stopTitle}>Mission failed</p>
             <p className={styles.stopText}>{failure}</p>
           </div>
-          <PixelButton onClick={restart}>RESTART LEVEL</PixelButton>
+          <PixelButton onClick={restart}>Restart level</PixelButton>
         </div>
       ) : null}
 
       {timeUp && !failure ? (
         <div className={styles.stopBanner} role="alert">
           <div>
-            <p className={styles.stopTitle}>TIME&apos;S UP</p>
+            <p className={styles.stopTitle}>Time&apos;s up</p>
             <p className={styles.stopText}>No penalty. Try again as often as you like, or turn the timer off.</p>
           </div>
           <div className={styles.stopButtons}>
-            <PixelButton onClick={restart}>TRY AGAIN</PixelButton>
+            <PixelButton onClick={restart}>Try again</PixelButton>
             <PixelButton variant="secondary" onClick={() => setTimerOn(false)}>
-              TURN TIMER OFF
+              Turn timer off
             </PixelButton>
           </div>
         </div>
@@ -253,12 +270,23 @@ export function ChallengePlayer({
 
       <div className={styles.columns}>
         <div className={styles.side}>
-          <Panel className={styles.card}>
+          <section className={styles.card}>
             <div className={styles.cardHead}>
-              <h2 className={styles.cardTitle}>COMMANDS</h2>
+              <h2 className={styles.cardTitle}>Quest</h2>
+              {xp !== undefined ? <span className={styles.xpChip}>+{xp} XP</span> : null}
+            </div>
+            <QuestList items={questItems} activeIndex={complete ? -1 : currentStep} />
+            <PixelButton variant="secondary" onClick={restart} className={styles.restart}>
+              Restart level
+            </PixelButton>
+          </section>
+
+          <section className={styles.card}>
+            <div className={styles.cardHead}>
+              <h2 className={styles.cardTitle}>Commands</h2>
               {onReviewLesson ? (
                 <PixelButton variant="secondary" onClick={onReviewLesson}>
-                  REVIEW LESSON
+                  Review lesson
                 </PixelButton>
               ) : null}
             </div>
@@ -273,18 +301,7 @@ export function ChallengePlayer({
                 )
               })}
             </ul>
-          </Panel>
-
-          <Panel className={styles.card}>
-            <div className={styles.cardHead}>
-              <h2 className={styles.cardTitle}>QUEST</h2>
-              {xp !== undefined ? <span className={styles.xpChip}>+{xp} XP</span> : null}
-            </div>
-            <QuestList items={questItems} activeIndex={complete ? -1 : currentStep} />
-            <PixelButton variant="secondary" onClick={restart} className={styles.restart}>
-              RESTART LEVEL
-            </PixelButton>
-          </Panel>
+          </section>
         </div>
 
         <div className={styles.main}>
@@ -310,23 +327,23 @@ export function ChallengePlayer({
           />
 
           <div className={styles.pipRow}>
-            <Pip size={88} mood={complete ? 'cheer' : 'happy'} />
+            <Pip size={64} mood={complete ? 'cheer' : 'happy'} className="pip-bob" />
             <div className={styles.hint}>
               <div className={styles.hintText}>
-                <span className={styles.hintLabel}>PIP SAYS</span>
+                <span className={styles.hintLabel}>Pip says</span>
                 <span className={styles.hintBody} aria-live="polite">
                   {pipLine}
                 </span>
                 {showAnswer ? <code className={styles.answer}>{answer}</code> : null}
                 {!complete && !stopped && answer && !answerReady ? (
                   <span className={styles.tries}>
-                    SHOW ANSWER after {TRIES_BEFORE_ANSWER} tries ({tries}/{TRIES_BEFORE_ANSWER})
+                    Show answer after {TRIES_BEFORE_ANSWER} tries ({tries}/{TRIES_BEFORE_ANSWER})
                   </span>
                 ) : null}
               </div>
               {!complete && !stopped && answer && answerReady ? (
                 <PixelButton variant="secondary" onClick={() => setRevealStep(currentStep)}>
-                  SHOW ANSWER
+                  Show answer
                 </PixelButton>
               ) : null}
             </div>

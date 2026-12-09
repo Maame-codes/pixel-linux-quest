@@ -95,7 +95,7 @@ function namePieces(state: ShellState, word: string): Piece[] {
 export function tapPieces(input: string, state: ShellState, commands: readonly string[]): PieceGroup[] {
   const word = currentWord(input)
   const words = finishedWords(input)
-  if (words.length === 0) return [{ title: 'COMMANDS', pieces: commandPieces(commands, word) }]
+  if (words.length === 0) return [{ title: 'Commands', pieces: commandPieces(commands, word) }]
 
   const groups: PieceGroup[] = []
   const names = namePieces(state, word)
@@ -105,9 +105,9 @@ export function tapPieces(input: string, state: ShellState, commands: readonly s
     return groups
   }
   const options = optionPieces(words[0])
-  if (options.length > 0) groups.push({ title: 'OPTIONS', pieces: options })
-  if (names.length > 0) groups.push({ title: 'HERE', pieces: names })
-  groups.push({ title: 'PLACES', pieces: PLACES })
+  if (options.length > 0) groups.push({ title: 'Options', pieces: options })
+  if (names.length > 0) groups.push({ title: 'Here', pieces: names })
+  groups.push({ title: 'Places', pieces: PLACES })
   return groups
 }
 

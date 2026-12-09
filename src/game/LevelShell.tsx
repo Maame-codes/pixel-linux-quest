@@ -1,59 +1,73 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
-import { SettingsMenu } from '../components/SettingsMenu'
-import { XPBar } from '../components/XPBar'
-import { BreakNudge } from './BreakNudge'
-import { FROM_LEVEL } from './breakEntry'
-import { getWorld } from '../content/worlds'
-import type { Level } from '../content/types'
-import { useProgress } from './ProgressContext'
-import { completedCount, earnedXp, totalXp } from './progress'
-import styles from './LevelShell.module.css'
+import { Icon } from "../components/Icon";
+import { SettingsMenu } from "../components/SettingsMenu";
+import { SkyBand } from "../components/SkyBand";
+import { WorldTag } from "../components/WorldTag";
+import { XpStar } from "../components/XpStar";
+import { BreakNudge } from "./BreakNudge";
+import { FROM_LEVEL } from "./breakEntry";
+import { getWorld } from "../content/worlds";
+import type { Level } from "../content/types";
+import styles from "./LevelShell.module.css";
 
 type LevelShellProps = {
-  level: Level
-  children: ReactNode
-}
+  level: Level;
+  children: ReactNode;
+};
 
+/**
+ * Every step of a level sits in this: a short header (back to the map, the
+ * world, the star with level and XP), then a sky band in the world's colour
+ * with the level number and title.
+ */
 export function LevelShell({ level, children }: LevelShellProps) {
-  const { progress } = useProgress()
-  const world = getWorld(level.world)
-  const worldLabel = `WORLD ${level.world}: ${(world?.name ?? '').toUpperCase()}`
-  const boss = level.test.kind === 'challenge' && level.test.boss
-  const levelLabel = `${boss ? 'BOSS ' : ''}LEVEL ${level.level}: ${level.title.toUpperCase()}`
+  const world = getWorld(level.world);
+  const boss = level.test.kind === "challenge" && level.test.boss;
 
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <div className={styles.inner}>
-          <div className={styles.left}>
-            <Link to="/map" className={styles.back}>
-              &lt; MAP
-            </Link>
-            <Link to="/break" state={FROM_LEVEL} className={styles.back}>
-              BREAK ROOM
-            </Link>
-            <div className={styles.labels}>
-              <span className={styles.world}>{worldLabel}</span>
-              <h1 className={styles.level}>{levelLabel}</h1>
-            </div>
-          </div>
+          <Link to="/map" className={styles.link}>
+            Back to map
+          </Link>
+          <WorldTag world={level.world} className={styles.world} />
           <div className={styles.right}>
-            <XPBar
-              level={completedCount(progress)}
-              value={earnedXp(progress)}
-              max={totalXp(progress)}
-            />
+            <Link to="/break" state={FROM_LEVEL} className={styles.link}>
+              Break room
+            </Link>
+            <XpStar className={styles.xp} />
             <SettingsMenu />
           </div>
         </div>
       </header>
 
-      <main className={styles.main}>
-        <BreakNudge />
-        {children}
+      <main className={styles.content}>
+        <SkyBand colour={world?.color}>
+          <div className={styles.band}>
+            {world ? (
+              <Icon
+                name={world.icon}
+                size={84}
+                className={`${styles.icon} pip-bob`}
+              />
+            ) : null}
+            <div className={styles.titles}>
+              <p className={styles.number}>
+                {boss ? "Boss level" : "Level"} {level.level}
+              </p>
+              <h1 className={styles.title}>{level.title}</h1>
+            </div>
+          </div>
+        </SkyBand>
+
+        <div className={styles.main}>
+          <BreakNudge />
+          {children}
+        </div>
       </main>
     </div>
-  )
+  );
 }

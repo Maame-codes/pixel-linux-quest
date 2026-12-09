@@ -19,15 +19,15 @@ describe('Intro cutscene', () => {
     expect(screen.getByText(INTRO_SCENES[0].text)).toBeInTheDocument()
   })
 
-  it('advances to the next scene with NEXT', () => {
+  it('advances to the next scene with Next', () => {
     renderAt('/intro')
-    fireEvent.click(screen.getByRole('button', { name: 'NEXT' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText(INTRO_SCENES[1].text)).toBeInTheDocument()
   })
 
-  it('SKIP jumps to the world map', () => {
+  it('Skip jumps to the world map', () => {
     renderAt('/intro')
     fireEvent.click(screen.getByRole('button', { name: /skip/i }))
-    expect(screen.getByRole('heading', { name: 'WORLD MAP' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Your journey' })).toBeInTheDocument()
   })
 })

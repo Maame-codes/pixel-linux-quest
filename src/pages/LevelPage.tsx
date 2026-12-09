@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 import { Page } from '../components/Page'
-import { Panel } from '../components/Panel'
 import { PixelButton } from '../components/PixelButton'
 import { getLevel, LEVEL_ORDER } from '../content/levels'
+import { getWorld } from '../content/worlds'
 import type { Level } from '../content/types'
 import { ChallengePlayer } from '../game/ChallengePlayer'
 import { LessonPages } from '../game/LessonPages'
@@ -17,7 +17,7 @@ import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worl
 import { WorldCompleteCard } from '../game/WorldCompleteCard'
 import styles from './PlaceholderPage.module.css'
 
-const FINISH_LABEL = { challenge: 'START QUEST', quiz: 'TAKE THE QUIZ', spot: 'SPOT THE MISTAKE' } as const
+const FINISH_LABEL = { challenge: 'Start quest', quiz: 'Take the quiz', spot: 'Spot the mistake' } as const
 
 function nextHrefFor(id: string): string | null {
   const idx = LEVEL_ORDER.indexOf(id)
@@ -30,6 +30,7 @@ function LevelRunner({ level }: { level: Level }) {
   // Straight back to the test if the learner left a challenge part way through.
   const [phase, setPhase] = useState<'lesson' | 'test'>(() => (loadSnapshot(level.id) ? 'test' : 'lesson'))
   const nextHref = nextHrefFor(level.id)
+  const colour = getWorld(level.world)?.color
   const clearMessage = `Nice work, you cleared ${level.title}.`
   // Set when clearing this level finishes its world: the WORLD COMPLETE card.
   const [worldCard, setWorldCard] = useState<WorldCardData | null>(null)
@@ -46,12 +47,14 @@ function LevelRunner({ level }: { level: Level }) {
         <LessonPages
           pages={level.lessonPages}
           levelId={level.id}
+          colour={colour}
           finishLabel={FINISH_LABEL[level.test.kind]}
           onFinish={() => setPhase('test')}
         />
       ) : level.test.kind === 'challenge' ? (
         <ChallengePlayer
           test={level.test}
+          colour={colour}
           levelId={level.id}
           world={level.world}
           xp={level.xp}
@@ -64,6 +67,7 @@ function LevelRunner({ level }: { level: Level }) {
       ) : level.test.kind === 'spot' ? (
         <SpotPlayer
           test={level.test}
+          colour={colour}
           xp={level.xp}
           recap={level.recap}
           clearMessage={clearMessage}
@@ -74,6 +78,7 @@ function LevelRunner({ level }: { level: Level }) {
       ) : (
         <QuizPlayer
           test={level.test}
+          colour={colour}
           xp={level.xp}
           recap={level.recap}
           clearMessage={clearMessage}
@@ -93,18 +98,13 @@ export function LevelPage() {
   if (!level) {
     return (
       <Page>
-        <div className={styles.head}>
-          <h1 className={styles.title}>LEVEL NOT FOUND</h1>
-          <span className={styles.meta}>{id ?? 'unknown'}</span>
+        <h1 className={styles.title}>Level not found</h1>
+        <p className={styles.lead}>
+          There is no level called <code className={styles.meta}>{id ?? 'unknown'}</code>. It may not exist yet.
+        </p>
+        <div className={styles.links}>
+          <PixelButton to="/map">Back to map</PixelButton>
         </div>
-        <Panel>
-          <p className={styles.lead}>That level does not exist yet.</p>
-          <div className={styles.links}>
-            <PixelButton to="/map" variant="secondary">
-              &lt; BACK TO MAP
-            </PixelButton>
-          </div>
-        </Panel>
       </Page>
     )
   }

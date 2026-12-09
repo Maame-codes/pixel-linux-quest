@@ -1,35 +1,63 @@
 .btn {
-  display: inline-block;
-  font-family: var(--font-head);
-  font-size: 12px;
-  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  padding: 18px 22px;
-  border: var(--border);
-  box-shadow: var(--shadow);
+  padding: 10px 26px;
   cursor: pointer;
-  transition: transform 0.06s ease, box-shadow 0.06s ease;
+  transition: transform 0.12s steps(2, end);
 }
 
-.btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 3px 3px 0 var(--deep);
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* The one main action of a page. */
+.primary {
+  font-weight: 700;
+  color: var(--deep);
+  background: var(--yellow);
+  border: 3px solid var(--deep);
+  outline: 1px solid var(--yellow);
+  outline-offset: -6px;
+}
+
+.primary:hover {
+  color: var(--deep);
+}
+
+.primary:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* Every other action: outlined. */
+.secondary {
+  font-weight: 400;
+  color: var(--white);
+  background: transparent;
+  border: var(--outline);
+}
+
+.secondary:hover:not(:disabled) {
+  color: var(--white);
+  border-color: var(--white);
 }
 
 .btn:disabled {
   cursor: not-allowed;
-  color: var(--soft-text);
-  background: var(--bg);
-  box-shadow: none;
-}
-
-.primary {
-  color: var(--bg);
-  background: var(--yellow);
-}
-
-.secondary {
-  color: var(--white);
-  background: var(--panel);
+  color: var(--grey);
+  background: transparent;
+  border: 2px dashed var(--slate);
+  outline: none;
 }

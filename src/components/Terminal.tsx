@@ -251,7 +251,7 @@ export function Terminal({
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => pressKey(tab)}
             >
-              TAB
+              Tab
             </button>
           ) : null}
           {/* Keys a phone keyboard lacks. Like TAB, they keep the focus and caret in the input. */}
@@ -286,7 +286,7 @@ export function Terminal({
             ^C
           </button>
           <button type="button" className={styles.run} onClick={run} disabled={disabled}>
-            RUN
+            Run
           </button>
         </div>
       </div>
@@ -323,7 +323,7 @@ export function Terminal({
               onPointerDown={(e) => e.preventDefault()}
               onClick={tapDeleteWord}
             >
-              DELETE WORD
+              Delete word
             </button>
           </div>
         </div>

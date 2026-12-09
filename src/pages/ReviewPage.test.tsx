@@ -59,16 +59,16 @@ describe('Review due on the world map', () => {
   it('is not shown on the day a command is learned', () => {
     saveProgress(0)
     renderAt('/map')
-    expect(screen.queryByText('REVIEW DUE')).toBeNull()
+    expect(screen.queryByText('Review due')).toBeNull()
   })
 
   it('is shown one day after a command is learned, and names the commands', () => {
     saveProgress(1)
     renderAt('/map')
-    expect(screen.getByRole('heading', { name: 'REVIEW DUE' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Review due' })).toBeInTheDocument()
     // The first terminal level teaches cat, echo, ls, pwd and whoami.
     expect(screen.getByText(/5 commands you learned are ready for a quick review: cat, echo, ls and more\./)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'START REVIEW' })).toHaveAttribute('href', '/review')
+    expect(screen.getByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review')
   })
 
   it('says "One command" for one', () => {
@@ -80,7 +80,7 @@ describe('Review due on the world map', () => {
 
   it('is not shown to a new player', () => {
     renderAt('/map')
-    expect(screen.queryByText('REVIEW DUE')).toBeNull()
+    expect(screen.queryByText('Review due')).toBeNull()
     expect(loadReview()).toEqual({})
   })
 
@@ -88,8 +88,8 @@ describe('Review due on the world map', () => {
     saveProgress(1)
     localStorage.setItem('plq.weakSpots', JSON.stringify({ version: 1, counts: { ls: 3 } }))
     renderAt('/map')
-    expect(screen.getByRole('heading', { name: 'REVIEW DUE' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'PRACTICE YOUR WEAK SPOTS' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Review due' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Practice your weak spots' })).toBeInTheDocument()
   })
 })
 
@@ -113,24 +113,24 @@ describe('the review round', () => {
       whoami: { stage: 0, from: daysAgo(1) },
     })
     renderAt('/review')
-    expect(screen.getByText('TASK 1 OF 3')).toBeInTheDocument()
+    expect(screen.getByText('Task 1 of 3')).toBeInTheDocument()
     // ls, pwd and whoami, in that order. The first ls task: list the snacks folder.
     type('ls snacks')
     expect(loadReview().ls).toEqual({ stage: 1, from: NOW.toISOString() })
-    fireEvent.click(screen.getByRole('button', { name: 'NEXT TASK' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next task' }))
     type('pwd')
-    fireEvent.click(screen.getByRole('button', { name: 'NEXT TASK' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next task' }))
     type('whoami')
-    expect(screen.getByText('REVIEW DONE!')).toBeInTheDocument()
+    expect(screen.getByText('Review done!')).toBeInTheDocument()
     expect(loadReview().pwd.stage).toBe(1)
     expect(loadReview().whoami.stage).toBe(1)
   })
 
-  it('a task cleared after SHOW ANSWER comes back after the same wait', () => {
+  it('a task cleared after Show answer comes back after the same wait', () => {
     saveProgress(0)
     saveReviewRecord({ ls: { stage: 1, from: daysAgo(2) } })
     renderAt('/review')
-    fireEvent.click(screen.getByRole('button', { name: 'SHOW ANSWER' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
     type('ls /etc')
     expect(loadReview().ls).toEqual({ stage: 1, from: NOW.toISOString() })
   })
@@ -161,6 +161,6 @@ describe('the review round', () => {
     type('ls snacks')
     first.unmount()
     renderAt('/map')
-    expect(screen.queryByText('REVIEW DUE')).toBeNull()
+    expect(screen.queryByText('Review due')).toBeNull()
   })
 })

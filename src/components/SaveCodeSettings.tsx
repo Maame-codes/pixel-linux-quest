@@ -43,7 +43,7 @@ export function SaveCodeSettings() {
     return (
       <div className={styles.confirm} role="group" aria-label="Export save code">
         <label htmlFor={fieldId} className={styles.confirmText}>
-          Your save code. Copy it, keep it somewhere safe, and paste it into IMPORT SAVE CODE in another browser.
+          Your save code. Copy it, keep it somewhere safe, and paste it into Import save code in another browser.
         </label>
         <textarea
           id={fieldId}
@@ -63,10 +63,10 @@ export function SaveCodeSettings() {
               setStage({ ...stage, copied: ok ? 'yes' : 'failed' })
             }}
           >
-            COPY
+            Copy
           </button>
           <button type="button" className={styles.action} onClick={() => setStage({ name: 'idle' })}>
-            DONE
+            Done
           </button>
         </div>
         <p className={styles.confirmText} role="status">
@@ -108,10 +108,10 @@ export function SaveCodeSettings() {
         ) : null}
         <div className={styles.confirmRow}>
           <button type="button" className={styles.action} onClick={check}>
-            CHECK CODE
+            Check code
           </button>
           <button type="button" className={styles.action} onClick={() => setStage({ name: 'idle' })}>
-            CANCEL
+            Cancel
           </button>
         </div>
       </div>
@@ -137,10 +137,10 @@ export function SaveCodeSettings() {
         </p>
         <div className={styles.confirmRow}>
           <button ref={confirmRef} type="button" className={`${styles.action} ${styles.danger}`} onClick={load}>
-            YES, REPLACE IT
+            Yes, replace it
           </button>
           <button type="button" className={styles.action} onClick={() => setStage({ name: 'idle' })}>
-            CANCEL
+            Cancel
           </button>
         </div>
       </div>
@@ -154,10 +154,10 @@ export function SaveCodeSettings() {
         className={styles.action}
         onClick={() => setStage({ name: 'export', code: exportSaveCode(), copied: 'no' })}
       >
-        EXPORT SAVE CODE
+        Export save code
       </button>
       <button type="button" className={styles.action} onClick={() => setStage({ name: 'import', text: '' })}>
-        IMPORT SAVE CODE
+        Import save code
       </button>
       <p className={styles.unit} role="status">
         {stage.note ?? 'A save code moves your progress to another browser, or keeps a backup.'}

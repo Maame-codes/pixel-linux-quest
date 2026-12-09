@@ -61,14 +61,14 @@ describe('recapsByWorld', () => {
 describe('recap page', () => {
   it('shows nothing but locked cards before the first level is cleared', () => {
     renderAt('/recap')
-    expect(screen.getByRole('heading', { level: 1, name: 'WHAT YOU LEARNED' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'What you learned' })).toBeInTheDocument()
     expect(screen.getByText(`0 / ${LEVELS.length} recaps`)).toBeInTheDocument()
     expect(screen.getByText(/Clear your first level and its recap lands on this page/)).toBeInTheDocument()
     expect(screen.getAllByText('Clear this level to see its recap.')).toHaveLength(LEVELS.length)
     for (const level of LEVELS) {
       expect(screen.queryByText(plain(level.recap[0])), level.id).toBeNull()
     }
-    expect(screen.getByRole('link', { name: 'START LEVEL 1' })).toHaveAttribute('href', `/level/${W1[0]}`)
+    expect(screen.getByRole('link', { name: 'Start level 1' })).toHaveAttribute('href', `/level/${W1[0]}`)
   })
 
   it('shows the recap of cleared levels only, grouped by world', () => {
@@ -76,30 +76,31 @@ describe('recap page', () => {
     renderAt('/recap')
     expect(screen.getByText(`4 / ${LEVELS.length} recaps`)).toBeInTheDocument()
 
-    const world1 = screen.getByRole('region', { name: 'WORLD 1: PENGUIN ISLAND' })
+    const world1 = screen.getByRole('region', { name: 'World 1: Penguin Island' })
     expect(within(world1).getByText('3 of 3 cleared')).toBeInTheDocument()
     for (const id of W1) {
       const level = getLevel(id)!
-      expect(within(world1).getByRole('heading', { level: 3, name: new RegExp(`LEVEL ${level.level}: `) })).toBeInTheDocument()
+      expect(within(world1).getByRole('heading', { level: 3, name: new RegExp(`Level ${level.level}: `) })).toBeInTheDocument()
       expect(within(world1).getAllByRole('listitem').length).toBeGreaterThanOrEqual(6)
     }
     expect(within(world1).queryByText('Clear this level to see its recap.')).toBeNull()
 
-    const world2 = screen.getByRole('region', { name: 'WORLD 2: COMMAND CAVES' })
+    const world2 = screen.getByRole('region', { name: 'World 2: Command Caves' })
     expect(within(world2).getByText('1 of 5 cleared')).toBeInTheDocument()
     expect(within(world2).getAllByText('Clear this level to see its recap.')).toHaveLength(4)
     expect(within(world2).getAllByRole('link', { name: 'Play this level again' })).toHaveLength(1)
     expect(within(world2).queryByText(plain(getLevel('w2-l2-moving-around')!.recap[0]))).toBeNull()
 
-    const world3 = screen.getByRole('region', { name: 'WORLD 3: FILE FOREST' })
+    const world3 = screen.getByRole('region', { name: 'World 3: File Forest' })
     expect(within(world3).getByText('0 of 7 cleared')).toBeInTheDocument()
     expect(screen.queryByText(/Clear your first level/)).toBeNull()
   })
 
   it('is linked from the map', () => {
     renderAt('/map')
-    fireEvent.click(screen.getByRole('link', { name: 'RECAPS' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'WHAT YOU LEARNED' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Tools' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Recaps' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'What you learned' })).toBeInTheDocument()
   })
 })
 
@@ -108,15 +109,15 @@ describe('recap on the level clear screen', () => {
     save(W1)
     const level = getLevel('w2-l1-first-commands')!
     renderAt(`/level/${level.id}`)
-    for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'NEXT' }))
-    fireEvent.click(screen.getByRole('button', { name: 'START QUEST' }))
-    expect(screen.queryByRole('heading', { name: 'YOU LEARNED' })).toBeNull()
+    for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start quest' }))
+    expect(screen.queryByRole('heading', { name: 'You learned' })).toBeNull()
 
     type('whoami')
     type('pwd')
     type('ls')
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
-    const card = screen.getByRole('heading', { name: 'YOU LEARNED' }).closest('section')!
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
+    const card = screen.getByRole('heading', { name: 'You learned' }).closest('section')!
     expect(within(card).getAllByRole('listitem')).toHaveLength(level.recap.length)
     expect(within(card).getByText('whoami')).toBeInTheDocument()
 
@@ -129,21 +130,21 @@ describe('recap on the level clear screen', () => {
     if (level.test.kind !== 'quiz') throw new Error('expected a quiz')
     const questions = level.test.questions
     renderAt(`/level/${level.id}`)
-    for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'NEXT' }))
-    fireEvent.click(screen.getByRole('button', { name: 'TAKE THE QUIZ' }))
+    for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Take the quiz' }))
 
     const answerAll = (right: boolean) => {
       for (const q of questions) {
         fireEvent.click(screen.getAllByRole('radio')[right ? q.correct : (q.correct + 1) % q.options.length])
-        fireEvent.click(screen.getByRole('button', { name: /^(NEXT|SEE RESULTS)$/ }))
+        fireEvent.click(screen.getByRole('button', { name: /^(Next|See results)$/ }))
       }
     }
     answerAll(false)
-    expect(screen.queryByRole('heading', { name: 'YOU LEARNED' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'TRY AGAIN' }))
+    expect(screen.queryByRole('heading', { name: 'You learned' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
     answerAll(true)
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
-    const card = screen.getByRole('heading', { name: 'YOU LEARNED' }).closest('section')!
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
+    const card = screen.getByRole('heading', { name: 'You learned' }).closest('section')!
     expect(within(card).getAllByRole('listitem')).toHaveLength(level.recap.length)
   })
 })

@@ -35,9 +35,9 @@ describe('QuizPlayer', () => {
     const onCompleted = renderQuiz()
     quiz.questions.forEach((q, i) => {
       const last = i === quiz.questions.length - 1
-      answer(q.options[q.correct], last ? 'SEE RESULTS' : 'NEXT')
+      answer(q.options[q.correct], last ? 'See results' : 'Next')
     })
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })
 
@@ -47,10 +47,10 @@ describe('QuizPlayer', () => {
       const last = i === quiz.questions.length - 1
       // Two wrong answers out of five is 60%, under the 80% needed.
       const pick = i < 2 ? q.options[(q.correct + 1) % q.options.length] : q.options[q.correct]
-      answer(pick, last ? 'SEE RESULTS' : 'NEXT')
+      answer(pick, last ? 'See results' : 'Next')
     })
     expect(screen.getByText(/You scored/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'TRY AGAIN' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
     expect(onCompleted).not.toHaveBeenCalled()
   })
 
@@ -67,9 +67,9 @@ describe('QuizPlayer', () => {
     const onCompleted = renderQuiz(vi.fn(), five)
     five.questions.forEach((_, i) => {
       const last = i === five.questions.length - 1
-      answer(i === 0 ? 'wrong 0' : `right ${i}`, last ? 'SEE RESULTS' : 'NEXT')
+      answer(i === 0 ? 'wrong 0' : `right ${i}`, last ? 'See results' : 'Next')
     })
-    expect(screen.getByText(/LEVEL CLEAR/)).toBeInTheDocument()
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(onCompleted).toHaveBeenCalledTimes(1)
   })
 })

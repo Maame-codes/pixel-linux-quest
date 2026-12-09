@@ -74,21 +74,21 @@ describe('drawWorldCard', () => {
         texts.push({ text, font: this.font, fill: String(this.fillStyle) })
       },
       measureText(text: string) {
-        // Press Start 2P is monospaced: every glyph is as wide as the font size.
+        // A stand-in for measuring: every glyph as wide as the font size, wider than the real font.
         return { width: text.length * parseInt(this.font, 10) }
       },
     }
     return { ctx: ctx as unknown as CanvasRenderingContext2D, texts, raw: ctx }
   }
 
-  it('writes the heading, world, name, XP and date in Press Start 2P', () => {
+  it('writes the heading, world, name, XP and date in Pixelify Sans', () => {
     const { ctx, texts, raw } = fakeContext()
     drawWorldCard(ctx, { world: 3, name: 'File Forest', xp: 240, date: '8 DEC 2026' })
     const words = texts.map((t) => t.text)
     for (const w of ['WORLD COMPLETE', 'WORLD 3', 'FILE FOREST', '240 XP', '8 DEC 2026', 'PIXEL LINUX QUEST']) {
       expect(words).toContain(w)
     }
-    for (const t of texts) expect(t.font).toContain('"Press Start 2P"')
+    for (const t of texts) expect(t.font).toContain('"Pixelify Sans"')
     expect(raw.imageSmoothingEnabled).toBe(false)
   })
 

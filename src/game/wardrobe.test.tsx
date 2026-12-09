@@ -162,7 +162,7 @@ describe('choosing', () => {
     expect(loadWearing()).toBeNull()
   })
 
-  it('CLEAR MY SAVED DATA takes it off', () => {
+  it('Clear my saved data takes it off', () => {
     chooseWearing('bobble-hat', withWorlds([1]))
     clearSavedData()
     expect(localStorage.getItem('plq.wardrobe')).toBeNull()
@@ -222,53 +222,57 @@ describe('the wardrobe on the badges page', () => {
         <App />
       </MemoryRouter>,
     )
-    return screen.getByRole('radiogroup', { name: "PIP'S WARDROBE" })
+    return screen.getByRole('list', { name: "Pip's wardrobe" })
   }
+  const row = (picker: HTMLElement, id: string) => picker.querySelector(`[data-item="${id}"]`) as HTMLElement
 
   it('shows every item locked for a new player, with the badge that unlocks it', () => {
     const picker = renderBadges()
-    expect(screen.getByText(`0 / ${WARDROBE.length} unlocked`)).toBeInTheDocument()
-    const radios = within(picker).getAllByRole('radio')
-    expect(radios).toHaveLength(WARDROBE.length + 1)
-    expect(within(picker).getByRole('radio', { name: /NOTHING/ })).toBeChecked()
-    expect(within(picker).getByRole('radio', { name: /BOBBLE HAT.*Earn the Penguin Island badge/ })).toBeDisabled()
-    expect(within(picker).getByRole('radio', { name: /CAVE HELMET.*Earn the Command Caves badge/ })).toBeDisabled()
+    expect(screen.getByText(`0 of ${WARDROBE.length} unlocked`)).toBeInTheDocument()
+    expect(within(picker).getAllByRole('listitem')).toHaveLength(WARDROBE.length + 1)
+    expect(row(picker, 'nothing')).toHaveAttribute('data-state', 'wearing')
+    expect(within(row(picker, 'nothing')).getByText('Wearing')).toBeInTheDocument()
+    // A locked item has no Wear button, and says which badge unlocks it.
+    expect(within(picker).queryByRole('button')).toBeNull()
+    expect(row(picker, 'bobble-hat')).toHaveTextContent(/Bobble hat.*Earn the Penguin Island badge.*Locked/)
+    expect(row(picker, 'cave-helmet')).toHaveTextContent(/Cave helmet.*Earn the Command Caves badge.*Locked/)
     // The secret item is not named.
-    expect(within(picker).getByRole('radio', { name: /\?\?\?.*Unlocked by a secret badge/ })).toBeDisabled()
-    expect(within(picker).queryByText(/PARTY HAT/)).toBeNull()
+    expect(row(picker, 'party-hat')).toHaveTextContent(/\?\?\?.*Unlocked by a secret badge.*Locked/)
+    expect(within(picker).queryByText(/Party hat/)).toBeNull()
+    expect(screen.getByText('Just Pip')).toBeInTheDocument()
   })
 
   it('lets the player choose an unlocked item, and every Pip on the page puts it on', () => {
     save(withWorlds([1]))
     const picker = renderBadges()
-    expect(screen.getByText(`1 / ${WARDROBE.length} unlocked`)).toBeInTheDocument()
-    const hat = within(picker).getByRole('radio', { name: /BOBBLE HAT/ })
-    expect(hat).toBeEnabled()
-    fireEvent.click(hat)
-    expect(hat).toBeChecked()
-    expect(within(picker).getByRole('radio', { name: /NOTHING/ })).not.toBeChecked()
-    expect(within(picker).getByText('Pip is wearing it.')).toBeInTheDocument()
+    expect(screen.getByText(`1 of ${WARDROBE.length} unlocked`)).toBeInTheDocument()
+    expect(row(picker, 'bobble-hat')).toHaveTextContent('From the Penguin Island badge.')
+    fireEvent.click(within(picker).getByRole('button', { name: 'Wear the bobble hat' }))
+    expect(row(picker, 'bobble-hat')).toHaveAttribute('data-state', 'wearing')
+    expect(within(picker).queryByRole('button', { name: 'Wear the bobble hat' })).toBeNull()
+    expect(within(picker).getByRole('button', { name: 'Wear nothing' })).toBeInTheDocument()
+    expect(screen.getByText('Pip in the bobble hat')).toBeInTheDocument()
     expect(loadWearing()).toBe('bobble-hat')
-    // The badge medals are Pips too.
+    // The large Pip and the top menu's Pip wear it too.
     const pips = document.querySelectorAll('svg[role="img"][data-wearing="bobble-hat"]')
     expect(pips.length).toBeGreaterThan(1)
   })
 
-  it('NOTHING takes it off again', () => {
+  it('Nothing takes it off again', () => {
     save(withWorlds([1]))
     chooseWearing('bobble-hat', withWorlds([1]))
     const picker = renderBadges()
-    expect(within(picker).getByRole('radio', { name: /BOBBLE HAT/ })).toBeChecked()
-    fireEvent.click(within(picker).getByRole('radio', { name: /NOTHING/ }))
+    expect(row(picker, 'bobble-hat')).toHaveAttribute('data-state', 'wearing')
+    fireEvent.click(within(picker).getByRole('button', { name: 'Wear nothing' }))
     expect(loadWearing()).toBeNull()
-    // Only the picker's own preview of the hat still shows it.
+    // Only the previews in the list still show a hat: the bobble hat's own row.
     expect(document.querySelectorAll('svg[data-wearing="bobble-hat"]')).toHaveLength(1)
   })
 
   it('names the secret item once its badge is found', () => {
     save(withWorlds([], ['chaos-penguin']))
     const picker = renderBadges()
-    expect(within(picker).getByRole('radio', { name: /PARTY HAT/ })).toBeEnabled()
+    expect(within(picker).getByRole('button', { name: 'Wear the party hat' })).toBeEnabled()
   })
 
   it('Pip keeps the item on other pages', () => {

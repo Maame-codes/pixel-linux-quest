@@ -1,8 +1,7 @@
 .frame {
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow-lg);
-  padding: 14px;
+  background: var(--surface);
+  border-top: 8px solid var(--purple);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -22,8 +21,9 @@
 .name {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 14px;
-  color: var(--yellow);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--white);
 }
 
 .topButtons {
@@ -34,18 +34,18 @@
 
 .small {
   min-height: 44px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-size: 16px;
   color: var(--white);
-  background: var(--panel-2);
-  border: var(--border-thin);
+  background: transparent;
+  border: var(--outline);
   padding: 0 12px;
   cursor: pointer;
 }
 
 .small[aria-pressed='true'] {
-  color: var(--deep);
-  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--lime);
 }
 
 .hud {
@@ -62,8 +62,7 @@
 }
 
 .hudItem dt {
-  font-family: var(--font-head);
-  font-size: 12px;
+    font-size: 16px;
   color: var(--soft-text);
 }
 
@@ -76,7 +75,7 @@
 
 .stage {
   position: relative;
-  border: var(--border);
+  border: 2px solid var(--panel);
   background: var(--deep);
   line-height: 0;
 }
@@ -125,21 +124,22 @@
 .big {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 20px;
+  font-weight: 600;
+  font-size: 28px;
   color: var(--yellow);
 }
 
 .scoreLine {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 18px;
   color: var(--white);
 }
 
 .newBest {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--lime);
 }
 
@@ -150,7 +150,7 @@
   max-width: 440px;
   background: var(--white);
   color: var(--bg);
-  border: var(--border-thin);
+  border: 3px solid var(--deep);
   padding: 10px 12px;
   text-align: left;
 }
@@ -164,7 +164,8 @@
 .tipLabel {
   display: block;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--panel-2);
   margin-bottom: 4px;
 }
@@ -184,12 +185,12 @@
 .touchBtn {
   min-width: 56px;
   min-height: 56px;
-  font-family: var(--font-head);
-  font-size: 14px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   color: var(--white);
-  background: var(--panel-2);
-  border: var(--border-thin);
-  box-shadow: 4px 4px 0 var(--deep);
+  background: var(--night);
+  border: var(--outline);
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -197,8 +198,7 @@
 }
 
 .touchBtn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--deep);
+  transform: translateY(2px);
 }
 
 /* Touch buttons only on touch screens. With a mouse and keyboard, the keys do the job. */

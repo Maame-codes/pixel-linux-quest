@@ -97,10 +97,10 @@ describe('Terminal shortcuts', () => {
   })
 
   // The button only shows on touch screens; jsdom ignores the media query, so it counts as hidden.
-  it('the TAB button completes too', () => {
+  it('the Tab button completes too', () => {
     const { input, typeText } = setup()
     typeText('cat no')
-    fireEvent.click(screen.getByText('TAB'))
+    fireEvent.click(screen.getByText('Tab'))
     expect(input.value).toBe('cat notes.txt ')
   })
 })
@@ -178,7 +178,7 @@ describe('Terminal phone keys', () => {
     expect(input.value).toBe('cd cave')
   })
 
-  it('keep the keyboard and caret in the input, like TAB', () => {
+  it('keep the keyboard and caret in the input, like Tab', () => {
     const { input } = setup({ history })
     for (const key of [previous(), next(), cancel()]) {
       // fireEvent returns false when the default was prevented.
@@ -244,6 +244,6 @@ describe('Terminal output for screen readers', () => {
     render(<Terminal {...props} lines={[]} />)
     const log = screen.getByRole('log', { name: 'Terminal output' })
     expect(log).not.toContainElement(screen.getByRole('textbox'))
-    expect(log).not.toContainElement(screen.getByRole('button', { name: 'RUN' }))
+    expect(log).not.toContainElement(screen.getByRole('button', { name: 'Run' }))
   })
 })

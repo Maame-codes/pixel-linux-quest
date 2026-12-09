@@ -15,18 +15,33 @@
   --orange: #ef7d57;
   --lime: #a7f070;
   --green: #38b764;
+  --purple: #5d275d;
+  --red: #b13e53;
+
+  /* Two in-between shades for quiet surfaces: the top bar and the panels. */
+  --bar: #20233a;
+  --surface: #252a40;
+  /* The night sky of the sky band. */
+  --night: #29366f;
 
   /* Font stacks (self-hosted primary, real fallbacks) */
-  --font-head: 'Press Start 2P', 'Courier New', monospace;
+  /* Pixelify Sans: the logo, page headings and small pixel labels. */
+  --font-head: 'Pixelify Sans', 'Trebuchet MS', Verdana, sans-serif;
+  /* Atkinson Hyperlegible: body text, buttons and menu items. */
   --font-read: 'Atkinson Hyperlegible', 'Segoe UI', Verdana, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
 
-  /* Shapes: no rounded corners, solid dark borders, hard offset shadows */
-  --border-w: 4px;
+  /* Shapes: no rounded corners, thin borders, no offset shadows. */
+  --border-w: 2px;
   --border: var(--border-w) solid var(--deep);
-  --border-thin: 3px solid var(--deep);
-  --shadow: 6px 6px 0 var(--deep);
-  --shadow-lg: 8px 8px 0 var(--deep);
+  --border-thin: 2px solid var(--deep);
+  /* A quiet line between rows of a list. */
+  --line: 2px solid #2f3550;
+  /* The outline of an outlined button or field. */
+  --outline: 2px solid var(--slate);
+  /* Kept so older rules still read: the redesign has no offset shadows. */
+  --shadow: none;
+  --shadow-lg: none;
 
   /* Spacing scale */
   --space-1: 4px;
@@ -36,7 +51,8 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
+  --space-8: 64px;
 
   /* Layout */
-  --maxw: 1200px;
+  --maxw: 1168px;
 }

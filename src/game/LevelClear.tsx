@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { PixelButton } from '../components/PixelButton'
 import { RecapCard } from './RecapCard'
 import styles from './LevelClear.module.css'
@@ -19,17 +20,20 @@ export function LevelClear({ xp, message, onReplay, nextHref, recap }: LevelClea
     <>
       <div className={styles.banner} role="status">
         <div className={styles.text}>
-          <span className={styles.title}>LEVEL CLEAR! +{xp} XP</span>
+          <span className={styles.title}>
+            <Icon name="star" size={36} />
+            Level clear! +{xp} XP
+          </span>
           <span className={styles.message}>{message}</span>
         </div>
         <div className={styles.actions}>
           <PixelButton variant="secondary" onClick={onReplay}>
-            REPLAY
+            Replay
           </PixelButton>
           {nextHref ? (
-            <PixelButton to={nextHref}>NEXT LEVEL</PixelButton>
+            <PixelButton to={nextHref}>Next level</PixelButton>
           ) : (
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
+            <PixelButton to="/map">Back to map</PixelButton>
           )}
         </div>
       </div>

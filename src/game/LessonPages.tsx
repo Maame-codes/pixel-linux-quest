@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
 import { Markdown } from '../components/Markdown'
-import { Panel } from '../components/Panel'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
+import { StepTrail } from '../components/StepTrail'
 import { clearLessonPlace, loadLessonPlace, saveLessonPlace } from './lessonPlace'
 import styles from './LessonPages.module.css'
 
@@ -15,6 +15,8 @@ type LessonPagesProps = {
   onFinish: () => void
   /** Remember the page under this id while the learner looks up a word. */
   levelId?: string
+  /** The world's colour, for the current square of the step trail. */
+  colour?: string
 }
 
 const PIP_LINES = [
@@ -23,7 +25,7 @@ const PIP_LINES = [
   'Almost ready for the quest!',
 ]
 
-export function LessonPages({ pages, finishLabel, onFinish, levelId }: LessonPagesProps) {
+export function LessonPages({ pages, finishLabel, onFinish, levelId, colour }: LessonPagesProps) {
   const [page, setPageState] = useState(() => (levelId ? loadLessonPlace(levelId, pages.length) : 0))
   const setPage = (change: (p: number) => number) => {
     const to = change(page)
@@ -38,43 +40,32 @@ export function LessonPages({ pages, finishLabel, onFinish, levelId }: LessonPag
 
   return (
     <div className={styles.wrap}>
-      <Panel className={styles.panel}>
-        <div className={styles.head}>
-          <h2 className={styles.heading}>THE LESSON</h2>
-          <span className={styles.count}>
-            {page + 1} / {pages.length}
-          </span>
-        </div>
+      <h2 className="sr-only">The lesson</h2>
+      <StepTrail total={pages.length} current={page} label={`The lesson, ${page + 1} of ${pages.length}`} colour={colour} />
 
+      <div className={styles.text}>
         <Markdown source={pages[page]} glossary />
-
-        <div className={styles.dots} aria-hidden="true">
-          {pages.map((_, i) => (
-            <span key={i} className={i === page ? styles.dotOn : styles.dot} />
-          ))}
-        </div>
-
-        <div className={styles.actions}>
-          <PixelButton
-            variant="secondary"
-            onClick={() => setPage((p) => Math.max(0, p - 1))}
-            disabled={page === 0}
-          >
-            BACK
-          </PixelButton>
-          {isLast ? (
-            <PixelButton onClick={finish}>{finishLabel}</PixelButton>
-          ) : (
-            <PixelButton onClick={() => setPage((p) => Math.min(pages.length - 1, p + 1))}>
-              NEXT
-            </PixelButton>
-          )}
-        </div>
-      </Panel>
+      </div>
 
       <div className={styles.pipRow}>
-        <Pip size={72} mood="happy" />
-        <SpeechBubble label="PIP SAYS">{PIP_LINES[Math.min(page, PIP_LINES.length - 1)]}</SpeechBubble>
+        <Pip size={64} mood="happy" className="pip-bob" />
+        <SpeechBubble label="Pip says">{PIP_LINES[Math.min(page, PIP_LINES.length - 1)]}</SpeechBubble>
+      </div>
+
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.back}
+          onClick={() => setPage((p) => Math.max(0, p - 1))}
+          disabled={page === 0}
+        >
+          Back
+        </button>
+        {isLast ? (
+          <PixelButton onClick={finish}>{finishLabel}</PixelButton>
+        ) : (
+          <PixelButton onClick={() => setPage((p) => Math.min(pages.length - 1, p + 1))}>Next</PixelButton>
+        )}
       </div>
     </div>
   )

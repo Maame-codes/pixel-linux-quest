@@ -1,0 +1,89 @@
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-2);
+  min-width: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+}
+
+/* The dashed line that joins a square to the one before it. */
+.step + .step::before {
+  content: '';
+  width: 64px;
+  border-top: 3px dashed var(--slate);
+}
+
+.square {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--grey);
+  background: var(--panel);
+  border: 3px solid var(--deep);
+}
+
+.done .square {
+  color: var(--deep);
+  background: var(--lime);
+}
+
+.done + .step::before,
+.done + .now::before {
+  border-top-color: var(--green);
+}
+
+.now .square {
+  color: var(--deep);
+  background: var(--step);
+  border-color: var(--yellow);
+}
+
+.label {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.many .step + .step::before {
+  width: 20px;
+}
+
+@media (max-width: 700px) {
+  .step + .step::before {
+    width: 24px;
+  }
+
+  .many .step + .step::before {
+    width: 6px;
+  }
+
+  .many .square {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    border-width: 2px;
+  }
+}

@@ -20,7 +20,7 @@ describe('crashShareText', () => {
     )
   })
 
-  it('says "froze", not "destroyed", for SYSTEM FROZEN', () => {
+  it('says "froze", not "destroyed", for System frozen', () => {
     expect(crashShareText(':(){ :|:& };:', 'frozen')).toBe(
       `I just froze Linux with :(){ :|:& };: in Pixel Linux Quest. Can you break it too? ${SITE_URL}`,
     )

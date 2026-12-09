@@ -15,7 +15,7 @@
 .screen {
   padding: 14px;
   background: var(--deep);
-  border: var(--border-thin);
+  border: 2px solid var(--panel);
   display: flex;
   flex-direction: column;
   gap: 4px;

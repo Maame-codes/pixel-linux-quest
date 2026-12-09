@@ -201,7 +201,7 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
   return (
     <section className={styles.frame} aria-label={game.name}>
       <div className={styles.top}>
-        <h2 className={styles.name}>{game.name.toUpperCase()}</h2>
+        <h2 className={styles.name}>{game.name}</h2>
         <div className={styles.topButtons}>
           <button
             type="button"
@@ -209,15 +209,15 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
             aria-pressed={sound}
             onClick={() => setSound(!sound)}
           >
-            SOUND {sound ? 'ON' : 'OFF'}
+            Sound {sound ? 'on' : 'off'}
           </button>
           {phase === 'playing' || phase === 'paused' ? (
             <button type="button" className={styles.small} onClick={togglePause}>
-              {phase === 'paused' ? 'RESUME' : 'PAUSE'}
+              {phase === 'paused' ? 'Resume' : 'Pause'}
             </button>
           ) : null}
           <button type="button" className={styles.small} onClick={onClose}>
-            EXIT
+            Exit
           </button>
         </div>
       </div>
@@ -230,7 +230,7 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
           </div>
         ))}
         <div className={styles.hudItem}>
-          <dt>BEST</dt>
+          <dt>Best</dt>
           <dd>{Math.max(getHighScore(game.id), result?.score ?? 0)}</dd>
         </div>
       </dl>
@@ -252,32 +252,40 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
           <div className={styles.overlay}>
             <p className={styles.howTo}>{game.howTo}</p>
             <p className={styles.keys}>P or Esc pauses.</p>
-            <PixelButton onClick={start}>START</PixelButton>
+            <PixelButton variant="secondary" onClick={start}>
+              Start
+            </PixelButton>
           </div>
         ) : null}
 
         {phase === 'paused' ? (
           <div className={styles.overlay}>
-            <p className={styles.big}>PAUSED</p>
-            <PixelButton onClick={togglePause}>RESUME</PixelButton>
+            <p className={styles.big}>Paused</p>
+            <PixelButton variant="secondary" onClick={togglePause}>
+              Resume
+            </PixelButton>
           </div>
         ) : null}
 
         {phase === 'over' && result ? (
           <div className={`${styles.overlay} ${styles.over}`} role="status">
-            <p className={styles.big}>GAME OVER</p>
+            <p className={styles.big}>Game over</p>
             <p className={styles.scoreLine}>
-              SCORE {result.score} · BEST {result.best}
+              Score {result.score} · Best {result.best}
             </p>
-            {result.isNew && result.score > 0 ? <p className={styles.newBest}>NEW HIGH SCORE!</p> : null}
+            {result.isNew && result.score > 0 ? <p className={styles.newBest}>New high score!</p> : null}
             <div className={styles.tip}>
               <Pip size={40} />
               <p>
-                <span className={styles.tipLabel}>PIP&apos;S TIP</span>
+                <span className={styles.tipLabel}>Pip&apos;s tip</span>
                 {result.tip}
               </p>
             </div>
-            {afterRound ?? <PixelButton onClick={start}>PLAY AGAIN</PixelButton>}
+            {afterRound ?? (
+              <PixelButton variant="secondary" onClick={start}>
+                Play again
+              </PixelButton>
+            )}
           </div>
         ) : null}
       </div>

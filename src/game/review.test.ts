@@ -218,7 +218,7 @@ describe('saved in the browser', () => {
     expect(loadReview()).toEqual({})
   })
 
-  it('is deleted by CLEAR MY SAVED DATA', () => {
+  it('is deleted by Clear my saved data', () => {
     saveReview({ ls: { stage: 1, from: LEARNED.toISOString() } })
     clearSavedData()
     expect(localStorage.getItem('plq.review')).toBeNull()

@@ -1,13 +1,14 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
-import { Panel } from '../components/Panel'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
-import { QuestList } from '../components/QuestList'
 import { QuizCard } from '../components/QuizCard'
 import { SpeechBubble } from '../components/SpeechBubble'
+import { StepTrail } from '../components/StepTrail'
 import { getLevelsByWorld } from '../content/levels'
 import {
   getSkipTest,
@@ -89,20 +90,23 @@ function TaskItem({ item, commands, onAnswered }: ItemProps<SkipTask> & { comman
 
   return (
     <div className={styles.task}>
-      <Panel className={styles.card}>
-        <h2 className={styles.cardTitle}>TASK</h2>
-        <QuestList items={[{ id: task.id, label: task.label, done: outcome === true }]} activeIndex={outcome === null ? 0 : -1} />
-        <p className={styles.status} role="status">
-          {status}
+      <div className={styles.goal}>
+        <h2 className={styles.goalTitle}>Task</h2>
+        <p className={outcome === true ? `${styles.goalText} ${styles.goalDone}` : styles.goalText}>
+          {outcome === true ? <Icon name="check" size={24} /> : null}
+          <span>{task.label}</span>
         </p>
-        {outcome === null ? (
-          <div className={styles.buttons}>
+        <div className={styles.goalFoot}>
+          <p className={styles.status} role="status">
+            {status}
+          </p>
+          {outcome === null ? (
             <PixelButton variant="secondary" onClick={() => finish(false)}>
-              I DO NOT KNOW THIS ONE
+              I do not know this one
             </PixelButton>
-          </div>
-        ) : null}
-      </Panel>
+          ) : null}
+        </div>
+      </div>
       <TerminalWithMap
         lines={session.lines}
         prompt={session.prompt}
@@ -117,7 +121,14 @@ function TaskItem({ item, commands, onAnswered }: ItemProps<SkipTask> & { comman
   )
 }
 
-function Runner({ test, onFinished }: { test: SkipTest; onFinished: (outcomes: boolean[]) => void }) {
+type RunnerProps = {
+  test: SkipTest
+  /** The colour of the world being skipped to, for the step counter. */
+  colour: string
+  onFinished: (outcomes: boolean[]) => void
+}
+
+function Runner({ test, colour, onFinished }: RunnerProps) {
   const items = useMemo(() => skipItems(test), [test])
   const [index, setIndex] = useState(0)
   const outcomes = useRef<boolean[]>([])
@@ -141,19 +152,22 @@ function Runner({ test, onFinished }: { test: SkipTest; onFinished: (outcomes: b
 
   return (
     <>
-      <p className={styles.meta}>
-        {item.kind === 'question' ? 'QUESTION' : 'TERMINAL TASK'} {index + 1} OF {items.length}
-      </p>
+      <StepTrail
+        total={items.length}
+        current={index}
+        label={`${item.kind === 'question' ? 'Question' : 'Terminal task'} ${index + 1} of ${items.length}`}
+        colour={colour}
+      />
       {item.kind === 'question' ? (
-        <Panel className={styles.card}>
+        <div className={styles.question}>
           <QuestionItem key={index} item={test.questions[item.index]} onAnswered={onAnswered} />
-        </Panel>
+        </div>
       ) : (
         <TaskItem key={index} item={test.tasks[item.index]} commands={test.commands} onAnswered={onAnswered} />
       )}
       <div className={styles.buttons}>
         <PixelButton onClick={next} disabled={!answered}>
-          {isLast ? 'SEE RESULT' : 'NEXT'}
+          {isLast ? 'See result' : 'Next'}
         </PixelButton>
       </div>
     </>
@@ -176,30 +190,31 @@ export function SkipPage() {
   if (!test || !world) {
     return (
       <Page>
-        <h1 className={styles.title}>SKIP AHEAD</h1>
-        <Panel className={styles.card}>
-          <p className={styles.lead}>There is no skip-ahead test for that world.</p>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </Panel>
+        <PageHead title="Skip ahead" line="There is no skip-ahead test for that world." />
+        <div className={styles.buttons}>
+          <PixelButton to="/map">Back to map</PixelButton>
+        </div>
       </Page>
     )
   }
 
   const worldLabel = `World ${world.num}, ${world.name}`
   const firstLevel = getLevelsByWorld(target)[0]
+  const worldIcon = <Icon name={world.icon} size={48} className={styles.worldIcon} />
+  // The world's colour, as the bar on top of the panels.
+  const bar = { '--world': world.color } as CSSProperties
 
   if (!wasLocked) {
     return (
       <Page>
-        <h1 className={styles.title}>SKIP AHEAD TO WORLD {world.num}</h1>
-        <Panel className={styles.card}>
-          <p className={styles.lead}>{worldLabel} is already open. No test needed.</p>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </Panel>
+        <PageHead
+          title={`Skip ahead to World ${world.num}`}
+          icon={worldIcon}
+          line={`${worldLabel} is already open. No test needed.`}
+        />
+        <div className={styles.buttons}>
+          <PixelButton to="/map">Back to map</PixelButton>
+        </div>
       </Page>
     )
   }
@@ -223,19 +238,19 @@ export function SkipPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>SKIP AHEAD TO WORLD {world.num}</h1>
-        <Link to="/map" className={styles.back}>
-          &lt; BACK TO MAP
-        </Link>
-      </div>
+      <PageHead
+        title={`Skip ahead to World ${world.num}`}
+        icon={worldIcon}
+        line={stage === 'intro' ? `Already know some Linux? Pass this short test and ${worldLabel} opens straight away.` : undefined}
+        aside={stage === 'result' ? null : <Link to="/map" className={styles.plainLink}>Back to map</Link>}
+      />
 
       {stage === 'intro' ? (
         <>
-          <Panel className={styles.card}>
-            <p className={styles.lead}>
-              Already know some Linux? Pass this short test and {worldLabel} opens straight away.
-            </p>
+          <section className={styles.panel} style={bar} aria-labelledby="skip-how">
+            <h2 id="skip-how" className={styles.panelTitle}>
+              How the test works
+            </h2>
             <ul className={styles.list}>
               <li>
                 {plural(test.questions.length, 'quiz question')}
@@ -254,24 +269,30 @@ export function SkipPage() {
               </li>
             </ul>
             <div className={styles.buttons}>
-              <PixelButton onClick={() => setStage('run')}>START THE TEST</PixelButton>
+              <PixelButton onClick={() => setStage('run')}>Start the test</PixelButton>
             </div>
-          </Panel>
+          </section>
           <div className={styles.pipRow}>
-            <Pip size={72} mood="happy" />
-            <SpeechBubble label="PIP SAYS">
+            <Pip size={64} mood="happy" className="pip-bob" />
+            <SpeechBubble label="Pip says">
               New to Linux? Then start at Level 1 instead. It is short, and nothing here will be a mystery after it.
             </SpeechBubble>
           </div>
         </>
       ) : null}
 
-      {stage === 'run' ? <Runner key={round} test={test} onFinished={finish} /> : null}
+      {stage === 'run' ? <Runner key={round} test={test} colour={world.color} onFinished={finish} /> : null}
 
       {result ? (
         <>
-          <div className={result.passed ? `${styles.result} ${styles.passed}` : styles.result} role="status">
-            <h2 className={styles.resultTitle}>{result.passed ? `WORLD ${world.num} UNLOCKED!` : 'NOT THIS TIME'}</h2>
+          <div
+            className={`${styles.panel} ${result.passed ? styles.passed : styles.missed}`}
+            role="status"
+          >
+            <h2 className={styles.resultTitle}>
+              {result.passed ? <Icon name="star" size={36} /> : null}
+              {result.passed ? `World ${world.num} unlocked!` : 'Not this time'}
+            </h2>
             <p className={styles.resultText}>
               You got {result.right} out of {result.total}.{' '}
               {result.passed
@@ -280,31 +301,39 @@ export function SkipPage() {
             </p>
             <div className={styles.buttons}>
               {result.passed && firstLevel ? (
-                <PixelButton to={`/level/${firstLevel.id}`}>GO TO WORLD {world.num}</PixelButton>
+                <PixelButton to={`/level/${firstLevel.id}`}>Go to World {world.num}</PixelButton>
               ) : (
-                <PixelButton onClick={again}>TRY AGAIN</PixelButton>
+                <PixelButton onClick={again}>Try again</PixelButton>
               )}
-              <PixelButton to="/map" variant="secondary">
-                BACK TO MAP
-              </PixelButton>
+              <Link to="/map" className={styles.plainLink}>
+                Back to map
+              </Link>
             </div>
           </div>
 
           {result.review.length > 0 ? (
-            <Panel className={styles.card}>
-              <h2 className={styles.cardTitle}>TOPICS TO REVIEW</h2>
+            <section className={styles.topics} aria-labelledby="skip-topics">
+              <h2 id="skip-topics" className={styles.topicsTitle}>
+                Topics to review
+              </h2>
               <p className={styles.status}>These levels teach what you missed. Each one is a short lesson and a test.</p>
               <ul className={styles.review}>
-                {result.review.map((level) => (
-                  <li key={level.id}>
-                    <Link to={`/level/${level.id}`} className={styles.reviewLink}>
-                      World {level.world}, Level {level.level}: {level.title}
-                    </Link>
-                    <span className={styles.reviewBlurb}>{level.blurb}</span>
-                  </li>
-                ))}
+                {result.review.map((level) => {
+                  const from = getWorld(level.world)
+                  return (
+                    <li key={level.id} style={{ '--world': from?.color ?? 'var(--slate)' } as CSSProperties}>
+                      {from ? <Icon name={from.icon} size={36} /> : null}
+                      <span className={styles.reviewWords}>
+                        <Link to={`/level/${level.id}`} className={styles.reviewLink}>
+                          World {level.world}, Level {level.level}: {level.title}
+                        </Link>
+                        <span className={styles.reviewBlurb}>{level.blurb}</span>
+                      </span>
+                    </li>
+                  )
+                })}
               </ul>
-            </Panel>
+            </section>
           ) : null}
         </>
       ) : null}

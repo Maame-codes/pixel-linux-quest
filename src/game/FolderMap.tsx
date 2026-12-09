@@ -18,9 +18,11 @@ import styles from './FolderMap.module.css'
 // Layout in CSS pixels. Icons are drawn at 2x, Pip at 1.5x.
 const ROW_H = 34
 const INDENT = 40
-const GUTTER = 28
+const GUTTER = 0
 const ICON_W = 32
 const PIP_SIZE = 24
+// One character of the map's 16px monospace text.
+const CHAR_W = 9.6
 
 const FOLDER: SpriteRows = [
   '.KKKKK..........',
@@ -114,27 +116,6 @@ function iconFor(row: Extract<MapRow, { kind: 'dir' | 'file' }>): IconKind {
   return row.open ? 'folderOpen' : 'folder'
 }
 
-/** The tree lines in front of a row: carried-on verticals, then the ├ or └ elbow. */
-function Lines({ row }: { row: MapRow }) {
-  if (row.depth === 0) return null
-  const cell = row.depth - 1
-  return (
-    <>
-      {row.guides.map((on, k) =>
-        on ? <span key={k} className={styles.vline} style={{ left: GUTTER + k * INDENT + 15 }} /> : null,
-      )}
-      <span
-        className={`${styles.vline} ${row.last ? styles.vlineHalf : ''}`}
-        style={{ left: GUTTER + cell * INDENT + 15 }}
-      />
-      <span
-        className={styles.hline}
-        style={{ left: GUTTER + cell * INDENT + 15, width: INDENT - 15 }}
-      />
-    </>
-  )
-}
-
 type FolderMapProps = {
   state: ShellState
   options?: FolderMapOptions
@@ -166,10 +147,12 @@ export function FolderMap({ state, options, collapsing = false, className }: Fol
     rows.findIndex((r) => r.kind !== 'more' && r.path === map.pipAt),
   )
   const pipRow = rows[pipIndex]
+  // Pip stands beside the name of the current folder, and never off the edge of the map.
+  const pipName = pipRow.kind === 'more' ? '' : pipRow.name
+  const pipX = GUTTER + pipRow.depth * INDENT + ICON_W + 8 + Math.ceil(pipName.length * CHAR_W) + 14
   const pipStyle: CSSProperties = {
-    transform: `translate(${GUTTER + pipRow.depth * INDENT - PIP_SIZE - 2}px, ${
-      pipIndex * ROW_H + (ROW_H - PIP_SIZE) / 2 - 3
-    }px)`,
+    left: `min(${pipX}px, calc(100% - ${PIP_SIZE}px))`,
+    top: pipIndex * ROW_H + (ROW_H - PIP_SIZE) / 2 - 2,
   }
   const outline = describeFolderMap(map)
 
@@ -177,7 +160,7 @@ export function FolderMap({ state, options, collapsing = false, className }: Fol
     <section className={[styles.map, className].filter(Boolean).join(' ')} aria-labelledby="folder-map-title">
       <div className={styles.head}>
         <h2 id="folder-map-title" className={styles.title}>
-          MAP
+          Map
         </h2>
         <span className={styles.where}>{map.cwd}</span>
       </div>
@@ -193,7 +176,6 @@ export function FolderMap({ state, options, collapsing = false, className }: Fol
           const x = GUTTER + row.depth * INDENT
           return (
             <div key={row.key} className={`${styles.row} ${fresh ? styles.pop : ''}`} style={style}>
-              <Lines row={row} />
               {row.kind === 'more' ? (
                 <span className={styles.more} style={{ left: x + 6 }}>
                   +{row.count} more
@@ -207,7 +189,11 @@ export function FolderMap({ state, options, collapsing = false, className }: Fol
                     className={`${styles.name} ${row.current ? styles.here : ''} ${
                       row.kind === 'dir' ? styles.dirName : ''
                     }`}
-                    style={{ left: x + ICON_W + 8, maxWidth: `calc(100% - ${x + ICON_W + 8}px)` }}
+                    style={{
+                      left: x + ICON_W + 8,
+                      // The current folder leaves room for Pip beside it.
+                      maxWidth: `calc(100% - ${x + ICON_W + 8 + (row.current ? PIP_SIZE + 12 : 0)}px)`,
+                    }}
                   >
                     {row.name}
                   </span>

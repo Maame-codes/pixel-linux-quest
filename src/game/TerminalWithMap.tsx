@@ -55,10 +55,10 @@ export function TerminalWithMap({
       <div className={styles.toolbar}>
         {/* Shown on touch screens only (see the CSS). */}
         <PixelButton variant="secondary" onClick={togglePieces} className={`${styles.toggle} ${styles.touchOnly}`}>
-          {showPieces ? 'HIDE TAP PIECES' : 'SHOW TAP PIECES'}
+          {showPieces ? 'Hide tap pieces' : 'Show tap pieces'}
         </PixelButton>
         <PixelButton variant="secondary" onClick={toggleMap} className={styles.toggle}>
-          {showMap ? 'HIDE MAP' : 'SHOW MAP'}
+          {showMap ? 'Hide map' : 'Show map'}
         </PixelButton>
       </div>
       <div className={styles.row}>

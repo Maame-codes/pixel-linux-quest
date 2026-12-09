@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { sandboxFs } from '../content/sandbox'
@@ -107,7 +108,7 @@ export function SandboxPage() {
           ? 'Brrr. Everything is s-s-stuck!'
           : home
             ? 'My files! All gone... but look at all those Permission denied lines. Linux is still standing.'
-            : 'Uh oh. Uh oh! UH OH!',
+            : 'Uh oh. Uh oh! Uh oh!',
       )
       if (!reduced) {
         timer.current = window.setTimeout(() => {
@@ -146,16 +147,15 @@ export function SandboxPage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>BREAK IT SANDBOX</h1>
-        <PixelButton variant="secondary" onClick={reset} className={styles.reset}>
-          RESET
-        </PixelButton>
-      </div>
-      <p className={styles.lead}>
-        A whole pretend Linux system with every command unlocked and no quests. Explore it, build things, or
-        try to break it.
-      </p>
+      <PageHead
+        title="Break It sandbox"
+        line="A pretend Linux system with every command unlocked and no quests. Explore it, build things, or try to break it."
+        aside={
+          <PixelButton variant="secondary" onClick={reset}>
+            Reset
+          </PixelButton>
+        }
+      />
 
       <div className={`${styles.play} ${falling && crash?.kind === 'frozen' ? styles.freezing : ''}`}>
         <TerminalWithMap
@@ -174,10 +174,10 @@ export function SandboxPage() {
 
         <div className={styles.pipRow}>
           <span className={falling && crash?.kind !== 'home-wiped' ? styles.panic : undefined}>
-            <Pip size={88} mood="happy" />
+            <Pip size={64} mood="happy" className={falling ? undefined : 'pip-bob'} />
           </span>
           <div className={styles.bubble}>
-            <span className={styles.label}>PIP SAYS</span>
+            <span className={styles.label}>Pip says</span>
             <span className={styles.body} aria-live="polite">
               {pipLine}
             </span>

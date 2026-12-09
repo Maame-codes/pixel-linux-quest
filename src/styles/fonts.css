@@ -1,16 +1,17 @@
 /* Self-hosted Google Fonts, latin subset only. Each font's OFL licence sits
    next to its woff2 files in src/assets/fonts. */
 
-/* Headings, buttons, labels and chips. Never below 12px, never paragraphs. */
+/* The logo, page headings and small pixel labels like "Pip says". One file
+   holds every weight (a variable font); the site uses 500 and 600. */
 @font-face {
-  font-family: 'Press Start 2P';
+  font-family: 'Pixelify Sans';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500 600;
   font-display: swap;
-  src: url('../assets/fonts/press-start-2p-latin.woff2') format('woff2');
+  src: url('../assets/fonts/pixelify-sans-latin.woff2') format('woff2');
 }
 
-/* Reading text: lessons, Pip's bubbles, quiz options, the intro story. */
+/* Reading text, buttons and menu items. */
 @font-face {
   font-family: 'Atkinson Hyperlegible';
   font-style: normal;

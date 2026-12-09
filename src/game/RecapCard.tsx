@@ -15,7 +15,7 @@ type RecapCardProps = {
 }
 
 /** A level's short "You learned" summary, as a list. */
-export function RecapCard({ recap, heading = 'YOU LEARNED', as: Heading = 'h2', footer }: RecapCardProps) {
+export function RecapCard({ recap, heading = 'You learned', as: Heading = 'h2', footer }: RecapCardProps) {
   return (
     <section className={styles.card}>
       <Heading className={styles.heading}>{heading}</Heading>

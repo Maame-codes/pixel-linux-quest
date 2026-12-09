@@ -40,7 +40,7 @@ const piece = (text: string, kind: Piece['kind'] = 'command'): Piece => ({ text,
 describe('which pieces are offered', () => {
   it('at the start of a line: the commands unlocked here, and the ones that are always there', () => {
     const groups = tapPieces('', state, COMMANDS)
-    expect(groups.map((g) => g.title)).toEqual(['COMMANDS'])
+    expect(groups.map((g) => g.title)).toEqual(['Commands'])
     expect(texts(groups[0])).toEqual(['cat', 'cd', 'clear', 'explain', 'find', 'help', 'ls', 'mkdir', 'type'])
   })
 
@@ -55,21 +55,21 @@ describe('which pieces are offered', () => {
   })
 
   it('after sudo, a command comes next', () => {
-    expect(tapPieces('sudo ', state, COMMANDS).map((g) => g.title)).toEqual(['COMMANDS'])
+    expect(tapPieces('sudo ', state, COMMANDS).map((g) => g.title)).toEqual(['Commands'])
   })
 
   it('after a command: its options, the names in the current folder, and the places', () => {
     const groups = tapPieces('ls ', state, COMMANDS)
-    expect(groups.map((g) => g.title)).toEqual(['OPTIONS', 'HERE', 'PLACES'])
-    expect(texts(group(groups, 'OPTIONS'))).toEqual(expect.arrayContaining(['-l', '-a']))
+    expect(groups.map((g) => g.title)).toEqual(['Options', 'Here', 'Places'])
+    expect(texts(group(groups, 'Options'))).toEqual(expect.arrayContaining(['-l', '-a']))
     // Folders first, hidden names left out, a name with a space escaped.
-    expect(texts(group(groups, 'HERE'))).toEqual(['docs/', 'photos/', 'my\\ notes.txt', 'notes.txt'])
-    expect(texts(group(groups, 'PLACES'))).toEqual(['..', '~', '/'])
+    expect(texts(group(groups, 'Here'))).toEqual(['docs/', 'photos/', 'my\\ notes.txt', 'notes.txt'])
+    expect(texts(group(groups, 'Places'))).toEqual(['..', '~', '/'])
   })
 
   it('offers only options the command really has', () => {
     for (const command of COMMANDS) {
-      for (const option of texts(group(tapPieces(`${command} `, state, COMMANDS), 'OPTIONS'))) {
+      for (const option of texts(group(tapPieces(`${command} `, state, COMMANDS), 'Options'))) {
         const args = option === '-name' ? "-name '*'" : option === '-iname' ? "-iname '*'" : option === '-type' ? '-type f' : option
         const result = runCommand(state, `${command} ${args} docs`, { commands: COMMANDS })
         expect(result.stderr, `${command} ${option}`).not.toMatch(/invalid option|unrecognized option|unknown predicate/)
@@ -77,13 +77,13 @@ describe('which pieces are offered', () => {
     }
   })
 
-  it('a command with no options has no OPTIONS group', () => {
-    expect(tapPieces('cd ', state, COMMANDS).map((g) => g.title)).toEqual(['HERE', 'PLACES'])
+  it('a command with no options has no Options group', () => {
+    expect(tapPieces('cd ', state, COMMANDS).map((g) => g.title)).toEqual(['Here', 'Places'])
   })
 
   it('follows the current folder', () => {
     const inDocs = runCommand(state, 'cd docs', { commands: COMMANDS }).state
-    expect(texts(group(tapPieces('ls ', inDocs, COMMANDS), 'HERE'))).toEqual(['howto/', 'guide.txt'])
+    expect(texts(group(tapPieces('ls ', inDocs, COMMANDS), 'Here'))).toEqual(['howto/', 'guide.txt'])
   })
 
   it('after a path that ends in a slash: what is inside that folder', () => {
@@ -99,7 +99,7 @@ describe('which pieces are offered', () => {
     const many = createShellState({
       seedFs: dir({ home: dir({ pip: dir(Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`f${i}.txt`, file('x')]))) }) }),
     })
-    expect(texts(group(tapPieces('cat ', many, COMMANDS), 'HERE'))).toHaveLength(MAX_NAMES)
+    expect(texts(group(tapPieces('cat ', many, COMMANDS), 'Here'))).toHaveLength(MAX_NAMES)
   })
 
   it('gives every piece a label that starts with the text on the button', () => {
@@ -145,19 +145,19 @@ describe('what a tap does to the line', () => {
       if (!found) throw new Error(`no piece ${text} in ${title} for "${line}"`)
       line = insertPiece(line, found)
     }
-    tap('COMMANDS', 'cat')
-    tap('HERE', 'docs/')
+    tap('Commands', 'cat')
+    tap('Here', 'docs/')
     tap('IN docs/', 'guide.txt')
     expect(line).toBe('cat docs/guide.txt ')
     expect(runCommand(state, line, { commands: COMMANDS }).stdout).toBe('hi')
 
     line = ''
-    tap('COMMANDS', 'cat')
-    tap('HERE', 'my\\ notes.txt')
+    tap('Commands', 'cat')
+    tap('Here', 'my\\ notes.txt')
     expect(runCommand(state, line, { commands: COMMANDS }).code).toBe(0)
   })
 
-  it('DELETE WORD takes the last word off', () => {
+  it('Delete word takes the last word off', () => {
     expect(deleteWord('ls -l notes.txt ')).toBe('ls -l ')
     expect(deleteWord('ls -l')).toBe('ls ')
     expect(deleteWord('ls ')).toBe('')
@@ -187,14 +187,14 @@ describe('the row in the terminal', () => {
     return { input, row, tap, onSubmit }
   }
 
-  it('tapping pieces writes the command into the input, and RUN runs it', () => {
+  it('tapping pieces writes the command into the input, and Run runs it', () => {
     const { input, tap, onSubmit } = setup()
     tap(/^ls, command/)
     expect(input.value).toBe('ls ')
     tap(/^-l, option/)
     tap(/^docs\/, folder/)
     expect(input.value).toBe('ls -l docs/')
-    fireEvent.click(screen.getByRole('button', { name: 'RUN' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Run' }))
     expect(onSubmit).toHaveBeenCalledWith('ls -l docs/')
     expect(input.value).toBe('')
   })
@@ -217,9 +217,9 @@ describe('the row in the terminal', () => {
     expect(within(row).queryByLabelText(/^cd, command/)).toBeNull()
   })
 
-  it('DELETE WORD removes the last piece, and is off on an empty line', () => {
+  it('Delete word removes the last piece, and is off on an empty line', () => {
     const { input, row, tap } = setup()
-    const del = within(row).getByText('DELETE WORD')
+    const del = within(row).getByText('Delete word')
     expect(del).toBeDisabled()
     tap(/^ls, command/)
     tap(/^notes\.txt, file/)
@@ -270,22 +270,22 @@ describe('turning the row on and off', () => {
   }
   const row = () => screen.queryByLabelText('Tap to build a command')
 
-  it('is on by default, and HIDE TAP PIECES turns it off', () => {
+  it('is on by default, and Hide tap pieces turns it off', () => {
     renderTerminal()
     expect(row()).not.toBeNull()
-    fireEvent.click(screen.getByText('HIDE TAP PIECES'))
+    fireEvent.click(screen.getByText('Hide tap pieces'))
     expect(row()).toBeNull()
-    expect(screen.getByText('SHOW TAP PIECES')).toBeInTheDocument()
+    expect(screen.getByText('Show tap pieces')).toBeInTheDocument()
   })
 
   it('remembers the choice under a plq. key', () => {
     const first = renderTerminal()
-    fireEvent.click(screen.getByText('HIDE TAP PIECES'))
+    fireEvent.click(screen.getByText('Hide tap pieces'))
     expect(localStorage.getItem('plq.tapPieces')).toBe('off')
     first.unmount()
     renderTerminal()
     expect(row()).toBeNull()
-    fireEvent.click(screen.getByText('SHOW TAP PIECES'))
+    fireEvent.click(screen.getByText('Show tap pieces'))
     expect(row()).not.toBeNull()
     expect(loadTapPieces()).toBe(true)
   })

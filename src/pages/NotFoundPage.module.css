@@ -1,63 +1,14 @@
-.lost {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  text-align: center;
-  padding: var(--space-6) 0;
-}
-
-.pip {
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.question {
-  color: var(--yellow);
-  shape-rendering: crispEdges;
-  animation: bob 1.2s steps(2) infinite;
-}
-
-@keyframes bob {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .question {
-    animation: none;
-  }
-}
-
-.code {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 40px;
-  color: var(--orange);
-  text-shadow: 4px 4px 0 var(--deep);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--white);
-}
-
+/* What the shell would say: a quiet terminal block. */
 .terminal {
   margin: 0;
-  max-width: 100%;
+  max-width: 760px;
   font-family: var(--font-mono);
   font-size: 16px;
   line-height: 1.6;
-  text-align: left;
   color: var(--soft-text);
   background: var(--deep);
-  border: var(--border-thin);
-  padding: 10px 14px;
+  border: 2px solid var(--panel);
+  padding: var(--space-4) var(--space-5);
   overflow-wrap: anywhere;
 }
 
@@ -65,16 +16,37 @@
   color: var(--lime);
 }
 
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
+.pipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Pip with a question mark over its head. */
+.pip {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: -28px;
+}
+
+.question {
+  color: var(--yellow);
+  shape-rendering: crispEdges;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-4);
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
 }

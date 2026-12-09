@@ -3,14 +3,14 @@
 }
 
 .button {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
-  background: var(--panel);
-  border: var(--border-thin);
+  color: var(--soft-text);
+  background: transparent;
+  border: var(--outline);
   cursor: pointer;
 }
 
@@ -28,13 +28,12 @@
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
-  z-index: 20;
+  z-index: 50;
   width: min(280px, calc(100vw - 32px));
   max-height: calc(100vh - 96px);
   overflow-y: auto;
-  background: var(--panel);
-  border: var(--border);
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: var(--outline);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -44,7 +43,8 @@
 .title {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--yellow);
 }
 
@@ -69,7 +69,8 @@
 
 .state {
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--soft-text);
   background: var(--deep);
   padding: 6px 8px;
@@ -112,8 +113,9 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 8px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   color: var(--soft-text);
   background: var(--deep);
   border: var(--border-thin);
@@ -134,8 +136,9 @@
 .action {
   min-height: 44px;
   padding: 8px 10px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--white);
   background: var(--panel-2);

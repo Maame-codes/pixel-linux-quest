@@ -1,10 +1,9 @@
+/* The title screen: the whole page is night sky. */
 .screen {
   min-height: 100vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: var(--space-6) var(--space-5);
-  background: var(--bg);
 }
 
 .stack {
@@ -12,34 +11,59 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: var(--space-5);
-  max-width: 640px;
+  gap: var(--space-4);
+  padding: var(--space-6) 0;
 }
 
 .logo {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 30px;
-  line-height: 1.5;
-  color: var(--white);
+  margin: var(--space-3) 0 0;
+  font-size: 64px;
+  line-height: 1.1;
+  color: var(--yellow);
+  overflow-wrap: anywhere;
 }
 
 .tagline {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--cyan);
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--white);
+}
+
+.start {
+  margin-top: var(--space-4);
+  min-width: 220px;
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-6);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
 }
 
 .sub {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   color: var(--soft-text);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .logo {
+    font-size: 40px;
+  }
+
+  .tagline {
     font-size: 20px;
   }
 }

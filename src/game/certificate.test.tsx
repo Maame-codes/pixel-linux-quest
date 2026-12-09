@@ -137,7 +137,7 @@ describe('the name', () => {
     expect(loadCertificateName()).toBe('')
   })
 
-  it('CLEAR MY SAVED DATA removes it', () => {
+  it('Clear my saved data removes it', () => {
     saveCertificateName('Ada')
     clearSavedData()
     expect(loadCertificateName()).toBe('')
@@ -207,40 +207,40 @@ describe('the certificate page', () => {
 
   it('before every world is finished: how far each world is, and no certificate', () => {
     renderAt('/certificate')
-    expect(screen.getByRole('heading', { name: 'CERTIFICATE' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Certificate' })).toBeInTheDocument()
     expect(screen.getByText(/Finish every world to earn your certificate of completion/)).toBeInTheDocument()
     expect(screen.getByText('World 1, Penguin Island')).toBeInTheDocument()
     expect(screen.getAllByText(/0 of \d+ levels cleared/).length).toBeGreaterThan(0)
-    expect(screen.queryByLabelText('YOUR NAME ON THE CERTIFICATE')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'SAVE IMAGE' })).toBeNull()
+    expect(screen.queryByLabelText('Your name on the certificate')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Save image' })).toBeNull()
     expect(screen.getByText(NOT_AN_EXAM)).toBeInTheDocument()
   })
 
   it('the map shows the certificate card only once it is earned', () => {
     renderAt('/map')
-    expect(screen.queryByRole('link', { name: 'GET CERTIFICATE' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Get certificate' })).toBeNull()
   })
 
   it('the map links to the certificate when it is earned', () => {
     save(allCleared())
     renderAt('/map')
-    expect(screen.getByRole('link', { name: 'GET CERTIFICATE' })).toHaveAttribute('href', '/certificate')
+    expect(screen.getByRole('link', { name: 'Get certificate' })).toHaveAttribute('href', '/certificate')
   })
 
-  it('asks for a name first: no SAVE IMAGE, SHARE or LinkedIn button until one is typed', () => {
+  it('asks for a name first: no Save image, share or LinkedIn button until one is typed', () => {
     save(allCleared())
     renderAt('/certificate')
-    expect(screen.getByLabelText('YOUR NAME ON THE CERTIFICATE')).toHaveValue('')
+    expect(screen.getByLabelText('Your name on the certificate')).toHaveValue('')
     expect(screen.getByText('Type your name above to finish your certificate.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'SAVE IMAGE' })).toBeNull()
-    expect(screen.queryByRole('link', { name: /ADD TO LINKEDIN/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Save image' })).toBeNull()
+    expect(screen.queryByRole('link', { name: /Add to LinkedIn/ })).toBeNull()
     expect(screen.getByText(/kept only in this browser. It is never sent anywhere/)).toBeInTheDocument()
   })
 
   it('draws the certificate with the typed name, the worlds, and the not-an-exam line', () => {
     save(allCleared())
     renderAt('/certificate')
-    fireEvent.change(screen.getByLabelText('YOUR NAME ON THE CERTIFICATE'), { target: { value: 'Ada Lovelace' } })
+    fireEvent.change(screen.getByLabelText('Your name on the certificate'), { target: { value: 'Ada Lovelace' } })
     const img = screen.getByRole('img', { name: /Certificate of completion\. Ada Lovelace finished every world/ })
     expect(img.tagName).toBe('CANVAS')
     expect(img).toHaveAttribute('width', '1200')
@@ -259,11 +259,11 @@ describe('the certificate page', () => {
     save(allCleared())
     saveCertificateName('Ada Lovelace')
     renderAt('/certificate')
-    expect(screen.getByLabelText('YOUR NAME ON THE CERTIFICATE')).toHaveValue('Ada Lovelace')
-    expect(screen.getByRole('button', { name: 'SAVE IMAGE' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Your name on the certificate')).toHaveValue('Ada Lovelace')
+    expect(screen.getByRole('button', { name: 'Save image' })).toBeInTheDocument()
   })
 
-  it('SAVE IMAGE downloads a PNG', async () => {
+  it('Save image downloads a PNG', async () => {
     save(allCleared())
     saveCertificateName('Ada Lovelace')
     HTMLCanvasElement.prototype.toBlob = function (cb: BlobCallback) {
@@ -278,7 +278,7 @@ describe('the certificate page', () => {
     })
     renderAt('/certificate')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SAVE IMAGE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
     expect(clicked).toEqual(['pixel-linux-quest-certificate.png'])
   })
@@ -291,30 +291,30 @@ describe('the certificate page', () => {
     }
     renderAt('/certificate')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SAVE IMAGE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
     expect(screen.getByRole('alert')).toHaveTextContent('Could not save the image. Try a screenshot instead.')
   })
 
-  it('SHARE copies text without the name', async () => {
+  it('Share copies text without the name', async () => {
     save(allCleared())
     saveCertificateName('Zebedee Quux')
     const writeText = vi.fn((_text: string) => Promise.resolve())
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
     renderAt('/certificate')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'SHARE' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Share' }))
     })
     expect(writeText).toHaveBeenCalledTimes(1)
     expect(writeText.mock.calls[0][0]).toContain('certificate of completion')
     expect(writeText.mock.calls[0][0]).not.toMatch(/Zebedee/)
   })
 
-  it('ADD TO LINKEDIN opens LinkedIn’s form in a new tab, and the details to type are listed', () => {
+  it('Add to LinkedIn opens LinkedIn’s form in a new tab, and the details to type are listed', () => {
     save(allCleared({ [LEVELS[0].id]: '2026-12-05T10:00:00.000Z' }))
     saveCertificateName('Ada Lovelace')
     renderAt('/certificate')
-    const link = screen.getByRole('link', { name: 'ADD TO LINKEDIN (opens in a new tab)' })
+    const link = screen.getByRole('link', { name: 'Add to LinkedIn (opens in a new tab)' })
     expect(link).toHaveAttribute('target', '_blank')
     expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.linkedin\.com\/profile\/add\?startTask=CERTIFICATION_NAME&/)
     expect(link.getAttribute('href')).toContain('organizationId=147080670')

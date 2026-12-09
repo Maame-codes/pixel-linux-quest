@@ -43,40 +43,40 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 describe('a mission that can fail', () => {
-  it('stops when an important file is deleted, and RESTART LEVEL brings it all back', () => {
+  it('stops when an important file is deleted, and Restart level brings it all back', () => {
     renderLevel(cleanUp)
     type('rm thesis.txt')
-    expect(screen.getByText('MISSION FAILED')).toBeInTheDocument()
+    expect(screen.getByText('Mission failed')).toBeInTheDocument()
     expect(screen.getAllByText(/thesis.txt was important/).length).toBeGreaterThan(0)
     expect(screen.getByRole('textbox')).toBeDisabled()
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'RESTART LEVEL' })[0])
-    expect(screen.queryByText('MISSION FAILED')).not.toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Restart level' })[0])
+    expect(screen.queryByText('Mission failed')).not.toBeInTheDocument()
     type('cat thesis.txt')
     expect(screen.getByText(/My thesis: penguins/)).toBeInTheDocument()
   })
 })
 
 describe('recall objectives', () => {
-  it('give no hint, and SHOW ANSWER only after 3 tries', () => {
+  it('give no hint, and Show answer only after 3 tries', () => {
     renderLevel(readTheLogs)
     expect(screen.getByText('You learned this in World 2.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'SHOW ANSWER' })).not.toBeInTheDocument()
-    expect(screen.getByText('SHOW ANSWER after 3 tries (0/3)')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
+    expect(screen.getByText('Show answer after 3 tries (0/3)')).toBeInTheDocument()
     type('ls')
     type('pwd')
-    expect(screen.queryByRole('button', { name: 'SHOW ANSWER' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
     type('ls /var')
-    fireEvent.click(screen.getByRole('button', { name: 'SHOW ANSWER' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
     expect(screen.getByText('cd /var/log/web', { selector: 'code' })).toBeInTheDocument()
   })
 })
 
 describe('the boss level', () => {
-  it('counts down, and running out of time costs nothing: TRY AGAIN starts over', () => {
+  it('counts down, and running out of time costs nothing: Try again starts over', () => {
     vi.useFakeTimers()
     renderLevel(forestFire)
-    expect(screen.getByText('BOSS LEVEL')).toBeInTheDocument()
+    expect(screen.getByText('Boss level')).toBeInTheDocument()
     expect(screen.getByRole('timer')).toHaveTextContent('8:00')
     act(() => {
       vi.advanceTimersByTime(60_000)
@@ -85,9 +85,9 @@ describe('the boss level', () => {
     act(() => {
       vi.advanceTimersByTime(7 * 60_000)
     })
-    expect(screen.getByText("TIME'S UP")).toBeInTheDocument()
+    expect(screen.getByText("Time's up")).toBeInTheDocument()
     expect(screen.getByRole('textbox')).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'TRY AGAIN' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
     expect(screen.getByRole('timer')).toHaveTextContent('8:00')
     expect(screen.getByRole('textbox')).not.toBeDisabled()
   })
@@ -98,8 +98,8 @@ describe('the boss level', () => {
     act(() => {
       vi.advanceTimersByTime(8 * 60_000)
     })
-    fireEvent.click(screen.getByRole('button', { name: 'TURN TIMER OFF' }))
-    expect(screen.queryByText("TIME'S UP")).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Turn timer off' }))
+    expect(screen.queryByText("Time's up")).not.toBeInTheDocument()
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
     expect(screen.getByText('No timer. Take your time.')).toBeInTheDocument()
     expect(getSettings().bossTimer).toBe(false)
@@ -107,14 +107,14 @@ describe('the boss level', () => {
     expect(screen.getByText('pip')).toBeInTheDocument()
   })
 
-  it('hides SHOW ANSWER until 3 tries, even for objectives with hints', () => {
+  it('hides Show answer until 3 tries, even for objectives with hints', () => {
     renderLevel(forestFire)
     type('whoami')
     expect(screen.getByText('Copy it, and give the folder as the destination.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'SHOW ANSWER' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
     type('ls')
     type('ls server')
     type('ls backups')
-    expect(screen.getByRole('button', { name: 'SHOW ANSWER' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Show answer' })).toBeInTheDocument()
   })
 })

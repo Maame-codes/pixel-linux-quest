@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
+import { SpeechBubble } from '../components/SpeechBubble'
+import { getWorld } from '../content/worlds'
 import {
   CERTIFICATE_TITLE,
   ISSUER_NAME,
@@ -41,7 +46,7 @@ function Certificate({ data }: { data: CertificateData }) {
     draw()
     // The pixel font may still be loading: draw again once it is ready.
     if (typeof document.fonts?.load === 'function') {
-      void Promise.all([document.fonts.load('40px "Press Start 2P"'), document.fonts.ready]).then(draw, draw)
+      void Promise.all([document.fonts.load('40px "Pixelify Sans"'), document.fonts.ready]).then(draw, draw)
     }
     return () => {
       live = false
@@ -71,10 +76,10 @@ function Certificate({ data }: { data: CertificateData }) {
       {data.name ? (
         <>
           <div className={styles.actions}>
-            <PixelButton onClick={() => void onSave()}>SAVE IMAGE</PixelButton>
+            <PixelButton onClick={() => void onSave()}>Save image</PixelButton>
             <ShareButton
               text={certificateShareText(data.worlds.length)}
-              failedMessage="Could not copy. Try SAVE IMAGE instead!"
+              failedMessage="Could not copy. Try Save image instead!"
             />
           </div>
           {saveFailed ? (
@@ -85,25 +90,33 @@ function Certificate({ data }: { data: CertificateData }) {
 
           <section className={styles.linkedin} aria-labelledby="linkedin-title">
             <h2 id="linkedin-title" className={styles.subtitle}>
-              ADD IT TO YOUR LINKEDIN PROFILE
+              Add it to your LinkedIn profile
             </h2>
             <p className={styles.body}>
               The button opens LinkedIn&apos;s own form for adding a certification, in a new tab. If LinkedIn leaves
               the form empty, type in these details:
             </p>
             <dl className={styles.details}>
-              <dt>Name</dt>
-              <dd>{CERTIFICATE_TITLE}</dd>
-              <dt>Issuing organization</dt>
-              <dd>{ISSUER_NAME}</dd>
-              <dt>Issue date</dt>
-              <dd>{data.issueMonth}</dd>
-              <dt>Credential URL</dt>
-              <dd>{SITE_URL}</dd>
+              <div>
+                <dt>Name</dt>
+                <dd>{CERTIFICATE_TITLE}</dd>
+              </div>
+              <div>
+                <dt>Issuing organization</dt>
+                <dd>{ISSUER_NAME}</dd>
+              </div>
+              <div>
+                <dt>Issue date</dt>
+                <dd>{data.issueMonth}</dd>
+              </div>
+              <div>
+                <dt>Credential URL</dt>
+                <dd>{SITE_URL}</dd>
+              </div>
             </dl>
             <div className={styles.actions}>
-              <PixelButton variant="secondary" href={data.linkedInUrl} aria-label="ADD TO LINKEDIN (opens in a new tab)">
-                ADD TO LINKEDIN
+              <PixelButton variant="secondary" href={data.linkedInUrl} aria-label="Add to LinkedIn (opens in a new tab)">
+                Add to LinkedIn
               </PixelButton>
             </div>
             <p className={styles.small}>Your name is not part of the link. You can add the saved image there yourself.</p>
@@ -135,20 +148,24 @@ export function CertificatePage() {
 
   return (
     <Page>
-      <h1 className={styles.title}>CERTIFICATE</h1>
+      <PageHead
+        title="Certificate"
+        line={data ? 'A certificate of completion for finishing every world.' : undefined}
+        aside={<Link to="/map" className={styles.plainLink}>Back to map</Link>}
+      />
 
       {data ? (
-        <div className={styles.panel}>
-          <div className={styles.pipLine}>
-            <Pip size={56} mood="cheer" />
-            <p className={styles.body}>
+        <div className={styles.column}>
+          <div className={styles.pipRow}>
+            <Pip size={64} mood="cheer" className="pip-bob" />
+            <SpeechBubble label="Pip says">
               You finished every world. That took real work, and this certificate of completion is yours.
-            </p>
+            </SpeechBubble>
           </div>
 
           <div className={styles.field}>
             <label htmlFor="certificate-name" className={styles.label}>
-              YOUR NAME ON THE CERTIFICATE
+              Your name on the certificate
             </label>
             <input
               id="certificate-name"
@@ -170,33 +187,34 @@ export function CertificatePage() {
           <p className={styles.small}>{NOT_AN_EXAM}</p>
         </div>
       ) : (
-        <div className={styles.panel}>
-          <div className={styles.pipLine}>
-            <Pip size={56} />
-            <p className={styles.body}>
+        <div className={styles.column}>
+          <div className={styles.pipRow}>
+            <Pip size={64} className="pip-bob" />
+            <SpeechBubble label="Pip says">
               Finish every world to earn your certificate of completion. Every level has to be cleared, so skipping
               ahead does not count.
-            </p>
+            </SpeechBubble>
           </div>
           <ul className={styles.worlds}>
-            {worlds.map((world) => (
-              <li key={world.num} className={world.done ? styles.done : undefined}>
-                <span className={styles.worldName}>
-                  World {world.num}, {world.name}
-                </span>
-                <span>{world.done ? 'Finished' : `${world.cleared} of ${world.total} levels cleared`}</span>
-              </li>
-            ))}
+            {worlds.map((world) => {
+              const info = getWorld(world.num)
+              return (
+                <li key={world.num} style={{ '--world': info?.color ?? 'var(--slate)' } as CSSProperties}>
+                  {info ? <Icon name={info.icon} size={36} /> : null}
+                  <span className={styles.worldName}>
+                    World {world.num}, {world.name}
+                  </span>
+                  <span className={world.done ? styles.done : styles.count}>
+                    {world.done ? <Icon name="check" size={24} /> : null}
+                    {world.done ? 'Finished' : `${world.cleared} of ${world.total} levels cleared`}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
           <p className={styles.small}>{NOT_AN_EXAM}</p>
         </div>
       )}
-
-      <div className={styles.actions}>
-        <PixelButton variant="secondary" to="/map">
-          BACK TO MAP
-        </PixelButton>
-      </div>
     </Page>
   )
 }

@@ -1,22 +1,22 @@
+/* Pip asks: a quiet panel with a cyan bar on top. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  background: var(--panel-2);
-  border: var(--border);
-  border-color: var(--cyan);
-  box-shadow: var(--shadow);
-  padding: 16px;
+  background: var(--surface);
+  border-top: 6px solid var(--cyan);
+  padding: var(--space-4);
 }
 
 .right {
-  border-color: var(--lime);
+  border-top-color: var(--lime);
 }
 
 .label {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--cyan);
 }
@@ -48,8 +48,8 @@
   font-size: 20px;
   line-height: 1.4;
   color: var(--white);
-  background: var(--panel);
-  border: var(--border-thin);
+  background: transparent;
+  border: 2px solid var(--panel);
   padding: 8px 12px;
   cursor: pointer;
 }
@@ -72,10 +72,10 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--bg);
   background: var(--cyan);
-  border: var(--border-thin);
 }
 
 .chosen .letter {

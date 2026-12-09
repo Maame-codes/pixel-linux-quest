@@ -1,26 +1,18 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
 .title {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
+  font-size: 28px;
   color: var(--white);
 }
 
 .meta {
-  font-family: var(--font-read);
-  font-size: 20px;
-  color: var(--grey);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--lime);
+  overflow-wrap: anywhere;
 }
 
 .lead {
-  margin: 0 0 var(--space-5);
+  margin: 0;
   font-size: 20px;
   line-height: 1.5;
   color: var(--soft-text);

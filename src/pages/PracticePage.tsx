@@ -1,10 +1,13 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 
+import { Icon } from '../components/Icon'
 import { Page } from '../components/Page'
-import { Panel } from '../components/Panel'
+import { PageHead } from '../components/PageHead'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
-import { QuestList } from '../components/QuestList'
+import { SpeechBubble } from '../components/SpeechBubble'
+import { StepTrail } from '../components/StepTrail'
 import { PRACTISABLE, pickPracticeTasks, type PracticeTask } from '../content/practice'
 import { useProgress } from '../game/ProgressContext'
 import { unlockedCommands } from '../game/progress'
@@ -81,10 +84,13 @@ export function TaskRunner({
 
   return (
     <div className={styles.task}>
-      <Panel className={styles.card}>
-        <h2 className={styles.cardTitle}>TASK</h2>
-        <QuestList items={[{ id: task.id, label: task.label, done }]} activeIndex={done ? -1 : 0} />
-      </Panel>
+      <div className={styles.goal}>
+        <h2 className={styles.goalTitle}>Task</h2>
+        <p className={done ? `${styles.goalText} ${styles.goalDone}` : styles.goalText}>
+          {done ? <Icon name="check" size={24} label="Done:" /> : null}
+          <span>{task.label}</span>
+        </p>
+      </div>
       <TerminalWithMap
         lines={session.lines}
         prompt={session.prompt}
@@ -96,10 +102,10 @@ export function TaskRunner({
         onClearScreen={session.clearScreen}
       />
       <div className={styles.pipRow}>
-        <Pip size={72} mood={done ? 'cheer' : 'happy'} />
+        <Pip size={64} mood={done ? 'cheer' : 'happy'} className="pip-bob" />
         <div className={styles.bubble}>
           <div className={styles.bubbleText}>
-            <span className={styles.label}>PIP SAYS</span>
+            <span className={styles.label}>Pip says</span>
             <span className={styles.body} aria-live="polite">
               {pipLine}
             </span>
@@ -107,11 +113,42 @@ export function TaskRunner({
           </div>
           {!done ? (
             <PixelButton variant="secondary" onClick={() => setShowAnswer(true)}>
-              SHOW ANSWER
+              Show answer
             </PixelButton>
           ) : null}
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Nothing to do right now: Pip says so, and the one action is the way back. */
+export function EmptyRound({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className={styles.pipRow}>
+        <Pip size={64} className="pip-bob" />
+        <SpeechBubble label="Pip says">{children}</SpeechBubble>
+      </div>
+      <div className={styles.buttons}>
+        <PixelButton to="/map">Back to map</PixelButton>
+      </div>
+    </>
+  )
+}
+
+/** The round is finished: a quiet panel under a green bar, with the way back to the map. */
+export function RoundClear({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className={styles.clear} role="status">
+      <div className={styles.clearWords}>
+        <p className={styles.clearTitle}>
+          <Icon name="star" size={36} />
+          {title}
+        </p>
+        <p className={styles.clearText}>{children}</p>
+      </div>
+      <PixelButton to="/map">Back to map</PixelButton>
     </div>
   )
 }
@@ -139,13 +176,8 @@ export function PracticePage() {
   if (tasks.length === 0) {
     return (
       <Page>
-        <h1 className={styles.title}>WEAK SPOTS</h1>
-        <Panel className={styles.card}>
-          <p className={styles.lead}>No weak spots to practice right now. Keep exploring, Pip is proud of you.</p>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </Panel>
+        <PageHead title="Weak spots" />
+        <EmptyRound>No weak spots to practice right now. Keep exploring, Pip is proud of you.</EmptyRound>
       </Page>
     )
   }
@@ -155,34 +187,30 @@ export function PracticePage() {
 
   return (
     <Page>
-      <div className={styles.head}>
-        <h1 className={styles.title}>PRACTICE YOUR WEAK SPOTS</h1>
-        <span className={styles.meta}>
-          TASK {Math.min(index + 1, tasks.length)} OF {tasks.length}
-        </span>
-      </div>
-      <p className={styles.lead}>
-        Quick tasks for the commands that tripped you up. No XP lost for mistakes, and {PRACTICE_XP} XP for finishing
-        the round.
-      </p>
+      <PageHead
+        title="Practice your weak spots"
+        line={`Quick tasks for the commands that tripped you up. No XP lost for mistakes, and ${PRACTICE_XP} XP for finishing the round.`}
+        aside={roundDone ? null : <Link to="/map" className={styles.plainLink}>Back to map</Link>}
+      />
 
       {roundDone ? (
-        <div className={styles.clear} role="status">
-          <div>
-            <p className={styles.clearTitle}>ROUND CLEAR! +{PRACTICE_XP} XP</p>
-            <p className={styles.clearText}>Those commands should feel a little more familiar now.</p>
-          </div>
-          <div className={styles.buttons}>
-            <PixelButton to="/map">BACK TO MAP</PixelButton>
-          </div>
-        </div>
+        <RoundClear title={`Round clear! +${PRACTICE_XP} XP`}>
+          Those commands should feel a little more familiar now.
+        </RoundClear>
       ) : null}
+
+      <StepTrail
+        total={tasks.length}
+        current={roundDone ? -1 : index}
+        done={tasks.map((_, i) => i < cleared)}
+        label={`Task ${Math.min(index + 1, tasks.length)} of ${tasks.length}`}
+      />
 
       <TaskRunner key={task.id} task={task} commands={commands} onCleared={onCleared} />
 
       {taskDone && index < tasks.length - 1 ? (
         <div className={styles.buttons}>
-          <PixelButton onClick={() => setIndex((i) => i + 1)}>NEXT TASK</PixelButton>
+          <PixelButton onClick={() => setIndex((i) => i + 1)}>Next task</PixelButton>
         </div>
       ) : null}
     </Page>

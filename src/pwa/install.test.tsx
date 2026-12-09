@@ -20,8 +20,8 @@ function offer() {
   return { preventDefault: vi.fn(), prompt: vi.fn(async () => undefined) }
 }
 
-const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
-const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'
+const IPHONE = 'Mozilla/5.0 (iPhone; Cpu iPhone Os 18_0 like Mac Os x) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac Os x 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
 
 describe('the installer', () => {
@@ -99,16 +99,16 @@ describe('InstallSettings', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('shows INSTALL AS AN APP once the browser offers, and opens the browser’s dialog', () => {
+  it('shows Install as an app once the browser offers, and opens the browser’s dialog', () => {
     const installer = createInstaller()
     const win = fakeWindow()
     installer.listen(win)
     render(<InstallSettings source={installer} />)
     const event = offer()
     act(() => win.fire('beforeinstallprompt', event))
-    fireEvent.click(screen.getByRole('button', { name: 'INSTALL AS AN APP' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Install as an app' }))
     expect(event.prompt).toHaveBeenCalledTimes(1)
-    expect(screen.queryByRole('button', { name: 'INSTALL AS AN APP' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Install as an app' })).not.toBeInTheDocument()
   })
 
   it('shows the Share steps on an iPhone', () => {
@@ -144,19 +144,19 @@ describe('UpdatePrompt', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('says a new version is ready, and UPDATE NOW switches to it', async () => {
+  it('says a new version is ready, and Update now switches to it', async () => {
     const { updater, messages } = await waitingUpdate()
     render(<UpdatePrompt source={updater} />)
     expect(screen.getByRole('status')).toHaveTextContent('A new version of Pixel Linux Quest is ready.')
-    fireEvent.click(screen.getByRole('button', { name: 'UPDATE NOW' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Update now' }))
     expect(messages).toEqual([{ type: 'SKIP_WAITING' }])
-    expect(screen.getByRole('button', { name: 'UPDATE NOW' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Update now' })).toBeDisabled()
   })
 
-  it('LATER hides it without updating', async () => {
+  it('Later hides it without updating', async () => {
     const { updater, messages } = await waitingUpdate()
     render(<UpdatePrompt source={updater} />)
-    fireEvent.click(screen.getByRole('button', { name: 'LATER' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Later' }))
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(messages).toEqual([])
   })

@@ -7,56 +7,76 @@
 }
 
 .header {
-  background: var(--panel-2);
-  border-bottom: var(--border);
+  position: relative;
+  z-index: 30;
+  background: var(--bar);
+  border-bottom: 3px solid var(--deep);
 }
 
 .inner {
-  max-width: var(--maxw);
+  max-width: 1232px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 2px var(--space-5);
+  min-height: 48px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  gap: 0 var(--space-5);
 }
 
-.left {
-  display: flex;
-  flex-wrap: wrap;
+.link {
+  display: inline-flex;
   align-items: center;
-  gap: 18px;
-}
-
-.back {
-  font-family: var(--font-head);
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 16px;
   color: var(--white);
-  background: var(--panel);
-  text-decoration: none;
-  padding: 14px 14px;
-  border: var(--border-thin);
-}
-
-.labels {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .world {
-  font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--cyan);
+  font-size: 16px;
+  color: var(--soft-text);
 }
 
-.level {
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The band: the world's icon, then the level number over the level title. */
+.band {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 84px;
+}
+
+.titles {
+  min-width: 0;
+}
+
+.number {
   margin: 0;
-  font-family: var(--font-head);
-  line-height: inherit;
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
   color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .main {
@@ -64,11 +84,38 @@
   width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-5) var(--space-7);
+  padding: var(--space-6) var(--space-5) var(--space-8);
 }
 
-.right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+@media (max-width: 700px) {
+  .inner {
+    padding: 2px var(--space-4);
+    gap: 0 var(--space-4);
+  }
+
+  .right {
+    gap: var(--space-3);
+  }
+
+  .right .xp {
+    display: none;
+  }
+
+  .icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .band {
+    gap: var(--space-4);
+    min-height: 60px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .main {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
 }

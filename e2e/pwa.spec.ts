@@ -41,7 +41,7 @@ test('the manifest names the app and its icons exist', async ({ page, request })
 test('the site opens offline after the first visit, deep links too', async ({ page, context }) => {
   await page.route('**/_vercel/**', (route) => route.abort())
   await page.goto('/')
-  await expect(page.locator('#root')).toContainText(/PRESS START/)
+  await expect(page.locator('#root')).toContainText(/Press start/)
   // The worker has copied the site and serves this page.
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
 
@@ -49,13 +49,13 @@ test('the site opens offline after the first visit, deep links too', async ({ pa
   await page.goto('/map')
   await expect(page.locator('#root')).toContainText(/Penguin Island/i)
   await page.goto('/level/w2-l4-dig-a-folder')
-  await expect(page.getByRole('button', { name: 'NEXT', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('button', { name: 'NEXT', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
   // The fonts came from the copy as well.
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
-    return document.fonts.check('12px "Press Start 2P"') && document.fonts.check('20px "Atkinson Hyperlegible"')
+    return document.fonts.check('600 20px "Pixelify Sans"') && document.fonts.check('20px "Atkinson Hyperlegible"')
   })
   expect(fonts).toBe(true)
 })
@@ -69,7 +69,7 @@ test('the worker leaves page view counting alone', async ({ page }) => {
   await page.goto('/')
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
   await page.reload()
-  await expect(page.locator('#root')).toContainText(/PRESS START/)
+  await expect(page.locator('#root')).toContainText(/Press start/)
   // Once per page load, exactly as without the worker.
   expect(counted).toEqual(['/_vercel/insights/script.js', '/_vercel/insights/script.js'])
 })
@@ -91,14 +91,14 @@ test('a new version shows the update bar', async ({ page }) => {
   await page.goto('/map')
   const bar = page.getByRole('status').filter({ hasText: 'A new version of Pixel Linux Quest is ready.' })
   await expect(bar).toBeVisible()
-  await expect(page.getByRole('button', { name: 'UPDATE NOW' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Update now' })).toBeVisible()
   await expectClean(page, errors)
 
-  await page.getByRole('button', { name: 'LATER' }).click()
+  await page.getByRole('button', { name: 'Later' }).click()
   await expect(bar).toBeHidden()
 })
 
-test('settings offer INSTALL AS AN APP when the browser can install', async ({ page }) => {
+test('settings offer Install as an app when the browser can install', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.route('**/_vercel/**', (route) => route.abort())
@@ -113,7 +113,7 @@ test('settings offer INSTALL AS AN APP when the browser can install', async ({ p
     window.dispatchEvent(offer)
   })
   await page.getByRole('button', { name: 'Settings' }).click()
-  const install = page.getByRole('button', { name: 'INSTALL AS AN APP' })
+  const install = page.getByRole('button', { name: 'Install as an app' })
   await expect(install).toBeVisible()
   await expectClean(page, errors)
 

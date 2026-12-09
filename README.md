@@ -119,7 +119,7 @@ Program code inside those files, such as objective checks, may also be used unde
 
 - Curriculum topics inspired by the free Introduction to Linux (LFS101) course. Not affiliated with or endorsed by the Linux Foundation. Linux is a registered trademark of Linus Torvalds.
 - Fonts, all under the [SIL Open Font Licence 1.1](https://openfontlicense.org/):
-  - [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38 ([licence](src/assets/fonts/OFL-press-start-2p.txt))
+  - [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) by Stefie Justprince ([licence](src/assets/fonts/OFL-pixelify-sans.txt))
   - [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) by the Braille Institute of America ([licence](src/assets/fonts/OFL-atkinson-hyperlegible.txt))
   - [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) by IBM ([licence](src/assets/fonts/OFL-ibm-plex-mono.txt))
 - Colours from the Sweetie 16 palette by GrafxKid.

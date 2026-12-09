@@ -24,7 +24,9 @@
 }
 
 .toggle {
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 16px;
 }
 
 /* Side by side when there is room; the map wraps below the terminal on phones. */
@@ -32,15 +34,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-5);
-  align-items: flex-start;
+  align-items: stretch;
   min-width: 0;
 }
 
 .term {
-  flex: 3 1 420px;
+  flex: 4 1 420px;
   min-width: 0;
 }
 
 .map {
   flex: 1 1 260px;
+  max-width: 100%;
 }

@@ -60,7 +60,7 @@ describe('nudge clock', () => {
     expect(nudgeDue(addActive(newNudgeClock(), 999 * MINUTE_MS), 0)).toBe(false)
   })
 
-  it('NOT NOW waits another full interval', () => {
+  it('Not now waits another full interval', () => {
     const c = snooze(addActive(newNudgeClock(), 45 * MINUTE_MS))
     expect(nudgeDue(c, 45)).toBe(false)
     expect(nudgeDue(addActive(c, 45 * MINUTE_MS), 45)).toBe(true)
@@ -81,20 +81,20 @@ describe('BreakNudge', () => {
   })
   afterEach(() => vi.useRealTimers())
 
-  it('appears after 20 minutes and TAKE A BREAK starts a break from the level (with a timer)', () => {
+  it('appears after 20 minutes and Take a break starts a break from the level (with a timer)', () => {
     renderNudge()
     minutes(19)
     expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument()
     minutes(1.5)
     expect(screen.getByText(MESSAGE)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'TAKE A BREAK' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Take a break' }))
     expect(screen.getByText('break room, from a level')).toBeInTheDocument()
   })
 
-  it('NOT NOW hides it for another 20 minutes', () => {
+  it('Not now hides it for another 20 minutes', () => {
     renderNudge()
     minutes(21)
-    fireEvent.click(screen.getByRole('button', { name: 'NOT NOW' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }))
     expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument()
     minutes(19)
     expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument()

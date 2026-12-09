@@ -1,94 +1,71 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--white);
-}
-
-.meta {
-  font-family: var(--font-head);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--cyan);
-}
-
-.lead {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--soft-text);
-  max-width: 760px;
-}
-
 .pipRow {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
+/* One world's recaps: a quiet panel with a top bar in the world's colour. */
 .world {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+  background: var(--surface);
+  border-top: 8px solid var(--blue);
+  padding: var(--space-5) var(--space-6) var(--space-3);
 }
 
 .worldHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  border-bottom: var(--border);
-  border-color: var(--panel);
-  padding-bottom: var(--space-2);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-bottom: var(--space-4);
 }
 
 .worldTitle {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--yellow);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+  overflow-wrap: anywhere;
 }
 
 .worldMeta {
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--soft-text);
+  color: var(--grey);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
-  gap: var(--space-5);
-  align-items: start;
+/* The levels: a list with thin lines, not cards. */
+.list {
+  border-top: var(--line);
+}
+
+.entry {
+  min-width: 0;
+  padding: var(--space-5) 0;
+  border-bottom: var(--line);
+}
+
+.entry:last-child {
+  border-bottom: 0;
 }
 
 .locked {
-  min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  background: var(--deep);
-  border: var(--border);
-  border-style: dashed;
-  border-color: var(--slate);
-  padding: 18px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) 0;
 }
 
 .lockedTitle {
+  flex: 1 1 240px;
+  min-width: 0;
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 13px;
+  font-family: var(--font-read);
+  font-weight: 400;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--grey);
   overflow-wrap: anywhere;
@@ -96,13 +73,32 @@
 
 .lockedText {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--soft-text);
+  color: var(--grey);
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .world {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .lockedText {
+    flex-basis: 100%;
+    padding-left: 36px;
+  }
 }

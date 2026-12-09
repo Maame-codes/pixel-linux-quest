@@ -1,16 +1,17 @@
 .header {
-  background: var(--panel-2);
-  border-bottom: var(--border);
+  position: relative;
+  z-index: 30;
+  background: var(--bar);
+  border-bottom: 3px solid var(--deep);
 }
 
 .inner {
-  max-width: var(--maxw);
+  max-width: 1232px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 6px var(--space-5);
+  min-height: 62px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-4);
 }
 
@@ -18,41 +19,221 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: 44px;
   text-decoration: none;
+  margin-right: auto;
 }
 
 .title {
   font-family: var(--font-head);
-  font-size: 14px;
-  line-height: 1.4;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
   color: var(--yellow);
+  white-space: nowrap;
 }
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
+/* A top menu link, and the button that opens a small menu. */
 .link {
-  font-family: var(--font-head);
-  font-size: 12px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--soft-text);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link:hover,
+.link[aria-expanded='true'] {
+  color: var(--white);
+}
+
+/* The page you are on: white, with a yellow underline. */
+.linkCurrent {
+  color: var(--white);
+}
+
+.linkCurrent::after {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: 4px;
+  height: 3px;
+  background: var(--yellow);
+}
+
+/* A small pixel arrow: this entry opens a menu. */
+.caret {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  border-bottom: 0;
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  min-width: 220px;
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+  background: var(--surface);
+  border: var(--outline);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: 18px;
   color: var(--white);
   text-decoration: none;
-  padding: 16px 12px;
+  white-space: nowrap;
 }
 
-.link:hover {
-  color: var(--yellow);
+.menuLink:hover,
+.menuLink:focus-visible {
+  background: var(--night);
+  color: var(--white);
 }
 
-.linkActive {
-  color: var(--cyan);
+.menuLinkCurrent {
+  box-shadow: inset 4px 0 0 var(--yellow);
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  margin-left: var(--space-3);
+}
+
+/* The Menu button and the XP line inside the menu are for phones. */
+.menuButton,
+.nav .xpInMenu {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    padding: 6px var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .title {
+    font-size: 19px;
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    font-family: var(--font-read);
+    font-size: 18px;
+    color: var(--white);
+    background: transparent;
+    border: var(--outline);
+    cursor: pointer;
+  }
+
+  .menuButton[aria-expanded='true'] {
+    border-color: var(--yellow);
+  }
+
+  .right {
+    margin-left: 0;
+  }
+
+  .right .xpInBar {
+    display: none;
+  }
+
+  .nav .xpInMenu {
+    display: flex;
+    padding: var(--space-3) var(--space-2) var(--space-2);
+    border-top: var(--line);
+  }
+
+  /* The links drop down under the top bar as one list. */
+  .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2) var(--space-4) var(--space-3);
+    background: var(--bar);
+    border-bottom: 3px solid var(--deep);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+
+  .navOpen {
+    display: flex;
+  }
+
+  .link {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 48px;
+  }
+
+  .linkCurrent::after {
+    left: 0;
+    right: auto;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    height: auto;
+  }
+
+  .link.linkCurrent {
+    padding-left: var(--space-3);
+  }
+
+  /* On a phone the small menus open in place, inside the list. */
+  .menu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 var(--space-2) var(--space-4);
+    background: transparent;
+    border: 0;
+    border-left: var(--line);
+    margin-left: var(--space-2);
+  }
 }

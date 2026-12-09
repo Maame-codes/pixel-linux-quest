@@ -5,6 +5,7 @@ import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { QuizCard } from '../components/QuizCard'
 import { SpeechBubble } from '../components/SpeechBubble'
+import { StepTrail } from '../components/StepTrail'
 import type { QuizTest } from '../content/types'
 import { LevelClear } from './LevelClear'
 import { QUIZ_PASS_PERCENT, quizPassed } from './quizScore'
@@ -27,6 +28,8 @@ type QuizPlayerProps = {
   above?: (index: number) => ReactNode
   /** Pip's line under the card. */
   pipLine?: string
+  /** The world's colour, for the current square of the step trail. */
+  colour?: string
 }
 
 export function QuizPlayer({
@@ -37,10 +40,11 @@ export function QuizPlayer({
   nextHref,
   onReviewLesson,
   onCompleted,
-  heading = 'QUIZ',
+  heading = 'Quiz',
   itemWord = 'Question',
   above,
   pipLine = 'Pick the answer you think is right. I’ll tell you how it went!',
+  colour,
 }: QuizPlayerProps) {
   const questions = test.questions
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null))
@@ -92,7 +96,7 @@ export function QuizPlayer({
         {passed ? (
           <LevelClear xp={xp} message={clearMessage} onReplay={retry} nextHref={nextHref} recap={recap} />
         ) : (
-          <Panel tone="panel-2" className={styles.results}>
+          <Panel className={styles.results}>
             <h2 className={styles.resultsTitle}>
               You scored {score} / {questions.length}
             </h2>
@@ -102,9 +106,9 @@ export function QuizPlayer({
             </p>
             <div className={styles.actions}>
               <PixelButton variant="secondary" onClick={onReviewLesson}>
-                REVIEW LESSON
+                Review lesson
               </PixelButton>
-              <PixelButton onClick={retry}>TRY AGAIN</PixelButton>
+              <PixelButton onClick={retry}>Try again</PixelButton>
             </div>
           </Panel>
         )}
@@ -114,30 +118,31 @@ export function QuizPlayer({
 
   return (
     <div className={styles.wrap}>
-      <Panel className={styles.panel}>
-        <div className={styles.head}>
-          <h2 className={styles.heading}>{heading}</h2>
-          <span className={styles.count}>
-            {itemWord} {index + 1} / {questions.length}
-          </span>
-        </div>
+      <h2 className="sr-only">{heading}</h2>
+      <StepTrail
+        total={questions.length}
+        current={index}
+        label={`${heading}: ${itemWord.toLowerCase()} ${index + 1} of ${questions.length}`}
+        colour={colour}
+      />
 
+      <div className={styles.panel}>
         {above?.(index)}
         <QuizCard question={current} selected={selected} locked={locked} onSelect={choose} />
 
         <div className={styles.actions}>
           <PixelButton variant="secondary" onClick={onReviewLesson}>
-            REVIEW LESSON
+            Review lesson
           </PixelButton>
           <PixelButton onClick={advance} disabled={!locked}>
-            {isLast ? 'SEE RESULTS' : 'NEXT'}
+            {isLast ? 'See results' : 'Next'}
           </PixelButton>
         </div>
-      </Panel>
+      </div>
 
       <div className={styles.pipRow}>
-        <Pip size={72} mood="think" />
-        <SpeechBubble label="PIP SAYS">{pipLine}</SpeechBubble>
+        <Pip size={64} mood="think" className="pip-bob" />
+        <SpeechBubble label="Pip says">{pipLine}</SpeechBubble>
       </div>
     </div>
   )

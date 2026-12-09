@@ -23,8 +23,8 @@ function renderAt(path: string) {
 }
 
 function explain(line: string) {
-  fireEvent.change(screen.getByLabelText('COMMAND'), { target: { value: line } })
-  fireEvent.click(screen.getByRole('button', { name: 'EXPLAIN' }))
+  fireEvent.change(screen.getByLabelText('Command'), { target: { value: line } })
+  fireEvent.click(screen.getByRole('button', { name: 'Explain' }))
 }
 
 /** The parts list (an ol) in Pip's explanation, one item per part. */
@@ -42,18 +42,18 @@ describe('Explain a Command page', () => {
     explain('find . -name "*.log" -delete')
     const items = parts()
     expect(items.map((li) => li.querySelector('code')?.textContent)).toEqual(['find', '.', '-name "*.log"', '-delete'])
-    expect(within(items[0]).getByText('COMMAND')).toBeInTheDocument()
-    expect(within(items[2]).getByText('OPTION')).toBeInTheDocument()
+    expect(within(items[0]).getByText('Command')).toBeInTheDocument()
+    expect(within(items[2]).getByText('Option')).toBeInTheDocument()
     expect(within(items[2]).getByText('Keeps only the names that match *.log.')).toBeInTheDocument()
-    expect(within(items[3]).getByText('UNKNOWN')).toBeInTheDocument()
+    expect(within(items[3]).getByText('Unknown')).toBeInTheDocument()
     expect(within(items[3]).getByText(/Pip doesn't know -delete for find yet/)).toBeInTheDocument()
     expect(screen.getByText(/Some of it is new to Pip too/)).toBeInTheDocument()
   })
 
-  it('a TRY ONE example fills the box and explains it', () => {
+  it('a Try one example fills the box and explains it', () => {
     renderAt('/explain')
     fireEvent.click(screen.getByRole('button', { name: 'ls -la' }))
-    expect(screen.getByLabelText('COMMAND')).toHaveValue('ls -la')
+    expect(screen.getByLabelText('Command')).toHaveValue('ls -la')
     expect(parts()).toHaveLength(3)
     expect(screen.getByText(/Here is what each one does, in order/)).toBeInTheDocument()
   })
@@ -79,13 +79,14 @@ describe('Explain a Command page', () => {
     }
   })
 
-  it('is linked from the title page and the world map', () => {
+  it('is linked from the title page', () => {
     renderAt('/')
-    expect(screen.getByRole('link', { name: 'EXPLAIN A COMMAND' })).toHaveAttribute('href', '/explain')
+    expect(screen.getByRole('link', { name: 'Explain a command' })).toHaveAttribute('href', '/explain')
   })
 
   it('is linked from the world map', () => {
     renderAt('/map')
-    expect(screen.getByRole('link', { name: 'EXPLAIN A COMMAND' })).toHaveAttribute('href', '/explain')
+    fireEvent.click(screen.getByRole('button', { name: 'Tools' }))
+    expect(screen.getByRole('link', { name: /^Explain a command$/i })).toHaveAttribute('href', '/explain')
   })
 })
