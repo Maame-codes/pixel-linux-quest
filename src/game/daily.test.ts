@@ -1,14 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { randomInt } from '../arcade/random'
-import { PRACTICE_TASKS } from '../content/practice'
-import { createShellState, runCommand } from '../shell'
+import { DAILY_PUZZLES } from '../content/dailyPuzzles'
 import {
   currentStreak,
   DAILY_KEY,
-  dailyCommands,
   dailyTask,
-  daySeed,
+  dayNumber,
   formatDay,
   loadDaily,
   NO_STREAK,
@@ -19,10 +16,18 @@ import {
   utcDay,
 } from './daily'
 import { clearSavedData } from './savedData'
+import { dailyShareText } from './share'
 
 afterEach(() => localStorage.clear())
 
-describe('picking the task by date', () => {
+/** The n days ending on `last`, oldest first. */
+function daysUpTo(last: string, n: number): string[] {
+  const days = [last]
+  while (days.length < n) days.unshift(previousDay(days[0]))
+  return days
+}
+
+describe('picking the puzzle by date', () => {
   it('uses the UTC date, so everyone in the world gets the same day', () => {
     expect(utcDay(new Date('2026-12-08T00:00:00Z'))).toBe('2026-12-08')
     expect(utcDay(new Date('2026-12-08T23:59:59Z'))).toBe('2026-12-08')
@@ -32,40 +37,44 @@ describe('picking the task by date', () => {
     expect(utcDay(new Date('2026-12-09T08:00:00+09:00'))).toBe('2026-12-08')
   })
 
-  it('seeds the shared random generator with the date', () => {
-    expect(daySeed('2026-12-08')).toBe(20261208)
-    const [index] = randomInt(20261208, PRACTICE_TASKS.length)
-    expect(dailyTask('2026-12-08')).toBe(PRACTICE_TASKS[index])
+  it('numbers the days one by one, across months, years and leap days', () => {
+    expect(dayNumber('1970-01-01')).toBe(0)
+    expect(dayNumber('1970-01-02')).toBe(1)
+    expect(dayNumber('2027-01-01') - dayNumber('2026-12-31')).toBe(1)
+    expect(dayNumber('2028-03-01') - dayNumber('2028-02-28')).toBe(2)
   })
 
-  it('gives the same task for the same date, every time', () => {
+  it('gives the same puzzle for the same date, at any time of that UTC day', () => {
     for (const day of ['2026-12-08', '2027-01-01', '2028-02-29']) {
-      expect(dailyTask(day).id).toBe(dailyTask(day).id)
+      expect(dailyTask(day)).toBe(dailyTask(day))
     }
-  })
-
-  it('gives the same task at any time of that UTC day', () => {
     const morning = dailyTask(utcDay(new Date('2026-12-08T00:05:00Z')))
     const night = dailyTask(utcDay(new Date('2026-12-08T23:55:00Z')))
     expect(morning).toBe(night)
   })
 
-  it('moves around the pool from day to day', () => {
-    const ids = new Set<string>()
-    let day = '2027-03-01'
-    for (let i = 0; i < 60; i++) {
-      ids.add(dailyTask(day).id)
-      day = previousDay(day)
-    }
-    expect(ids.size).toBeGreaterThan(20)
+  it('always picks from the daily pool', () => {
+    for (const day of daysUpTo('2026-12-31', 400)) expect(DAILY_PUZZLES).toContain(dailyTask(day))
   })
 
-  it('always picks a task from the practice pool', () => {
-    let day = '2026-12-31'
-    for (let i = 0; i < 400; i++) {
-      expect(PRACTICE_TASKS).toContain(dailyTask(day))
-      day = previousDay(day)
-    }
+  it('plays every puzzle once before any comes back', () => {
+    const n = DAILY_PUZZLES.length
+    // A round starts on a day whose number divides by the pool size.
+    let start = '2026-12-01'
+    while (dayNumber(start) % n !== 0) start = previousDay(start)
+    const round = daysUpTo(previousDay(start), n).map((day) => dailyTask(day).id)
+    expect(new Set(round).size).toBe(n)
+  })
+
+  it('mixes each round in its own order, and never repeats a puzzle two days running', () => {
+    const days = daysUpTo('2028-12-31', DAILY_PUZZLES.length * 12)
+    const ids = days.map((day) => dailyTask(day).id)
+    for (let i = 1; i < ids.length; i++) expect(ids[i], days[i]).not.toBe(ids[i - 1])
+    const n = DAILY_PUZZLES.length
+    const offset = (n - (dayNumber(days[0]) % n)) % n
+    const first = ids.slice(offset, offset + n).join()
+    const second = ids.slice(offset + n, offset + 2 * n).join()
+    expect(first).not.toBe(second)
   })
 
   it('counts back across months, years and leap days', () => {
@@ -81,28 +90,23 @@ describe('picking the task by date', () => {
   })
 })
 
-describe('the commands a task unlocks', () => {
-  it('include the command it practises, and the ones Pip ran first', () => {
-    const history2 = PRACTICE_TASKS.find((t) => t.id === 'history-2')
-    expect(history2 && dailyCommands(history2)).toEqual(['cat', 'cd', 'history', 'ls'])
-    const pwd = PRACTICE_TASKS.find((t) => t.id === 'pwd-1')
-    expect(pwd && dailyCommands(pwd)).toEqual(['pwd'])
+describe('the share text', () => {
+  it('has the date, the result, the streak and the address', () => {
+    expect(dailyShareText('8 DEC 2026', 3)).toBe(
+      'Pixel Linux Quest, Daily Terminal\n8 DEC 2026: solved!\nStreak: 3 days\nCan you solve it too? https://pixel-linux-quest.vercel.app/daily',
+    )
+    expect(dailyShareText('9 DEC 2026', 1)).toContain('Streak: 1 day\n')
   })
 
-  for (const task of PRACTICE_TASKS) {
-    it(`"${task.id}" can be solved with only the commands it unlocks`, () => {
-      const commands = dailyCommands(task)
-      let state = createShellState({ seedFs: task.seedFs(), cwd: task.startDir })
-      for (const line of task.preRun ?? []) {
-        const pre = runCommand(state, line, { commands })
-        expect(pre.code, `${line}: ${pre.stderr}`).toBe(0)
-        state = pre.state
-      }
-      const result = runCommand(state, task.answer, { commands })
-      expect(result.code, `${task.answer}: ${result.stderr}`).toBe(0)
-      expect(task.check(result.state, result)).toBe(true)
-    })
-  }
+  it('never gives the puzzle away', () => {
+    for (const day of daysUpTo('2026-12-31', DAILY_PUZZLES.length)) {
+      const puzzle = dailyTask(day)
+      const text = dailyShareText(formatDay(day), 2)
+      expect(text).not.toContain(puzzle.answer)
+      expect(text).not.toContain(puzzle.label)
+      expect(text).not.toContain(puzzle.hint)
+    }
+  })
 })
 
 describe('the streak', () => {

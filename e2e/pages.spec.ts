@@ -109,6 +109,12 @@ const PAGES: PageCheck[] = [
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },
   { name: 'daily terminal', path: '/daily', shows: /pip@/ },
+  {
+    name: 'daily terminal, solved',
+    path: '/daily',
+    save: { 'plq.daily': JSON.stringify({ lastSolved: new Date().toISOString().slice(0, 10), streak: 3 }) },
+    shows: /YOUR RESULT/,
+  },
   { name: 'explain a command', path: '/explain', shows: /explain/i },
   { name: 'recaps, nothing cleared', path: '/recap', shows: /WHAT YOU LEARNED/ },
   { name: 'recaps, everything cleared', path: '/recap', save: FULL_SAVE, shows: /absolute path/ },
