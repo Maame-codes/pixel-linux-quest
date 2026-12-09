@@ -1,30 +1,53 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 
 import { PixelButton } from '../components/PixelButton'
 import { getWorld } from '../content/worlds'
+import { MAX_NAME_LENGTH, cleanName, loadCertificateName, saveCertificateName } from './certificate'
 import { CARD_H, CARD_SCALE, CARD_W, drawWorldCard } from './pixelArt/worldCard'
 import { saveCanvas } from './saveCanvas'
+import { onSavedDataChanged } from './savedData'
 import { worldShareText } from './share'
 import { ShareButton } from './ShareButton'
-import type { WorldCardData } from './worldCard'
+import { withPlayer, type WorldCardData } from './worldCard'
 import styles from './WorldCompleteCard.module.css'
 
-/** The WORLD COMPLETE card, shown when the last level of a world is cleared. */
-export function WorldCompleteCard({ data }: { data: WorldCardData }) {
+type WorldCompleteCardProps = {
+  data: WorldCardData
+  /** Move focus to the card when it appears (after the last level). Off on the card's own page. */
+  announce?: boolean
+}
+
+/**
+ * The WORLD COMPLETE card, shown when the last level of a world is cleared and
+ * again on /card/N. The optional name is the one the certificate uses
+ * (plq.certificate): typed once, kept in this browser, drawn on the picture
+ * only. It is never sent anywhere and never in the share text or the file name.
+ */
+export function WorldCompleteCard({ data: card, announce = true }: WorldCompleteCardProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [saveFailed, setSaveFailed] = useState(false)
+  const [name, setName] = useState(loadCertificateName)
+  // Saved data cleared, or replaced by a save code: read the name again.
+  useEffect(() => onSavedDataChanged(() => setName(loadCertificateName())), [])
+  const data = useMemo(() => withPlayer(card, name), [card, name])
+
+  const onName = (value: string) => {
+    const clean = cleanName(value)
+    setName(clean)
+    saveCertificateName(clean)
+  }
 
   useEffect(() => {
-    headingRef.current?.focus()
-  }, [])
+    if (announce) headingRef.current?.focus()
+  }, [announce])
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d')
     if (!ctx) return
     let live = true
     const draw = () => {
-      if (live) drawWorldCard(ctx, { world: data.world, name: data.name, xp: data.xp, date: data.date })
+      if (live) drawWorldCard(ctx, { world: data.world, name: data.name, xp: data.xp, date: data.date, player: data.player })
     }
     draw()
     // The pixel font may still be loading: draw again once it is ready.
@@ -62,6 +85,25 @@ export function WorldCompleteCard({ data }: { data: WorldCardData }) {
       <p className={styles.caption} aria-hidden="true">
         {data.caption}
       </p>
+      <div className={styles.field}>
+        <label htmlFor="world-card-name" className={styles.label}>
+          Your name on the card (optional)
+        </label>
+        <input
+          id="world-card-name"
+          className={styles.input}
+          type="text"
+          value={name}
+          maxLength={MAX_NAME_LENGTH}
+          autoComplete="name"
+          spellCheck={false}
+          aria-describedby="world-card-name-note"
+          onChange={(e) => onName(e.target.value)}
+        />
+        <p id="world-card-name-note" className={styles.note}>
+          Your name is kept only in this browser. It is never sent anywhere.
+        </p>
+      </div>
       <div className={styles.actions}>
         {/* Both outlined: the level clear banner beside this card owns the yellow button. */}
         <ShareButton text={worldShareText(data.name)} failedMessage="Could not copy. Try Save image instead!" />

@@ -20,6 +20,7 @@ import { DailyPage } from './pages/DailyPage'
 import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
+import { WorldCardPage } from './pages/WorldCardPage'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -38,6 +39,7 @@ export function App() {
         <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/badges" element={<BadgesPage />} />
         <Route path="/certificate" element={<CertificatePage />} />
+        <Route path="/card/:world" element={<WorldCardPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />

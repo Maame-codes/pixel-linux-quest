@@ -48,6 +48,11 @@ export function BadgesPage() {
                     ? 'Coming soon'
                     : `${badge.cleared} of ${badge.total} levels`}
               </span>
+              {badge.earned ? (
+                <Link to={`/card/${badge.world}`} className={styles.cardLink} aria-label={`View card for ${badge.name}`}>
+                  View card
+                </Link>
+              ) : null}
             </li>
           )
         })}

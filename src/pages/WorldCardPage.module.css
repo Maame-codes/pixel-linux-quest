@@ -1,0 +1,24 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 860px;
+}
+
+.pipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.pipRow > svg {
+  flex-shrink: 0;
+}
+
+/* A plain link that stands alone: as tall as a button to tap. */
+.plainLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+}
