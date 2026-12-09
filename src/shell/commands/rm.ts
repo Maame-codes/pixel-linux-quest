@@ -189,6 +189,7 @@ export const rm: Command = {
   options: RM_OPTIONS,
   operands: { rest: 'a file to delete (with -r, a directory too)', paths: true },
   usage: 'rm [-r] [-f] [-i] FILE...',
+  example: { line: 'rm -r old_logs', does: 'Deletes the old_logs directory and everything in it, for good.' },
   description:
     'Deletes files for good: there is no recycle bin. Add -r to delete a directory and everything inside it. -f skips missing files without an error, and never asks. -i asks before every deletion.',
   run: ({ args, state }) => {

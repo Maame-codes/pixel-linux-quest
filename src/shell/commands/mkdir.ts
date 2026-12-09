@@ -41,6 +41,7 @@ export const mkdir: Command = {
   options: MKDIR_OPTIONS,
   operands: { rest: 'a directory to create', paths: true },
   usage: 'mkdir [-p] NAME...',
+  example: { line: 'mkdir treasure', does: 'Makes a new directory called treasure.' },
   description:
     'Creates a new, empty directory for each name you give it. -p also makes any missing parent directories, and does not mind if the directory is already there.',
   run: ({ args, state }) => {

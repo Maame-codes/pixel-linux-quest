@@ -179,6 +179,15 @@ export function explainMistake(
 
   if (result.code === 0) return null
 
+  // help NAME only knows the shell's own commands, as in bash.
+  if (name === 'help' && err.includes('no help topics match')) {
+    const topic = args[0] ?? ''
+    const tip = opts.unlocked.includes(topic)
+      ? `${topic} is a program of its own: try ${topic} --help or man ${topic}.`
+      : 'For other commands, add --help after the name, or read the manual with man.'
+    return `help with a name only explains commands that are built into the shell, like cd and echo. ${tip}`
+  }
+
   // rm's built-in failsafe.
   if (err.includes('dangerous to operate recursively')) {
     return 'Phew! Linux has a safety check built in: rm refuses to delete / (the whole system) by accident.'

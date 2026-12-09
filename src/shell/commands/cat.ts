@@ -8,6 +8,7 @@ export const cat: Command = {
   summary: 'show the contents of a file',
   operands: { rest: 'a file to print', paths: true },
   usage: 'cat FILE...',
+  example: { line: 'cat notes.txt', does: 'Prints what is inside notes.txt.' },
   description: 'Prints the whole contents of one or more files to the screen.',
   run: ({ args, state }) => {
     // A real cat with no file waits for keyboard input until Ctrl+D. This

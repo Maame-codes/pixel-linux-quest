@@ -155,6 +155,7 @@ export const cp: Command = {
     paths: true,
   },
   usage: 'cp [-r] [-i] SOURCE DEST',
+  example: { line: 'cp -r photos backup', does: 'Copies the photos directory, and everything in it, to backup.' },
   description:
     'Copies a file. If DEST is a directory, the copy goes inside it with the same name. To copy a directory and everything in it, add -r (recursive).',
   run: ({ args, state }) => {

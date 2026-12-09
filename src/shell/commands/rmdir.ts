@@ -36,6 +36,7 @@ export const rmdir: Command = {
   options: RMDIR_OPTIONS,
   operands: { rest: 'an empty directory to remove', paths: true },
   usage: 'rmdir [-p] DIRECTORY...',
+  example: { line: 'rmdir old-stuff', does: 'Removes the directory old-stuff, but only if it is empty.' },
   description:
     'Removes a directory, but only if it is empty. This makes it a safe way to tidy up: it never deletes files. -p also removes the empty parents named in the path.',
   run: ({ args, state }) => {

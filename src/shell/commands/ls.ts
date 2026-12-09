@@ -78,6 +78,7 @@ export const ls: Command = {
   options: LS_OPTIONS,
   operands: { rest: 'a file or directory to list', paths: true },
   usage: 'ls [-l] [-a] [path...]',
+  example: { line: 'ls -l /etc', does: 'Lists what is in /etc, with permissions, owner, size and date.' },
   description:
     'Lists the files and directories at the given path, or the current directory. -l shows details: permissions, owner, group, size and date. -a also shows hidden names that start with a dot.',
   run: ({ args, state }) => {

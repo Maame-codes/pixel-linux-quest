@@ -99,6 +99,7 @@ export const find: Command = {
   expression: FIND_EXPRESSION,
   operands: { rest: 'where to start searching: find looks in this directory and every directory inside it', paths: true },
   usage: "find [PATH] [-name 'PATTERN'] [-type f|d]",
+  example: { line: "find . -name '*.txt'", does: 'Lists every name ending in .txt, here and in every directory below.' },
   description:
     "Searches PATH (or here) and every directory inside it. -name 'PATTERN' keeps names that match, where * means any letters. -type f keeps only files, -type d only directories. Quote the pattern so the shell leaves the * for find.",
   run: ({ args, state }) => {

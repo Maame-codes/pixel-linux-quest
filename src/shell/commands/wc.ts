@@ -27,6 +27,7 @@ export const wc: Command = {
   options: WC_OPTIONS,
   operands: { rest: 'a file to count', paths: true },
   usage: 'wc [-l] [-w] [-c] FILE...',
+  example: { line: 'wc -l server.log', does: 'Counts the lines in server.log.' },
   description:
     'Counts the lines, words and bytes in a file. -l counts only lines, -w only words, -c only bytes.',
   run: ({ args, state }) => {

@@ -128,6 +128,7 @@ export const chmod: Command = {
   operands: { first: 'the new permissions, called the MODE', rest: 'a file or directory to change', paths: true },
   explainFirst: describeMode,
   usage: 'chmod MODE FILE...',
+  example: { line: 'chmod u+x script.sh', does: 'Lets the owner of script.sh run it.' },
   description:
     'Changes the permissions of files and directories. MODE can be three digits, like 600 or 755 (owner, group, others; 4 = read, 2 = write, 1 = execute, added up), or letters like u+x, go-r or a+r (who: u owner, g group, o others, a all; + adds, - removes). Only the owner (or root) may change them.',
   run: ({ args, state }) => {

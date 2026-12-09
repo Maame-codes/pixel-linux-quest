@@ -14,6 +14,7 @@ export const touch: Command = {
   options: TOUCH_OPTIONS,
   operands: { rest: 'a file to create, or to update the time of if it is already there', paths: true },
   usage: 'touch NAME...',
+  example: { line: 'touch notes.txt', does: 'Creates an empty file called notes.txt.' },
   description:
     'Creates an empty file for each name you give it. If the file already exists, its contents stay the same and only its time changes.',
   run: ({ args, state }) => {
