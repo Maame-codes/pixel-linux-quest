@@ -162,6 +162,27 @@ const PAGES: PageCheck[] = [
     shows: /Your result/,
   },
   { name: 'explain a command', path: '/explain', shows: /explain/i },
+  { name: 'level builder, empty', path: '/builder', shows: /Level builder/ },
+  {
+    name: 'level builder, a quiz built',
+    path: '/builder',
+    shows: /Level builder/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Load the example quiz' }).click()
+      await page.getByRole('button', { name: 'Build the files' }).click()
+      await expect(page.getByLabel(/^Level file/)).toHaveValue(/export const meetTheShell: Level = \{/)
+    },
+  },
+  {
+    name: 'level builder, a challenge built',
+    path: '/builder',
+    shows: /Level builder/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Load the example challenge' }).click()
+      await page.getByRole('button', { name: 'Build the files' }).click()
+      await expect(page.getByLabel(/^Test file/)).toHaveValue(/const ANSWERS = /)
+    },
+  },
   { name: 'recaps, nothing cleared', path: '/recap', shows: /What you learned/ },
   { name: 'recaps, everything cleared', path: '/recap', save: FULL_SAVE, shows: /absolute path/ },
   { name: 'glossary', path: '/glossary', shows: /kernel/ },

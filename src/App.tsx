@@ -13,6 +13,7 @@ import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
 import { CertificatePage } from './pages/CertificatePage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
+import { BuilderPage } from './pages/BuilderPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
 import { ReviewPage } from './pages/ReviewPage'
@@ -44,6 +45,7 @@ export function App() {
         <Route path="/recap" element={<RecapPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
+        <Route path="/builder" element={<BuilderPage />} />
         <Route path="/glossary" element={<GlossaryPage />} />
         <Route path="/spellbook" element={<SpellbookPage />} />
         <Route path="*" element={<NotFoundPage />} />
