@@ -23,7 +23,7 @@ const commands = availableCommands(['ls', 'cd', 'cat', 'clear', 'touch', 'mkdir'
 
 describe('availableCommands', () => {
   it('adds the always-available commands without duplicates', () => {
-    expect(commands).toEqual(['cat', 'cd', 'clear', 'help', 'ls', 'mkdir', 'touch', 'type'])
+    expect(commands).toEqual(['cat', 'cd', 'clear', 'explain', 'help', 'ls', 'mkdir', 'touch', 'type'])
   })
 })
 

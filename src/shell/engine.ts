@@ -13,7 +13,7 @@ import {
 } from './types'
 
 /** Commands that always work, even when a level has not unlocked them. */
-const ALWAYS_AVAILABLE = ['help', 'clear', 'type']
+const ALWAYS_AVAILABLE = ['help', 'clear', 'type', 'explain']
 
 /** Every command the learner can run with these unlocked (plus the always-on ones). */
 export function availableCommands(unlocked: readonly string[]): string[] {
@@ -112,6 +112,15 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
 
   if (line === '') {
     return result(input, next)
+  }
+
+  // explain only talks about the rest of the line, as typed: nothing in it runs,
+  // so quotes, * patterns, pipes and dangerous commands are all safe to ask about.
+  const toExplain = /^explain(?:\s+(.*))?$/s.exec(line)
+  if (toExplain) {
+    if (toExplain[1]?.trim() === '--help') return result(input, next, { stdout: helpText(registry.explain) })
+    const out = registry.explain.run({ args: [], raw: line, state: next, unlocked: options.commands, lookup: lookupCommand })
+    return result(input, next, { stdout: out.stdout, stderr: out.stderr, code: out.code })
   }
 
   const danger = analyzeDanger(line, state)

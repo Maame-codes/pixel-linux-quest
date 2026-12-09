@@ -40,10 +40,10 @@ describe('spellbook model', () => {
   it('starts with only the always-on commands unlocked', () => {
     const groups = spellbook(defaultProgress())
     expect(groups[0].title).toBe('ALWAYS AT HAND')
-    expect(groups[0].spells.map((s) => s.name)).toEqual(['clear', 'help', 'type'])
+    expect(groups[0].spells.map((s) => s.name)).toEqual(['clear', 'explain', 'help', 'type'])
     expect(groups[0].spells.every((s) => s.unlocked)).toBe(true)
     expect(groups.slice(1).flatMap((g) => g.spells).every((s) => !s.unlocked)).toBe(true)
-    expect(spellCount(groups)).toEqual({ unlocked: 3, total: ALL_COMMANDS.length })
+    expect(spellCount(groups)).toEqual({ unlocked: 4, total: ALL_COMMANDS.length })
   })
 
   it('unlocks the commands of a level once that level can be played', () => {
@@ -81,7 +81,7 @@ describe('spellbook page', () => {
   it('shows unlocked commands in full and locked ones as ???', () => {
     renderAt('/spellbook')
     expect(screen.getByRole('heading', { level: 1, name: 'COMMAND SPELLBOOK' })).toBeInTheDocument()
-    expect(screen.getByText(`3 / ${ALL_COMMANDS.length} commands`)).toBeInTheDocument()
+    expect(screen.getByText(`4 / ${ALL_COMMANDS.length} commands`)).toBeInTheDocument()
 
     const always = screen.getByRole('region', { name: 'ALWAYS AT HAND' })
     expect(within(always).getByRole('heading', { level: 3, name: 'clear' })).toBeInTheDocument()
@@ -94,7 +94,7 @@ describe('spellbook page', () => {
     expect(within(world3).queryByText(/chmod/)).toBeNull()
     expect(within(world3).getAllByText('???').length).toBeGreaterThan(0)
     expect(within(world3).getAllByText('Unlocks in World 3, File Forest.').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('???')).toHaveLength(ALL_COMMANDS.length - 3)
+    expect(screen.getAllByText('???')).toHaveLength(ALL_COMMANDS.length - 4)
   })
 
   it('fills in as levels are unlocked', () => {
