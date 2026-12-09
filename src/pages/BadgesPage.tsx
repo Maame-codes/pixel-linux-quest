@@ -3,6 +3,7 @@ import { Pip } from '../components/Pip'
 import { ProgressPips } from '../components/ProgressPips'
 import { useProgress } from '../game/ProgressContext'
 import { badges, secretBadges } from '../game/progress'
+import { WardrobePicker } from '../game/WardrobePicker'
 import styles from './BadgesPage.module.css'
 
 export function BadgesPage() {
@@ -69,6 +70,8 @@ export function BadgesPage() {
           </div>
         ))}
       </div>
+
+      <WardrobePicker />
     </Page>
   )
 }
