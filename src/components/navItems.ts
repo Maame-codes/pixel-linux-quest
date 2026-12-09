@@ -16,6 +16,7 @@ export const TOOLS_MENU: readonly NavLinkItem[] = [
   { label: 'Explain a Command', to: '/explain' },
   { label: 'Spellbook', to: '/spellbook' },
   { label: 'Glossary', to: '/glossary' },
+  { label: 'Try it for real', to: '/try/1' },
   { label: 'Recaps', to: '/recap' },
   { label: 'Replay Story', to: '/intro' },
   { label: 'Roadmap', to: '/roadmap' },

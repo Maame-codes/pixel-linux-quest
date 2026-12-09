@@ -10,8 +10,9 @@ import { ProgressProvider } from './ProgressContext'
 import { worldCardData } from './worldCard'
 import { WorldCompleteCard } from './WorldCompleteCard'
 
-const data = worldCardData(3, new Date(2026, 11, 8))
-if (!data) throw new Error('expected World 3 to have a card')
+const made = worldCardData(3, new Date(2026, 11, 8))
+if (!made) throw new Error('expected World 3 to have a card')
+const data = made
 
 const fillText = vi.fn()
 const originalGetContext = HTMLCanvasElement.prototype.getContext
@@ -33,9 +34,23 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+/** The card links to another page, so it needs a router around it. */
+function renderCard() {
+  return render(
+    <MemoryRouter>
+      <WorldCompleteCard data={data} />
+    </MemoryRouter>,
+  )
+}
+
 describe('WorldCompleteCard', () => {
+  it('links to the try it on a real computer page of its world', () => {
+    renderCard()
+    expect(screen.getByRole('link', { name: 'Try it on a real computer' })).toHaveAttribute('href', '/try/3')
+  })
+
   it('draws the card on a canvas described for screen readers, and moves focus to it', () => {
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     const img = screen.getByRole('img', { name: /World complete card: World 3, File Forest/ })
     expect(img.tagName).toBe('CANVAS')
     expect(img).toHaveAttribute('width', '1200')
@@ -48,7 +63,7 @@ describe('WorldCompleteCard', () => {
   it('Share copies the brag text with the world name', async () => {
     const writeText = vi.fn(() => Promise.resolve())
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Share' }))
     })
@@ -70,7 +85,7 @@ describe('WorldCompleteCard', () => {
       clicked.push({ href: this.href, download: this.download })
     })
 
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
@@ -83,7 +98,7 @@ describe('WorldCompleteCard', () => {
     HTMLCanvasElement.prototype.toBlob = function (cb: BlobCallback) {
       cb(null)
     }
-    render(<WorldCompleteCard data={data} />)
+    renderCard()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save image' }))
     })
