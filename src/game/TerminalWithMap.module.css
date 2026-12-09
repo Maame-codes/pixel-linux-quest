@@ -7,7 +7,20 @@
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* The tap pieces switch is for touch screens. */
+.toolbar .touchOnly {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .toolbar .touchOnly {
+    display: inline-block;
+  }
 }
 
 .toggle {
