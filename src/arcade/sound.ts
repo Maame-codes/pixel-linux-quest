@@ -51,3 +51,40 @@ export function playEvent(event: GameEvent): void {
   osc.start(now)
   osc.stop(end)
 }
+
+/** The level clear tune: a quick climb up a C major chord, about half a second. */
+export const LEVEL_CLEAR_TUNE: readonly Note[] = [
+  { freq: 523.25, ms: 90 },
+  { freq: 659.25, ms: 90 },
+  { freq: 783.99, ms: 90 },
+  { freq: 1046.5, ms: 240 },
+]
+
+/**
+ * Plays a few notes one after another (the level clear tune). Like playEvent,
+ * nothing plays unless sound is switched on in settings, and a browser that
+ * refuses audio is simply left silent.
+ */
+export function playTune(notes: readonly Note[] = LEVEL_CLEAR_TUNE): void {
+  if (!getSettings().sound) return
+  const ctx = context()
+  if (!ctx) return
+  try {
+    let at = ctx.currentTime
+    for (const note of notes) {
+      const end = at + note.ms / 1000
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'square'
+      osc.frequency.setValueAtTime(note.freq, at)
+      gain.gain.setValueAtTime(0.06, at)
+      gain.gain.linearRampToValueAtTime(0, end)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start(at)
+      osc.stop(end)
+      at = end
+    }
+  } catch {
+    // No sound is fine: the celebration does not depend on it.
+  }
+}

@@ -1,13 +1,110 @@
 /* Level clear: a quiet panel with a green bar on top, never a green box. */
 .banner {
+  position: relative;
+  /* Confetti that falls in from above or out below is cut off here, so it
+     never makes the page wider or longer. */
+  overflow: hidden;
   background: var(--surface);
   border-top: 8px solid var(--green);
-  padding: var(--space-5);
+  /* Room at the top for the strip of confetti that stays (REST_STRIP in confetti.ts). */
+  padding: 36px var(--space-5) var(--space-5);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+}
+
+/* The confetti layer: decoration behind the text and buttons. */
+.confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rest,
+.fall {
+  position: absolute;
+  display: block;
+  animation-timing-function: steps(8, end);
+  animation-iteration-count: 1;
+}
+
+/*
+ * A piece that stays. Its place in the top strip is set inline, and the
+ * animation only brings it there from above the banner. With animations off
+ * (reduced motion) it is simply in its place: the still celebration.
+ */
+.rest {
+  animation-name: confetti-land;
+  animation-fill-mode: backwards;
+}
+
+/*
+ * A piece that falls through the banner once. It is hidden unless its
+ * animation is running, so with animations off it never shows.
+ */
+.fall {
+  top: -12px;
+  visibility: hidden;
+  animation-name: confetti-fall;
+  animation-timing-function: steps(14, end);
+}
+
+/* No "to" here: the piece lands on its own inline top. */
+@keyframes confetti-land {
+  from {
+    top: -12px;
+  }
+}
+
+@keyframes confetti-fall {
+  from {
+    top: -12px;
+    visibility: visible;
+  }
+  to {
+    top: 100%;
+    visibility: visible;
+  }
+}
+
+.cheer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/*
+ * Pip's dance: three slow hops with a tilt, then still. Each pose is held for
+ * 0.4s (under 3 changes a second). With animations off, Pip just stands there.
+ */
+.dance {
+  display: block;
+  flex-shrink: 0;
+  animation: pip-dance 1.6s steps(1, end) 3;
+}
+
+@keyframes pip-dance {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(8deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
 }
 
 .text {
@@ -36,7 +133,18 @@
 }
 
 .actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
+}
+
+@media (max-width: 520px) {
+  /* On a phone Pip stands above the heading, so the heading keeps the full width. */
+  .cheer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
 }
