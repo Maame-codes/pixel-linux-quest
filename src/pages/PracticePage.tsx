@@ -20,23 +20,40 @@ export const PRACTICE_XP = 10
 const WELCOME = 'Practice terminal. Nothing here affects your quest.'
 
 /** The task's starting terminal, after any commands Pip "already ran". */
-function startFor(task: PracticeTask, commands: string[]): { state: ShellState; lines: TerminalLine[] } {
+function startFor(task: PracticeTask, commands: string[], welcome: string): { state: ShellState; lines: TerminalLine[] } {
   let state = createShellState({ seedFs: task.seedFs(), cwd: task.startDir })
   for (const line of task.preRun ?? []) state = runCommand(state, line, { commands }).state
-  return { state, lines: [{ id: 1, text: WELCOME, tone: 'info' }] }
+  return { state, lines: [{ id: 1, text: welcome, tone: 'info' }] }
 }
 
 type TaskRunnerProps = {
   task: PracticeTask
   commands: string[]
-  onCleared: () => void
+  /** Called once, when the task is cleared. `answerShown`: the player had pressed SHOW ANSWER. */
+  onCleared: (how: { answerShown: boolean }) => void
+  /**
+   * Count mistakes here as weak spots, and a cleared task as one mistake
+   * fewer. On for the weak spots round, off for spaced review.
+   */
+  weakSpots?: boolean
+  /** The first line in the terminal. */
+  welcome?: string
+  /** Pip's line once the task is cleared. */
+  doneLine?: string
 }
 
 /** One practice task: a fresh terminal, one objective, Pip's hint. */
-function TaskRunner({ task, commands, onCleared }: TaskRunnerProps) {
+export function TaskRunner({
+  task,
+  commands,
+  onCleared,
+  weakSpots = true,
+  welcome = WELCOME,
+  doneLine = 'Got it! That one is getting easier.',
+}: TaskRunnerProps) {
   const sessionOpts = useMemo(
-    () => ({ commands, resume: startFor(task, commands) }),
-    [task, commands],
+    () => ({ commands, resume: startFor(task, commands, welcome) }),
+    [task, commands, welcome],
   )
   const session = useShellSession(sessionOpts)
   const [done, setDone] = useState(false)
@@ -48,17 +65,19 @@ function TaskRunner({ task, commands, onCleared }: TaskRunnerProps) {
     const { result, before } = session.submit(input)
     const explanation = explainMistake(input, result, before, { unlocked: commands })
     setMistake(explanation)
-    const weak = mistakeCommand(input, result, explanation !== null, commands)
-    if (weak) recordMistake(weak)
+    if (weakSpots) {
+      const weak = mistakeCommand(input, result, explanation !== null, commands)
+      if (weak) recordMistake(weak)
+    }
     if (task.check(result.state, result)) {
       setDone(true)
-      practiceCleared(task.command)
-      onCleared()
+      if (weakSpots) practiceCleared(task.command)
+      onCleared({ answerShown: showAnswer })
     }
   }
 
   const title = `${session.state.user}@${session.state.host}: ${shortenPath(session.state.cwd, session.state.home)}`
-  const pipLine = done ? 'Got it! That one is getting easier.' : (mistake ?? task.hint)
+  const pipLine = done ? doneLine : (mistake ?? task.hint)
 
   return (
     <div className={styles.task}>

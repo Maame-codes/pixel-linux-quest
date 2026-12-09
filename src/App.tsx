@@ -14,6 +14,7 @@ import { BadgesPage } from './pages/BadgesPage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
+import { ReviewPage } from './pages/ReviewPage'
 import { DailyPage } from './pages/DailyPage'
 import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
@@ -37,6 +38,7 @@ export function App() {
         <Route path="/badges" element={<BadgesPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/recap" element={<RecapPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
