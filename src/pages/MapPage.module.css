@@ -1,156 +1,410 @@
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-7);
-}
-
-.heroText {
-  flex: 1 1 440px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.kicker {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--cyan);
-}
-
-.headline {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 28px;
-  line-height: 1.5;
+.heading {
+  margin: 0 0 var(--space-4);
+  font-size: 30px;
+  line-height: 1.2;
   color: var(--white);
 }
 
-.blurb {
+/* The trail: six icon tiles in a row, joined by a dashed line. */
+.trail {
+  list-style: none;
   margin: 0;
-  font-size: 22px;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.stop {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* The dashed line from the world before: grey, and green up to the current world. */
+.stop + .stop::before {
+  content: '';
+  position: absolute;
+  top: 92px;
+  left: calc(-50% + 66px);
+  right: calc(50% + 66px);
+  border-top: 4px dashed var(--slate);
+}
+
+.stop.reached::before {
+  border-top-color: var(--lime);
+}
+
+/* The whole stop is one button: marker, tile, name and state. */
+.tileButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 168px;
+  min-height: 44px;
+  padding: 0 var(--space-1) var(--space-2);
+  font-family: var(--font-read);
+  color: var(--white);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* What stands above the tile: a flag, Pip or a padlock. */
+.marker {
+  height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.tile {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 4px solid var(--world);
+  transition: transform 0.12s steps(2, end);
+}
+
+.here .tile {
+  border-color: var(--yellow);
+}
+
+.locked .tile {
+  background: var(--panel);
+  border-color: var(--slate);
+}
+
+/* Tiles lift a little on hover, and the selected one stays lifted. */
+.tileButton:hover .tile,
+.selected .tile {
+  transform: translateY(-4px);
+}
+
+.name {
+  margin-top: var(--space-3);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--white);
+}
+
+.selected .name {
+  font-weight: 700;
+}
+
+.state {
+  margin-top: 2px;
+  font-size: 15px;
   line-height: 1.5;
+  text-align: center;
   color: var(--soft-text);
 }
 
-.heroButtons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+.cleared .state {
+  color: var(--lime);
 }
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.stat {
-  flex: 1 1 110px;
-  background: var(--panel-2);
-  border: var(--border);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.statNum {
-  font-family: var(--font-head);
-  font-size: 16px;
+.here .state {
   color: var(--yellow);
 }
 
-.statLabel {
-  font-family: var(--font-read);
-  font-size: 18px;
-  color: var(--soft-text);
-}
-
-.heroArt {
-  flex: 1 1 380px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.artFrame {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border: var(--border);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-  background: var(--deep);
-}
-
-.mapSection {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.mapHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.mapTitle {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: 20px;
-  color: var(--white);
-}
-
-.mapMeta {
-  font-family: var(--font-read);
-  font-size: 20px;
+.locked .name,
+.locked .state {
   color: var(--grey);
 }
 
-.grid {
+/* The selected world: one panel, with a top bar in the world's colour. */
+.panel {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-6) var(--space-8);
+  background: var(--surface);
+  border-top: 8px solid var(--blue);
+  padding: var(--space-6) var(--space-6) var(--space-6);
 }
 
-.practice {
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.aboutHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.summary {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.worldName {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.topic {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.lockedNote {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
-  padding: 16px;
-  background: var(--panel-2);
-  border: var(--border);
-  box-shadow: var(--shadow);
+  gap: var(--space-3) var(--space-5);
 }
 
-.practiceText {
-  flex: 1 1 280px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.actions:empty {
+  display: none;
 }
 
-.practiceTitle {
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+}
+
+/* The world's levels: a list with thin lines, not boxes. */
+.levels {
+  list-style: none;
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 14px;
-  line-height: 1.5;
+  padding: 0;
+  align-self: start;
+  border-top: var(--line);
+  min-width: 0;
+}
+
+.level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 6px 0;
+  border-bottom: var(--line);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.levelLink,
+.levelName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.levelLink {
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* The whole row is the link's target. */
+.levelLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.levelLink:hover {
+  color: var(--yellow);
+  text-decoration: underline;
+}
+
+.level-next .levelLink {
+  font-weight: 700;
+}
+
+.levelState {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.level-done .levelState {
+  color: var(--lime);
+}
+
+.level-next .levelState {
   color: var(--yellow);
 }
 
-.practiceBody {
+.level-locked {
+  color: var(--grey);
+}
+
+.soon {
   margin: 0;
+  align-self: start;
+  padding-top: var(--space-3);
+  border-top: var(--line);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+/* Things waiting for the player: a list with outlined buttons. */
+.notices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: var(--line);
+}
+
+.noticeText {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.noticeTitle {
+  margin: 0 0 2px;
   font-size: 20px;
+  color: var(--white);
+}
+
+.noticeBody {
+  margin: 0;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--soft-text);
+}
+
+.pipRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* On a phone the trail turns vertical: tile on the left, name and state beside it. */
+@media (max-width: 760px) {
+  .heading {
+    font-size: 26px;
+  }
+
+  .trail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+  }
+
+  .stop {
+    justify-content: flex-start;
+  }
+
+  .stop + .stop::before {
+    top: calc(-1 * var(--space-4));
+    left: 30px;
+    right: auto;
+    height: var(--space-4);
+    border-top: 0;
+    border-left: 4px dashed var(--slate);
+  }
+
+  .stop.reached::before {
+    border-left-color: var(--lime);
+  }
+
+  .tileButton {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 44px;
+    grid-template-rows: auto auto;
+    column-gap: var(--space-4);
+    align-items: center;
+    max-width: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  .tile {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 64px;
+    height: 64px;
+  }
+
+  .tile svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .tileButton:hover .tile,
+  .selected .tile {
+    transform: translateX(4px);
+  }
+
+  .name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+    font-size: 18px;
+    text-align: left;
+  }
+
+  .state {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 0;
+    text-align: left;
+  }
+
+  .marker {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    height: auto;
+    padding: 0;
+    align-items: center;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-5) var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .aboutHead svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .worldName {
+    font-size: 24px;
+  }
 }
