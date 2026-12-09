@@ -1,4 +1,5 @@
-// Pip's wardrobe: hats and scarves for Pip, each unlocked by a badge. The
+// Pip's wardrobe: hats and scarves for Pip, each unlocked by a badge (the
+// supporter hat by a supporter code, see supporter.ts). The
 // player picks one on the badges page, and Pip wears it wherever the <Pip>
 // component is drawn. Purely for fun: nothing here changes a level.
 //
@@ -10,17 +11,18 @@ import { useSyncExternalStore } from 'react'
 import { WORLDS } from '../content/worlds'
 import { badges, SECRET_BADGES, secretBadges, type Progress } from './progress'
 import { onSavedDataChanged } from './savedData'
+import { isSupporter } from './supporter'
 
 /** One rectangle of pixels: x, y, width, height, colour. */
 export type WearRect = readonly [x: number, y: number, w: number, h: number, fill: string]
 
-export type WardrobeUnlock = { by: 'world'; world: number } | { by: 'secret'; id: string }
+export type WardrobeUnlock = { by: 'world'; world: number } | { by: 'secret'; id: string } | { by: 'code' }
 
 export type WardrobeItem = {
   id: string
   name: string
   kind: 'hat' | 'scarf'
-  /** The badge that unlocks it. */
+  /** The badge that unlocks it, or 'code' for the supporter code. */
   unlock: WardrobeUnlock
   /** Drawn over Pip, in this order. */
   pixels: readonly WearRect[]
@@ -95,6 +97,22 @@ export const WARDROBE: readonly WardrobeItem[] = [
       [5, 0, 6, 1, ORANGE],
     ],
   },
+  {
+    // A tall green hat with a pale brim and a heart on the front.
+    id: 'supporter-hat',
+    name: 'Supporter hat',
+    kind: 'hat',
+    unlock: { by: 'code' },
+    pixels: [
+      [4, -3, 8, 3, GREEN],
+      [3, 0, 10, 1, LIME],
+      [5, -3, 2, 1, ORANGE],
+      [9, -3, 2, 1, ORANGE],
+      [5, -2, 6, 1, ORANGE],
+      [6, -1, 4, 1, ORANGE],
+      [7, 0, 2, 1, ORANGE],
+    ],
+  },
 ]
 
 export function getWardrobeItem(id: string | null | undefined): WardrobeItem | undefined {
@@ -104,6 +122,7 @@ export function getWardrobeItem(id: string | null | undefined): WardrobeItem | u
 /** Has the player earned the badge that unlocks this item? */
 export function isItemUnlocked(item: WardrobeItem, progress: Progress): boolean {
   const { unlock } = item
+  if (unlock.by === 'code') return isSupporter()
   if (unlock.by === 'world') return badges(progress).some((b) => b.world === unlock.world && b.earned)
   return secretBadges(progress).some((b) => b.id === unlock.id && b.earned)
 }
@@ -117,6 +136,7 @@ export function isItemSecret(item: WardrobeItem, progress: Progress): boolean {
 export function unlockText(item: WardrobeItem): string {
   const { unlock } = item
   if (unlock.by === 'secret') return 'Unlocked by a secret badge.'
+  if (unlock.by === 'code') return 'Unlocked with a supporter code.'
   const world = WORLDS.find((w) => w.num === unlock.world)
   return `Earn the ${world?.name ?? `World ${unlock.world}`} badge to unlock it.`
 }

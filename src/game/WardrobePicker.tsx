@@ -1,5 +1,7 @@
 import { Pip } from '../components/Pip'
 import { useProgress } from './ProgressContext'
+import { useSupporter } from './supporter'
+import { SupporterCode } from './SupporterCode'
 import {
   chooseWearing,
   getWardrobeItem,
@@ -17,6 +19,7 @@ import styles from './WardrobePicker.module.css'
 function sourceText(item: WardrobeItem): string {
   const { unlock } = item
   if (unlock.by === 'secret') return 'From a secret badge.'
+  if (unlock.by === 'code') return 'A thank you for your support.'
   const world = WORLDS.find((w) => w.num === unlock.world)
   return `From the ${world?.name ?? `World ${unlock.world}`} badge.`
 }
@@ -25,11 +28,14 @@ function sourceText(item: WardrobeItem): string {
  * Pip's wardrobe, on the badges page: a large Pip showing the current choice,
  * then a list with one row per item, plus "Nothing". An unlocked row has a
  * Wear button; a locked one says which badge unlocks it. An item behind a
- * secret badge stays a mystery until that badge is found.
+ * secret badge stays a mystery until that badge is found. The supporter hat
+ * has a field for the supporter code in its row.
  */
 export function WardrobePicker() {
   const { progress } = useProgress()
   const wearing = useWearing()
+  // Draw the list again when the supporter code unlocks its hat: isItemUnlocked reads it.
+  useSupporter()
   const worn = getWardrobeItem(wearing)
   const unlockedCount = WARDROBE.filter((item) => isItemUnlocked(item, progress)).length
 
@@ -75,7 +81,9 @@ export function WardrobePicker() {
             return (
               <li
                 key={item?.id ?? 'nothing'}
-                className={unlocked ? styles.row : `${styles.row} ${styles.locked}`}
+                className={[styles.row, unlocked ? '' : styles.locked, item?.unlock.by === 'code' ? styles.codeRow : '']
+                  .filter(Boolean)
+                  .join(' ')}
                 data-item={item?.id ?? 'nothing'}
                 data-state={on ? 'wearing' : unlocked ? 'unlocked' : 'locked'}
               >
@@ -100,6 +108,7 @@ export function WardrobePicker() {
                 ) : (
                   <span className={styles.lockedWord}>Locked</span>
                 )}
+                {item?.unlock.by === 'code' && <SupporterCode unlocked={unlocked} />}
               </li>
             )
           })}

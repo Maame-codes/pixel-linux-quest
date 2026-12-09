@@ -162,6 +162,67 @@
   border-color: var(--white);
 }
 
+/* The supporter code: a small field under the supporter hat's row. */
+.codeRow {
+  flex-wrap: wrap;
+}
+
+/* The row wraps, so the text must give way before "Locked" drops to a new line. */
+.codeRow .text {
+  flex-basis: 0;
+}
+
+.code {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.codeForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.codeLabel {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft-text);
+}
+
+.codeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.codeInput {
+  flex: 1 1 180px;
+  min-width: 0;
+  max-width: 280px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--outline);
+}
+
+.codeMessage {
+  margin: var(--space-2) 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft-text);
+}
+
+.codeMessage:empty {
+  display: none;
+}
+
+.codeThanks {
+  color: var(--lime);
+}
+
 @media (max-width: 760px) {
   .wardrobe {
     grid-template-columns: minmax(0, 1fr);
