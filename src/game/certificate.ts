@@ -6,7 +6,7 @@
 // in a link and never sent anywhere.
 
 import { LEVELS, getLevelsByWorld } from '../content/levels'
-import { WORLDS } from '../content/worlds'
+import { DEFAULT_TRACK, worldsOfTrack } from '../content/tracks'
 import { SITE_URL } from '../site'
 import { clearedDate, isWorldCleared, worldClearedCount, type Progress } from './progress'
 import { formatCardDate } from './worldCard'
@@ -26,7 +26,7 @@ export type CertificateWorld = { num: number; name: string; cleared: number; tot
 
 /** Every world that has levels, with how far the player is. */
 export function releasedWorlds(p: Progress): CertificateWorld[] {
-  return WORLDS.filter((w) => getLevelsByWorld(w.num).length > 0).map((w) => ({
+  return worldsOfTrack(DEFAULT_TRACK).filter((w) => getLevelsByWorld(w.num).length > 0).map((w) => ({
     num: w.num,
     name: w.name,
     cleared: worldClearedCount(p, w.num),

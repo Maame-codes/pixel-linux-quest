@@ -95,6 +95,8 @@ Match `design-reference/redesign/` (README.md, icons.md and the screenshots of t
 
 All learning content lives in `src/content/` as data, separate from code, so new levels can be added without touching components.
 
+**Tracks** (`src/content/tracks.ts`, pinned by `tracks.test.ts`). Content is addressed as track, then world, then level. A track is one course: `id`, `name`, a short `description` and its `worlds` in play order. `TRACKS` holds Linux (`LINUX_TRACK`, id `linux`, also `DEFAULT_TRACK`) as the first and only track, built from `WORLDS`, so `WORLDS` and `LEVELS` are the Linux track's content and work as before. Helpers: `getTrack(id)`, `trackOfWorld(num)`, `trackOfLevel(level)`, `worldsOfTrack(id)` and `levelsOfTrack(id)`. World numbers and level ids are unique across all tracks, so a level's `world` says which track it is in and nothing saved changes. This is a data layer, not a folder layout: the files stay where they are. Code that means "this course" (the certificate does) should go through the track; much of `src/game/` still reads `WORLDS` and `LEVELS` directly, which is the same thing while there is one track.
+
 ```ts
 type Level = {
   id: string;              // "w2-l4-dig-a-folder"
