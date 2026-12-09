@@ -74,6 +74,7 @@ npm run dev        # start the dev server
 npm run test       # run the unit tests
 npm run build      # type check and build to dist/
 npm run test:e2e   # open every page in a browser: phone width and accessibility checks
+npm run lighthouse # after a build: Lighthouse performance and accessibility scores (needs Chrome)
 ```
 
 ## Tech stack
