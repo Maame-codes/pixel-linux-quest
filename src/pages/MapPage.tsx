@@ -7,6 +7,7 @@ import { WORLDS } from '../content/worlds'
 import { PRACTISABLE } from '../content/practice'
 import { IntroArt } from '../game/IntroArt'
 import { Pip } from '../components/Pip'
+import { certificateEarned } from '../game/certificate'
 import { dueCommands, syncReview } from '../game/review'
 import { loadWeakSpots, PRACTICE_THRESHOLD, weakestCommands, weakTotal } from '../game/weakSpots'
 import { useProgress } from '../game/ProgressContext'
@@ -103,6 +104,21 @@ export function MapPage() {
           <SpeechBubble>Hi, I’m Pip! Pick a world and let’s dig in.</SpeechBubble>
         </div>
       </section>
+
+      {certificateEarned(progress) ? (
+        <section className={styles.practice} aria-labelledby="certificate-title">
+          <Pip size={56} mood="cheer" />
+          <div className={styles.practiceText}>
+            <h2 id="certificate-title" className={styles.practiceTitle}>
+              YOUR CERTIFICATE IS READY
+            </h2>
+            <p className={styles.practiceBody}>
+              You finished every world. Put your name on your certificate of completion, then save or share it.
+            </p>
+          </div>
+          <PixelButton to="/certificate">GET CERTIFICATE</PixelButton>
+        </section>
+      ) : null}
 
       {reviewDue.length > 0 ? (
         <section className={styles.practice} aria-labelledby="review-title">

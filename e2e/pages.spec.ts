@@ -120,6 +120,13 @@ const PAGES: PageCheck[] = [
     save: { ...FULL_SAVE, 'plq.wardrobe': JSON.stringify({ version: 1, wearing: 'bobble-hat' }) },
     shows: /Pip is wearing it/,
   },
+  { name: 'certificate, not earned yet', path: '/certificate', shows: /Finish every world/i },
+  {
+    name: 'certificate, earned',
+    path: '/certificate',
+    save: { ...FULL_SAVE, 'plq.certificate': JSON.stringify({ version: 1, name: 'Ada Lovelace' }) },
+    shows: /ADD TO LINKEDIN/,
+  },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
   { name: 'practice, nothing to practise', path: '/practice', shows: /./ },
   { name: 'practice round', path: '/practice', save: FULL_SAVE, shows: /pip@/ },

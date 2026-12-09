@@ -151,10 +151,11 @@ export type CardText = {
   date: string
 }
 
-const FONT = '"Press Start 2P", "Courier New", monospace'
+export const CARD_FONT = '"Press Start 2P", "Courier New", monospace'
+const FONT = CARD_FONT
 
 /** Text in the pixel font, shrunk in steps of 8px (the font's grid) until it fits. */
-function fitText(ctx: CanvasRenderingContext2D, text: string, size: number, maxWidth: number): void {
+export function fitText(ctx: CanvasRenderingContext2D, text: string, size: number, maxWidth: number): void {
   let s = size
   ctx.font = `${s}px ${FONT}`
   while (s > 16 && ctx.measureText(text).width > maxWidth) {
@@ -164,7 +165,7 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, size: number, maxW
 }
 
 /** Write text with a hard drop shadow, like the site's headings. */
-function shadowText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, colour: string): void {
+export function shadowText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, colour: string): void {
   ctx.fillStyle = C.deep
   ctx.fillText(text, x + 6, y + 6)
   ctx.fillStyle = colour

@@ -11,6 +11,7 @@ import { RecapPage } from './pages/RecapPage'
 import { SandboxPage } from './pages/SandboxPage'
 import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
+import { CertificatePage } from './pages/CertificatePage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
@@ -36,6 +37,7 @@ export function App() {
         <Route path="/sandbox" element={<SandboxPage />} />
         <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/badges" element={<BadgesPage />} />
+        <Route path="/certificate" element={<CertificatePage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />
