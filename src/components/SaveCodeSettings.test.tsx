@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ProgressProvider, useProgress } from '../game/ProgressContext'
-import { completedCount } from '../game/progress'
+import { readProgress, completedCount } from '../game/progress'
 import { makeSaveCode, PROBLEM_TEXT, readSaveCode } from '../game/saveCode'
 import { SettingsMenu } from './SettingsMenu'
 
@@ -21,6 +21,9 @@ function Cleared() {
   const { progress } = useProgress()
   return <p>cleared: {completedCount(progress)}</p>
 }
+
+/** The same save after the migration to the current format. */
+const MIGRATED = JSON.stringify(readProgress(PROGRESS))
 
 function openSettings() {
   render(
@@ -57,7 +60,8 @@ describe('save code in settings', () => {
     expect(field).toHaveFocus()
     expect(field.readOnly).toBe(true)
     const read = readSaveCode(field.value)
-    expect(read.ok && read.data['plq.progress']).toBe(PROGRESS)
+    // The version 1 save was migrated when the page loaded it: the code holds the current format.
+    expect(read.ok && read.data['plq.progress']).toBe(MIGRATED)
 
     fireEvent.click(screen.getByRole('button', { name: 'COPY' }))
     await waitFor(() => expect(screen.getByText('Copied.')).toBeInTheDocument())
@@ -93,7 +97,7 @@ describe('save code in settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'YES, REPLACE IT' }))
     expect(screen.getByText('Save code loaded. Welcome back!')).toBeInTheDocument()
     expect(screen.getByText('cleared: 3')).toBeInTheDocument()
-    expect(localStorage.getItem('plq.progress')).toBe(PROGRESS)
+    expect(localStorage.getItem('plq.progress')).toBe(MIGRATED)
     expect(confirm).not.toHaveBeenCalled()
   })
 

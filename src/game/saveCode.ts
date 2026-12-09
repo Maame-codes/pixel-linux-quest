@@ -11,6 +11,8 @@
 // The checksum guards against damage, not against cheating: the data is the
 // player's own, and every part of the site still checks what it loads.
 
+import { PROGRESS_VERSION, storedVersion } from './progress'
+
 const PREFIX = 'plq.'
 const FORMAT = 'PLQ'
 export const SAVE_CODE_VERSION = 1
@@ -100,6 +102,8 @@ export function readSaveCode(input: string): SaveCodeResult {
     }
     data[key] = value
   }
+  // Progress saved by a newer version of the site: this one could not read it, and loading it would lose it.
+  if ((storedVersion(data['plq.progress']) ?? 0) > PROGRESS_VERSION) return { ok: false, problem: 'newer-version' }
   return { ok: true, data }
 }
 

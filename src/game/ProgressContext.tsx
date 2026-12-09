@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { onSavedDataChanged } from './savedData'
-import { defaultProgress, loadProgress, saveProgress, type Progress } from './progress'
+import { defaultProgress, loadProgress, saveProgress, withLevelCleared, type Progress } from './progress'
 
 type ProgressContextValue = {
   progress: Progress
@@ -30,7 +30,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [progress])
 
   const completeLevel = useCallback((id: string) => {
-    setProgress((p) => (p.completed[id] ? p : { ...p, completed: { ...p.completed, [id]: true } }))
+    // The moment is read here, outside the updater, so the updater stays pure.
+    const now = new Date()
+    setProgress((p) => withLevelCleared(p, id, now))
   }, [])
 
   const markIntroSeen = useCallback(() => {
