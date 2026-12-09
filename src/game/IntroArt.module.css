@@ -86,3 +86,20 @@
     opacity: 0;
   }
 }
+
+/* The same still picture for the "Reduce motion" setting. */
+:root[data-motion='reduce'] .blink,
+:root[data-motion='reduce'] .slow,
+:root[data-motion='reduce'] .frame0,
+:root[data-motion='reduce'] .waddleA {
+  animation: none;
+  opacity: 1;
+}
+
+:root[data-motion='reduce'] .blinkLate,
+:root[data-motion='reduce'] .frame1,
+:root[data-motion='reduce'] .frame2,
+:root[data-motion='reduce'] .waddleB {
+  animation: none;
+  opacity: 0;
+}

@@ -1,0 +1,179 @@
+/* The title screen's small terminal. It borrows the look of Terminal.module.css
+   (three dots, mono font, lime prompt) but stays small. */
+.terminal {
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+  background: var(--deep);
+  border: 3px solid var(--panel);
+}
+
+.bar {
+  background: var(--panel);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.dotRed {
+  background: var(--orange);
+}
+.dotYellow {
+  background: var(--yellow);
+}
+.dotGreen {
+  background: var(--lime);
+}
+
+.barTitle {
+  padding-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--soft-text);
+}
+
+.screen {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+/* Room for the ghost's two lines from the start, so nothing jumps. */
+.ghost {
+  min-height: calc(2 * 1.45em + 4px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--white);
+}
+
+.out {
+  color: var(--lime);
+}
+
+.prompt {
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+/* The ghost's cursor: a block that blinks once a second, in steps. */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--lime);
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+/* Pip's friendly words, in the reading font. */
+.pip {
+  margin: var(--space-1) 0;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.start {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 18px;
+}
+
+.start a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Room for the invitation before it shows. */
+  min-height: calc(1.5 * 18px + 4px + 46px);
+  justify-content: flex-end;
+}
+
+.invite {
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--yellow);
+}
+
+.code {
+  font-family: var(--font-mono);
+  color: var(--white);
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.input {
+  flex: 1 1 120px;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--slate);
+  color: var(--white);
+  caret-color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  padding: 6px 2px;
+}
+
+/* Run is the terminal's own button: lime, like the prompt. */
+.run {
+  flex-shrink: 0;
+  min-width: 72px;
+  min-height: 44px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--deep);
+  background: var(--lime);
+  padding: 8px 16px;
+  border: 0;
+  cursor: pointer;
+}

@@ -23,6 +23,14 @@ describe('page view names', () => {
     expect(routeOf('/skip/banana')).toBe('/[not-found]')
   })
 
+  it('counts the try it for real pages under one route', () => {
+    expect(routeOf('/try/1')).toBe('/try/[world]')
+    expect(countedPath('/try/3')).toBe('/try/3')
+    expect(routeOf('/try/3/')).toBe('/try/[world]')
+    expect(routeOf('/try/4')).toBe('/[not-found]')
+    expect(routeOf('/try/banana')).toBe('/[not-found]')
+  })
+
   it('never passes on an address that is not a page', () => {
     for (const path of ['/nope', '/level', '/level/a/b', '/map/secret-thing', '/someone@example.com']) {
       expect(routeOf(path), path).toBe('/[not-found]')

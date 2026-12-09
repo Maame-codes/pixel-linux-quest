@@ -217,6 +217,11 @@ export function explainMistake(
       return `${lower} is a real Linux command: it shows a long file one screen at a time, so you can scroll through it. Pip's terminal cannot scroll like that. ${tools}`
     }
 
+    // cowsay is real, but nobody gets it without installing it. Pip has pipsay.
+    if (lower === 'cowsay') {
+      return "cowsay is a real program that can be installed on Linux, but it is not part of a default install, and Pip's terminal does not have it. Pip has pipsay instead: try pipsay hello."
+    }
+
     // Windows commands.
     if (lower === 'dir') {
       return 'dir does exist on Linux, it lists a folder much like ls. In this game, use ls.'

@@ -65,7 +65,7 @@ describe('the top menu', () => {
     expect(PRACTICE_MENU.map((item) => item.to)).toEqual(['/daily', '/review', '/sandbox'])
   })
 
-  it('Tools opens a small menu: Explain a Command, Spellbook, Glossary, Recaps, Replay Story', () => {
+  it('Tools opens a small menu: Explain a Command, Spellbook, Glossary, Recaps, Replay Story, Roadmap', () => {
     renderHeader()
     fireEvent.click(opener('Tools'))
     const links = within(menu('Tools')!).getAllByRole('link')
@@ -73,10 +73,12 @@ describe('the top menu', () => {
       ['Explain a Command', '/explain'],
       ['Spellbook', '/spellbook'],
       ['Glossary', '/glossary'],
+      ['Try it for real', '/try/1'],
       ['Recaps', '/recap'],
       ['Replay Story', '/intro'],
+      ['Roadmap', '/roadmap'],
     ])
-    expect(TOOLS_MENU).toHaveLength(5)
+    expect(TOOLS_MENU).toHaveLength(6)
   })
 
   it('reaches every page the old map buttons linked to', () => {

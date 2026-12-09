@@ -8,6 +8,7 @@ import { IntroPage } from './pages/IntroPage'
 import { MapPage } from './pages/MapPage'
 import { LevelPage } from './pages/LevelPage'
 import { RecapPage } from './pages/RecapPage'
+import { RoadmapPage } from './pages/RoadmapPage'
 import { SandboxPage } from './pages/SandboxPage'
 import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
@@ -20,6 +21,7 @@ import { DailyPage } from './pages/DailyPage'
 import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
+import { TryItPage } from './pages/TryItPage'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -36,12 +38,14 @@ export function App() {
         <Route path="/level/:id" element={<LevelPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
         <Route path="/skip/:world" element={<SkipPage />} />
+        <Route path="/try/:world" element={<TryItPage />} />
         <Route path="/badges" element={<BadgesPage />} />
         <Route path="/certificate" element={<CertificatePage />} />
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/recap" element={<RecapPage />} />
+        <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
         <Route path="/glossary" element={<GlossaryPage />} />

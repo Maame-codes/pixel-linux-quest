@@ -313,6 +313,64 @@ describe('mv', () => {
       "mv: cannot move '/tmp/other.txt' to '/tmp/mine.txt': Operation not permitted",
     )
   })
+
+  it('refuses to rename a file to NAME/ when NAME is not a directory (issue #74)', () => {
+    // A slash at the end says "this is a directory". GNU mv refuses, and the file stays.
+    const r = run('mv notes.txt reports/')
+    expect(r.stderr).toBe("mv: cannot move 'notes.txt' to 'reports/': Not a directory")
+    expect(r.code).toBe(1)
+    expect(r.stdout).toBe('')
+    expect(isFile(getNode(r.state.fs, '/home/pip/notes.txt')!)).toBe(true)
+    expect(getNode(r.state.fs, '/home/pip/reports')).toBeNull()
+
+    // The same when NAME is a file that exists: it is not replaced.
+    const onFile = run('mv notes.txt empty.txt/')
+    expect(onFile.stderr).toBe("mv: cannot move 'notes.txt' to 'empty.txt/': Not a directory")
+    expect(onFile.code).toBe(1)
+    expect(isFile(getNode(onFile.state.fs, '/home/pip/notes.txt')!)).toBe(true)
+    expect(run('cat empty.txt', onFile.state).stdout ?? '').toBe('')
+  })
+
+  it('still moves a file into DIR/ when the directory exists', () => {
+    const r = run('mv notes.txt docs/')
+    expect(r.stderr).toBe('')
+    expect(r.code).toBe(0)
+    expect(getNode(r.state.fs, '/home/pip/notes.txt')).toBeNull()
+    expect(isFile(getNode(r.state.fs, '/home/pip/docs/notes.txt')!)).toBe(true)
+  })
+
+  it('still renames a directory to NAME/, because a directory is what the slash asks for', () => {
+    const r = run('mv empty archive/')
+    expect(r.stderr).toBe('')
+    expect(r.code).toBe(0)
+    expect(isDir(getNode(r.state.fs, '/home/pip/archive')!)).toBe(true)
+    expect(getNode(r.state.fs, '/home/pip/empty')).toBeNull()
+  })
+})
+
+describe('cp to a name that ends in a slash', () => {
+  it('refuses to copy a file to NAME/ when no directory is called NAME (issue #74)', () => {
+    const r = run('cp notes.txt reports/')
+    expect(r.stderr).toBe("cp: cannot create regular file 'reports/': Not a directory")
+    expect(r.code).toBe(1)
+    expect(getNode(r.state.fs, '/home/pip/reports')).toBeNull()
+  })
+
+  it('does not overwrite a file called NAME either', () => {
+    const r = run('cp notes.txt empty.txt/')
+    expect(r.stderr).toBe("cp: cannot stat 'empty.txt/': Not a directory")
+    expect(r.code).toBe(1)
+    expect(run('cat empty.txt', r.state).stdout ?? '').toBe('')
+  })
+
+  it('still copies into DIR/ when the directory exists, and cp -r still makes NAME/', () => {
+    const into = run('cp notes.txt docs/')
+    expect(into.stderr).toBe('')
+    expect(isFile(getNode(into.state.fs, '/home/pip/docs/notes.txt')!)).toBe(true)
+    const made = run('cp -r docs copy/')
+    expect(made.stderr).toBe('')
+    expect(isFile(getNode(made.state.fs, '/home/pip/copy/a.txt')!)).toBe(true)
+  })
 })
 
 describe('rmdir', () => {

@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 
 import { precacheFiles, swSource, versionOf } from './src/pwa/swSource.ts'
 import { SITE_URL } from './src/site.ts'
+import { textScale } from './src/styles/textScale.ts'
 
 /** Fills %SITE_URL% in index.html (link preview tags need absolute URLs). */
 function siteUrl(): Plugin {
@@ -36,6 +37,8 @@ function serviceWorker(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), siteUrl(), serviceWorker()],
+  // The "Text size" setting: every px font size is multiplied by a CSS variable.
+  css: { postcss: { plugins: [textScale()] } },
   test: {
     globals: true,
     // Browser checks in e2e/ belong to Playwright (npm run test:e2e).

@@ -7,6 +7,7 @@ import { PixelButton } from '../components/PixelButton'
 import { sandboxFs } from '../content/sandbox'
 import { CrashScreen, type WipeStats } from '../game/CrashScreen'
 import type { FolderMapOptions } from '../game/folderMapModel'
+import { prefersReducedMotion } from '../game/motion'
 import { useProgress } from '../game/ProgressContext'
 import { TerminalWithMap } from '../game/TerminalWithMap'
 import { useShellSession } from '../game/useShellSession'
@@ -49,14 +50,6 @@ type Crash = {
 /** Every file and folder in a tree (to count what rm deleted). */
 function countNodes(node: FsNode): number {
   return isDir(node) ? Object.values(node.children).reduce((n, c) => n + countNodes(c), 1) : 1
-}
-
-function prefersReducedMotion(): boolean {
-  try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  } catch {
-    return false
-  }
 }
 
 export function SandboxPage() {

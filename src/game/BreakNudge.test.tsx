@@ -162,6 +162,8 @@ describe('SettingsMenu', () => {
       nudgeMinutes: 0,
       breakMinutes: 10,
       bossTimer: true,
+      textSize: 'normal',
+      reduceMotion: false,
     })
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(screen.queryByRole('switch', { name: /Sound/ })).not.toBeInTheDocument()
