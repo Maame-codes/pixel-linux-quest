@@ -54,16 +54,46 @@ Levels are data in `src/content/levels/`, so you should not need to touch any co
      xp: 50,
      lessonPages: ['Short markdown page.', 'One idea per page.'],
      recap: ['What the learner now knows.', 'Two to four short points.'],
-     test: { kind: 'challenge', /* or 'quiz' */ },
+     test: { kind: 'challenge', /* or 'quiz' or 'spot' */ },
    }
    ```
 
 2. Pick a test:
    - **Challenge** (`kind: 'challenge'`): a starting filesystem (`seedFs`, built with `dir()` and `file()` from `src/shell`), a `startDir`, the `commands` unlocked in this level, and `objectives`. Each objective has a `label`, Pip's `hint`, the `answer` shown by SHOW ANSWER, and a `check(shell, last)` function that returns true once it is done.
    - **Quiz** (`kind: 'quiz'`): 5 (or 10) multiple choice questions, each with `options`, the `correct` index and a short `explain`. A quiz clears at 80%, so with 5 questions one mistake is allowed.
+   - **Spot the mistake** (`kind: 'spot'`): 5 (or 10) `cases`. The learner reads a short terminal session in which a command failed, and picks what went wrong. See "Spot the mistake" below.
 3. Add it to the `LEVELS` list in `src/content/levels/index.ts`, and check `levelCount` for its world in `src/content/worlds.ts`.
 4. If it needs a command the shell does not have yet, add it in `src/shell/commands/` with unit tests.
 5. Add a test for a challenge level that plays through every objective with its `answer` (see `w2l4-dig-a-folder.test.ts`).
+
+### Spot the mistake
+
+A case looks like this (`w3l6-what-went-wrong.ts` has five):
+
+```ts
+{
+  goal: 'The night shift wanted to delete the old cache folder.',
+  seedFs: dir({ home: dir({ pip: dir({ cache: dir({ 'page1.tmp': file('old page') }) }) }) }),
+  startDir: '/home/pip',
+  commands: ['ls', 'rm cache'],
+  error: "rm: cannot remove 'cache': Is a directory",
+  options: [
+    'There is nothing called cache in this folder.',
+    'cache is a directory, and rm only deletes a directory when it is given -r.',
+    'Only root is allowed to delete cache.',
+  ],
+  correct: 1,
+  explain: 'The reason is at the end: "Is a directory". For a directory and everything in it, rm needs -r.',
+}
+```
+
+- **You never type the output.** The level runs `commands` in the pretend shell, one after the other, and shows what each one prints. Every command the shell has is available.
+- **`error` is the line that reports the mistake**, copied exactly from a real Linux terminal (GNU coreutils, findutils or bash). A test fails if the pretend shell prints anything else, so a wrong message is caught either in your case or in the shell.
+- **`goal`** says what the person wanted, in one sentence, without naming the cause.
+- **Earlier commands are clues.** An `ls` before the failing command shows the real file names, an `ls -l` shows the owner and permissions.
+- **Options:** three or more, one real cause, and wrong ones a beginner might honestly believe. Do not always put the right one in the same place.
+- **`explain`** says where the clue was and what would have worked.
+- It is scored like a quiz: 80% to clear. The tests in `levels.test.ts` check every case of every spot level automatically.
 
 From World 3 onwards, frame each world as real jobs ("The website is down. Find the error in the logs.") and end the world with a timed boss level that can be retried freely.
 

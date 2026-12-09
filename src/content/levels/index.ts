@@ -14,6 +14,7 @@ import { readTheLogs } from './w3l3-read-the-logs'
 import { findIt } from './w3l4-find-it'
 import { permissions } from './w3l5-permissions'
 import { forestFire } from './w3l6-forest-fire'
+import { whatWentWrong } from './w3l6-what-went-wrong'
 
 /** Every level, sorted into play order (by world, then by level). */
 export const LEVELS: Level[] = [
@@ -30,6 +31,7 @@ export const LEVELS: Level[] = [
   readTheLogs,
   findIt,
   permissions,
+  whatWentWrong,
   forestFire,
 ].sort((a, b) => a.world - b.world || a.level - b.level)
 

@@ -11,7 +11,7 @@ Hosted on Vercel as a static site. No backend, no accounts.
 3. **World map.** Worlds unlock in order. Each world has 3 to 5 levels. **Skip ahead** (`/skip/2`, `/skip/3`): a locked World 2 or World 3 shows SKIP AHEAD on its card instead of LOCKED. It opens a short test about the worlds being skipped (`src/content/skipTests.ts`): original quiz questions for World 1, and for World 3 also one terminal task per World 2 level, taken from the practice pool, with 4 commands each and no hints. At most one item may be missed. Passing sets `skippedTo` in progress, which opens every world up to that one (`isWorldUnlocked`); it clears no level, so there is no XP and no badge, and the skipped levels stay playable. Not passing costs nothing: the result lists TOPICS TO REVIEW with links to the levels that teach what was missed, and TRY AGAIN. Scoring is in `src/game/skipAhead.ts` (pure, tested). After a skip, CONTINUE goes to the world skipped to.
 4. **Level = lesson, then test.**
    - **Lesson pages:** 2 to 4 short pages, one idea per page, with small examples. Pip can comment in a speech bubble. Learner clicks NEXT through them.
-   - **Test:** either a **terminal challenge** (quest objectives checked against the simulated shell) or a **quiz** (multiple choice, for topics that can't be practised in a terminal, like history or distros).
+   - **Test:** a **terminal challenge** (quest objectives checked against the simulated shell), a **quiz** (multiple choice, for topics that can't be practised in a terminal, like history or distros), or **spot the mistake** (a short terminal session in which a command failed, and the learner picks what went wrong).
    - Learner can go back to the lesson pages during the test.
 5. **Level clear screen.** XP gained, badge progress, NEXT LEVEL and BACK TO MAP, and a **YOU LEARNED** card with the level's recap: 2 to 4 short points from `recap` in the level's content, written for the recap (not copied from the lesson pages). **Recaps** (`/recap`, RECAPS on the map): the recap of every cleared level, grouped by world (`src/game/recaps.ts`). A level that is not cleared shows only its title and "Clear this level to see its recap.", also when its world was opened by skipping ahead.
 6. **Break It sandbox** (`/sandbox`). A terminal plus the live folder map on a realistic pretend system (`src/content/sandbox.ts`: /bin, /etc, /home/pip, /var/log and so on), no objectives. **Every command the engine implements is available here** (`ALL_COMMANDS` from the registry), whatever the learner has unlocked. Dangerous commands behave like real Linux: `rm -rf /` is refused with GNU rm's preserve-root failsafe, while `sudo rm -rf --no-preserve-root /` and `sudo rm -rf /*` (the shell expands the `*`, so the failsafe never sees `/`) destroy the system, and the fork bomb freezes it (with or without `sudo`). These play a collapse (or freeze) animation, then a shareable SYSTEM DESTROYED or SYSTEM FROZEN screen with a RESET button. The first one earns the secret badge Chaos Penguin, shown as ??? on the badges page until then. **Without sudo**, permissions apply as on real Linux: the same rm commands delete only what pip owns and print the real "Permission denied" lines for every system file, then (after a short pause to read them) a lighter HOME FOLDER WIPED screen (`home-wiped` event, its own scene) shows how many of pip's files went and how many system files were protected, and Pip explains that permissions saved the system and that sudo is what makes this command destroy everything. RESET as usual, no SHARE and no badge. Without sudo, `rm -rf /etc` (or another system folder) just prints Permission denied, with no screen. `rm -ri` and `rm -rI` ask first and delete nothing, so they are never a wipe. The share text says "I just destroyed Linux" for SYSTEM DESTROYED and "I just froze Linux" for SYSTEM FROZEN (`src/game/share.ts`). The first time the player uses sudo in the sandbox, Pip adds "On a real system, sudo would ask for your password first." (`src/game/sudoTip.ts`, remembered in localStorage). Detection lives in `src/shell/danger.ts` (parsed, not string-matched, unit tested); outside the sandbox these commands are stopped with a friendly message.
@@ -88,7 +88,7 @@ type Level = {
   xp: number;
   lessonPages: string[];   // markdown, short
   recap: string[];         // "You learned": 2 to 4 short points, shown on level clear and on /recap
-  test: ChallengeTest | QuizTest;
+  test: ChallengeTest | QuizTest | SpotTest;
 };
 
 type ChallengeTest = {
@@ -119,7 +119,24 @@ type QuizTest = {
   kind: "quiz";
   questions: { prompt: string; options: string[]; correct: number; explain: string }[];
 };
+
+type SpotTest = {
+  kind: "spot";
+  cases: {
+    goal: string;          // what the person wanted to do, without giving the answer away
+    seedFs: FsNode;
+    startDir: string;
+    commands: string[];    // run in order by the engine and shown with their output; one fails
+    error: string;         // the line that reports the mistake, exactly as GNU tools and bash print it
+    prompt?: string;       // default "What went wrong?"
+    options: string[];     // three or more causes
+    correct: number;
+    explain: string;       // where the clue is, and what would have worked
+  }[];
+};
 ```
+
+**Spot the mistake** (`src/game/spot.ts`, `SpotPlayer.tsx`). The terminal session is never typed out in the content: the player runs each case's `commands` in the shell engine (every command available) and shows what it prints, so the output is the engine's, which follows GNU tools. `error` states the expected line in the content so it can be checked by eye against real Linux, and a test checks the engine prints it word for word. It is scored like a quiz (one answer per case, 80% to clear, so 5 or 10 cases), and the explanation shows after each answer.
 
 **Predict, then run.** An objective can carry a `predict` question. While that objective is the current one, a PIP ASKS card above the terminal asks what the player thinks will happen, with three choices (`src/game/PredictCard.tsx`). It is not graded, any answer is fine, the guess can be changed, and the terminal is never blocked: with no guess the command just runs. When the command that completes the objective runs, Pip says whether the guess was right, quotes the line on screen that shows it (`proof`: a line of the output, or the new prompt for a command that prints nothing, built with `firstLine`, `lastLine`, `lineWhere` and `promptLine` from `src/content/checks.ts`) and explains why. The answer stays until the next command. Every World 2 and World 3 challenge level has at least one, and new challenge levels should too. Never on a recall objective, and the question must not name a command that the objective's label and hint do not name (`src/content/levels/predict.test.ts` checks this and that every proof line is really on screen).
 
@@ -173,7 +190,7 @@ Topic order is inspired by the free Introduction to Linux (LFS101) course, but e
 - **Boss level.** Every world ends with a boss level: a harder, timed challenge that mixes everything learned in that world. The learner can retry as often as they like, with no penalty for running out of time or retrying. The countdown only runs while the tab is visible, and the TIMER button on the level (or "Boss level timer" in settings) turns it off for players who want no time pressure. SHOW ANSWER appears only after 3 tries on each objective. The boss also has at least two recall objectives from the previous world.
 - **Recall objectives.** At least two non-boss levels per world (from World 3) include a recall objective: an earlier command with no hint. Pip may say "You learned this in World 2." but never the command, and SHOW ANSWER appears after 3 tries.
 - **Missions that can fail.** A level can define `failure` (for example deleting an important file in Clean Up). The run stops with MISSION FAILED, and RESTART LEVEL (always available in the quest card) puts everything back.
-- **World 3, File Forest, as built:** 1 Copy and Move (back up a config, tidy files), 2 Clean Up (disk full: rm, rm -r, rmdir; fails if an important file is deleted), 3 Read the Logs (website down: head, tail, wc -l in /var/log/web), 4 Find It (lost logo: find -name, quoted patterns, -type), 5 Permissions (ls -l, chmod 600 diary, chmod u+x script), 6 Boss: Forest Fire (8 minute timer, everything plus whoami and mkdir as recall). Tested in `src/content/levels/world3.test.ts`.
+- **World 3, File Forest, as built:** 1 Copy and Move (back up a config, tidy files), 2 Clean Up (disk full: rm, rm -r, rmdir; fails if an important file is deleted), 3 Read the Logs (website down: head, tail, wc -l in /var/log/web), 4 Find It (lost logo: find -name, quoted patterns, -type), 5 Permissions (ls -l, chmod 600 diary, chmod u+x script), 6 What Went Wrong? (spot the mistake: rm on a directory, a capital letter in a name, a root-only file, cp without -r, an unquoted find pattern; `w3l6-what-went-wrong.ts`), 7 Boss: Forest Fire (its id is still `w3-l6-forest-fire`, because ids never change), (8 minute timer, everything plus whoami and mkdir as recall). Tested in `src/content/levels/world3.test.ts`.
 
 ## Build phases
 

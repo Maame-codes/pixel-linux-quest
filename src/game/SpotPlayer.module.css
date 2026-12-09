@@ -1,0 +1,42 @@
+.session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.goal {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* A small read-only terminal, coloured like the real one. */
+.screen {
+  padding: 14px;
+  background: var(--deep);
+  border: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.in {
+  color: var(--white);
+}
+
+.out {
+  color: var(--lime);
+}
+
+.err {
+  color: var(--orange);
+}

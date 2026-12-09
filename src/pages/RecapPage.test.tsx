@@ -92,7 +92,7 @@ describe('recap page', () => {
     expect(within(world2).queryByText(plain(getLevel('w2-l2-moving-around')!.recap[0]))).toBeNull()
 
     const world3 = screen.getByRole('region', { name: 'WORLD 3: FILE FOREST' })
-    expect(within(world3).getByText('0 of 6 cleared')).toBeInTheDocument()
+    expect(within(world3).getByText('0 of 7 cleared')).toBeInTheDocument()
     expect(screen.queryByText(/Clear your first level/)).toBeNull()
   })
 

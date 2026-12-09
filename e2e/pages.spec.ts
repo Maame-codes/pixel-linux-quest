@@ -27,8 +27,8 @@ type PageCheck = {
   open?: (page: Page) => Promise<void>
 }
 
-const FINISH_LESSON = /^(START QUEST|TAKE THE QUIZ)$/
-const LESSON_BUTTONS = /NEXT|START QUEST|TAKE THE QUIZ/
+const FINISH_LESSON = /^(START QUEST|TAKE THE QUIZ|SPOT THE MISTAKE)$/
+const LESSON_BUTTONS = /NEXT|START QUEST|TAKE THE QUIZ|SPOT THE MISTAKE/
 
 /** Click NEXT through the lesson pages, then start the quest or quiz. */
 async function startTest(page: Page): Promise<void> {

@@ -12,9 +12,12 @@ import { LevelShell } from '../game/LevelShell'
 import { loadSnapshot } from '../game/levelSnapshots'
 import { useProgress } from '../game/ProgressContext'
 import { QuizPlayer } from '../game/QuizPlayer'
+import { SpotPlayer } from '../game/SpotPlayer'
 import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worldCard'
 import { WorldCompleteCard } from '../game/WorldCompleteCard'
 import styles from './PlaceholderPage.module.css'
+
+const FINISH_LABEL = { challenge: 'START QUEST', quiz: 'TAKE THE QUIZ', spot: 'SPOT THE MISTAKE' } as const
 
 function nextHrefFor(id: string): string | null {
   const idx = LEVEL_ORDER.indexOf(id)
@@ -43,7 +46,7 @@ function LevelRunner({ level }: { level: Level }) {
         <LessonPages
           pages={level.lessonPages}
           levelId={level.id}
-          finishLabel={level.test.kind === 'challenge' ? 'START QUEST' : 'TAKE THE QUIZ'}
+          finishLabel={FINISH_LABEL[level.test.kind]}
           onFinish={() => setPhase('test')}
         />
       ) : level.test.kind === 'challenge' ? (
@@ -51,6 +54,16 @@ function LevelRunner({ level }: { level: Level }) {
           test={level.test}
           levelId={level.id}
           world={level.world}
+          xp={level.xp}
+          recap={level.recap}
+          clearMessage={clearMessage}
+          nextHref={nextHref}
+          onReviewLesson={() => setPhase('lesson')}
+          onCompleted={onCompleted}
+        />
+      ) : level.test.kind === 'spot' ? (
+        <SpotPlayer
+          test={level.test}
           xp={level.xp}
           recap={level.recap}
           clearMessage={clearMessage}
