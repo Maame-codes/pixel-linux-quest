@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+import { GhostTerminal } from '../components/GhostTerminal'
 import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SkyBand } from '../components/SkyBand'
@@ -27,6 +28,7 @@ export function TitlePage() {
               Explain a command
             </Link>
           </p>
+          <GhostTerminal startHref={startHref} />
           <p className={styles.sub}>Free. No install, no account. Just you, Pip and the shell.</p>
         </div>
       </SkyBand>
