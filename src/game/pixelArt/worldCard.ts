@@ -1,5 +1,5 @@
 // The WORLD COMPLETE card: pixel art drawn on a PixelCanvas, then painted onto
-// an HTML canvas at CARD_SCALE with the text in Press Start 2P on top.
+// an HTML canvas at CARD_SCALE with the text in Pixelify Sans on top.
 
 import { PixelCanvas, type Legend, type SpriteRows } from './canvas'
 import { drawText } from './font'
@@ -151,7 +151,7 @@ export type CardText = {
   date: string
 }
 
-export const CARD_FONT = '"Press Start 2P", "Courier New", monospace'
+export const CARD_FONT = '"Pixelify Sans", "Trebuchet MS", Verdana, sans-serif'
 const FONT = CARD_FONT
 
 /** Text in the pixel font, shrunk in steps of 8px (the font's grid) until it fits. */

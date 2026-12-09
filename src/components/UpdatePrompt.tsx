@@ -34,10 +34,10 @@ export function UpdatePrompt({ source = updater }: UpdatePromptProps) {
             source.apply()
           }}
         >
-          UPDATE NOW
+          Update now
         </button>
         <button type="button" className={styles.button} onClick={() => setLater(true)}>
-          LATER
+          Later
         </button>
       </div>
     </div>

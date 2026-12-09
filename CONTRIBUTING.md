@@ -107,7 +107,7 @@ These come from the project's design notes (`CLAUDE.md`) and apply to every cont
 - **Short and friendly.** Assume the learner has never used a terminal. One idea per lesson page.
 - **Pip explains mistakes, never the answer.** Explanations in `src/shell/explain.ts` point at the mistake without solving the current objective.
 - **Code style.** Small, typed components. No `any`. No new dependencies without explaining why in the pull request.
-- **Design.** Sweetie 16 colours, no rounded corners, hard shadows, Press Start 2P only for headings, buttons and labels (12px or bigger), Atkinson Hyperlegible for reading text, IBM Plex Mono for the terminal. Works at 390px wide and respects `prefers-reduced-motion`.
+- **Design.** Sweetie 16 colours, no rounded corners, thin borders and no offset shadows, Pixelify Sans only for the logo, page headings and small pixel labels, Atkinson Hyperlegible for reading text, buttons and the menu, IBM Plex Mono for the terminal. Works at 390px wide and respects `prefers-reduced-motion`.
 - **Tests must pass.** Add or update unit tests with your change.
 
 ## Adding a Break Room game

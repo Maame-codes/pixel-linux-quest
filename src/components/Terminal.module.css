@@ -1,7 +1,6 @@
 .terminal {
   background: var(--deep);
-  border: var(--border);
-  box-shadow: var(--shadow-lg);
+  border: 3px solid var(--panel);
 }
 
 .bar {
@@ -14,8 +13,8 @@
 
 .dot {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .dotRed {
@@ -35,7 +34,7 @@
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 16px;
-  color: var(--white);
+  color: var(--soft-text);
   padding-left: 8px;
 }
 
@@ -96,7 +95,7 @@
   min-width: 0;
   background: transparent;
   border: none;
-  border-bottom: 2px solid var(--panel);
+  border-bottom: 2px solid var(--slate);
   color: var(--white);
   caret-color: var(--lime);
   font-family: var(--font-mono);
@@ -104,14 +103,18 @@
   padding: 6px 2px;
 }
 
+/* Run is the terminal's own button: lime, like the prompt. */
 .run {
   flex-shrink: 0;
-  font-family: var(--font-head);
-  font-size: 12px;
-  color: var(--bg);
+  min-width: 72px;
+  min-height: 40px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--deep);
   background: var(--lime);
-  padding: 12px 12px;
-  border: 3px solid var(--panel);
+  padding: 8px 16px;
+  border: 0;
   cursor: pointer;
 }
 
@@ -153,12 +156,13 @@
   display: none;
   flex-shrink: 0;
   min-height: 44px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   color: var(--white);
   background: var(--panel);
   padding: 12px 12px;
-  border: 3px solid var(--panel);
+  border: 0;
   cursor: pointer;
 }
 
@@ -173,12 +177,13 @@
   flex-shrink: 0;
   min-width: 44px;
   min-height: 44px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   color: var(--white);
   background: var(--panel);
   padding: 12px 10px;
-  border: 3px solid var(--panel);
+  border: 0;
   cursor: pointer;
 }
 
@@ -194,7 +199,7 @@
   gap: 10px;
   padding: 12px 14px 14px;
   background: var(--bg);
-  border-top: var(--border-thin);
+  border-top: 3px solid var(--panel);
 }
 
 .pieceGroup {
@@ -210,7 +215,8 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-weight: 500;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--grey);
 }
@@ -225,7 +231,7 @@
   font-size: 18px;
   color: var(--white);
   background: var(--panel);
-  border: var(--border-thin);
+  border: 0;
   cursor: pointer;
 }
 
@@ -244,12 +250,13 @@
 .pieceKey {
   min-height: 44px;
   padding: 6px 12px;
-  font-family: var(--font-head);
-  font-size: 12px;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--white);
-  background: var(--panel-2);
-  border: var(--border-thin);
+  background: transparent;
+  border: var(--outline);
   cursor: pointer;
 }
 
@@ -267,5 +274,11 @@
 
   .pieces {
     display: flex;
+  }
+}
+
+@media (pointer: coarse) {
+  .run {
+    min-height: 44px;
   }
 }

@@ -52,8 +52,10 @@ export function Pip({ size = 48, mood = 'happy', title = 'Pip the penguin', clas
       width={size}
       height={size}
       viewBox="0 0 16 16"
-      role="img"
-      aria-label={item ? `${title}, wearing the ${item.name.toLowerCase()}` : title}
+      // An empty title means Pip is decoration here: hidden from screen readers.
+      role={title ? 'img' : undefined}
+      aria-label={title ? (item ? `${title}, wearing the ${item.name.toLowerCase()}` : title) : undefined}
+      aria-hidden={title ? undefined : true}
       data-mood={mood}
       data-wearing={item?.id}
     >

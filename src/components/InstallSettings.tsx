@@ -19,7 +19,7 @@ export function InstallSettings({ source = installer }: InstallSettingsProps) {
     return (
       <>
         <button type="button" className={styles.action} onClick={() => void source.install()}>
-          INSTALL AS AN APP
+          Install as an app
         </button>
         <p className={styles.unit}>Opens in its own window, and works offline.</p>
       </>

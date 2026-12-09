@@ -23,7 +23,7 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   return (
     <button type="button" role="switch" aria-checked={on} className={styles.toggle} onClick={() => onChange(!on)}>
       <span className={styles.toggleLabel}>{label}</span>
-      <span className={`${styles.state} ${on ? styles.on : ''}`}>{on ? 'ON' : 'OFF'}</span>
+      <span className={`${styles.state} ${on ? styles.on : ''}`}>{on ? 'On' : 'Off'}</span>
     </button>
   )
 }
@@ -93,10 +93,10 @@ function ClearData() {
               setStage('done')
             }}
           >
-            YES, DELETE IT
+            Yes, delete it
           </button>
           <button type="button" className={styles.action} onClick={() => setStage('idle')}>
-            CANCEL
+            Cancel
           </button>
         </div>
       </div>
@@ -106,7 +106,7 @@ function ClearData() {
   return (
     <>
       <button type="button" className={styles.action} onClick={() => setStage('confirm')}>
-        CLEAR MY SAVED DATA
+        Clear my saved data
       </button>
       {stage === 'done' ? (
         <p className={styles.unit} role="status">
@@ -163,13 +163,13 @@ export function SettingsMenu() {
       </button>
       {open ? (
         <div id={panelId} className={styles.panel} role="group" aria-label="Settings">
-          <p className={styles.title}>SETTINGS</p>
+          <p className={styles.title}>Settings</p>
           <Choice
             label="Break reminder every"
             choices={NUDGE_CHOICES}
             value={nudgeMinutes}
             onChange={setNudgeMinutes}
-            text={(m) => (m === 0 ? 'OFF' : String(m))}
+            text={(m) => (m === 0 ? 'Off' : String(m))}
             spoken={(m) => (m === 0 ? 'Off' : `${m} minutes`)}
           />
           <p className={styles.unit} aria-hidden="true">

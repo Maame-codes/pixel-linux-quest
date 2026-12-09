@@ -1,0 +1,71 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  border-bottom: 12px solid var(--blue);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--white);
+  animation: twinkle 3.2s steps(2, jump-none) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.25;
+  }
+}
+
+.cloud {
+  position: absolute;
+  animation: drift 48s steps(48, end) infinite alternate;
+}
+
+.cloudA {
+  left: 38%;
+  top: -6px;
+}
+
+.cloudB {
+  left: 72%;
+  top: 2px;
+  animation-duration: 64s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(60px);
+  }
+}
+
+.inner {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .cloud {
+    animation: none;
+  }
+}
