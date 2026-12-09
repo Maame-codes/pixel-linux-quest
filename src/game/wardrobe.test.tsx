@@ -85,6 +85,7 @@ describe('the items', () => {
 
   it('each belong to a badge that exists', () => {
     for (const i of WARDROBE) {
+      if (i.unlock.by === 'code') continue // the supporter hat: a code, not a badge (supporter.test.tsx)
       if (i.unlock.by === 'world') expect(getLevelsByWorld(i.unlock.world).length, i.id).toBeGreaterThan(0)
       else expect(SECRET_BADGE_IDS, i.id).toContain(i.unlock.id)
     }
@@ -233,7 +234,7 @@ describe('the wardrobe on the badges page', () => {
     expect(row(picker, 'nothing')).toHaveAttribute('data-state', 'wearing')
     expect(within(row(picker, 'nothing')).getByText('Wearing')).toBeInTheDocument()
     // A locked item has no Wear button, and says which badge unlocks it.
-    expect(within(picker).queryByRole('button')).toBeNull()
+    expect(within(picker).queryByRole('button', { name: /Wear/ })).toBeNull()
     expect(row(picker, 'bobble-hat')).toHaveTextContent(/Bobble hat.*Earn the Penguin Island badge.*Locked/)
     expect(row(picker, 'cave-helmet')).toHaveTextContent(/Cave helmet.*Earn the Command Caves badge.*Locked/)
     // The secret item is not named.
