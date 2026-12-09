@@ -16,6 +16,7 @@ import { ls } from './ls'
 import { man } from './man'
 import { mkdir } from './mkdir'
 import { mv } from './mv'
+import { pipsay } from './pipsay'
 import { pwd } from './pwd'
 import { rm } from './rm'
 import { rmdir } from './rmdir'
@@ -42,6 +43,7 @@ const ALL: Command[] = [
   man,
   mkdir,
   mv,
+  pipsay,
   pwd,
   rm,
   rmdir,

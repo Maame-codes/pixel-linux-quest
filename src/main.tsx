@@ -7,6 +7,7 @@ import './styles/tokens.css'
 import './styles/global.css'
 
 import { App } from './App'
+import { keepDisplaySettingsApplied } from './game/displaySettings'
 import { isEmbedded } from './game/embed'
 import { installer } from './pwa/install'
 import { updater } from './pwa/update'
@@ -21,6 +22,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && !isEmbedded()) {
     void updater.start(navigator.serviceWorker, () => window.location.reload(), document)
   })
 }
+
+keepDisplaySettingsApplied(document.documentElement)
 
 const rootEl = document.getElementById('root')
 if (!rootEl) throw new Error('Root element #root not found')

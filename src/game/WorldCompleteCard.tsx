@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 
 import { PixelButton } from '../components/PixelButton'
+import { getTryWorld } from '../content/tryIt'
 import { getWorld } from '../content/worlds'
 import { CARD_H, CARD_SCALE, CARD_W, drawWorldCard } from './pixelArt/worldCard'
 import { saveCanvas } from './saveCanvas'
@@ -69,6 +71,14 @@ export function WorldCompleteCard({ data }: { data: WorldCardData }) {
           Save image
         </PixelButton>
       </div>
+      {getTryWorld(data.world) ? (
+        <p className={styles.tryIt}>
+          Ready for the real thing?{' '}
+          <Link to={`/try/${data.world}`} className={styles.tryItLink}>
+            Try it on a real computer
+          </Link>
+        </p>
+      ) : null}
       {saveFailed ? (
         <p className={styles.error} role="alert">
           Could not save the image. Try a screenshot instead.

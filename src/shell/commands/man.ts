@@ -1,5 +1,6 @@
 import { optionLabel, optionText } from '../options'
 import type { Command } from '../types'
+import { PIP_MANUAL } from './manPip'
 
 export const man: Command = {
   name: 'man',
@@ -13,6 +14,8 @@ export const man: Command = {
     if (!target) {
       return { stderr: 'What manual page do you want? For example, try: man ls', code: 1 }
     }
+    // An easter egg: Pip has a manual page too.
+    if (target === 'pip') return { stdout: PIP_MANUAL }
     const cmd = lookup(target)
     if (!cmd) {
       return { stderr: `No manual entry for ${target}`, code: 16 }

@@ -112,13 +112,27 @@ describe('settings', () => {
   })
 
   it('sound is off, reminders every 20 minutes and 5 minute breaks by default', () => {
-    expect(getSettings()).toEqual({ sound: false, nudgeMinutes: 20, breakMinutes: 5, bossTimer: true })
+    expect(getSettings()).toEqual({
+      sound: false,
+      nudgeMinutes: 20,
+      breakMinutes: 5,
+      bossTimer: true,
+      textSize: 'normal',
+      reduceMotion: false,
+    })
   })
 
   it('migrates the old on/off nudge switch', () => {
     localStorage.setItem('plq.settings', JSON.stringify({ sound: true, nudges: false }))
     reloadSettings()
-    expect(getSettings()).toEqual({ sound: true, nudgeMinutes: 0, breakMinutes: 5, bossTimer: true })
+    expect(getSettings()).toEqual({
+      sound: true,
+      nudgeMinutes: 0,
+      breakMinutes: 5,
+      bossTimer: true,
+      textSize: 'normal',
+      reduceMotion: false,
+    })
     expect(parseSettings({ nudges: true }).nudgeMinutes).toBe(20)
   })
 
@@ -128,8 +142,24 @@ describe('settings', () => {
       nudgeMinutes: 20,
       breakMinutes: 5,
       bossTimer: true,
+      textSize: 'normal',
+      reduceMotion: false,
     })
     expect(parseSettings(null).breakMinutes).toBe(5)
+  })
+
+  it('keeps text size and reduce motion, and falls back on values it does not know', () => {
+    expect(parseSettings({ textSize: 'xlarge', reduceMotion: true })).toMatchObject({ textSize: 'xlarge', reduceMotion: true })
+    expect(parseSettings({ textSize: 'huge', reduceMotion: 'yes' })).toMatchObject({ textSize: 'normal', reduceMotion: false })
+    // A save from before these settings existed keeps everything it had.
+    expect(parseSettings({ sound: true, nudgeMinutes: 45, breakMinutes: 10, bossTimer: false })).toEqual({
+      sound: true,
+      nudgeMinutes: 45,
+      breakMinutes: 10,
+      bossTimer: false,
+      textSize: 'normal',
+      reduceMotion: false,
+    })
   })
 
   it('remembers changes', () => {

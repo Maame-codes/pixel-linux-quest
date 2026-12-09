@@ -41,7 +41,7 @@ describe('which pieces are offered', () => {
   it('at the start of a line: the commands unlocked here, and the ones that are always there', () => {
     const groups = tapPieces('', state, COMMANDS)
     expect(groups.map((g) => g.title)).toEqual(['Commands'])
-    expect(texts(groups[0])).toEqual(['cat', 'cd', 'clear', 'explain', 'find', 'help', 'ls', 'mkdir', 'type'])
+    expect(texts(groups[0])).toEqual(['cat', 'cd', 'clear', 'explain', 'find', 'help', 'ls', 'mkdir', 'pipsay', 'type'])
   })
 
   it('never offers a command that is still locked', () => {
@@ -51,7 +51,7 @@ describe('which pieces are offered', () => {
   it('narrows the commands to the letters typed so far', () => {
     expect(texts(tapPieces('c', state, COMMANDS)[0])).toEqual(['cat', 'cd', 'clear'])
     // Letters that fit nothing: all of them again.
-    expect(texts(tapPieces('zz', state, COMMANDS)[0])).toHaveLength(9)
+    expect(texts(tapPieces('zz', state, COMMANDS)[0])).toHaveLength(10)
   })
 
   it('after sudo, a command comes next', () => {

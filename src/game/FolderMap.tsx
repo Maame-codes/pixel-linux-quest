@@ -149,9 +149,11 @@ export function FolderMap({ state, options, collapsing = false, className }: Fol
   const pipRow = rows[pipIndex]
   // Pip stands beside the name of the current folder, and never off the edge of the map.
   const pipName = pipRow.kind === 'more' ? '' : pipRow.name
-  const pipX = GUTTER + pipRow.depth * INDENT + ICON_W + 8 + Math.ceil(pipName.length * CHAR_W) + 14
+  // The name is text, so its width grows with the "Text size" setting.
+  const pipX = GUTTER + pipRow.depth * INDENT + ICON_W + 8 + 14
+  const nameW = Math.ceil(pipName.length * CHAR_W)
   const pipStyle: CSSProperties = {
-    left: `min(${pipX}px, calc(100% - ${PIP_SIZE}px))`,
+    left: `min(calc(${pipX}px + ${nameW}px * var(--text-scale, 1)), calc(100% - ${PIP_SIZE}px))`,
     top: pipIndex * ROW_H + (ROW_H - PIP_SIZE) / 2 - 2,
   }
   const outline = describeFolderMap(map)

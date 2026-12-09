@@ -1,0 +1,229 @@
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pathHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.pathTitle {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.pathLine {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+/* The stops: a trail down the page. A dashed line joins the tiles. */
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-bottom: var(--line);
+}
+
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 35px;
+  top: calc(var(--space-5) + 72px);
+  bottom: calc(-1 * var(--space-5));
+  border-left: 3px dashed var(--slate);
+}
+
+.stop[data-state='available']:not(:last-child)::after {
+  border-left-color: var(--lime);
+}
+
+.tile {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--deep);
+  border: 3px solid var(--slate);
+}
+
+.words {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+.stop[data-state='later'] .name {
+  color: var(--soft-text);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.stop[data-state='available'] .state {
+  color: var(--lime);
+}
+
+.about {
+  margin: 0;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.topics li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  background: var(--slate);
+}
+
+.worlds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.worldList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  max-width: 760px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-7);
+}
+
+.world {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.worldName {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--white);
+}
+
+.world[data-open='false'] .worldName {
+  color: var(--grey);
+}
+
+.worldState {
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.worldsLine {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.action {
+  margin-top: var(--space-3);
+}
+
+.ideas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ideasLink {
+  margin: 0;
+  font-size: 18px;
+}
+
+.ideasLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 600px) {
+  .stop {
+    gap: var(--space-3);
+  }
+
+  .tile {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stop:not(:last-child)::after {
+    left: 27px;
+    top: calc(var(--space-5) + 56px);
+  }
+
+  .worldList {
+    grid-template-columns: 1fr;
+  }
+}

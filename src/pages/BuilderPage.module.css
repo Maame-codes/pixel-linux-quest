@@ -1,0 +1,312 @@
+/* The level builder: plain sections under thin lines, no boxes. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: var(--line);
+}
+
+.heading {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+.heading:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.subheading {
+  margin: var(--space-3) 0 0;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+.stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+}
+
+.field {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.row .field {
+  flex: 0 1 auto;
+}
+
+.label {
+  padding: 0;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--outline);
+  padding: 8px 12px;
+  caret-color: var(--lime);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--grey);
+  opacity: 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.short {
+  width: 180px;
+  max-width: 100%;
+}
+
+.hint,
+.note {
+  margin: 0;
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+  overflow-wrap: anywhere;
+}
+
+/* A lesson page or a recap point, with its Remove button beside it. */
+.listItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.listItem .field {
+  flex: 1 1 320px;
+}
+
+/* One question or one objective: a group under a thin line, not a box. */
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border: 0;
+  border-top: var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--yellow);
+}
+
+.kinds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+.kinds legend {
+  float: left;
+  margin-right: var(--space-2);
+}
+
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 var(--space-4);
+}
+
+.optionRow .field {
+  flex: 1 1 240px;
+}
+
+/* A radio button or a tick box with its words: big enough to tap. */
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.tick input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--yellow);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.plain {
+  margin: 0;
+  padding-left: 22px;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  overflow-wrap: anywhere;
+}
+
+/* The problems: a list with thin lines and an orange square in front. */
+.problems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line);
+}
+
+.problems li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) 28px;
+  border-bottom: var(--line);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.problems li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+}
+
+.good {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--lime);
+}
+
+.warning {
+  margin: 0;
+  padding-left: var(--space-4);
+  border-left: 6px solid var(--orange);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.built {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+/* The file's text. Long lines scroll inside this box, never the page. */
+.code {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--outline);
+  padding: var(--space-3);
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.copyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.status {
+  margin: 0;
+  min-height: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--lime);
+}
+
+@media (max-width: 600px) {
+  .short {
+    width: 100%;
+  }
+
+  .row .field {
+    flex: 1 1 100%;
+  }
+}

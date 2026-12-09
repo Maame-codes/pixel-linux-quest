@@ -40,6 +40,10 @@ Every level is checked automatically. When you add a new page (a new route), add
 
 Levels are data in `src/content/levels/`, so you should not need to touch any components.
 
+**The quick way:** the [level builder](https://pixel-linux-quest.vercel.app/builder) is a form on the site. Fill in a quiz level, or a terminal challenge with simple objectives, and it gives you the level file and the test file to paste into `src/content/levels/`. It checks the content rules as you type (no em dashes, 5 or 10 quiz questions, 2 to 4 lesson pages and recap points, and it plays a challenge's answers in the pretend shell). Nothing you type there is saved or sent anywhere. It cannot write spot the mistake levels, boss levels, missions that can fail or predict questions, and an objective check it has no ready-made version of becomes a line marked `TODO` for you to finish. Steps 3 to 5 below still apply.
+
+By hand:
+
 1. Create a file such as `src/content/levels/w3l1-copy-and-move.ts` exporting a `Level` (the types are in `src/content/types.ts`):
 
    ```ts

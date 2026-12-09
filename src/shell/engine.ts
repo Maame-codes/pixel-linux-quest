@@ -1,4 +1,5 @@
 import { lookupCommand, registry } from './commands'
+import { secretOutput } from './commands/secrets'
 import { analyzeDanger } from './danger'
 import { helpText } from './helpText'
 import { parseWords } from './parse'
@@ -13,7 +14,7 @@ import {
 } from './types'
 
 /** Commands that always work, even when a level has not unlocked them. */
-const ALWAYS_AVAILABLE = ['help', 'clear', 'type', 'explain']
+const ALWAYS_AVAILABLE = ['help', 'clear', 'type', 'explain', 'pipsay']
 
 /** Every command the learner can run with these unlocked (plus the always-on ones). */
 export function availableCommands(unlocked: readonly string[]): string[] {
@@ -145,7 +146,13 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
   const name = words[start]
   const args = words.slice(start + 1)
 
-  if (!isUnlocked(name)) {
+  // Easter eggs that work everywhere: the two secret commands, and Pip's own
+  // manual page, even in a level that has not unlocked man yet.
+  const secret = secretOutput(name)
+  if (secret !== null) return result(input, next, { stdout: secret })
+  const manPip = name === 'man' && args.length === 1 && args[0] === 'pip'
+
+  if (!isUnlocked(name) && !manPip) {
     if (name in EASTER_EGGS) {
       return result(input, next, { stdout: EASTER_EGGS[name] })
     }
