@@ -187,9 +187,85 @@
   opacity: 0.6;
 }
 
+/* Tap to build: pieces that put text on the line, for touch screens. */
+.pieces {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 14px;
+  background: var(--bg);
+  border-top: var(--border-thin);
+}
+
+.pieceGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pieceTitle {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.piece {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--white);
+  background: var(--panel);
+  border: var(--border-thin);
+  cursor: pointer;
+}
+
+.command {
+  color: var(--lime);
+}
+
+.option {
+  color: var(--yellow);
+}
+
+.folder {
+  color: var(--cyan);
+}
+
+.pieceKey {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--panel-2);
+  border: var(--border-thin);
+  cursor: pointer;
+}
+
+.piece:disabled,
+.pieceKey:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 @media (pointer: coarse) {
   .tab,
   .touchKey {
     display: inline-block;
+  }
+
+  .pieces {
+    display: flex;
   }
 }

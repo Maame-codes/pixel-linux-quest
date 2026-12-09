@@ -26,6 +26,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Level recaps.** Clearing a level shows a short "You learned" card, and the Recaps page keeps the recap of every level you have cleared, grouped by world.
 - **Predict, then run.** Before some commands Pip asks "what do you think will happen?" with three choices. Nothing is marked. After the command, Pip says if the guess was right and points at the line on screen that shows it.
 - **Pip explains mistakes.** When a command fails you still see the real error, and Pip adds a short, friendly explanation without giving the answer away.
+- **Tap to build on phones.** On a touch screen, a row of pieces under the terminal (your commands, their options, the files and folders around you) writes the command as you tap, so you are not hunting for `-` and `/` on a phone keyboard. Typing still works, and the row can be switched off.
 - **Live folder map.** A pixel map of the folders sits next to the terminal, with Pip standing wherever you are.
 - **World map, XP and badges.** Worlds unlock in order. Progress is saved in your browser.
 - **Skip ahead.** Already know some Linux? A short test (quiz questions, plus terminal tasks for World 3) unlocks World 2 or World 3 straight away. It gives no XP or badges, and the skipped levels stay open to play.

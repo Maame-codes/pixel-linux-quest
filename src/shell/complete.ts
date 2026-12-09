@@ -55,7 +55,7 @@ function currentWord(before: string): CurrentWord {
 }
 
 /** Escape a name so it stays one word: a backslash before spaces and special characters. */
-function escapeName(name: string, quote: CurrentWord['quote']): string {
+export function escapeName(name: string, quote: "'" | '"' | null): string {
   if (quote === "'") return name
   if (quote === '"') return name.replace(/["\\]/g, '\\$&')
   return name.replace(/[\s'"\\*?|&;<>()$`!#]/g, '\\$&')

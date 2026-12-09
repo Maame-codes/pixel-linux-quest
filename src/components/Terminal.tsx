@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 
 import type { TerminalLine, TerminalTone } from '../game/useShellSession'
+import { deleteWord, insertPiece, type Piece, type PieceGroup } from '../game/tapPieces'
 import type { Completion } from '../shell'
 import styles from './Terminal.module.css'
 
@@ -22,6 +23,11 @@ type TerminalProps = {
   onPrint?: (texts: string[], tone: TerminalTone) => void
   /** Ctrl+L. */
   onClearScreen?: () => void
+  /**
+   * Tap to build: the pieces to offer under the input for the line as it
+   * stands. The row only shows on touch screens. Left out, there is no row.
+   */
+  pieces?: (input: string) => PieceGroup[]
 }
 
 const toneClass: Record<TerminalLine['tone'], string> = {
@@ -42,6 +48,7 @@ export function Terminal({
   onComplete,
   onPrint,
   onClearScreen,
+  pieces,
 }: TerminalProps) {
   const [input, setInput] = useState('')
   // null = editing a fresh line; otherwise an index into history.
@@ -135,6 +142,23 @@ export function Terminal({
     action()
     inputRef.current?.focus()
   }
+
+  /** A tap on a piece: put it on the line, with the caret after it. Typing carries on as usual. */
+  function tapPiece(piece: Piece) {
+    const next = insertPiece(input, piece)
+    caretRef.current = next.length
+    setInput(next)
+    setHistPos(null)
+    listOnNextTab.current = null
+  }
+
+  function tapDeleteWord() {
+    const next = deleteWord(input)
+    caretRef.current = next.length
+    setInput(next)
+  }
+
+  const pieceGroups = pieces ? pieces(input) : []
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     const ctrlOnly = e.ctrlKey && !e.altKey && !e.metaKey && !e.shiftKey
@@ -266,6 +290,44 @@ export function Terminal({
           </button>
         </div>
       </div>
+
+      {pieces ? (
+        // Only shown on touch screens (see the CSS). The buttons do not take the
+        // focus, so the phone keyboard stays as it was: open or closed.
+        <div className={styles.pieces} role="group" aria-label="Tap to build a command">
+          {pieceGroups.map((group) => (
+            <div key={group.title} className={styles.pieceGroup} role="group" aria-label={group.title}>
+              <span className={styles.pieceTitle} aria-hidden="true">
+                {group.title}
+              </span>
+              {group.pieces.map((piece) => (
+                <button
+                  key={piece.text}
+                  type="button"
+                  className={`${styles.piece} ${styles[piece.kind]}`}
+                  aria-label={piece.label}
+                  disabled={disabled}
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => tapPiece(piece)}
+                >
+                  {piece.text}
+                </button>
+              ))}
+            </div>
+          ))}
+          <div className={styles.pieceGroup}>
+            <button
+              type="button"
+              className={styles.pieceKey}
+              disabled={disabled || input === ''}
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={tapDeleteWord}
+            >
+              DELETE WORD
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   )
 }
