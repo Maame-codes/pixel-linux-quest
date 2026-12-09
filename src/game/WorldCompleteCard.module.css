@@ -38,6 +38,26 @@
   gap: var(--space-4);
 }
 
+/* The way on to a real terminal: a plain link under the buttons. */
+.tryIt {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 var(--space-2);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  text-align: center;
+}
+
+.tryItLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .error {
   margin: 0;
   font-size: 18px;

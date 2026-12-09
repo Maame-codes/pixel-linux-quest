@@ -73,10 +73,11 @@ describe('the top menu', () => {
       ['Explain a Command', '/explain'],
       ['Spellbook', '/spellbook'],
       ['Glossary', '/glossary'],
+      ['Try it for real', '/try/1'],
       ['Recaps', '/recap'],
       ['Replay Story', '/intro'],
     ])
-    expect(TOOLS_MENU).toHaveLength(5)
+    expect(TOOLS_MENU).toHaveLength(6)
   })
 
   it('reaches every page the old map buttons linked to', () => {
