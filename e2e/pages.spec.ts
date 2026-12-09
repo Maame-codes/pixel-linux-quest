@@ -164,6 +164,7 @@ const PAGES: PageCheck[] = [
   { name: 'explain a command', path: '/explain', shows: /explain/i },
   { name: 'recaps, nothing cleared', path: '/recap', shows: /What you learned/ },
   { name: 'recaps, everything cleared', path: '/recap', save: FULL_SAVE, shows: /absolute path/ },
+  { name: 'roadmap', path: '/roadmap', shows: /The Linux path/ },
   { name: 'glossary', path: '/glossary', shows: /kernel/ },
   { name: 'glossary, one word', path: '/glossary#word-root', shows: /kernel/ },
   { name: 'spellbook, first visit', path: '/spellbook', shows: /Command spellbook/ },

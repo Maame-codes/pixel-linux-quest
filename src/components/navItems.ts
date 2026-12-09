@@ -18,6 +18,7 @@ export const TOOLS_MENU: readonly NavLinkItem[] = [
   { label: 'Glossary', to: '/glossary' },
   { label: 'Recaps', to: '/recap' },
   { label: 'Replay Story', to: '/intro' },
+  { label: 'Roadmap', to: '/roadmap' },
 ]
 
 export const NAV: readonly NavEntry[] = [
