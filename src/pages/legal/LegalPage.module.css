@@ -1,0 +1,93 @@
+/* The draft note: one plain line with a yellow bar, easy to see, not a box. */
+.note {
+  margin: 0;
+  max-width: 760px;
+  padding: var(--space-2) var(--space-4);
+  border-left: 4px solid var(--yellow);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.sections {
+  max-width: 760px;
+  border-top: var(--line);
+}
+
+/* Sections with thin lines between them, not cards. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  border-bottom: var(--line);
+}
+
+.heading {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  overflow-wrap: anywhere;
+}
+
+/* Points: a small square in front of each, no lines, so a list never looks like a box in the section. */
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.points li {
+  position: relative;
+  padding-left: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  background: var(--slate);
+}
+
+.linkLine {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.linkLine a,
+.end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.end {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--grey);
+}

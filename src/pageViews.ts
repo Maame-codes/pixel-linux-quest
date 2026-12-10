@@ -18,6 +18,7 @@ export function routeOf(pathname: string): string {
   if (path === '/builder') return path
   if (/^\/level\/[^/]+$/.test(path)) return '/level/[id]'
   if (path === '/roadmap') return path
+  if (path === '/privacy' || path === '/terms') return path
   if (/^\/skip\/[23]$/.test(path)) return '/skip/[world]'
   if (/^\/try\/[123]$/.test(path)) return '/try/[world]'
   if (/^\/card\/[1-9]$/.test(path)) return '/card/[world]'

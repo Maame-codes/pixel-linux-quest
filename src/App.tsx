@@ -17,6 +17,8 @@ import { BreakRoomPage } from './pages/BreakRoomPage'
 import { BuilderPage } from './pages/BuilderPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
+import { PrivacyPage } from './pages/PrivacyPage'
+import { TermsPage } from './pages/TermsPage'
 import { ReviewPage } from './pages/ReviewPage'
 import { DailyPage } from './pages/DailyPage'
 import { EmbedPage } from './pages/EmbedPage'
@@ -48,6 +50,8 @@ export function App() {
         <Route path="/break" element={<BreakRoomPage />} />
         <Route path="/embed" element={<EmbedPage />} />
         <Route path="/practice" element={<PracticePage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/recap" element={<RecapPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />

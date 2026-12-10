@@ -191,6 +191,8 @@ const PAGES: PageCheck[] = [
     shows: /Pip in the supporter hat/,
   },
   { name: 'certificate, not earned yet', path: '/certificate', shows: /Finish every world/i },
+  { name: 'privacy', path: '/privacy', shows: /What is saved in your browser/ },
+  { name: 'terms', path: '/terms', shows: /Offered as it is/ },
   {
     name: 'certificate, earned',
     path: '/certificate',
