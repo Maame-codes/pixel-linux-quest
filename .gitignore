@@ -8,6 +8,9 @@ dist-ssr
 test-results
 playwright-report
 
+# Lighthouse reports (npm run lighthouse)
+.lighthouseci
+
 # Editor / OS
 .DS_Store
 *.log

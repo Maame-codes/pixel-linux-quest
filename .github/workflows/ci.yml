@@ -23,3 +23,5 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # Lighthouse against the build in dist/: fails below the minimum scores in lighthouserc.json.
+      - run: npm run lighthouse
