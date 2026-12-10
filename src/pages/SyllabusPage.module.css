@@ -1,0 +1,182 @@
+/* The total and how the time is worked out: plain text under the heading. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 860px;
+}
+
+.total {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.summaryTitle {
+  margin: var(--space-3) 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+/* One world: a quiet panel with a top bar in the world's colour. */
+.world {
+  background: var(--surface);
+  border-top: 8px solid var(--blue);
+  padding: var(--space-5) var(--space-6) var(--space-3);
+}
+
+.world[data-open='false'] {
+  padding-bottom: var(--space-5);
+}
+
+.worldHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.worldTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.worldMeta {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.topic {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+/* The levels: a list with thin lines, not cards. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--line);
+}
+
+.level {
+  min-width: 0;
+  padding: var(--space-5) 0;
+  border-bottom: var(--line);
+}
+
+.level:last-child {
+  border-bottom: 0;
+}
+
+.levelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-bottom: var(--space-3);
+}
+
+.levelTitle {
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+.time {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+}
+
+.label {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.value {
+  margin: 0;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.commands {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--lime);
+  background: var(--deep);
+  padding: 1px 8px;
+}
+
+.none {
+  color: var(--soft-text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+@media (max-width: 700px) {
+  .world {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .world[data-open='false'] {
+    padding-bottom: var(--space-4);
+  }
+
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
