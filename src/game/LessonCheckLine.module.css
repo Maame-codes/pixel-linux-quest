@@ -1,0 +1,24 @@
+/* A small meta line under the level, set apart by a thin divider. */
+.line {
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--panel);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--soft-text);
+}
+
+.link:hover {
+  color: var(--white);
+}

@@ -8,6 +8,7 @@ import { WorldTag } from "../components/WorldTag";
 import { XpStar } from "../components/XpStar";
 import { BreakNudge } from "./BreakNudge";
 import { FROM_LEVEL } from "./breakEntry";
+import { LessonCheckLine } from "./LessonCheckLine";
 import { getWorld } from "../content/worlds";
 import type { Level } from "../content/types";
 import styles from "./LevelShell.module.css";
@@ -66,6 +67,7 @@ export function LevelShell({ level, children }: LevelShellProps) {
         <div className={styles.main}>
           <BreakNudge />
           {children}
+          <LessonCheckLine level={level} />
         </div>
       </main>
     </div>
