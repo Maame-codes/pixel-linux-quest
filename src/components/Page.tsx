@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 
 import { FeedbackLink } from "./FeedbackLink";
+import { FooterLinks } from "./FooterLinks";
 import { SiteHeader } from "./SiteHeader";
 import styles from "./Page.module.css";
 
@@ -33,9 +33,7 @@ export function Page({ children, band }: PageProps) {
         <p className={styles.footerText}>
           <FeedbackLink className={styles.footerLink} />
         </p>
-        <p className={styles.footerText}>
-          <Link className={styles.footerLink} to="/builder">Build a level</Link>
-        </p>
+        <FooterLinks />
       </footer>
     </div>
   );
