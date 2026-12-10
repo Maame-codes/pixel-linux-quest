@@ -116,6 +116,8 @@ const PAGES: PageCheck[] = [
   // The largest text size, with motion reduced: layouts must still fit a phone.
   { name: 'extra large text, title screen', path: '/', save: LARGEST_TEXT, shows: /Press start/ },
   { name: 'extra large text, intro story', path: '/intro', save: LARGEST_TEXT, shows: /1969/ },
+  { name: "what's new", path: '/whats-new', shows: /What's new/ },
+  { name: "extra large text, what's new", path: '/whats-new', save: LARGEST_TEXT, shows: /What's new/ },
   { name: 'extra large text, world map', path: '/map', save: { ...FULL_SAVE, ...LARGEST_TEXT }, shows: /weak spots/i },
   { name: 'extra large text, sandbox', path: '/sandbox', save: LARGEST_TEXT, shows: /pip@/ },
   { name: 'extra large text, a lesson', path: '/level/w2-l4-dig-a-folder', save: LARGEST_TEXT, shows: /Dig a folder/i },
