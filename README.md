@@ -2,7 +2,7 @@
 
 A fun, hands-on way to learn Linux in your browser, in a retro pixel art style.
 
-Read a few short lessons with Pip the penguin, then try it for real: type commands in a pretend "pocket terminal" and complete missions. No install, no account, nothing to break on your real computer.
+Read a few short lessons with Pip the penguin, then try it for real: type commands in a pretend "pocket terminal" and complete missions. No install, nothing to break on your real computer.
 
 **Try it: https://pixel-linux-quest.vercel.app**
 
@@ -30,20 +30,20 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Live folder map.** A pixel map of the folders sits next to the terminal, with Pip standing wherever you are.
 - **World map, XP and badges.** Worlds unlock in order. Progress is saved in your browser.
 - **Pip's wardrobe.** Badges unlock hats and a scarf for Pip (a bobble hat, a cave helmet, a forest scarf and one secret item). Pick one on the Badges page and Pip wears it all over the site.
-- **Certificate of completion.** Finish every world, type your name, and save or share a pixel art certificate, or add it to your LinkedIn profile. It is a certificate of completion, not an exam, and your name never leaves your browser.
+- **Certificate of completion.** Finish every world, type your name, and save or share a pixel art certificate, or add it to your LinkedIn profile. It is a certificate of completion, not an exam, and your name stays in your browser.
 - **Skip ahead.** Already know some Linux? A short test (quiz questions, plus terminal tasks for World 3) unlocks World 2 or World 3 straight away. It gives no XP or badges, and the skipped levels stay open to play.
 - **Explain a Command.** Type or paste a command and Pip breaks it into parts: the command, each option, each argument, quotes and * patterns, using the same option docs as `man` and `--help`. Anything Pip's shell does not know, Pip says so instead of guessing.
 - **`explain` in the terminal.** Put `explain` in front of any command line, like `explain ls -la`, and Pip says what each part does without running it. It is Pip's own helper, not a real Linux command.
 - **Command spellbook.** Every command answers `--help` like on real Linux, and the Spellbook page collects the commands you have unlocked with their usage and an example. Locked ones show as ???. It prints neatly on paper.
 - **Pip's glossary.** Linux words (kernel, distro, shell, root, path, permissions and more) in one or two plain English sentences each. Bold words in the lessons link straight to their entry.
 - **Daily Terminal.** One short terminal puzzle a day, the same for everyone (picked from the UTC date), from a pool of original puzzles that need only the World 2 commands. Solve it on days in a row to grow a streak, kept only in your browser, and share your result without spoiling the puzzle.
-- **Practice your weak spots.** Pixel Linux Quest counts which commands trip you up (only the command name and a count, never what you typed) and offers a short round of practice tasks for them.
+- **Practice your weak spots.** Pixel Linux Quest counts which commands trip you up (only the command name and a count, not what you typed) and offers a short round of practice tasks for them.
 - **Spaced review.** Every command you learn comes back as one quick task 1, 3 and 7 days later, because returning to something after a gap helps you remember it. The map says "Review due" when one is ready.
 - **Intro story.** A short pixel art cutscene about how Unix, GNU and Linux came to be.
 - **Break It sandbox.** Every command, a realistic pretend system where root owns the system files, and no rules. Try `sudo rm -rf /` and see what happens (and find the secret badge).
 - **Break Room.** A tiny pixel arcade with mini games for a short break: Packet Snake, Bug Smash and Bit Breaker. Every game over screen has a true Linux tip.
 - **Breaks your way.** Choose how often Pip suggests a break (every 15, 20, 30 or 45 minutes, or never) and how long a break from a level lasts (3, 5 or 10 minutes). In the Break Room, set the timer however you like (1 to 60 minutes, or no timer at all), and when time is up, add 5, 10 or 15 more minutes as often as you want.
-- **Save codes.** No accounts, so in Settings EXPORT SAVE CODE turns everything saved in your browser into one line of text. Paste it into IMPORT SAVE CODE in another browser to carry on there, or keep it as a backup. You copy and paste it yourself: nothing is sent to a server. Progress is kept in one versioned format that also records when each level was first cleared (date and time in UTC). Older saves are upgraded the first time they load, with nothing lost.
+- **Save codes.** In Settings, EXPORT SAVE CODE turns everything saved in your browser into one line of text. Paste it into IMPORT SAVE CODE in another browser to carry on there, or keep it as a backup. You copy and paste it yourself: nothing is sent to a server. Progress is kept in one versioned format that also records when each level was first cleared (date and time in UTC). Older saves are upgraded the first time they load, with nothing lost.
 - **Install as an app.** Where the browser can install websites, Settings has INSTALL AS AN APP (on iPhone and iPad: Share, then Add to Home Screen), with Pip as the icon. After the first visit the site also opens with no connection, and a bar tells you when a new version is ready.
 - **Accessible.** Real buttons and links, keyboard play, readable fonts, visible focus, works on phones and respects reduced motion.
 
@@ -59,8 +59,8 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.
 
 - **Saved in your browser** (`localStorage`): progress, XP, badges, high scores, settings, weak spots, review dates and your daily streak. None of it leaves your browser, and **Settings > Clear my saved data** deletes all of it.
-- **Page visits** are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics): which page was opened, with no cookies and nothing that identifies you. What you type in the terminal is never sent anywhere.
-- There are no accounts.
+- **Page visits** are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics): which page was opened, with no cookies and nothing that identifies you. What you type in the terminal is not sent anywhere.
+- Right now your progress is saved in your browser, on this device. This section will be updated before anything about that changes.
 
 ## Embed a mini terminal
 

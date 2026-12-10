@@ -61,8 +61,8 @@ export function lessonFacts(): TeacherFact[] {
     },
     {
       id: 'accounts',
-      title: 'No accounts',
-      body: 'There are no accounts and no sign in. Students open the site and start.',
+      title: 'Start straight away',
+      body: 'Students can start straight away in a web browser: they open the site and begin.',
     },
     {
       id: 'content',
@@ -97,7 +97,7 @@ export function lessonFacts(): TeacherFact[] {
     {
       id: 'counted',
       title: 'What is counted',
-      body: `The privacy line of the site, word for word: "${PRIVACY_LINE}" The count is of pages opened, with no cookies. What a student types in the terminal is never sent anywhere.`,
+      body: `The privacy line of the site, word for word: "${PRIVACY_LINE}" The count is of pages opened, with no cookies. What a student types in the terminal is not sent anywhere.`,
     },
     {
       id: 'none',

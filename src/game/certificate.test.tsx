@@ -234,7 +234,7 @@ describe('the certificate page', () => {
     expect(screen.getByText('Type your name above to finish your certificate.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Save image' })).toBeNull()
     expect(screen.queryByRole('link', { name: /Add to LinkedIn/ })).toBeNull()
-    expect(screen.getByText(/kept only in this browser. It is never sent anywhere/)).toBeInTheDocument()
+    expect(screen.getByText(/kept only in this browser. It is not sent anywhere/)).toBeInTheDocument()
   })
 
   it('draws the certificate with the typed name, the worlds, and the not-an-exam line', () => {

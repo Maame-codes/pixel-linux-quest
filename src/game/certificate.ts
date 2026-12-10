@@ -18,7 +18,7 @@ export const ISSUER_NAME = 'Pixel Linux Quest'
 export const CERTIFICATE_TITLE = 'Pixel Linux Quest, Certificate of Completion'
 /** The line that says what this is, and what it is not. */
 export const NOT_AN_EXAM =
-  'This is a certificate of completion for a free hobby course. It is not an exam and not a professional qualification.'
+  'This is a certificate of completion for a free, open source course. It is not an exam and not a professional qualification.'
 
 export const MAX_NAME_LENGTH = 40
 

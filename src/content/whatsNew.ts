@@ -223,7 +223,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-11-20',
     title: 'Practice your weak spots',
-    text: 'The site notices which commands trip you up and offers a quick practice round for them. It remembers only the command names, never what you typed.',
+    text: 'The site notices which commands trip you up and offers a quick practice round for them. It remembers only the command names, not what you typed.',
   },
   {
     date: '2026-11-20',

@@ -29,7 +29,7 @@ export function TitlePage() {
             </Link>
           </p>
           <GhostTerminal startHref={startHref} />
-          <p className={styles.sub}>Free. No install, no account. Just you, Pip and the shell.</p>
+          <p className={styles.sub}>Free. No install. Just you, Pip and the shell.</p>
         </div>
       </SkyBand>
     </main>
