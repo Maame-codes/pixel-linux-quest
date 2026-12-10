@@ -27,6 +27,7 @@ export const permissions: Level = {
   title: 'Permissions',
   blurb: 'Lock your diary so only you can read it, and make a script runnable, with ls -l and chmod.',
   xp: 80,
+  lastChecked: '2026-12-10',
   lessonPages: [
     '**Mission:** your diary can be read by everyone on this computer. Time to lock it.\n\nEvery file has an **owner**, a **group**, and **permissions** for three kinds of people: the owner (**u**ser), the **g**roup, and everyone else (**o**thers).',
     '`ls -l` shows them. Take `-rw-r--r-- 1 pip pip 42 Nov 20 09:14 notes.txt`:\n\n- the first `-` means a file (`d` means a directory)\n- `rw-`: the owner can read and write\n- `r--`: the group can only read\n- `r--`: others can only read\n\nThen come the number of links, the owner (`pip`), the group (`pip`), the size in bytes, the date and the name.',

@@ -69,6 +69,7 @@ export const forestFire: Level = {
   title: 'Forest Fire',
   blurb: 'The server room is on fire! Everything from File Forest, against the clock.',
   xp: 150,
+  lastChecked: '2026-12-10',
   lessonPages: [
     '**Boss level: Forest Fire.** Smoke in the server room! The web server is down, its log is filling up and the backups are in danger. You will need everything you learned in File Forest: `cp`, `mv`, `rm`, `rmdir`, `head`, `tail`, `wc`, `find` and `chmod`.',
     'There is a timer, but **no penalty**: if it runs out, just try again, as often as you like. Prefer no time pressure? Press TIMER to switch it off (it is in Settings too).\n\nSome tasks need commands from World 2, and Pip gives no hints for those. After three tries on a task, a "Show me" link appears.',

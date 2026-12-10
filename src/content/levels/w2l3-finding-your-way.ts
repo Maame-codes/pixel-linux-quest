@@ -20,6 +20,7 @@ export const findingYourWay: Level = {
   title: 'Finding Your Way',
   blurb: 'Absolute paths, relative paths, and the ~ shortcut.',
   xp: 50,
+  lastChecked: '2026-12-10',
   lessonPages: [
     'Every place on the system has a **path**. An **absolute path** starts at the root `/` and spells out the whole way there, like `/var/log`. It works no matter where you are standing.',
     'A **relative path** starts from where you are right now. If you are in `/var`, then `log` means `/var/log`, and `../lib` means go up one and into `lib`.',

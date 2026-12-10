@@ -18,6 +18,7 @@ export const digAFolder: Level = {
   title: 'Dig a Folder',
   blurb: 'Make a directory, step inside it, and create a file.',
   xp: 50,
+  lastChecked: '2026-12-10',
   lessonPages: [
     'On Linux, folders are called **directories**. Everything lives in one big tree that starts at `/` (the root). Your home on this island is `/home/pip`, and `~` is a handy shortcut for it.',
     'Two commands build things:\n\n- `mkdir NAME` makes a new directory.\n- `touch NAME` creates a new, empty file.\n\nTo go inside a directory you just made, use `cd NAME`. And `cd ..` steps back up one level.',

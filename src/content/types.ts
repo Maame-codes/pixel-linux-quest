@@ -137,6 +137,12 @@ export type Level = {
   /** One-line summary for the map and headers. */
   blurb: string
   xp: number
+  /**
+   * The day (`YYYY-MM-DD`) every command of this level, and every command and
+   * output its lesson shows, was last run on a real Linux system and matched.
+   * Left out when that was not done: never set a date that was not earned.
+   */
+  lastChecked?: string
   /** Short markdown pages, read before the test. */
   lessonPages: string[]
   /**

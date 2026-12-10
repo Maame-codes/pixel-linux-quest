@@ -1,0 +1,35 @@
+name: Verify lessons on real Linux
+
+# Runs the commands of every level in real bash (an Ubuntu container) and in
+# the site's shell engine, and compares them: see scripts/verify-levels.mjs.
+# The log lists, level by level, what was run and what was printed. A level's
+# lastChecked date is only set after a run of this job says it is fully checked.
+# Not a required check: test-and-build (ci.yml) stays the only one.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/content/levels/**'
+      - 'src/shell/**'
+      - 'scripts/verify-levels.mjs'
+      - 'scripts/verify-levels.examples.mjs'
+      - '.github/workflows/verify-lessons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: docker pull ubuntu:24.04
+      - run: node scripts/verify-levels.mjs
