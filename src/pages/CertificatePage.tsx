@@ -179,7 +179,7 @@ export function CertificatePage() {
               onChange={(e) => onName(e.target.value)}
             />
             <p id="certificate-name-note" className={styles.small}>
-              Your name is kept only in this browser. It is never sent anywhere.
+              Your name is kept only in this browser. It is not sent anywhere.
             </p>
           </div>
 

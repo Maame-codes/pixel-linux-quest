@@ -38,7 +38,7 @@ export const FAQ: readonly FaqEntry[] = [
     id: 'free',
     question: 'Is it free?',
     answer: [
-      'Yes. Pixel Linux Quest is a free hobby website. Every lesson, every level, the sandbox and the Break Room are free to use, and there is nothing to sign up for.',
+      'Yes. Pixel Linux Quest is a free, open source way to learn Linux. Everything on the site today is free to use: every lesson, every level, the sandbox and the Break Room.',
       `The code is open too: you can read it [on GitHub](${REPO_URL}).`,
     ],
   },
@@ -54,8 +54,8 @@ export const FAQ: readonly FaqEntry[] = [
     id: 'progress',
     question: 'Where is my progress kept?',
     answer: [
-      'Only in the browser you are using, on this device. There are no accounts, so your progress is not kept on a server, and another browser or another device starts empty.',
-      `The privacy line at the bottom of the page says it in two sentences: "${PRIVACY_LINE}" The page visits are counted without cookies, and what you type in the terminal is never sent anywhere.`,
+      'Right now your progress is saved in your browser, on this device. It is not kept on a server, so another browser or another device starts empty.',
+      `The privacy line at the bottom of the page says it in two sentences: "${PRIVACY_LINE}" The page visits are counted without cookies, and what you type in the terminal is not sent anywhere.`,
       "To delete what is saved, open Settings (the gear button at the top of the page) and choose **Clear my saved data**. It asks once, then deletes your progress, XP, badges, high scores, settings, weak spots, review dates, Pip's outfit, certificate name and daily streak from this browser.",
     ],
   },
@@ -80,7 +80,7 @@ export const FAQ: readonly FaqEntry[] = [
     id: 'class',
     question: 'Can I use it in class?',
     answer: [
-      "Yes. It is free, and students need no account and nothing installed: a web browser is enough. Each student's progress is saved in their own browser, so you cannot see it from your computer, and a browser that several students share holds one save for all of them.",
+      "Yes. Everything on the site today is free to use, and students can start straight away in a web browser, with nothing to install. Each student's progress is saved in their own browser, so you cannot see it from your computer, and a browser that several students share holds one save for all of them.",
       `You can also put a mini terminal with one practice task in a page of your own. The README has the snippet to copy: [Embed a mini terminal](${REPO_URL}#embed-a-mini-terminal). The mini terminal saves nothing in the reader's browser.`,
       `The lesson text, the quizzes and the pixel art are under the CC BY-NC 4.0 licence: you may share and adapt them with credit ("Pixel Linux Quest by Maame", with a link), but not sell them or use them commercially. The code is under the MIT licence. The details are in the [Licences section of the README](${REPO_URL}#licences).`,
     ],

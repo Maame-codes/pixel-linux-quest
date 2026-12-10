@@ -55,7 +55,7 @@ export const PRIVACY: LegalPage = {
       // Page.tsx (footer), SettingsMenu.tsx and README.md carry the same line.
       paragraphs: [
         `The line in the footer says it: "${PRIVACY_LINE}"`,
-        'There are no accounts and no sign in. The site has no payments and no adverts. The rest of this page gives the details.',
+        'Right now your progress is saved in your browser, on this device. Today the site collects no names, no contact details and no payment details, and it shows no adverts. This page will be updated before any of that changes. The rest of this page gives the details.',
       ],
     },
     {
@@ -63,7 +63,7 @@ export const PRIVACY: LegalPage = {
       heading: 'What is saved in your browser',
       // savedData.ts: every key starts with "plq." and lives in localStorage.
       paragraphs: [
-        'Everything the site remembers is kept in your own browser, in its local storage. The site has no server of its own that could receive it.',
+        'Everything the site remembers is kept in your own browser, in its local storage. Today the site has no server of its own that could receive it.',
       ],
       points: [
         // progress.ts
@@ -113,7 +113,7 @@ export const PRIVACY: LegalPage = {
       // PageViews.tsx, pageViews.ts
       paragraphs: [
         'The live site counts page visits with Vercel Web Analytics, to see how many people use the site. Our code gives it the address of the page being opened, like /map or the address of a level, and nothing else.',
-        'An address that is not a page of the site is passed on only as /[not-found], so a mistyped address is not counted as typed. What you type in the terminal, your progress and your certificate name are never given to it.',
+        'An address that is not a page of the site is passed on only as /[not-found], so a mistyped address is not counted as typed. What you type in the terminal, your progress and your certificate name are not given to it.',
         "This site's own code sets no cookies, and Vercel says its Web Analytics counts visits without cookies. The counting script comes from Vercel. What it and Vercel's servers record about a visit is decided by Vercel, not by this site's code.",
         'If your browser blocks the script, the site works the same.',
       ],
@@ -154,7 +154,7 @@ export const PRIVACY: LegalPage = {
       points: [
         'The links to GitHub open GitHub in a new tab.',
         'Add to LinkedIn on the certificate page opens LinkedIn in a new tab. The link carries the title of the certificate, the number of the Pixel Linux Quest page on LinkedIn, the month and year, and the address of this site. Your name is not in it.',
-        'Share opens the share sheet of your phone, or copies a short text on a computer. The text has the site address and never your name. From the sandbox it also has the command that broke the system. You choose where it goes.',
+        'Share opens the share sheet of your phone, or copies a short text on a computer. The text has the site address and not your name. From the sandbox it also has the command that broke the system. You choose where it goes.',
         'Save image puts a picture on your own device.',
       ],
       after: 'Once you are on another site, its own rules apply.',
@@ -173,7 +173,7 @@ export const TERMS: LegalPage = {
       id: 'what',
       heading: 'What this is',
       paragraphs: [
-        'Pixel Linux Quest is a free hobby website for learning the basics of Linux in your browser. You need no account, and nothing on the site costs money.',
+        'Pixel Linux Quest is a free, open source way to learn Linux in your browser. Everything on the site today is free to use, and you can start straight away.',
       ],
     },
     {
@@ -192,7 +192,7 @@ export const TERMS: LegalPage = {
       heading: 'The certificate',
       // certificate.ts: NOT_AN_EXAM. Progress sits in the browser, so nothing checks who played.
       paragraphs: [
-        'The certificate is a certificate of completion for a free hobby course. It is not an exam and not a professional qualification.',
+        'The certificate is a certificate of completion for a free, open source course. It is not an exam and not a professional qualification.',
         'Nothing on this site checks who you are. The certificate says that the levels were cleared in a browser. It cannot show who cleared them.',
       ],
     },

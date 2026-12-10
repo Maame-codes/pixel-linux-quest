@@ -106,7 +106,7 @@ describe('WorldCompleteCard', () => {
 
     const input = screen.getByLabelText('Your name on the card (optional)')
     expect(input).toHaveAttribute('maxlength', '40')
-    expect(input).toHaveAccessibleDescription('Your name is kept only in this browser. It is never sent anywhere.')
+    expect(input).toHaveAccessibleDescription('Your name is kept only in this browser. It is not sent anywhere.')
     fireEvent.change(input, { target: { value: 'Ada Lovelace' } })
 
     expect(fillText).toHaveBeenCalledWith('Ada Lovelace', expect.any(Number), expect.any(Number), expect.any(Number))

@@ -276,6 +276,8 @@ Accounts, a backend and paid features are planned for later, so on-screen text a
 4. Do not call the project a hobby website. Use "a free, open source way to learn Linux".
 5. **"Free" is a statement about today:** "Everything on the site today is free to use."
 
+The privacy page says plainly what is and is not collected today, and that it will be updated before anything changes. A line that says reporting a mistake on GitHub needs a GitHub account is fine.
+
 ## Rules
 
 - Keep lessons short and friendly. Assume the learner has never used a terminal.

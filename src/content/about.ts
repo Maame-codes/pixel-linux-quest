@@ -30,8 +30,8 @@ export const ABOUT: AboutSection[] = [
     id: 'who',
     title: 'Who makes it',
     paragraphs: [
-      'Pixel Linux Quest is made by Maame. It is a small hobby project, and it is free.',
-      'There are no accounts and there is no backend. It is a static site, and your progress is saved only in your browser.',
+      'Pixel Linux Quest is made by Maame. It is a free, open source way to learn Linux.',
+      'Right now your progress is saved in your browser, on this device.',
     ],
     links: [
       {

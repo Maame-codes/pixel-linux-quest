@@ -103,7 +103,7 @@ export function WorldCompleteCard({ data: card, announce = true }: WorldComplete
           onChange={(e) => onName(e.target.value)}
         />
         <p id="world-card-name-note" className={styles.note}>
-          Your name is kept only in this browser. It is never sent anywhere.
+          Your name is kept only in this browser. It is not sent anywhere.
         </p>
       </div>
       <div className={styles.actions}>
