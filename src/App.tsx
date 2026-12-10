@@ -21,6 +21,7 @@ import { ReviewPage } from './pages/ReviewPage'
 import { DailyPage } from './pages/DailyPage'
 import { EmbedPage } from './pages/EmbedPage'
 import { ExplainPage } from './pages/ExplainPage'
+import { FaqPage } from './pages/FaqPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
 import { TryItPage } from './pages/TryItPage'
@@ -53,6 +54,7 @@ export function App() {
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
+        <Route path="/faq" element={<FaqPage />} />
         <Route path="/builder" element={<BuilderPage />} />
         <Route path="/glossary" element={<GlossaryPage />} />
         <Route path="/spellbook" element={<SpellbookPage />} />

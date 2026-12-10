@@ -15,6 +15,7 @@ export function routeOf(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   if (path === '/embed') return path
   if (PAGES.includes(path)) return path
+  if (path === '/faq') return path
   if (path === '/builder') return path
   if (/^\/level\/[^/]+$/.test(path)) return '/level/[id]'
   if (path === '/roadmap') return path
