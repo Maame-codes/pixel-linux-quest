@@ -136,6 +136,15 @@ Every game follows the Break Room rules in `CLAUDE.md`. The short version:
 - Run `npm run test` and `npm run build` before pushing.
 - Add screenshots for visible changes.
 
+### Pull requests written with AI tools
+
+Help from AI tools is welcome. These rules apply to everyone who opens a pull request here:
+
+- **Say so.** Tell us in the pull request whether AI wrote it or helped write it.
+- **It is yours.** You are responsible for every line, whoever or whatever typed it. Read it all, and be ready to explain it.
+- **Test it yourself.** Confirm that you ran and tested the change yourself, and say how: which commands you ran, and what you clicked and typed.
+- **Fill in the template.** Pull requests that skip the template or fail the tests are closed without review.
+
 ## Licence of contributions
 
 By contributing, you agree that your contributions are licensed under the same licences as the project: code under the MIT licence ([LICENSE](LICENSE)), and lesson text, quizzes, the intro story, tips and pixel art under CC BY-NC 4.0 ([LICENSE-CONTENT](LICENSE-CONTENT)).

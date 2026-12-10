@@ -32,6 +32,10 @@ export const movingAround: Level = {
     'You can chain steps in one path: `cd ../../lake` goes up twice, then into `lake`.',
     'Press **Tab** to finish a name you have started typing.',
   ],
+  sources: [
+    { title: 'cd in Bourne shell builtins, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html' },
+    { title: 'Commands for completion (the Tab key), Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Commands-For-Completion.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,
@@ -50,6 +54,7 @@ export const movingAround: Level = {
         },
         hint: 'Type cd cave to enter the cave.',
         answer: 'cd cave',
+        why: 'cave is inside the folder you are in, so its name alone is enough for cd.',
         check: (s) => s.cwd === '/home/pip/cave',
       },
       {
@@ -57,6 +62,7 @@ export const movingAround: Level = {
         label: 'Go deeper into the tunnel',
         hint: 'From the cave, cd tunnel takes you deeper.',
         answer: 'cd tunnel',
+        why: 'You are in cave now and tunnel is inside it, so the name alone works again.',
         check: (s) => s.cwd === '/home/pip/cave/tunnel',
       },
       {
@@ -64,6 +70,7 @@ export const movingAround: Level = {
         label: 'Find your way to the lake',
         hint: 'The lake sits next to the cave. From the tunnel, go up twice then into lake: cd ../../lake.',
         answer: 'cd ../../lake',
+        why: 'Each .. goes up one folder: the first leaves tunnel, the second leaves cave, and lake is right there.',
         check: (s) => s.cwd === '/home/pip/lake',
       },
     ],

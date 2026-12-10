@@ -41,7 +41,7 @@ function ObjectiveFields({ number, objective, onChange, onRemove }: ObjectivePro
         hint="A gentle nudge. A recall objective says only where it was learned, never the command."
       />
       <Field
-        label="Answer, the command Show answer reveals"
+        label="Answer, the command Show me reveals"
         value={objective.answer}
         mono
         onChange={(answer) => set({ answer })}

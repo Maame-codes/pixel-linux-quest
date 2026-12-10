@@ -13,6 +13,7 @@ import { WhatsNewPage } from './pages/WhatsNewPage'
 import { SandboxPage } from './pages/SandboxPage'
 import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
+import { AboutPage } from './pages/AboutPage'
 import { CertificatePage } from './pages/CertificatePage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { BuilderPage } from './pages/BuilderPage'
@@ -44,6 +45,7 @@ export function App() {
         <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/try/:world" element={<TryItPage />} />
         <Route path="/badges" element={<BadgesPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/certificate" element={<CertificatePage />} />
         <Route path="/card/:world" element={<WorldCardPage />} />
         <Route path="/break" element={<BreakRoomPage />} />

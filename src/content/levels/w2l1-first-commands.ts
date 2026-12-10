@@ -29,6 +29,11 @@ export const firstCommands: Level = {
     '`whoami` prints your username, `pwd` prints the directory you are in, and `ls` lists what is there.',
     'In Pip’s terminal, `help` shows the commands you can use.',
   ],
+  sources: [
+    { title: 'whoami(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/whoami.1.html' },
+    { title: 'pwd(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/pwd.1.html' },
+    { title: 'ls(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/ls.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,
@@ -40,6 +45,7 @@ export const firstCommands: Level = {
         label: 'Find out who you are with whoami',
         hint: 'Type whoami and press Enter.',
         answer: 'whoami',
+        why: 'whoami prints the name of the user you are logged in as.',
         check: (_s, last) => last.input.trim() === 'whoami' && last.code === 0,
       },
       {
@@ -54,6 +60,7 @@ export const firstCommands: Level = {
         },
         hint: 'Type pwd to see your current directory.',
         answer: 'pwd',
+        why: 'pwd prints the full path of the folder you are in right now.',
         check: (_s, last) => last.input.trim() === 'pwd' && last.code === 0,
       },
       {
@@ -61,6 +68,7 @@ export const firstCommands: Level = {
         label: 'List what is here with ls',
         hint: 'Type ls to look around.',
         answer: 'ls',
+        why: 'With no name after it, ls lists what is in the folder you are in.',
         check: (_s, last) => last.input.trim().split(/\s+/)[0] === 'ls' && last.code === 0,
       },
     ],

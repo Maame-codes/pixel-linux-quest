@@ -126,11 +126,12 @@ describe('the review round', () => {
     expect(loadReview().whoami.stage).toBe(1)
   })
 
-  it('a task cleared after Show answer comes back after the same wait', () => {
+  it('a task cleared after Show me comes back after the same wait', () => {
     saveProgress(0)
     saveReviewRecord({ ls: { stage: 1, from: daysAgo(2) } })
     renderAt('/review')
-    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+    for (let n = 0; n < 3; n++) type('help')
+    fireEvent.click(screen.getByRole('button', { name: 'Show me' }))
     type('ls /etc')
     expect(loadReview().ls).toEqual({ stage: 1, from: NOW.toISOString() })
   })

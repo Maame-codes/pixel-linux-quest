@@ -12,14 +12,13 @@ import { useShellSession } from './useShellSession'
 import { LevelClear } from './LevelClear'
 import { clearSnapshot, loadSnapshot, saveSnapshot } from './levelSnapshots'
 import { PredictCard, PredictResult, type PredictVerdict } from './PredictCard'
+import { ShowMeLink } from './ShowMeLink'
+import { countTry, showMeView, type ShowMeView } from './showMe'
 import { TerminalWithMap } from './TerminalWithMap'
 import { mistakeCommand, recordMistake } from './weakSpots'
 import styles from './ChallengePlayer.module.css'
 
 const WELCOME = 'Welcome to Pip’s pocket terminal. Type help to see what you can do.'
-
-/** In boss levels and on recall objectives, SHOW ANSWER appears after this many tries. */
-export const TRIES_BEFORE_ANSWER = 3
 
 type ChallengePlayerProps = {
   test: ChallengeTest
@@ -140,9 +139,9 @@ export function ChallengePlayer({
     if (weak) recordMistake(weak)
 
     const next = doneRef.current.map((d, i) => d || objectives[i].check(result.state, result))
-    // A try that did not finish the current objective counts towards SHOW ANSWER.
-    if (input.trim() !== '' && currentStep < objectives.length && !next[currentStep]) {
-      setAttempts((a) => a.map((n, i) => (i === currentStep ? n + 1 : n)))
+    // A try that did not finish the current objective counts towards "Show me".
+    if (currentStep < objectives.length) {
+      setAttempts((a) => a.map((n, i) => (i === currentStep ? countTry(n, input, next[currentStep]) : n)))
     }
     // The command for a predicted objective just ran: Pip answers the guess.
     const asked = currentStep < objectives.length ? objectives[currentStep].predict : undefined
@@ -185,11 +184,11 @@ export function ChallengePlayer({
   // Pip's question for the current objective, until its command has run.
   const asking = !complete && !stopped && current?.predict ? current.predict : null
 
-  const gated = Boolean(test.boss) || Boolean(current?.recall)
-  const tries = attempts[currentStep] ?? 0
-  const answerReady = !gated || tries >= TRIES_BEFORE_ANSWER
-  const showAnswer = !complete && answerReady && revealStep === currentStep
-  const answer = current?.answer ?? ''
+  // "Show me": the same in every level, after a few failed tries on the current objective.
+  const showMe: ShowMeView =
+    current && !complete && !stopped
+      ? showMeView(current, attempts[currentStep] ?? 0, revealStep === currentStep)
+      : { kind: 'hidden' }
 
   let pipLine: string
   if (complete) pipLine = 'Quest complete. Nice work, explorer!'
@@ -334,18 +333,8 @@ export function ChallengePlayer({
                 <span className={styles.hintBody} aria-live="polite">
                   {pipLine}
                 </span>
-                {showAnswer ? <code className={styles.answer}>{answer}</code> : null}
-                {!complete && !stopped && answer && !answerReady ? (
-                  <span className={styles.tries}>
-                    Show answer after {TRIES_BEFORE_ANSWER} tries ({tries}/{TRIES_BEFORE_ANSWER})
-                  </span>
-                ) : null}
+                <ShowMeLink view={showMe} onAsk={() => setRevealStep(currentStep)} />
               </div>
-              {!complete && !stopped && answer && answerReady ? (
-                <PixelButton variant="secondary" onClick={() => setRevealStep(currentStep)}>
-                  Show answer
-                </PixelButton>
-              ) : null}
             </div>
           </div>
         </div>

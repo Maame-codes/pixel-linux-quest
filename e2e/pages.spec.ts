@@ -136,6 +136,7 @@ const PAGES: PageCheck[] = [
     open: startTest,
   },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
+  { name: 'about', path: '/about', shows: /How facts are checked/ },
   { name: 'try it for real, World 1', path: '/try/1', shows: /Safe commands from Penguin Island/ },
   { name: 'try it for real, World 3', path: '/try/3', shows: /Safe commands from File Forest/ },
   { name: 'try it for real, no such world', path: '/try/9', shows: /no page for that world yet/ },
