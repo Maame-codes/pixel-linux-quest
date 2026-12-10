@@ -123,6 +123,9 @@ export type SpotTest = {
 
 export type Test = ChallengeTest | QuizTest | SpotTest
 
+/** A primary source a learner can check a lesson against: a manual page or an official manual. */
+export type LessonSource = { title: string; url: string }
+
 export type Level = {
   /** Stable id, e.g. "w2-l4-dig-a-folder". */
   id: string
@@ -140,5 +143,7 @@ export type Level = {
    * clear screen and on the recap page once the level is cleared.
    */
   recap: string[]
+  /** "Read more": primary sources for this lesson, shown on its last page. Left out, nothing shows. */
+  sources?: LessonSource[]
   test: Test
 }

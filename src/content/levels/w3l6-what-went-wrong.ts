@@ -25,6 +25,10 @@ export const whatWentWrong: Level = {
     '`Is a directory` means a file command was given a folder, and `Permission denied` means the permissions said no.',
     'The commands just before an error, like `ls` and `ls -l`, often hold the clue.',
   ],
+  sources: [
+    { title: 'errno(3) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man3/errno.3.html' },
+    { title: 'Filename expansion, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html' },
+  ],
   test: {
     kind: 'spot',
     cases: [

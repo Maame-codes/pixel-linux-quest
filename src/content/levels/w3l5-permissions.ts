@@ -39,6 +39,11 @@ export const permissions: Level = {
     '`chmod 640 FILE` sets them with numbers: r is 4, w is 2 and x is 1, added up for the owner, the group and others.',
     '`chmod u+x FILE` uses letters: who, then `+` or `-`, then the permission.',
   ],
+  sources: [
+    { title: 'chmod(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
+    { title: 'What information is listed (ls -l), GNU Coreutils manual, gnu.org', url: 'https://www.gnu.org/software/coreutils/manual/html_node/What-information-is-listed.html' },
+    { title: 'Structure of file mode bits, GNU Coreutils manual, gnu.org', url: 'https://www.gnu.org/software/coreutils/manual/html_node/Mode-Structure.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

@@ -73,6 +73,9 @@ export const findIt: Level = {
     'In a pattern, `*` stands for any characters. Put the pattern in quotes: `find music -name \'*.mp3\'`.',
     '`-type f` keeps only files, and `-type d` keeps only directories.',
   ],
+  sources: [
+    { title: 'find(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/find.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

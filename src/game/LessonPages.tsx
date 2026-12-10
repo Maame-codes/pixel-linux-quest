@@ -5,11 +5,15 @@ import { Pip } from '../components/Pip'
 import { PixelButton } from '../components/PixelButton'
 import { SpeechBubble } from '../components/SpeechBubble'
 import { StepTrail } from '../components/StepTrail'
+import type { LessonSource } from '../content/types'
 import { clearLessonPlace, loadLessonPlace, saveLessonPlace } from './lessonPlace'
+import { LessonSources } from './LessonSources'
 import styles from './LessonPages.module.css'
 
 type LessonPagesProps = {
   pages: string[]
+  /** Primary sources, listed as "Read more" on the last page. */
+  sources?: LessonSource[]
   /** Label of the button on the final page, e.g. "START QUEST". */
   finishLabel: string
   onFinish: () => void
@@ -25,7 +29,7 @@ const PIP_LINES = [
   'Almost ready for the quest!',
 ]
 
-export function LessonPages({ pages, finishLabel, onFinish, levelId, colour }: LessonPagesProps) {
+export function LessonPages({ pages, sources, finishLabel, onFinish, levelId, colour }: LessonPagesProps) {
   const [page, setPageState] = useState(() => (levelId ? loadLessonPlace(levelId, pages.length) : 0))
   const setPage = (change: (p: number) => number) => {
     const to = change(page)
@@ -46,6 +50,7 @@ export function LessonPages({ pages, finishLabel, onFinish, levelId, colour }: L
       <div className={styles.text}>
         <Markdown source={pages[page]} glossary />
       </div>
+      {isLast && sources && sources.length > 0 ? <LessonSources sources={sources} /> : null}
 
       <div className={styles.pipRow}>
         <Pip size={64} mood="happy" className="pip-bob" />

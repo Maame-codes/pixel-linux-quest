@@ -29,6 +29,11 @@ export const firstCommands: Level = {
     '`whoami` prints your username, `pwd` prints the directory you are in, and `ls` lists what is there.',
     'In Pip’s terminal, `help` shows the commands you can use.',
   ],
+  sources: [
+    { title: 'whoami(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/whoami.1.html' },
+    { title: 'pwd(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/pwd.1.html' },
+    { title: 'ls(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/ls.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

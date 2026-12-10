@@ -49,6 +49,11 @@ export const cleanUp: Level = {
     '`rm -r NAME` deletes a directory and everything inside it.',
     'Before you delete, run `ls` with the same path or pattern, to see what would go.',
   ],
+  sources: [
+    { title: 'rm(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/rm.1.html' },
+    { title: 'rmdir(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/rmdir.1.html' },
+    { title: 'Filename expansion, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

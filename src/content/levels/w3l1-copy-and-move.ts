@@ -42,6 +42,10 @@ export const copyAndMove: Level = {
     'If the last name is a directory, the file goes inside it.',
     'Both replace an existing file without asking, unless you add `-i`.',
   ],
+  sources: [
+    { title: 'cp(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/cp.1.html' },
+    { title: 'mv(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/mv.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

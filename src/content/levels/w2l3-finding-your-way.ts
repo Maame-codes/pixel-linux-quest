@@ -31,6 +31,11 @@ export const findingYourWay: Level = {
     '`~` is a shortcut for your home directory.',
     '`pwd` prints where you are as an absolute path.',
   ],
+  sources: [
+    { title: 'path_resolution(7) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man7/path_resolution.7.html' },
+    { title: 'Tilde expansion, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html' },
+    { title: 'pwd(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/pwd.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,
