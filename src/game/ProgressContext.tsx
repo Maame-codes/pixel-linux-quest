@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
+import { isEmbedded } from './embed'
 import { onSavedDataChanged } from './savedData'
 import { defaultProgress, loadProgress, saveProgress, withLevelCleared, type Progress } from './progress'
 
@@ -19,15 +20,19 @@ type ProgressContextValue = {
 const ProgressContext = createContext<ProgressContextValue | null>(null)
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [progress, setProgress] = useState<Progress>(() => loadProgress())
+  // The embed sits in someone else's page: it starts from nothing, and
+  // neither reads nor writes the saved progress.
+  const [embedded] = useState(isEmbedded)
+  const [progress, setProgress] = useState<Progress>(() => (embedded ? defaultProgress() : loadProgress()))
 
   useEffect(() => {
+    if (embedded) return
     if (skipSave.current) {
       skipSave.current = false
       return
     }
     saveProgress(progress)
-  }, [progress])
+  }, [progress, embedded])
 
   const completeLevel = useCallback((id: string) => {
     // The moment is read here, outside the updater, so the updater stays pure.
@@ -59,11 +64,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // again from storage, without writing the old progress straight back.
   const skipSave = useRef(false)
   useEffect(() => {
+    if (embedded) return
     return onSavedDataChanged(() => {
       skipSave.current = true
       setProgress(loadProgress())
     })
-  }, [])
+  }, [embedded])
 
   const value = useMemo(
     () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, resetProgress }),

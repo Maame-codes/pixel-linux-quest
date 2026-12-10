@@ -13,6 +13,7 @@ const PAGES = ['/', '/intro', '/map', '/sandbox', '/badges', '/certificate', '/b
  */
 export function routeOf(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  if (path === '/embed') return path
   if (PAGES.includes(path)) return path
   if (path === '/builder') return path
   if (/^\/level\/[^/]+$/.test(path)) return '/level/[id]'

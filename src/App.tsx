@@ -19,6 +19,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
 import { ReviewPage } from './pages/ReviewPage'
 import { DailyPage } from './pages/DailyPage'
+import { EmbedPage } from './pages/EmbedPage'
 import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
@@ -45,6 +46,7 @@ export function App() {
         <Route path="/certificate" element={<CertificatePage />} />
         <Route path="/card/:world" element={<WorldCardPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
+        <Route path="/embed" element={<EmbedPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/recap" element={<RecapPage />} />

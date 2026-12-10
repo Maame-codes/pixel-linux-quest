@@ -28,6 +28,8 @@ type TerminalProps = {
    * stands. The row only shows on touch screens. Left out, there is no row.
    */
   pieces?: (input: string) => PieceGroup[]
+  /** A small terminal that fills the height it is given (the embed page). */
+  compact?: boolean
 }
 
 const toneClass: Record<TerminalLine['tone'], string> = {
@@ -49,6 +51,7 @@ export function Terminal({
   onPrint,
   onClearScreen,
   pieces,
+  compact = false,
 }: TerminalProps) {
   const [input, setInput] = useState('')
   // null = editing a fresh line; otherwise an index into history.
@@ -199,7 +202,7 @@ export function Terminal({
   }
 
   return (
-    <section className={styles.terminal} aria-label="Terminal">
+    <section className={compact ? `${styles.terminal} ${styles.compact}` : styles.terminal} aria-label="Terminal">
       <div className={styles.bar}>
         <span className={`${styles.dot} ${styles.dotRed}`} aria-hidden="true" />
         <span className={`${styles.dot} ${styles.dotYellow}`} aria-hidden="true" />

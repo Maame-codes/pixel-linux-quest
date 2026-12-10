@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+import { isEmbedPath } from './embed'
 import { nextPlayableLevel, type Progress } from './progress'
 
 // Remembers the last page the learner was on outside the Break Room, so
@@ -9,8 +10,12 @@ import { nextPlayableLevel, type Progress } from './progress'
 const KEY = 'plq.returnTo'
 export const BREAK_PATH = '/break'
 
-/** Pages worth coming back to: anything except the Break Room and the title screen. */
+/**
+ * Pages worth coming back to: anything except the Break Room, the title
+ * screen and the embed (which saves nothing, see embed.ts).
+ */
 export function isReturnPage(path: string): boolean {
+  if (isEmbedPath(path)) return false
   return path.startsWith('/') && path !== '/' && path !== BREAK_PATH && !path.startsWith(`${BREAK_PATH}/`)
 }
 
