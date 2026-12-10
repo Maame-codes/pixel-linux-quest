@@ -22,6 +22,23 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-10',
+    title: 'Stuck? Show me',
+    text: 'After three tries on a terminal task, a Show me link appears with the command to type and one line on why it works. You still type it yourself, and it costs no XP.',
+  },
+  {
+    date: '2026-12-10',
+    title: 'Read more: sources on each lesson',
+    text: 'The last page of a lesson now links to the real documentation it is based on, such as the manual pages, so you can check it and read further.',
+  },
+  {
+    date: '2026-12-10',
+    title: 'An About page',
+    text: 'Who makes the site, how facts are checked and how you can help.',
+    to: '/about',
+    toLabel: 'Read the About page',
+  },
+  {
+    date: '2026-12-10',
     title: 'World cards with a look of their own',
     text: 'Each world card now has its own colours and landmark, and you can put your name on it. View card under a world badge opens a card again.',
     to: '/badges',
