@@ -37,6 +37,7 @@ export const cleanUp: Level = {
   title: 'Clean Up',
   blurb: 'The disk is full. Delete the junk with rm and rmdir, and keep what matters.',
   xp: 60,
+  lastChecked: '2026-12-10',
   lessonPages: [
     '**Mission:** the disk is full and the website cannot save anything new. Time to clear out the junk.\n\n`rm FILE` deletes a file. There is **no recycle bin**: once it is gone, it is gone. So read every name before you press Enter.',
     'Directories need more care.\n\n- `rmdir NAME` removes a directory only if it is **empty**. If anything is inside, it refuses, which makes it the safe choice.\n- `rm -r NAME` deletes a directory **and everything inside it**.',

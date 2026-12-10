@@ -62,6 +62,7 @@ export const findIt: Level = {
   title: 'Find It',
   blurb: 'The website logo is lost deep in the forest. Track it down with find.',
   xp: 70,
+  lastChecked: '2026-12-10',
   lessonPages: [
     '**Mission:** the website’s logo has vanished somewhere in the forest, and there are far too many folders to check by hand.\n\n`find` searches a folder and every folder inside it. `find music -name song.mp3` prints the path of every file called `song.mp3` anywhere in `music`.',
     'Don’t know the full name? Use a **pattern**: `*` stands for any characters, or none at all. `find music -name \'*.mp3\'` finds every name that ends in `.mp3`.',

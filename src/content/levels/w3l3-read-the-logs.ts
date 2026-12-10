@@ -43,6 +43,7 @@ export const readTheLogs: Level = {
   title: 'Read the Logs',
   blurb: 'The website is down. Find the error near the end of a long log with head, tail and wc.',
   xp: 70,
+  lastChecked: '2026-12-10',
   lessonPages: [
     '**Mission:** the forest website is down! Programs write what they are doing to **log files**, one line per event. On Linux, logs usually live in `/var/log`. The answer is in there somewhere.',
     'Logs can be thousands of lines long, far too long for `cat`.\n\n- `head FILE` shows the first 10 lines.\n- `tail FILE` shows the last 10 lines.\n- Add `-n` and a number for a different amount, like `head -n 3 FILE`.',
