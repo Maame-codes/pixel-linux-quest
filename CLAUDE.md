@@ -1,8 +1,8 @@
 # Pixel Linux Quest
 
-A free hobby website: a fun, hands-on way to learn Linux in the browser, in a retro pixel art style. It is not described as a game (only the Break Room has "mini games"). The learner reads short lessons, then proves what they learned by completing quests in a simulated "pocket terminal" in the browser.
+A free, open source way to learn Linux in the browser: fun, hands-on, in a retro pixel art style. It is not described as a game (only the Break Room has "mini games"). The learner reads short lessons, then proves what they learned by completing quests in a simulated "pocket terminal" in the browser.
 
-Hosted on Vercel as a static site. No backend, no accounts.
+Hosted on Vercel as a static site. Today it has no backend and no accounts; both are planned for later (see "Public and private" and "Wording that must stay true").
 
 ## The learner journey
 
@@ -266,6 +266,16 @@ These rules come before everything else in this file. Follow them in every sessi
 9. **The frontend cannot keep a secret or prove anything.** If a feature needs real trust (verified certificates, paid unlocks, codes that must not be guessable), say so and stop. Do not fake it in the frontend.
 10. **If a task would need a backend, personal data, payments, or a new outside service or tracker, stop and tell the maintainer before building anything.**
 
+## Wording that must stay true
+
+Accounts, a backend and paid features are planned for later, so on-screen text and the README must not promise something that will change.
+
+1. **Selling lines** (first page, headings, tick lists, social preview text, README intro) never mention accounts.
+2. **Factual pages** (FAQ, privacy, terms, About, teachers) describe today only and lead with what the site does: "Right now your progress is saved in your browser, on this device."
+3. Never write "never", "always", "forever" or "no plans to" about accounts, sign in, payments, price or data.
+4. Do not call the project a hobby website. Use "a free, open source way to learn Linux".
+5. **"Free" is a statement about today:** "Everything on the site today is free to use."
+
 ## Rules
 
 - Keep lessons short and friendly. Assume the learner has never used a terminal.
@@ -292,3 +302,14 @@ The maintainer (Maame) reviews and merges. Claude does the GitHub work with `gh`
 - **No Claude attribution on GitHub.** Never add a `Co-Authored-By: Claude` trailer to commits, and never add "Generated with Claude Code", the robot emoji line or a link to Claude Code to pull request descriptions, issues, comments or any other text written on GitHub.
 - **Issues** use the labels feature, bug, content, feedback (ideas from players), learning, accessibility, devops, accounts, good first issue and help wanted, and a milestone ("Next update", "Update after that", "Accounts (December 2026)", one per world, "Later"). When an idea comes from a player, credit them by name in the issue, but never with an `@` in front (GitHub would notify whoever owns that username).
 - **main is protected** by the "Protect main" ruleset: changes go in through a pull request (0 approvals needed, as the maintainer cannot approve their own pull requests), the CI check `test-and-build` must pass, and force pushes and deleting the branch are blocked.
+
+## How sessions run
+
+1. **Start every task by checking the real state:** `git status`, switch to main and pull, open issues and open pull requests. Never rely on memory of earlier sessions.
+2. **Work on ONE issue at a time, in the main session.** Do not run background agents or sub-agents in parallel on separate issues.
+3. **Finish an issue fully before starting the next:** tests, build and browser checks pass, pushed, pull request open, CI green.
+4. **If the usage limit is close, stop at the end of the current issue.** Commit and push what is done, and report exactly where you stopped. Never leave a file half written.
+5. **After any interruption, take stock before continuing:** branches, worktrees, uncommitted changes, open pull requests, and whether the last files touched are complete. Then resume. Do not start over.
+6. **Remove worktrees and temporary branches** when they are no longer needed.
+7. **Never merge a pull request.** The maintainer merges.
+8. **End every run with one list:** issue number, pull request link, preview link, CI status, merge order, facts to check, and decisions needed.
