@@ -24,6 +24,7 @@ import { ExplainPage } from './pages/ExplainPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
 import { TryItPage } from './pages/TryItPage'
+import { TeachersPage } from './pages/TeachersPage'
 import { WorldCardPage } from './pages/WorldCardPage'
 import { useRememberPage } from './game/returnTo'
 
@@ -40,6 +41,7 @@ export function App() {
         <Route path="/map" element={<MapPage />} />
         <Route path="/level/:id" element={<LevelPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
+        <Route path="/teachers" element={<TeachersPage />} />
         <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/try/:world" element={<TryItPage />} />
         <Route path="/badges" element={<BadgesPage />} />
