@@ -240,3 +240,45 @@
     margin-left: var(--space-2);
   }
 }
+
+/* The search box. Between the phone menu and a wide screen the bar has no
+   room for it, so it gets a row of its own under the bar. Larger text fills
+   the bar sooner, so that row stays up to a wider screen. */
+@media (min-width: 861px) and (max-width: 1044px) {
+  .header {
+    padding-bottom: 56px;
+  }
+
+  .nav .search {
+    position: absolute;
+    left: var(--space-5);
+    bottom: 6px;
+    width: 300px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1128px) {
+  :root[data-text-size='large'] .header {
+    padding-bottom: 56px;
+  }
+
+  :root[data-text-size='large'] .nav .search {
+    position: absolute;
+    left: var(--space-5);
+    bottom: 6px;
+    width: 300px;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1258px) {
+  :root[data-text-size='xlarge'] .header {
+    padding-bottom: 56px;
+  }
+
+  :root[data-text-size='xlarge'] .nav .search {
+    position: absolute;
+    left: var(--space-5);
+    bottom: 6px;
+    width: 300px;
+  }
+}

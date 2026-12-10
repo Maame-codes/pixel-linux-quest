@@ -5,6 +5,7 @@ import { isCurrentEntry, NAV } from './navItems'
 import { NavMenu } from './NavMenu'
 import { Pip } from './Pip'
 import { SettingsMenu } from './SettingsMenu'
+import { SiteSearch } from './SiteSearch'
 import { XpStar } from './XpStar'
 import styles from './SiteHeader.module.css'
 
@@ -69,6 +70,7 @@ export function SiteHeader() {
         </button>
 
         <nav id={navId} aria-label="Main" className={open ? `${styles.nav} ${styles.navOpen}` : styles.nav}>
+          <SiteSearch className={styles.search} />
           {NAV.map((entry) => {
             const current = isCurrentEntry(entry, pathname)
             return entry.kind === 'menu' ? (

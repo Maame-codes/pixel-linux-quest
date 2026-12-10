@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 import { Icon } from '../components/Icon'
 import type { IconName } from '../components/iconData'
@@ -7,6 +8,7 @@ import { PageHead } from '../components/PageHead'
 import { PixelButton } from '../components/PixelButton'
 import { getWorld } from '../content/worlds'
 import { useProgress } from '../game/ProgressContext'
+import { spellGroupId, spellId } from '../game/siteSearch'
 import { spellbook, spellCount, type Spell, type SpellGroup } from '../game/spellbook'
 import styles from './SpellbookPage.module.css'
 
@@ -29,7 +31,7 @@ function SpellRow({ spell, lockedHint }: { spell: Spell; lockedHint: string }) {
     )
   }
   return (
-    <li className={styles.spell}>
+    <li className={styles.spell} id={spellId(spell.name)} tabIndex={-1}>
       <h3 className={styles.name}>{spell.name}</h3>
       <p className={styles.text}>{spell.summary}</p>
       <dl className={styles.facts}>
@@ -57,6 +59,16 @@ export function SpellbookPage() {
   const groups = spellbook(progress)
   const { unlocked, total } = spellCount(groups)
 
+  // Arriving from the site search (/spellbook#spell-ls): bring that command into view.
+  const wanted = decodeURIComponent(useLocation().hash.replace(/^#/, ''))
+  useEffect(() => {
+    if (!wanted) return
+    const el = document.getElementById(wanted)
+    if (!el) return
+    el.scrollIntoView?.({ block: 'center' })
+    el.focus({ preventScroll: true })
+  }, [wanted])
+
   return (
     <Page>
       <PageHead
@@ -80,11 +92,11 @@ export function SpellbookPage() {
             key={group.title}
             className={styles.group}
             style={{ borderTopColor: look.colour }}
-            aria-labelledby={`spells-${i}`}
+            aria-labelledby={spellGroupId(i)}
           >
             <div className={styles.groupHead}>
               <Icon name={look.icon} size={36} />
-              <h2 id={`spells-${i}`} className={styles.groupTitle}>
+              <h2 id={spellGroupId(i)} tabIndex={-1} className={styles.groupTitle}>
                 {group.title}
               </h2>
             </div>

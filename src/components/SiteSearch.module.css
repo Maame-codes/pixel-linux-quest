@@ -1,0 +1,146 @@
+/* The search box in the top menu, with its list of results under it. */
+.search {
+  position: relative;
+  /* It gives up its width long before a menu link has to wrap: with a small
+     number here, "Break room" loses a part of a pixel too and breaks in two. */
+  flex: 0 100000 170px;
+  min-width: 96px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--outline);
+  border-radius: 0;
+  padding: 4px 10px;
+  caret-color: var(--lime);
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--grey);
+  opacity: 1;
+}
+
+.popup {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  width: 400px;
+  max-width: calc(100vw - 2 * var(--space-4));
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: var(--outline);
+}
+
+.popup[hidden],
+.list[hidden] {
+  display: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One result: what it is, its name, then one line about it. */
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--line);
+  cursor: pointer;
+}
+
+.option:last-child {
+  border-bottom: 0;
+}
+
+.optionActive {
+  background: var(--night);
+  box-shadow: inset 4px 0 0 var(--yellow);
+}
+
+.kind {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--yellow);
+}
+
+.title {
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--lime);
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  white-space: nowrap;
+}
+
+.line {
+  grid-column: 1 / -1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.none {
+  margin: 0;
+  padding: var(--space-3);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* On a phone the box sits at the top of the folded menu, as wide as the
+   menu, and its results open in place under it. */
+@media (max-width: 860px) {
+  .search {
+    flex: none;
+    width: 100%;
+    padding: var(--space-2) 0;
+  }
+
+  .popup {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin-top: var(--space-2);
+  }
+}
