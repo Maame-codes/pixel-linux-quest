@@ -194,6 +194,9 @@ const PAGES: PageCheck[] = [
   },
   { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
   { name: 'badges, everything earned', path: '/badges', save: FULL_SAVE, shows: /Chaos Penguin/i },
+  { name: 'cheat sheet, World 3', path: '/cheatsheet/3', shows: /Removes the directory old-stuff/ },
+  { name: 'cheat sheet, World 1 (no commands)', path: '/cheatsheet/1', shows: /teaches ideas, not commands/ },
+  { name: 'cheat sheet, no such world', path: '/cheatsheet/9', shows: /No cheat sheet for that world yet/ },
   {
     name: 'badges, Pip wearing a hat',
     path: '/badges',
