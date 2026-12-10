@@ -74,6 +74,9 @@ export const findIt: Level = {
     'In a pattern, `*` stands for any characters. Put the pattern in quotes: `find music -name \'*.mp3\'`.',
     '`-type f` keeps only files, and `-type d` keeps only directories.',
   ],
+  sources: [
+    { title: 'find(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/find.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,
@@ -85,6 +88,7 @@ export const findIt: Level = {
         label: 'Find logo.png, somewhere inside the forest',
         hint: 'find, then the folder to search, then -name and the file name.',
         answer: 'find forest -name logo.png',
+        why: 'find looks through forest and every folder inside it, and -name keeps only what is called logo.png.',
         check: (_s, last) => ran(last, 'find') && printed(last.stdout).includes('forest/north/pines/hollow/logo.png'),
       },
       {
@@ -92,6 +96,7 @@ export const findIt: Level = {
         label: 'List every .txt file in the forest',
         hint: 'Use a * pattern, in quotes, so the shell leaves it for find.',
         answer: "find forest -name '*.txt'",
+        why: 'The quotes stop the shell from expanding the * itself, so find gets the pattern and tries it on every name.',
         check: (_s, last) => {
           if (!ran(last, 'find')) return false
           const paths = printed(last.stdout)
@@ -110,6 +115,7 @@ export const findIt: Level = {
         },
         hint: 'find has a -type test: f for files, d for folders.',
         answer: 'find forest -type d',
+        why: 'The -type d test keeps only directories, so files are left out.',
         check: (_s, last) => {
           if (!ran(last, 'find')) return false
           const paths = printed(last.stdout)
@@ -121,6 +127,7 @@ export const findIt: Level = {
         label: 'Bring the logo home: copy it into site/images',
         hint: 'cp, the path that find printed, then the folder it should go into.',
         answer: 'cp forest/north/pines/hollow/logo.png site/images',
+        why: 'When the destination is a folder, cp puts a copy with the same name inside it.',
         check: (s) => isFile(getNode(s.fs, `${HOME}/site/images/logo.png`)),
       },
     ],

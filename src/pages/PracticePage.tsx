@@ -10,6 +10,8 @@ import { SpeechBubble } from '../components/SpeechBubble'
 import { StepTrail } from '../components/StepTrail'
 import { PRACTISABLE, pickPracticeTasks, type PracticeTask } from '../content/practice'
 import { useProgress } from '../game/ProgressContext'
+import { ShowMeLink } from '../game/ShowMeLink'
+import { countTry, showMeView } from '../game/showMe'
 import { unlockedCommands } from '../game/progress'
 import { TerminalWithMap } from '../game/TerminalWithMap'
 import { useShellSession, type TerminalLine } from '../game/useShellSession'
@@ -32,7 +34,7 @@ function startFor(task: PracticeTask, commands: string[], welcome: string): { st
 type TaskRunnerProps = {
   task: PracticeTask
   commands: string[]
-  /** Called once, when the task is cleared. `answerShown`: the player had pressed SHOW ANSWER. */
+  /** Called once, when the task is cleared. `answerShown`: the player had pressed "Show me". */
   onCleared: (how: { answerShown: boolean }) => void
   /**
    * Count mistakes here as weak spots, and a cleared task as one mistake
@@ -62,6 +64,8 @@ export function TaskRunner({
   const [done, setDone] = useState(false)
   const [mistake, setMistake] = useState<string | null>(null)
   const [showAnswer, setShowAnswer] = useState(false)
+  // Failed tries on this task: "Show me" is offered after a few.
+  const [tries, setTries] = useState(0)
 
   function handleSubmit(input: string) {
     if (done) return
@@ -72,7 +76,9 @@ export function TaskRunner({
       const weak = mistakeCommand(input, result, explanation !== null, commands)
       if (weak) recordMistake(weak)
     }
-    if (task.check(result.state, result)) {
+    const cleared = task.check(result.state, result)
+    setTries((n) => countTry(n, input, cleared))
+    if (cleared) {
       setDone(true)
       if (weakSpots) practiceCleared(task.command)
       onCleared({ answerShown: showAnswer })
@@ -109,13 +115,11 @@ export function TaskRunner({
             <span className={styles.body} aria-live="polite">
               {pipLine}
             </span>
-            {showAnswer && !done ? <code className={styles.answer}>{task.answer}</code> : null}
+            <ShowMeLink
+              view={done ? { kind: 'hidden' } : showMeView(task, tries, showAnswer)}
+              onAsk={() => setShowAnswer(true)}
+            />
           </div>
-          {!done ? (
-            <PixelButton variant="secondary" onClick={() => setShowAnswer(true)}>
-              Show answer
-            </PixelButton>
-          ) : null}
         </div>
       </div>
     </div>

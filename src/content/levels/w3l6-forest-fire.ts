@@ -72,7 +72,7 @@ export const forestFire: Level = {
   lastChecked: '2026-12-10',
   lessonPages: [
     '**Boss level: Forest Fire.** Smoke in the server room! The web server is down, its log is filling up and the backups are in danger. You will need everything you learned in File Forest: `cp`, `mv`, `rm`, `rmdir`, `head`, `tail`, `wc`, `find` and `chmod`.',
-    'There is a timer, but **no penalty**: if it runs out, just try again, as often as you like. Prefer no time pressure? Press TIMER to switch it off (it is in Settings too).\n\nSome tasks need commands from World 2, and Pip gives no hints for those. On a boss level, SHOW ANSWER appears after three tries.',
+    'There is a timer, but **no penalty**: if it runs out, just try again, as often as you like. Prefer no time pressure? Press TIMER to switch it off (it is in Settings too).\n\nSome tasks need commands from World 2, and Pip gives no hints for those. After three tries on a task, a "Show me" link appears.',
   ],
   recap: [
     'You put the fire out with the tools of File Forest: `cp`, `tail`, `find`, `rm`, `rmdir` and `chmod`.',
@@ -113,6 +113,7 @@ export const forestFire: Level = {
         label: 'First, check which user you are logged in as',
         hint: W2,
         answer: 'whoami',
+        why: 'whoami prints the name of the user you are logged in as.',
         recall: true,
         check: (_s, last) => ran(last, 'whoami'),
       },
@@ -121,6 +122,7 @@ export const forestFire: Level = {
         label: 'Save server/web.conf: copy it into the backups folder',
         hint: 'Copy it, and give the folder as the destination.',
         answer: 'cp server/web.conf backups',
+        why: 'backups is a folder, so cp puts a copy of web.conf inside it under the same name.',
         check: (s) => isFile(at(s.fs, 'backups/web.conf')),
       },
       {
@@ -128,6 +130,7 @@ export const forestFire: Level = {
         label: 'Read the last 3 lines of server/logs/fire.log to see what is burning',
         hint: 'The newest lines of a log are at the end.',
         answer: 'tail -n 3 server/logs/fire.log',
+        why: 'tail prints the end of a file, and -n 3 limits it to the last 3 lines.',
         check: (_s, last) => ran(last, 'tail') && last.stdout === FIRE_LOG.slice(-3).join('\n'),
       },
       {
@@ -142,6 +145,7 @@ export const forestFire: Level = {
         },
         hint: 'Search by name, starting in server.',
         answer: 'find server -name evacuation-plan.txt',
+        why: 'find searches server and every folder inside it for anything with that exact name.',
         check: (_s, last) => ran(last, 'find') && last.stdout.includes('rooms/east/closet/evacuation-plan.txt'),
       },
       {
@@ -149,6 +153,7 @@ export const forestFire: Level = {
         label: 'Clear the smoke: delete every .tmp file in server/tmp',
         hint: 'A * pattern can name them all at once.',
         answer: 'rm server/tmp/*.tmp',
+        why: 'The shell replaces *.tmp with every matching name in server/tmp before rm runs, so rm deletes them all.',
         check: (s) => {
           const tmp = at(s.fs, 'server/tmp')
           return !tmp || (isDir(tmp) && !Object.keys(tmp.children).some((n) => n.endsWith('.tmp')))
@@ -159,6 +164,7 @@ export const forestFire: Level = {
         label: 'Remove the now empty server/tmp folder, the safe way',
         hint: 'One command only removes folders that are empty.',
         answer: 'rmdir server/tmp',
+        why: 'rmdir only removes an empty folder, and server/tmp is empty now.',
         check: (s) => at(s.fs, 'server/tmp') === null,
       },
       {
@@ -166,6 +172,7 @@ export const forestFire: Level = {
         label: 'Lock keys.txt so only you can read and write it',
         hint: 'In numbers: read 4 plus write 2 for you, nothing for anyone else.',
         answer: 'chmod 600 keys.txt',
+        why: '6 gives the owner read and write, and the two 0s give the group and everyone else nothing.',
         check: (s) => (modeOf(s.fs, 'keys.txt') & 0o777) === 0o600,
       },
       {
@@ -173,6 +180,7 @@ export const forestFire: Level = {
         label: 'Make server/start.sh runnable for its owner, ready for a restart',
         hint: 'Add x for u.',
         answer: 'chmod u+x server/start.sh',
+        why: 'u+x adds execute permission for the owner and changes nothing else.',
         check: (s) => (modeOf(s.fs, 'server/start.sh') & 0o100) !== 0,
       },
       {
@@ -180,6 +188,7 @@ export const forestFire: Level = {
         label: 'Make a folder called safe-zone in your home, where everyone can meet',
         hint: W2,
         answer: 'mkdir safe-zone',
+        why: 'mkdir makes a new, empty directory with the name you give it, inside the folder you are in.',
         recall: true,
         check: (s) => isDir(at(s.fs, 'safe-zone')),
       },

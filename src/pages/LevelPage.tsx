@@ -46,6 +46,7 @@ function LevelRunner({ level }: { level: Level }) {
       {phase === 'lesson' ? (
         <LessonPages
           pages={level.lessonPages}
+          sources={level.sources}
           levelId={level.id}
           colour={colour}
           finishLabel={FINISH_LABEL[level.test.kind]}

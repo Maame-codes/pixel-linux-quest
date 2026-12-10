@@ -82,7 +82,10 @@ describe('practice round', () => {
     expect(screen.getByText('Task 1 of 3')).toBeInTheDocument()
     // whoami has two tasks, so the round is topped up with another command.
     for (let i = 0; i < 3; i++) {
-      fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+      // Show me comes after 3 tries. help fails no command, so it is no weak spot.
+      expect(screen.queryByRole('button', { name: 'Show me' })).not.toBeInTheDocument()
+      for (let n = 0; n < 3; n++) type('help')
+      fireEvent.click(screen.getByRole('button', { name: 'Show me' }))
       const answer = document.querySelector('code')?.textContent ?? ''
       type(answer)
       if (i < 2) fireEvent.click(screen.getByRole('button', { name: 'Next task' }))

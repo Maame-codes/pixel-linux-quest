@@ -18,6 +18,10 @@ export const howItBoots: Level = {
     'The firmware is UEFI on modern machines and BIOS on older ones. The bootloader is usually GRUB.',
     'The kernel starts **init**, the first program, with process id 1. On most distros that is systemd.',
   ],
+  sources: [
+    { title: 'boot(7) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man7/boot.7.html' },
+    { title: 'bootup(7) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man7/bootup.7.html' },
+  ],
   test: {
     kind: 'quiz',
     questions: [
