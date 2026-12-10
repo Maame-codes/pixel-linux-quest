@@ -1,0 +1,38 @@
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+}
+
+.group {
+  min-width: 140px;
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-block;
+  padding: 2px 0;
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+@media (pointer: coarse) {
+  .link {
+    padding: 10px 0;
+  }
+}
