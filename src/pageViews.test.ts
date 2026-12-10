@@ -31,6 +31,12 @@ describe('page view names', () => {
     expect(routeOf('/try/banana')).toBe('/[not-found]')
   })
 
+  it('counts every world card under one route', () => {
+    expect(routeOf('/card/3')).toBe('/card/[world]')
+    expect(countedPath('/card/1')).toBe('/card/1')
+    expect(routeOf('/card/banana')).toBe('/[not-found]')
+  })
+
   it('never passes on an address that is not a page', () => {
     for (const path of ['/nope', '/level', '/level/a/b', '/map/secret-thing', '/someone@example.com']) {
       expect(routeOf(path), path).toBe('/[not-found]')

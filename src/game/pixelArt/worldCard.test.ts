@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { ICON_COLOURS, ICONS } from '../../components/iconData'
+import { WORLDS } from '../../content/worlds'
 import { C } from './palette'
 import { CARD_H, CARD_SCALE, CARD_W, drawWorldCard, worldCardArt } from './worldCard'
 
@@ -55,8 +57,60 @@ describe('worldCardArt', () => {
   it('keeps stars and confetti out of the text, so it stays readable', () => {
     const cv = worldCardArt(1)
     // The heading and the text column: only sky (and far hills at the very bottom).
-    for (let y = 5; y < 19; y++) for (let x = 36; x < 164; x++) expect(cv.get(x, y)).toBe(C.bg)
-    for (let y = 21; y < 72; y++) for (let x = 64; x < 198; x++) expect(cv.get(x, y)).toBe(C.bg)
+    for (const w of [1, 2, 3, 4, 5, 6]) {
+      const art = worldCardArt(w)
+      for (let y = 5; y < 19; y++) for (let x = 36; x < 164; x++) expect(art.get(x, y)).toBe(C.bg)
+      // The world name may use the full width; under it the landmark stands right of the text.
+      for (let y = 21; y < 40; y++) for (let x = 64; x < 198; x++) expect(art.get(x, y)).toBe(C.bg)
+      for (let y = 40; y < 72; y++) for (let x = 64; x < 148; x++) expect(art.get(x, y)).toBe(C.bg)
+    }
+    expect(cv.get(100, 30)).toBe(C.bg)
+  })
+
+  it('frames each card with a line in the world colour, and flies a flag in it', () => {
+    for (const world of WORLDS) {
+      const cv = worldCardArt(world.num)
+      expect(cv.get(0, 0)).toBe(C.deep)
+      for (const [x, y] of [[1, 1], [100, 1], [198, 50], [100, 103], [1, 60]]) expect(cv.get(x, y)).toBe(world.color)
+      // The flag is 14x10, left of the pole at x 20, from y 40 (confetti may fall on its top rows).
+      expect(cv.get(7, 45)).toBe(world.color)
+    }
+  })
+
+  it('shows the world icon on both sides of the heading', () => {
+    for (const world of WORLDS) {
+      const cv = worldCardArt(world.num)
+      ICONS[world.icon].forEach((row, j) => {
+        ;[...row].forEach((ch, i) => {
+          const colour = ICON_COLOURS[ch]
+          if (!colour) return
+          expect(cv.get(12 + i, 6 + j)).toBe(colour)
+          expect(cv.get(176 + i, 6 + j)).toBe(colour)
+        })
+      })
+    }
+  })
+
+  it('gives every world its own landmark, right of the text and standing on the ground', () => {
+    const landmark = (world: number) => {
+      const cv = worldCardArt(world)
+      const rows: string[] = []
+      for (let y = 40; y < 78; y++) {
+        let row = ''
+        for (let x = 150; x < 198; x++) row += `${cv.get(x, y)},`
+        rows.push(row)
+      }
+      return rows.join('\n')
+    }
+    const seen = new Set([1, 2, 3, 4, 5, 6].map(landmark))
+    expect(seen.size).toBe(6)
+    // A few pixels that make each one what it is.
+    expect(worldCardArt(1).get(177, 60)).toMatch(new RegExp(`${C.red}|${C.orange}`)) // palm trunk
+    expect(worldCardArt(2).get(170, 70)).toBe(C.deep) // cave mouth
+    expect(worldCardArt(3).get(172, 60)).toBe(C.green) // tallest pine
+    expect(worldCardArt(4).get(167, 46)).toBe(C.white) // snow cap
+    expect(worldCardArt(5).get(172, 65)).toBe(C.white) // snow house
+    expect(worldCardArt(6).get(158, 60)).toBe(C.yellow) // castle tower
   })
 })
 
@@ -90,6 +144,27 @@ describe('drawWorldCard', () => {
     }
     for (const t of texts) expect(t.font).toContain('"Pixelify Sans"')
     expect(raw.imageSmoothingEnabled).toBe(false)
+  })
+
+  it('adds the player name when there is one, and leaves the row out when there is none', () => {
+    const named = fakeContext()
+    drawWorldCard(named.ctx, { world: 3, name: 'File Forest', xp: 240, date: '8 DEC 2026', player: ' Ada Lovelace ' })
+    const words = named.texts.map((t) => t.text)
+    for (const w of ['CLEARED BY', 'Ada Lovelace', '240 XP', '8 DEC 2026']) expect(words).toContain(w)
+
+    for (const player of [undefined, '', '   ']) {
+      const plain = fakeContext()
+      drawWorldCard(plain.ctx, { world: 3, name: 'File Forest', xp: 240, date: '8 DEC 2026', player })
+      expect(plain.texts.map((t) => t.text)).not.toContain('CLEARED BY')
+    }
+  })
+
+  it('shrinks a long player name, and never writes "certificate" or "certified"', () => {
+    const { ctx, texts } = fakeContext()
+    const player = 'W'.repeat(40)
+    drawWorldCard(ctx, { world: 1, name: 'Penguin Island', xp: 120, date: '1 JAN 2027', player })
+    expect(parseInt(texts.find((t) => t.text === player)?.font ?? '', 10)).toBe(16)
+    for (const t of texts) expect(t.text).not.toMatch(/certif/i)
   })
 
   it('draws the heading in yellow with a deep shadow, at 48px', () => {

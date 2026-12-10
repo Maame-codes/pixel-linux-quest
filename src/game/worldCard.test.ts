@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { getLevelsByWorld } from '../content/levels'
-import { formatCardDate, worldCardData, worldFinishedBy } from './worldCard'
+import { defaultProgress, type Progress } from './progress'
+import { formatCardDate, withPlayer, worldCardData, worldFinishedBy, worldFinishedOn } from './worldCard'
 
 const DEC_8 = new Date(2026, 11, 8)
 
@@ -53,6 +54,60 @@ describe('worldCardData', () => {
     for (const w of [4, 5, 6]) {
       if (getLevelsByWorld(w).length === 0) expect(worldCardData(w, DEC_8)).toBeNull()
     }
+  })
+})
+
+describe('the optional name', () => {
+  it('goes in the caption and the text alternative, never in the file name', () => {
+    const card = worldCardData(3, DEC_8, '  Ada Lovelace ')
+    expect(card?.player).toBe('Ada Lovelace')
+    expect(card?.caption).toBe(`World 3, File Forest. Cleared by Ada Lovelace. ${card?.xp} XP earned. Finished on 8 December 2026.`)
+    expect(card?.alt).toContain('Cleared by Ada Lovelace.')
+    expect(card?.fileName).toBe('pixel-linux-quest-world-3-file-forest.png')
+  })
+
+  it('can be put on a card, changed and taken off again', () => {
+    const plain = worldCardData(2, DEC_8)
+    if (!plain) throw new Error('expected a card')
+    expect(plain.player).toBe('')
+    const named = withPlayer(plain, 'Grace')
+    expect(named.caption).toContain('Cleared by Grace.')
+    expect(withPlayer(named, ' ')).toEqual(plain)
+  })
+
+  it('never calls the card a certificate', () => {
+    for (const w of [1, 2, 3]) {
+      const card = worldCardData(w, DEC_8, 'Ada')
+      expect(`${card?.caption} ${card?.alt} ${card?.fileName}`).not.toMatch(/certif/i)
+    }
+  })
+})
+
+describe('worldFinishedOn', () => {
+  const ids = getLevelsByWorld(1).map((l) => l.id)
+  const cleared = (clearedAt: Record<string, string>, done = ids): Progress => ({
+    ...defaultProgress(),
+    completed: Object.fromEntries(done.map((id) => [id, true as const])),
+    clearedAt,
+  })
+
+  it('is null until every level of the world is cleared', () => {
+    expect(worldFinishedOn(defaultProgress(), 1, DEC_8)).toBeNull()
+    expect(worldFinishedOn(cleared({}, ids.slice(1)), 1, DEC_8)).toBeNull()
+    expect(worldFinishedOn(cleared({}), 2, DEC_8)).toBeNull()
+  })
+
+  it('is the day the last of its levels was cleared', () => {
+    const p = cleared({
+      [ids[0]]: '2026-11-01T10:00:00.000Z',
+      [ids[1]]: '2026-11-20T10:00:00.000Z',
+      [ids[2]]: '2026-11-05T10:00:00.000Z',
+    })
+    expect(worldFinishedOn(p, 1, DEC_8)?.toISOString()).toBe('2026-11-20T10:00:00.000Z')
+  })
+
+  it('is today for a save from before dates were kept', () => {
+    expect(worldFinishedOn(cleared({}), 1, DEC_8)).toBe(DEC_8)
   })
 })
 

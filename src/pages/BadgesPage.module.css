@@ -85,6 +85,14 @@
   color: var(--grey);
 }
 
+/* A plain link under an earned world badge, as tall as a button to tap. */
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}
+
 .more {
   margin: 0;
   font-size: 18px;

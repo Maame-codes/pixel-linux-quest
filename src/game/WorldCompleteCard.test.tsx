@@ -35,10 +35,10 @@ afterEach(() => {
 })
 
 /** The card links to another page, so it needs a router around it. */
-function renderCard() {
+function renderCard(announce = true) {
   return render(
     <MemoryRouter>
-      <WorldCompleteCard data={data} />
+      <WorldCompleteCard data={data} announce={announce} />
     </MemoryRouter>,
   )
 }
@@ -92,6 +92,58 @@ describe('WorldCompleteCard', () => {
     expect(createObjectURL).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/png' }))
     expect(clicked).toEqual([{ href: 'blob:card', download: 'pixel-linux-quest-world-3-file-forest.png' }])
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('has an optional name: drawn on the card, kept in this browser, never in the share text', async () => {
+    const writeText = vi.fn((_text: string) => Promise.resolve())
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    renderCard()
+    // Everything works with no name.
+    expect(screen.getByRole('button', { name: 'Save image' })).toBeEnabled()
+    expect(fillText).not.toHaveBeenCalledWith('CLEARED BY', expect.any(Number), expect.any(Number))
+
+    const input = screen.getByLabelText('Your name on the card (optional)')
+    expect(input).toHaveAttribute('maxlength', '40')
+    expect(input).toHaveAccessibleDescription('Your name is kept only in this browser. It is never sent anywhere.')
+    fireEvent.change(input, { target: { value: 'Ada Lovelace' } })
+
+    expect(fillText).toHaveBeenCalledWith('Ada Lovelace', expect.any(Number), expect.any(Number), expect.any(Number))
+    expect(screen.getByRole('img', { name: /Cleared by Ada Lovelace\./ })).toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem('plq.certificate') ?? '{}')).toEqual({ version: 1, name: 'Ada Lovelace' })
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Share' }))
+    })
+    expect(writeText).toHaveBeenCalledTimes(1)
+    expect(JSON.stringify(writeText.mock.calls)).not.toContain('Ada')
+    expect(fetchSpy).not.toHaveBeenCalled()
+    vi.unstubAllGlobals()
+  })
+
+  it('starts with the name typed earlier, and cuts a long one at 40 characters', () => {
+    localStorage.setItem('plq.certificate', JSON.stringify({ version: 1, name: 'Grace' }))
+    renderCard()
+    const input = screen.getByLabelText('Your name on the card (optional)')
+    expect(input).toHaveValue('Grace')
+    fireEvent.change(input, { target: { value: 'x'.repeat(60) } })
+    expect(input).toHaveValue('x'.repeat(40))
+    fireEvent.change(input, { target: { value: '' } })
+    expect(localStorage.getItem('plq.certificate')).toBeNull()
+  })
+
+  it('is a fun card: the words "certificate" and "certified" are nowhere on it', () => {
+    const { container } = renderCard()
+    fireEvent.change(screen.getByLabelText('Your name on the card (optional)'), { target: { value: 'Ada' } })
+    expect(container.textContent).not.toMatch(/certif/i)
+    expect(screen.getByRole('img').getAttribute('aria-label')).not.toMatch(/certif/i)
+    for (const call of fillText.mock.calls) expect(String(call[0])).not.toMatch(/certif/i)
+  })
+
+  it('leaves focus alone on its own page', () => {
+    renderCard(false)
+    expect(screen.getByRole('heading', { name: 'World complete: File Forest' })).not.toHaveFocus()
   })
 
   it('says so when the image cannot be made', async () => {
