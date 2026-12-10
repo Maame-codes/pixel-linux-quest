@@ -1,0 +1,71 @@
+/* One day: the date on the left, its updates beside it as a list with thin lines. */
+.day {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-6);
+  align-items: start;
+}
+
+.date {
+  margin: 0;
+  padding-top: var(--space-4);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--yellow);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--line);
+}
+
+.entry {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-bottom: var(--line);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-read);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin: 0;
+  max-width: 720px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.more {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 760px) {
+  .day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .date {
+    padding-top: 0;
+  }
+}

@@ -9,6 +9,7 @@ import { MapPage } from './pages/MapPage'
 import { LevelPage } from './pages/LevelPage'
 import { RecapPage } from './pages/RecapPage'
 import { RoadmapPage } from './pages/RoadmapPage'
+import { WhatsNewPage } from './pages/WhatsNewPage'
 import { SandboxPage } from './pages/SandboxPage'
 import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
@@ -51,6 +52,7 @@ export function App() {
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/recap" element={<RecapPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/whats-new" element={<WhatsNewPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/explain" element={<ExplainPage />} />
         <Route path="/builder" element={<BuilderPage />} />
