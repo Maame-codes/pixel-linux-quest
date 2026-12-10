@@ -145,6 +145,5 @@ Program code inside those files, such as objective checks, may also be used unde
   - [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) by the Braille Institute of America ([licence](src/assets/fonts/OFL-atkinson-hyperlegible.txt))
   - [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) by IBM ([licence](src/assets/fonts/OFL-ibm-plex-mono.txt))
 - Colours from the Sweetie 16 palette by GrafxKid.
-- Built with [Claude Code](https://claude.com/claude-code).
 
 Made by [Maame](https://github.com/Maame-codes).
