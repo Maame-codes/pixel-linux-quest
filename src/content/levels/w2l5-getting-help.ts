@@ -25,6 +25,11 @@ export const gettingHelp: Level = {
     'Adding `--help` to most commands prints a short summary.',
     '`history` lists the commands you have run, and the **Up arrow** brings back the last one.',
   ],
+  sources: [
+    { title: 'man(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/man.1.html' },
+    { title: 'Common options (--help), GNU Coreutils manual, gnu.org', url: 'https://www.gnu.org/software/coreutils/manual/html_node/Common-options.html' },
+    { title: 'Bash history builtins, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Bash-History-Builtins.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

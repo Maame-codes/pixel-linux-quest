@@ -55,6 +55,12 @@ export const readTheLogs: Level = {
     '`wc -l FILE` counts the lines.',
     'On a real system, `less FILE` scrolls through a long file, and q quits.',
   ],
+  sources: [
+    { title: 'head(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/head.1.html' },
+    { title: 'tail(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/tail.1.html' },
+    { title: 'wc(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/wc.1.html' },
+    { title: 'less(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/less.1.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

@@ -32,6 +32,10 @@ export const movingAround: Level = {
     'You can chain steps in one path: `cd ../../lake` goes up twice, then into `lake`.',
     'Press **Tab** to finish a name you have started typing.',
   ],
+  sources: [
+    { title: 'cd in Bourne shell builtins, Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html' },
+    { title: 'Commands for completion (the Tab key), Bash manual, gnu.org', url: 'https://www.gnu.org/software/bash/manual/html_node/Commands-For-Completion.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,

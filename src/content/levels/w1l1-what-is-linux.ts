@@ -19,6 +19,10 @@ export const whatIsLinux: Level = {
     'Open source means anyone can read, change and share the code.',
     'An idea from Unix lives on: small tools that each do one job well, combined in a shell.',
   ],
+  sources: [
+    { title: 'What is Linux?, kernel.org', url: 'https://www.kernel.org/linux.html' },
+    { title: 'Linux and GNU, gnu.org', url: 'https://www.gnu.org/gnu/linux-and-gnu.html' },
+  ],
   test: {
     kind: 'quiz',
     questions: [

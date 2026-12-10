@@ -28,6 +28,11 @@ export const digAFolder: Level = {
     '`mkdir NAME` makes a directory, and `touch NAME` makes an empty file.',
     '`ls` shows what you made.',
   ],
+  sources: [
+    { title: 'mkdir(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/mkdir.1.html' },
+    { title: 'touch(1) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man1/touch.1.html' },
+    { title: 'hier(7) manual page, man7.org', url: 'https://man7.org/linux/man-pages/man7/hier.7.html' },
+  ],
   test: {
     kind: 'challenge',
     seedFs,
