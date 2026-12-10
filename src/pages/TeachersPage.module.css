@@ -1,0 +1,489 @@
+/* A quiet panel with a top bar, like the other text pages. */
+.panel {
+  min-width: 0;
+  background: var(--surface);
+  border-top: 8px solid var(--slate);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+/* Rows with thin lines, not cards. */
+.list {
+  border-top: var(--line);
+}
+
+.row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.rowTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--cyan);
+}
+
+.rowBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* The open worlds, each with its icon and its number of levels. */
+.worlds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.world {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.count {
+  font-size: 18px;
+  color: var(--grey);
+}
+
+.block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* The snippet. A long line scrolls inside this box, never the page. */
+.code {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--deep);
+  border: var(--outline);
+  padding: var(--space-3);
+  white-space: pre;
+  overflow: auto;
+  resize: none;
+}
+
+.copyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 18px;
+}
+
+.status {
+  margin: 0;
+  min-height: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--lime);
+}
+
+.points,
+.steps {
+  min-width: 0;
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.commands {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.command {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--lime);
+}
+
+/* The worksheet section. */
+.sheetPanel {
+  border-top-color: var(--sky);
+}
+
+.sheetHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.sheetWords {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.tag {
+  font-size: 18px;
+  color: var(--soft-text);
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+  overflow-wrap: anywhere;
+}
+
+.note p {
+  margin: 0;
+}
+
+.sheet {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* One printed page. On screen: a part of the list, under a thin line. */
+.paper {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  border-top: var(--line);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.nameRow {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.nameField,
+.dateField {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.nameField {
+  flex: 3 1 240px;
+}
+
+.dateField {
+  flex: 1 1 160px;
+}
+
+.blank {
+  flex: 1 1 auto;
+  border-bottom: 2px solid var(--slate);
+}
+
+.sheetText {
+  margin: 0;
+}
+
+.part {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--cyan);
+}
+
+.keep {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.questions {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lines {
+  display: block;
+}
+
+.writeLine {
+  display: block;
+  height: 30px;
+  border-bottom: 2px solid var(--slate);
+}
+
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.matchGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4) var(--space-6);
+}
+
+.fill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* A small square to write a letter or a number in. */
+.box {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--slate);
+}
+
+.bootRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.keyRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.table th,
+.table td {
+  min-height: 40px;
+  height: 40px;
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  border: 2px solid var(--slate);
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  font-weight: 700;
+}
+
+.credit {
+  margin: var(--space-3) 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.back {
+  margin: 0;
+  font-size: 18px;
+}
+
+.back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .panel {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .row,
+  .matchGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Printing: only the worksheet, black on white. The student sheet is the
+   first page and the answer key starts a new one. Sizes are fixed for paper,
+   whatever the "Text size" setting says. */
+@media print {
+  .sheetPanel {
+    background: #fff;
+    border-top: 0;
+    padding: 0;
+    /* The page column keeps its top padding on paper: take it back. */
+    margin-top: calc(-1 * var(--space-6));
+  }
+
+  .sheet {
+    --text-scale: 1;
+    --head-scale: 1;
+    display: block;
+  }
+
+  .paper {
+    padding: 0;
+    border-top: 0;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #000;
+  }
+
+  .key {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .sheetTitle {
+    font-size: 20px;
+    color: #000;
+  }
+
+  .part {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .nameRow {
+    margin: 8px 0 2px;
+  }
+
+  .keep,
+  .questions li {
+    break-inside: avoid;
+  }
+
+  .keep {
+    gap: 6px;
+  }
+
+  .questions {
+    gap: 4px;
+  }
+
+  .plain {
+    gap: 3px;
+  }
+
+  .bootRow,
+  .keyRow {
+    gap: 4px 28px;
+  }
+
+  .fill {
+    gap: 8px;
+  }
+
+  .matchGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: 6px 24px;
+  }
+
+  .writeLine {
+    height: 22px;
+    border-bottom: 1px solid #000;
+  }
+
+  .blank {
+    border-bottom: 1px solid #000;
+  }
+
+  .box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+  }
+
+  .table th,
+  .table td {
+    height: 24px;
+    min-height: 24px;
+    padding: 2px 6px;
+    border: 1px solid #000;
+  }
+
+  .credit {
+    margin-top: 8px;
+    font-size: 10px;
+    color: #000;
+  }
+}

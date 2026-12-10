@@ -24,6 +24,7 @@ export function routeOf(pathname: string): string {
   if (path === '/roadmap') return path
   if (path === '/privacy' || path === '/terms') return path
   if (/^\/skip\/[23]$/.test(path)) return '/skip/[world]'
+  if (path === '/teachers') return path
   if (/^\/try\/[123]$/.test(path)) return '/try/[world]'
   if (path === '/whats-new') return path
   if (/^\/card\/[1-9]$/.test(path)) return '/card/[world]'

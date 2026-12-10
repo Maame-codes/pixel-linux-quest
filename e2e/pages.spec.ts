@@ -222,6 +222,8 @@ const PAGES: PageCheck[] = [
     shows: /Add to LinkedIn/,
   },
   { name: 'world card, world not cleared', path: '/card/3', shows: /Clear every level/ },
+  { name: 'for teachers', path: '/teachers', shows: /Print the worksheet/ },
+  { name: 'for teachers, largest text', path: '/teachers', save: LARGEST_TEXT, shows: /Print the worksheet/ },
   { name: 'world card', path: '/card/3', save: FULL_SAVE, shows: /Save image/ },
   { name: 'break room', path: '/break', shows: /Packet Snake/i },
   { name: 'embed, the default task', path: '/embed', shows: /Learn more at Pixel Linux Quest/ },
