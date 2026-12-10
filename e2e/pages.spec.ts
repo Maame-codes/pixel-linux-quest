@@ -151,6 +151,8 @@ const PAGES: PageCheck[] = [
   { name: 'about', path: '/about', shows: /How facts are checked/ },
   { name: 'try it for real, World 1', path: '/try/1', shows: /Safe commands from Penguin Island/ },
   { name: 'try it for real, World 3', path: '/try/3', shows: /Safe commands from File Forest/ },
+  { name: 'FAQ', path: '/faq', shows: /Where is my progress kept\?/ },
+  { name: 'extra large text, FAQ', path: '/faq', save: LARGEST_TEXT, shows: /Where is my progress kept\?/ },
   { name: 'try it for real, no such world', path: '/try/9', shows: /no page for that world yet/ },
   { name: 'skip ahead, before the test', path: '/skip/3', shows: /Skip ahead to World 3/ },
   {
