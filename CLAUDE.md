@@ -232,6 +232,24 @@ Work one phase at a time. At the end of each phase: run tests and the build, sum
 7. Content for Worlds 1 and 2. Then the remaining worlds, one world per session.
 8. Sandbox polish, mobile check, accessibility pass.
 
+## Public and private
+
+These rules come before everything else in this file. Follow them in every session.
+
+1. **This repo is public.** Everything committed here can be read by anyone, for ever. That includes old commits, tests, comments, pull request text and screenshots.
+2. **Where the project is now: frontend only.** No backend and no accounts. Progress is saved in the browser. The focus is finishing features and the beginner Linux course.
+3. **What comes later.** Once most features are done, a backend will be added for login, progress that follows you across devices, and payments. It will live in a SEPARATE PRIVATE repo. Never build accounts, a database, payments or admin tools in this repo.
+4. **Never commit, in any file or test:** keys, tokens, passwords, `.env` files, personal data, real learner data, analytics exports or payment details.
+5. **Stays public:** the site and design, the terminal engine, the beginner course, the Break Room, badges and wardrobe, the contributor guide and level builder, tests and CI.
+6. **Goes private when built:** accounts and login, the database, payments, learner analytics, admin tools, dashboards for schools or teams, and any check that has to be trusted.
+7. **Not decided yet:** whether lessons beyond the beginner tier are public. Ask the maintainer before adding any lesson content for the Intermediate or Professional tiers or for the other roadmaps.
+8. **Build today's features so the backend is easy to add later:**
+   - All reading and writing of saved progress goes through one module.
+   - The site address is defined in one place (`SITE_URL` in `src/site.ts`), because the domain will change.
+   - Lesson content stays separate from the engine.
+9. **The frontend cannot keep a secret or prove anything.** If a feature needs real trust (verified certificates, paid unlocks, codes that must not be guessable), say so and stop. Do not fake it in the frontend.
+10. **If a task would need a backend, personal data, payments, or a new outside service or tracker, stop and tell the maintainer before building anything.**
+
 ## Rules
 
 - Keep lessons short and friendly. Assume the learner has never used a terminal.
