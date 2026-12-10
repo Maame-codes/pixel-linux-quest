@@ -26,6 +26,7 @@ import { ExplainPage } from './pages/ExplainPage'
 import { FaqPage } from './pages/FaqPage'
 import { GlossaryPage } from './pages/GlossaryPage'
 import { SpellbookPage } from './pages/SpellbookPage'
+import { SyllabusPage } from './pages/SyllabusPage'
 import { TryItPage } from './pages/TryItPage'
 import { WorldCardPage } from './pages/WorldCardPage'
 import { useRememberPage } from './game/returnTo'
@@ -62,6 +63,7 @@ export function App() {
         <Route path="/builder" element={<BuilderPage />} />
         <Route path="/glossary" element={<GlossaryPage />} />
         <Route path="/spellbook" element={<SpellbookPage />} />
+        <Route path="/syllabus" element={<SyllabusPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </ProgressProvider>

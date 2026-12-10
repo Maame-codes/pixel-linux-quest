@@ -18,6 +18,7 @@ export function routeOf(pathname: string): string {
   if (PAGES.includes(path)) return path
   if (path === '/faq') return path
   if (path === '/builder') return path
+  if (path === '/syllabus') return path
   if (/^\/level\/[^/]+$/.test(path)) return '/level/[id]'
   if (path === '/roadmap') return path
   if (/^\/skip\/[23]$/.test(path)) return '/skip/[world]'

@@ -155,6 +155,8 @@ const PAGES: PageCheck[] = [
   { name: 'extra large text, FAQ', path: '/faq', save: LARGEST_TEXT, shows: /Where is my progress kept\?/ },
   { name: 'try it for real, no such world', path: '/try/9', shows: /no page for that world yet/ },
   { name: 'skip ahead, before the test', path: '/skip/3', shows: /Skip ahead to World 3/ },
+  { name: 'syllabus', path: '/syllabus', shows: /How the time is estimated/ },
+  { name: 'extra large text, syllabus', path: '/syllabus', save: LARGEST_TEXT, shows: /How the time is estimated/ },
   {
     name: 'skip ahead, a question',
     path: '/skip/2',
