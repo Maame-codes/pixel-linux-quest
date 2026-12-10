@@ -1,8 +1,8 @@
 # Pixel Linux Quest
 
-A free hobby website: a fun, hands-on way to learn Linux in the browser, in a retro pixel art style. It is not described as a game (only the Break Room has "mini games"). The learner reads short lessons, then proves what they learned by completing quests in a simulated "pocket terminal" in the browser.
+A free, open source way to learn Linux in the browser: fun, hands-on, in a retro pixel art style. It is not described as a game (only the Break Room has "mini games"). The learner reads short lessons, then proves what they learned by completing quests in a simulated "pocket terminal" in the browser.
 
-Hosted on Vercel as a static site. No backend, no accounts.
+Hosted on Vercel as a static site. Today it has no backend and no accounts; both are planned for later (see "Public and private" and "Wording that must stay true").
 
 ## The learner journey
 
@@ -265,6 +265,17 @@ These rules come before everything else in this file. Follow them in every sessi
    - Lesson content stays separate from the engine.
 9. **The frontend cannot keep a secret or prove anything.** If a feature needs real trust (verified certificates, paid unlocks, codes that must not be guessable), say so and stop. Do not fake it in the frontend.
 10. **If a task would need a backend, personal data, payments, or a new outside service or tracker, stop and tell the maintainer before building anything.**
+
+## Wording that must stay true
+
+Accounts, a backend and paid features are planned for later, so nothing on the site or in the README may promise something that will change. These rules apply to all on-screen text and the README.
+
+1. **Selling lines never mention accounts.** The first page, headings, tick lists, social preview text and the README intro say what the site gives, like "Free. No install. Just you, Pip and the shell."
+2. **Factual pages describe today only** (FAQ, privacy, terms, About, teachers), and lead with what the site does, not what it lacks: "Right now your progress is saved in your browser, on this device.", "students can start straight away in a web browser". The privacy page says plainly what is and is not collected today, and that it will be updated before anything changes. Do not write "never", "always" or "no plans to" about accounts, sign in, payments or data.
+3. **No "hobby website" or "hobby project".** The site is "a free, open source way to learn Linux". The footer notice about the Linux Foundation and the Linux trademark stays word for word.
+4. **"Free" is a statement about today.** "Everything on the site today is free to use" is fine. Do not write "always free" or "free forever".
+
+A line that says reporting a mistake on GitHub needs a GitHub account is fine.
 
 ## Rules
 
