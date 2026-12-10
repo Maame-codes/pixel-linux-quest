@@ -120,6 +120,18 @@ const PAGES: PageCheck[] = [
   { name: "extra large text, what's new", path: '/whats-new', save: LARGEST_TEXT, shows: /What's new/ },
   { name: 'extra large text, world map', path: '/map', save: { ...FULL_SAVE, ...LARGEST_TEXT }, shows: /weak spots/i },
   { name: 'extra large text, sandbox', path: '/sandbox', save: LARGEST_TEXT, shows: /pip@/ },
+  {
+    name: 'top menu, search open with results',
+    path: '/map',
+    shows: /Penguin Island/i,
+    open: async (page) => {
+      // On a phone the search box sits behind the Menu button.
+      const fold = page.getByRole('button', { name: 'Menu', exact: true })
+      if (await fold.isVisible()) await fold.click()
+      await page.getByRole('combobox', { name: 'Search' }).fill('file')
+      await expect(page.getByRole('listbox', { name: 'Search results' }).getByRole('option').first()).toBeVisible()
+    },
+  },
   { name: 'extra large text, a lesson', path: '/level/w2-l4-dig-a-folder', save: LARGEST_TEXT, shows: /Dig a folder/i },
   {
     name: 'extra large text, a challenge level',
