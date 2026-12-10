@@ -15,6 +15,7 @@ import { BadgesPage } from './pages/BadgesPage'
 import { CertificatePage } from './pages/CertificatePage'
 import { BreakRoomPage } from './pages/BreakRoomPage'
 import { BuilderPage } from './pages/BuilderPage'
+import { CheatSheetPage } from './pages/CheatSheetPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PracticePage } from './pages/PracticePage'
 import { ReviewPage } from './pages/ReviewPage'
@@ -46,6 +47,7 @@ export function App() {
         <Route path="/certificate" element={<CertificatePage />} />
         <Route path="/card/:world" element={<WorldCardPage />} />
         <Route path="/break" element={<BreakRoomPage />} />
+        <Route path="/cheatsheet/:world" element={<CheatSheetPage />} />
         <Route path="/embed" element={<EmbedPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/review" element={<ReviewPage />} />
