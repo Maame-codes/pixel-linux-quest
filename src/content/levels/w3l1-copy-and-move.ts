@@ -53,6 +53,7 @@ export const copyAndMove: Level = {
         label: 'Before you start, check which folder you are in',
         hint: 'You learned this in World 2.',
         answer: 'pwd',
+        why: 'pwd prints the full path of the folder you are in.',
         recall: true,
         check: (_s, last) => ran(last, 'pwd'),
       },
@@ -61,6 +62,7 @@ export const copyAndMove: Level = {
         label: 'Back up site/site.conf as site/site.conf.bak',
         hint: 'cp takes what to copy, then the name of the copy. Both are inside site.',
         answer: 'cp site/site.conf site/site.conf.bak',
+        why: 'cp copies the first file to the second name, and the original stays as it was.',
         check: (s) => {
           const bak = at(s.fs, 'site/site.conf.bak')
           return isFile(bak) && bak.content === CONF && isFile(at(s.fs, 'site/site.conf'))
@@ -78,6 +80,7 @@ export const copyAndMove: Level = {
         },
         hint: 'mv can move several files at once when the last name is a folder.',
         answer: 'mv tent.jpg map.jpg photos',
+        why: 'When the last name is a folder, mv moves every file named before it into that folder.',
         check: (s) =>
           isFile(at(s.fs, 'photos/tent.jpg')) &&
           isFile(at(s.fs, 'photos/map.jpg')) &&
@@ -89,6 +92,7 @@ export const copyAndMove: Level = {
         label: 'Rename draft.txt to story.txt',
         hint: 'Moving a file to a new name in the same folder renames it.',
         answer: 'mv draft.txt story.txt',
+        why: 'Moving a file to a new name in the same folder is how Linux renames it.',
         check: (s) => isFile(at(s.fs, 'story.txt')) && !at(s.fs, 'draft.txt'),
       },
       {
@@ -96,6 +100,7 @@ export const copyAndMove: Level = {
         label: 'Copy the whole site folder to site-backup',
         hint: 'To copy a folder and everything in it, cp needs one extra option.',
         answer: 'cp -r site site-backup',
+        why: 'The -r option tells cp to copy a folder together with everything inside it.',
         check: (s) => isFile(at(s.fs, 'site-backup/index.html')) && isFile(at(s.fs, 'site/index.html')),
       },
     ],

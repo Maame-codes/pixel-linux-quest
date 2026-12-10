@@ -58,16 +58,15 @@ describe('a mission that can fail', () => {
 })
 
 describe('recall objectives', () => {
-  it('give no hint, and Show answer only after 3 tries', () => {
+  it('give no hint, and Show me only after 3 tries', () => {
     renderLevel(readTheLogs)
     expect(screen.getByText('You learned this in World 2.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
-    expect(screen.getByText('Show answer after 3 tries (0/3)')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show me' })).not.toBeInTheDocument()
     type('ls')
     type('pwd')
-    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show me' })).not.toBeInTheDocument()
     type('ls /var')
-    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Show me' }))
     expect(screen.getByText('cd /var/log/web', { selector: 'code' })).toBeInTheDocument()
   })
 })
@@ -107,14 +106,14 @@ describe('the boss level', () => {
     expect(screen.getByText('pip')).toBeInTheDocument()
   })
 
-  it('hides Show answer until 3 tries, even for objectives with hints', () => {
+  it('hides Show me until 3 tries, even for objectives with hints', () => {
     renderLevel(forestFire)
     type('whoami')
     expect(screen.getByText('Copy it, and give the folder as the destination.')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Show me' })).not.toBeInTheDocument()
     type('ls')
     type('ls server')
     type('ls backups')
-    expect(screen.getByRole('button', { name: 'Show answer' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Show me' })).toBeInTheDocument()
   })
 })

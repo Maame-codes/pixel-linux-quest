@@ -138,24 +138,8 @@
   line-height: 1.45;
 }
 
-.answer {
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: 18px;
-  line-height: 1.4;
-  color: var(--lime);
-  background: var(--deep);
-  padding: 2px 10px;
-}
-
 .restart {
   align-self: flex-start;
-}
-
-.tries {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--night);
 }
 
 .bossBar {

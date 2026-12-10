@@ -66,6 +66,7 @@ export const readTheLogs: Level = {
         label: 'Go to /var/log/web, where the web server keeps its logs',
         hint: 'You learned this in World 2.',
         answer: 'cd /var/log/web',
+        why: 'An absolute path starts at /, so cd gets there from any folder.',
         recall: true,
         check: (s) => s.cwd === '/var/log/web',
       },
@@ -74,6 +75,7 @@ export const readTheLogs: Level = {
         label: 'Peek at the first 5 lines of server.log',
         hint: 'head shows the start of a file, and -n sets how many lines.',
         answer: 'head -n 5 server.log',
+        why: 'head prints the start of a file, and -n 5 sets it to 5 lines in place of the usual 10.',
         check: (_s, last) => ran(last, 'head') && last.stdout === LOG_LINES.slice(0, 5).join('\n'),
       },
       {
@@ -88,6 +90,7 @@ export const readTheLogs: Level = {
         },
         hint: 'wc counts things. One of its options counts only lines.',
         answer: 'wc -l server.log',
+        why: 'wc counts, and the -l option makes it count only the lines.',
         check: (_s, last) => ran(last, 'wc') && last.stdout.trim().startsWith(`${LOG_LINES.length} `),
       },
       {
@@ -95,6 +98,7 @@ export const readTheLogs: Level = {
         label: 'Show the last 10 lines, where the newest news is',
         hint: 'The newest lines are at the end of a log. With no -n, you get 10.',
         answer: 'tail server.log',
+        why: 'tail prints the end of a file, and with no number it prints the last 10 lines.',
         check: (_s, last) => ran(last, 'tail') && last.stdout === LOG_LINES.slice(-10).join('\n'),
       },
       {
@@ -102,6 +106,7 @@ export const readTheLogs: Level = {
         label: 'Zoom in on just the last 3 lines to read the final error',
         hint: 'The same command as before, with -n and a number.',
         answer: 'tail -n 3 server.log',
+        why: 'The -n 3 option makes tail print only the last 3 lines.',
         check: (_s, last) => ran(last, 'tail') && last.stdout === LOG_LINES.slice(-3).join('\n'),
       },
     ],

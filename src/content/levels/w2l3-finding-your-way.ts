@@ -42,6 +42,7 @@ export const findingYourWay: Level = {
         label: 'Print your absolute location with pwd',
         hint: 'Type pwd to see the full path of where you are.',
         answer: 'pwd',
+        why: 'pwd always prints an absolute path, one that starts at / and names every folder on the way.',
         check: (_s, last) => last.input.trim() === 'pwd' && last.code === 0,
       },
       {
@@ -56,6 +57,7 @@ export const findingYourWay: Level = {
         },
         hint: 'Use the full path: cd /var/log',
         answer: 'cd /var/log',
+        why: 'A path that starts with / is absolute, so it works from any folder.',
         check: (s) => s.cwd === '/var/log',
       },
       {
@@ -63,6 +65,7 @@ export const findingYourWay: Level = {
         label: 'From the logs, use a relative path to reach /var/lib',
         hint: 'You are in /var/log. Go up one and into lib: cd ../lib',
         answer: 'cd ../lib',
+        why: '.. means the folder above, which is /var, and lib is inside it.',
         check: (s) => s.cwd === '/var/lib',
       },
     ],

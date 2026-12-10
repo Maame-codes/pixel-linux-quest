@@ -46,6 +46,7 @@ export const digAFolder: Level = {
         },
         hint: 'First, look around. Type ls and press Enter.',
         answer: 'ls',
+        why: 'With nothing after it, ls lists the folder you are in.',
         check: (_shell, last) => last.input.trim().split(/\s+/)[0] === 'ls' && last.code === 0,
       },
       {
@@ -53,6 +54,7 @@ export const digAFolder: Level = {
         label: 'Make a directory called treasure',
         hint: 'See notes.txt and snacks? Now make a new directory called treasure.',
         answer: 'mkdir treasure',
+        why: 'mkdir makes a new, empty directory with the name you give it.',
         check: (shell) => isDir(getNode(shell.fs, `${shell.home}/treasure`)),
       },
       {
@@ -60,6 +62,7 @@ export const digAFolder: Level = {
         label: 'Move into treasure',
         hint: 'Directory made! Step inside it with cd.',
         answer: 'cd treasure',
+        why: 'cd changes the folder you are in, and treasure is right here, so its name is enough.',
         check: (shell) => shell.cwd === `${shell.home}/treasure`,
       },
       {
@@ -67,6 +70,7 @@ export const digAFolder: Level = {
         label: 'Create map.txt inside it',
         hint: 'You are in. Create an empty file called map.txt with touch.',
         answer: 'touch map.txt',
+        why: 'touch creates an empty file when no file with that name exists yet.',
         check: (shell) => isFile(getNode(shell.fs, `${shell.home}/treasure/map.txt`)),
       },
     ],
