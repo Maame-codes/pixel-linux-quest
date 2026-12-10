@@ -31,6 +31,7 @@ export type Objective = {
   hint: string
   /** The exact command revealed by SHOW ANSWER. */
   answer: string
+  why?: string
   /** Returns true once this objective is satisfied. */
   check: (shell: ShellState, last: CommandResult) => boolean
   /**

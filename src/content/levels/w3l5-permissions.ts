@@ -62,6 +62,7 @@ export const permissions: Level = {
         },
         hint: 'ls with the -l option shows the long listing.',
         answer: 'ls -l',
+        why: 'The -l option makes ls print one line per file, starting with its permissions.',
         check: (_s, last) => ran(last, 'ls') && wordsOf(last).some((w) => /^-[a-zA-Z]*l/.test(w)),
       },
       {
@@ -69,6 +70,7 @@ export const permissions: Level = {
         label: 'Lock diary.txt so only you can read and write it (600)',
         hint: 'You get 6 (read 4 + write 2). The group and others get 0.',
         answer: 'chmod 600 diary.txt',
+        why: 'The three digits are for the owner, the group and everyone else: 6 is read plus write, and 0 is nothing.',
         check: (s) => (modeOf(s.fs, 'diary.txt') & 0o777) === 0o600,
       },
       {
@@ -76,6 +78,7 @@ export const permissions: Level = {
         label: 'Make site/start.sh runnable for you, its owner (u+x)',
         hint: 'u for the owner, + to add, x for execute.',
         answer: 'chmod u+x site/start.sh',
+        why: 'u means the owner, + means add and x means execute, so only the owner gains the right to run it.',
         check: (s) => (modeOf(s.fs, 'site/start.sh') & 0o100) !== 0,
       },
       {
@@ -83,6 +86,7 @@ export const permissions: Level = {
         label: 'Make sure you can still read your diary',
         hint: 'You learned this in World 2.',
         answer: 'cat diary.txt',
+        why: 'cat prints a file, and mode 600 still lets you, the owner, read it.',
         recall: true,
         check: (_s, last) => ran(last, 'cat') && last.stdout.includes('Dear diary'),
       },

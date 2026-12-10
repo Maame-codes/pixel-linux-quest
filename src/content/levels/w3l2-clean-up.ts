@@ -70,6 +70,7 @@ export const cleanUp: Level = {
         label: 'Delete junk.tmp',
         hint: 'rm deletes a file. There is no recycle bin, so read the name twice.',
         answer: 'rm junk.tmp',
+        why: 'rm deletes the file you name, straight away and with no recycle bin.',
         check: (s) => gone(s.fs, 'junk.tmp'),
       },
       {
@@ -77,6 +78,7 @@ export const cleanUp: Level = {
         label: 'Delete the leftover installer in downloads, and nothing else there',
         hint: 'Give rm the path: the folder, a slash, then the file name. Try that same path with ls first, to see what rm would get.',
         answer: 'rm downloads/installer.tmp',
+        why: 'The path names one file inside downloads, so rm deletes that file and nothing else.',
         check: (s) => gone(s.fs, 'downloads/installer.tmp'),
       },
       {
@@ -84,6 +86,7 @@ export const cleanUp: Level = {
         label: 'Remove the empty folder old-stuff, the safe way',
         hint: 'One command only removes folders that are empty, so it can never delete a file by accident.',
         answer: 'rmdir old-stuff',
+        why: 'rmdir removes a folder only when it is empty, so it cannot delete a file by accident.',
         check: (s) => gone(s.fs, 'old-stuff'),
       },
       {
@@ -98,6 +101,7 @@ export const cleanUp: Level = {
         },
         hint: 'rm deletes a folder too, with the option for recursive. Run ls on the same folder first, to see everything that would go.',
         answer: 'rm -r cache',
+        why: 'The -r option makes rm delete a folder and everything inside it.',
         check: (s) => gone(s.fs, 'cache'),
       },
       {
@@ -105,6 +109,7 @@ export const cleanUp: Level = {
         label: 'Look around to check the important files are still here',
         hint: 'You learned this in World 2.',
         answer: 'ls',
+        why: 'ls lists the folder you are in, so you can see which files are left.',
         recall: true,
         check: (_s, last) => ran(last, 'ls'),
       },

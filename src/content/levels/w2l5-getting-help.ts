@@ -41,6 +41,7 @@ export const gettingHelp: Level = {
         label: 'Read the manual for ls with man ls',
         hint: 'Type man ls to open the manual page for ls.',
         answer: 'man ls',
+        why: 'man opens the manual page of the command you name after it.',
         check: (_s, last) => {
           const p = last.input.trim().split(/\s+/)
           return p[0] === 'man' && p[1] === 'ls' && last.code === 0
@@ -51,6 +52,7 @@ export const gettingHelp: Level = {
         label: 'Get a quick usage summary with --help',
         hint: 'Add --help to a command, for example: ls --help',
         answer: 'ls --help',
+        why: 'Most commands print a short summary of their usage and options when you add --help.',
         check: (_s, last) => last.input.trim().split(/\s+/).includes('--help') && last.code === 0,
       },
       {
@@ -65,6 +67,7 @@ export const gettingHelp: Level = {
         },
         hint: 'Type history to see everything you have run so far.',
         answer: 'history',
+        why: 'The shell remembers the commands you have run, and history prints them as a numbered list.',
         check: (_s, last) => last.input.trim() === 'history' && last.code === 0,
       },
     ],

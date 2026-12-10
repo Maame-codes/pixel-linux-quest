@@ -125,7 +125,7 @@ export function daysUntilNext(record: ReviewRecord, now: Date): number | null {
 
 /**
  * The record after a review task was cleared at `now`.
- * Remembered (no SHOW ANSWER): on to the next stage, with a longer wait.
+ * Remembered (no "Show me"): on to the next stage, with a longer wait.
  * Not remembered: the same stage again, so the same wait starts over.
  */
 export function afterReview(record: ReviewRecord, command: string, now: Date, remembered: boolean): ReviewRecord {

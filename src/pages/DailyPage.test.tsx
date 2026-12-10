@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers())
 
 describe('Daily Terminal', () => {
-  it("shows today's UTC puzzle with its commands, Pip's hint and Show answer", () => {
+  it("shows today's UTC puzzle with its commands, Pip's hint and, after 3 tries, Show me", () => {
     renderAt('/daily')
     expect(screen.getByRole('heading', { name: 'Daily Terminal' })).toBeInTheDocument()
     expect(screen.getByText('8 DEC 2026 UTC')).toBeInTheDocument()
@@ -62,7 +62,9 @@ describe('Daily Terminal', () => {
     // No XP chip in the quest card: the daily puzzle gives a streak, not XP.
     expect(screen.queryByText(/^\+\d+ XP$/)).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+    expect(screen.queryByRole('button', { name: 'Show me' })).not.toBeInTheDocument()
+    for (let i = 0; i < 3; i++) type('help')
+    fireEvent.click(screen.getByRole('button', { name: 'Show me' }))
     expect(screen.getByText(task.answer, { selector: 'code' })).toBeInTheDocument()
   })
 

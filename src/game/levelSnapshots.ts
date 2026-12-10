@@ -10,7 +10,7 @@ export type LevelSnapshot = {
   state: ShellState
   lines: TerminalLine[]
   done: boolean[]
-  /** Tries per objective, for SHOW ANSWER in boss levels and recall objectives. */
+  /** Failed tries per objective, for "Show me". */
   attempts?: number[]
   /** Boss levels: time left on the clock. */
   timeLeftMs?: number
