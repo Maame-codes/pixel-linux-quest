@@ -9,6 +9,7 @@ import { newSeed, randomInt } from './random'
 import { useSetting } from './settings'
 import { playEvent } from './sound'
 import type { Control, GameDef, Point } from './types'
+import { useActivity } from '../pwa/activity'
 import styles from './GameFrame.module.css'
 
 type Phase = 'ready' | 'playing' | 'paused' | 'over'
@@ -52,6 +53,8 @@ export function GameFrame<S>({ game, onRoundEnd, onRoundStart, afterRound, onClo
 
   const [phase, setPhaseState] = useState<Phase>('ready')
   const [hud, setHud] = useState(() => game.hud(stateRef.current))
+  // A game in play (paused counts) is in progress: a new version of the site waits for it.
+  useActivity('game', phase === 'playing' || phase === 'paused')
   const [result, setResult] = useState<{ score: number; best: number; isNew: boolean; tip: string } | null>(null)
   const [sound, setSound] = useSetting('sound')
 

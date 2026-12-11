@@ -44,7 +44,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 - **Break Room.** A tiny pixel arcade with mini games for a short break: Packet Snake, Bug Smash and Bit Breaker. Every game over screen has a true Linux tip.
 - **Breaks your way.** Choose how often Pip suggests a break (every 15, 20, 30 or 45 minutes, or never) and how long a break from a level lasts (3, 5 or 10 minutes). In the Break Room, set the timer however you like (1 to 60 minutes, or no timer at all), and when time is up, add 5, 10 or 15 more minutes as often as you want.
 - **Save codes.** In Settings, EXPORT SAVE CODE turns everything saved in your browser into one line of text. Paste it into IMPORT SAVE CODE in another browser to carry on there, or keep it as a backup. You copy and paste it yourself: nothing is sent to a server. Progress is kept in one versioned format that also records when each level was first cleared (date and time in UTC). Older saves are upgraded the first time they load, with nothing lost.
-- **Install as an app.** Where the browser can install websites, Settings has INSTALL AS AN APP (on iPhone and iPad: Share, then Add to Home Screen), with Pip as the icon. After the first visit the site also opens with no connection, and a bar tells you when a new version is ready.
+- **Install as an app.** Where the browser can install websites, Settings has INSTALL AS AN APP (on iPhone and iPad: Share, then Add to Home Screen), with Pip as the icon. After the first visit the site also opens with no connection, and a new version loads by itself when you are not in the middle of something.
 - **Accessible.** Real buttons and links, keyboard play, readable fonts, visible focus, works on phones and respects reduced motion.
 
 ## Coming next

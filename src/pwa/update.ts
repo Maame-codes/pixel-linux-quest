@@ -41,21 +41,34 @@ export type Updater = {
 export function createUpdater(): Updater {
   let waiting: WorkerLike | null = null
   let applying = false
+  // Another tab switched to the new version: this page is the old one and only needs loading again.
+  let stale = false
   let reloadPage: () => void = () => {}
   const listeners = new Set<() => void>()
 
+  const tell = () => {
+    for (const listener of [...listeners]) listener()
+  }
+
   const setWaiting = (worker: WorkerLike) => {
     waiting = worker
-    for (const listener of listeners) listener()
+    tell()
   }
 
   return {
     async start(container, reload, doc) {
       reloadPage = reload
-      // The new worker took over because the player pressed UPDATE NOW: load the new page.
-      // (The very first worker also "takes over", and then there is nothing to reload.)
+      // A page with no worker in charge is on its first visit: the first worker
+      // also "takes over", and then there is nothing to reload.
+      const firstVisit = !container.controller
       container.addEventListener('controllerchange', () => {
+        // The new worker took over because this page asked it to: load the new page.
         if (applying) reloadPage()
+        // Another tab asked: this page is now the old version, waiting to be loaded again.
+        else if (!firstVisit && !stale) {
+          stale = true
+          tell()
+        }
       })
       try {
         const registration = await container.register('/sw.js')
@@ -82,8 +95,12 @@ export function createUpdater(): Updater {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
-    ready: () => waiting !== null,
+    ready: () => waiting !== null || stale,
     apply() {
+      if (stale) {
+        reloadPage()
+        return
+      }
       if (!waiting) return
       // Another tab may have switched already: then the new version only needs loading.
       if (waiting.state !== 'installed') {

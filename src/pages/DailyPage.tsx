@@ -20,6 +20,7 @@ import {
 import { onSavedDataChanged } from '../game/savedData'
 import { dailyShareText } from '../game/share'
 import { ShareButton } from '../game/ShareButton'
+import { useActivity } from '../pwa/activity'
 import styles from './DailyPage.module.css'
 
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
@@ -44,6 +45,7 @@ export function DailyPage() {
   useEffect(() => onSavedDataChanged(() => setRecord(loadDaily())), [])
 
   const solved = solvedOn(record, today)
+  useActivity('daily', !solved)
   const streak = currentStreak(record, today)
   // A streak that was there and ran out: say so kindly.
   const lapsed = !solved && streak === 0 && record.streak > 0

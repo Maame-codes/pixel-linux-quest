@@ -1,20 +1,25 @@
 import { useState } from 'react'
 
-import { updater, useUpdateReady, type Updater } from '../pwa/update'
+import { autoUpdate, useUpdateAsking, type AutoUpdate } from '../pwa/autoUpdate'
+import { updater, type Updater } from '../pwa/update'
 import styles from './UpdatePrompt.module.css'
 
 type UpdatePromptProps = {
   /** For tests. The running site uses its one updater. */
   source?: Updater
+  /** For tests. The running site uses its one automatic updater. */
+  auto?: AutoUpdate
 }
 
 /**
- * A bar at the top of every page once a new version of the site has been
- * downloaded. UPDATE NOW switches to it and reloads; LATER hides the bar,
- * and the new version then arrives when the site is next opened.
+ * A new version is normally applied by itself when nothing is in progress
+ * (src/pwa/autoUpdate.ts), so this bar is rare: it shows when a new version
+ * has waited more than 30 minutes during one activity. UPDATE NOW switches to
+ * it and reloads; LATER hides the bar, and the new version is applied when
+ * the learner finishes or leaves the page.
  */
-export function UpdatePrompt({ source = updater }: UpdatePromptProps) {
-  const ready = useUpdateReady(source)
+export function UpdatePrompt({ source = updater, auto = autoUpdate }: UpdatePromptProps) {
+  const ready = useUpdateAsking(auto)
   const [later, setLater] = useState(false)
   const [updating, setUpdating] = useState(false)
   if (!ready || later) return null

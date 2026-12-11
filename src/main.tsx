@@ -10,6 +10,7 @@ import { App } from './App'
 import { keepDisplaySettingsApplied } from './game/displaySettings'
 import { isEmbedded } from './game/embed'
 import { installer } from './pwa/install'
+import { autoUpdate } from './pwa/autoUpdate'
 import { updater } from './pwa/update'
 
 // Install as an app: keep the browser's offer for the INSTALL button, and on the
@@ -20,6 +21,7 @@ installer.listen(window)
 if (import.meta.env.PROD && 'serviceWorker' in navigator && !isEmbedded()) {
   window.addEventListener('load', () => {
     void updater.start(navigator.serviceWorker, () => window.location.reload(), document)
+    autoUpdate.start()
   })
 }
 

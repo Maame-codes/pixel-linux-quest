@@ -25,6 +25,7 @@ import { skipItems, skipResult } from '../game/skipAhead'
 import { TerminalWithMap } from '../game/TerminalWithMap'
 import { useShellSession } from '../game/useShellSession'
 import { createShellState, runCommand, shortenPath } from '../shell'
+import { useActivity } from '../pwa/activity'
 import styles from './SkipPage.module.css'
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
@@ -184,6 +185,7 @@ export function SkipPage() {
   // Whether the world was locked when the page opened: passing the test unlocks it.
   const [wasLocked] = useState(() => worldStatus(progress, target) === 'locked')
   const [stage, setStage] = useState<'intro' | 'run' | 'result'>('intro')
+  useActivity('skip', stage === 'run')
   const [outcomes, setOutcomes] = useState<boolean[]>([])
   const [round, setRound] = useState(0)
 
