@@ -30,6 +30,7 @@
   font-size: 20px;
   line-height: 1.5;
   color: var(--white);
+  overflow-wrap: anywhere;
 }
 
 .options {
@@ -52,6 +53,12 @@
   border: 2px solid var(--panel);
   padding: 8px 12px;
   cursor: pointer;
+}
+
+/* A long answer (a full path, say) wraps inside its box, breaking anywhere. */
+.option > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .option:hover {
