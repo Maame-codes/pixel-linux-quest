@@ -76,6 +76,17 @@ async function playSteps(page: Page, steps: Objective[]): Promise<void> {
     await card.getByRole('radio').nth(step.ask.correct).click()
     await card.getByRole('button', { name: 'Check answer' }).click()
   }
+  // A command can add rows to the folder map, which pop in over a third of a
+  // second. Let every animation that ends finish, so the page is checked as
+  // the learner sees it, not half way through a fade.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  )
 }
 
 /** The steps before the first question of a terminal: after them, the question card is on screen. */
