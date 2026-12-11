@@ -7,7 +7,10 @@ const raw = (glob: Record<string, string>) => Object.values(glob)[0] ?? ''
 const oneLine = (text: string) => text.replace(/\s+/g, ' ')
 
 const FOOTER = raw(import.meta.glob<string>('/src/components/SiteFooter.tsx', { query: '?raw', import: 'default', eager: true }))
-const SETTINGS = raw(import.meta.glob<string>('/src/components/SettingsMenu.tsx', { query: '?raw', import: 'default', eager: true }))
+const SETTINGS = [
+  raw(import.meta.glob<string>('/src/pages/SettingsPage.tsx', { query: '?raw', import: 'default', eager: true })),
+  raw(import.meta.glob<string>('/src/components/SettingsControls.tsx', { query: '?raw', import: 'default', eager: true })),
+].join('\n')
 const README = raw(import.meta.glob<string>('/README.md', { query: '?raw', import: 'default', eager: true }))
 const SOURCES = import.meta.glob<string>('/src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true })
 
@@ -21,7 +24,7 @@ function textOf(page: LegalPage): string {
 }
 
 describe('the privacy and terms text', () => {
-  it('quotes the privacy line exactly as the footer, the settings panel and the README have it', () => {
+  it('quotes the privacy line exactly as the footer, the settings page and the README have it', () => {
     expect(oneLine(FOOTER)).toContain(PRIVACY_LINE)
     expect(oneLine(SETTINGS)).toContain(PRIVACY_LINE)
     expect(README).toContain(PRIVACY_LINE)
@@ -99,7 +102,7 @@ describe('the privacy page against the code', () => {
     for (const pattern of Object.values(DESCRIBED)) expect(text).toMatch(pattern)
   })
 
-  it('names the button that deletes the saved data as the settings panel does', () => {
+  it('names the button that deletes the saved data as the settings page does', () => {
     expect(SETTINGS).toMatch(/>\s*Clear my saved data\s*</)
     expect(SETTINGS).toMatch(/>\s*Yes, delete it\s*</)
     const text = textOf(PRIVACY)

@@ -11,7 +11,7 @@ export function systemPrefersReducedMotion(): boolean {
 
 /**
  * True when movement should stop: the system asks for reduced motion, or the
- * player turned on "Reduce motion" in the settings panel. Every script that
+ * player turned on "Reduce motion" in the settings page. Every script that
  * animates asks this, never matchMedia itself. The CSS side is the
  * `data-motion` attribute on <html> (src/game/displaySettings.ts).
  */

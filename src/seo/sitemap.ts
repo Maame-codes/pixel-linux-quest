@@ -18,6 +18,7 @@ export const NOT_LISTED: Record<string, string> = {
   '/review': 'needs saved progress: reviews come from the levels cleared in this browser',
   '/certificate': 'needs saved progress: the certificate is earned by clearing every level',
   '/recap': 'needs saved progress: it shows the recap of cleared levels only',
+  '/settings': 'the settings of this browser: nothing to read, and the page asks search engines not to list it',
 }
 
 /** The route that catches every address that is not a page. */

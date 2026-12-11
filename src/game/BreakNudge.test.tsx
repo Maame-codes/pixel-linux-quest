@@ -3,8 +3,9 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { reloadSettings, setSetting } from '../arcade/settings'
-import { SettingsMenu } from '../components/SettingsMenu'
+import { SettingsPage } from '../pages/SettingsPage'
 import { BreakNudge } from './BreakNudge'
+import { ProgressProvider } from './ProgressContext'
 import { cameFromLevel } from './breakEntry'
 import {
   MINUTE_MS,
@@ -139,15 +140,20 @@ describe('BreakNudge', () => {
   })
 })
 
-describe('SettingsMenu', () => {
+describe('the settings page', () => {
   beforeEach(() => {
     localStorage.clear()
     reloadSettings()
   })
 
-  it('the gear opens reminder, break length and sound settings, remembered in localStorage', () => {
-    render(<SettingsMenu />)
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+  it('has reminder, break length and sound settings, remembered in localStorage', () => {
+    render(
+      <MemoryRouter>
+        <ProgressProvider>
+          <SettingsPage />
+        </ProgressProvider>
+      </MemoryRouter>,
+    )
     const reminder = screen.getByRole('group', { name: 'Break reminder every' })
     const length = screen.getByRole('group', { name: 'Break length' })
     const sound = screen.getByRole('switch', { name: /Sound/ })
@@ -165,7 +171,5 @@ describe('SettingsMenu', () => {
       textSize: 'normal',
       reduceMotion: false,
     })
-    fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('switch', { name: /Sound/ })).not.toBeInTheDocument()
   })
 })

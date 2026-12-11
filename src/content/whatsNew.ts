@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-11',
+    title: 'Settings have their own page',
+    text: 'The gear at the top now opens a settings page with everything in four groups. From a level, Back to the level puts you where you were.',
+    to: '/settings',
+    toLabel: 'Open the settings',
+  },
+  {
+    date: '2026-12-11',
     title: 'A new first page',
     text: 'The first page now shows how the site works in three steps and the whole journey, world by world, with a small terminal to try straight away.',
     to: '/',

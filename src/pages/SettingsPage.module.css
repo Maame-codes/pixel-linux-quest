@@ -1,0 +1,90 @@
+/* The settings page: four groups in a list with thin dividers, no boxes. */
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+}
+
+.group {
+  padding: var(--space-5) 0;
+  border-top: 2px solid var(--panel);
+}
+
+.group:first-child {
+  border-top: 0;
+  padding-top: var(--space-3);
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 34px;
+}
+
+.groupTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--white);
+}
+
+/* The quiet note beside the heading of the group that changed. */
+.saved {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--lime);
+}
+
+.groupLine {
+  margin: 4px 0 var(--space-4);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 460px;
+}
+
+.unit {
+  margin: -6px 0 0;
+  font-size: 16px;
+  color: var(--soft-text);
+}
+
+.privacy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.feedback {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cyan);
+  min-height: 24px;
+}
+
+/* Clear my saved data: at the bottom, set apart from everything else. */
+.clear {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--panel);
+}
+
+/* Outlined, not filled: it is the one action here that cannot be undone. */
+.clear > button {
+  background: transparent;
+  border: var(--outline);
+}

@@ -247,7 +247,7 @@ test('settings offer Install as an app when the browser can install', async ({ p
     })
     window.dispatchEvent(offer)
   })
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('link', { name: 'Settings' }).click()
   const install = page.getByRole('button', { name: 'Install as an app' })
   await expect(install).toBeVisible()
   await expectClean(page, errors)

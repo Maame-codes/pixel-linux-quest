@@ -4,7 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { isCurrentEntry, NAV } from './navItems'
 import { NavMenu } from './NavMenu'
 import { Pip } from './Pip'
-import { SettingsMenu } from './SettingsMenu'
+import { SettingsLink } from './SettingsLink'
 import { SiteSearch } from './SiteSearch'
 import { XpStar } from './XpStar'
 import styles from './SiteHeader.module.css'
@@ -91,7 +91,7 @@ export function SiteHeader() {
 
         <div className={styles.right}>
           <XpStar className={styles.xpInBar} />
-          <SettingsMenu />
+          <SettingsLink />
         </div>
       </div>
     </header>

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import readmeRaw from '../../README.md?raw'
 import saveCodeSource from '../components/SaveCodeSettings.tsx?raw'
-import settingsSource from '../components/SettingsMenu.tsx?raw'
+import settingsControls from '../components/SettingsControls.tsx?raw'
+import settingsLink from '../components/SettingsLink.tsx?raw'
+import settingsPage from '../pages/SettingsPage.tsx?raw'
 import { embedTask } from '../game/embed'
 import { SITE_URL } from '../site'
 import { findGlossaryEntry } from './glossary'
@@ -41,6 +43,9 @@ function lessonText(levelId: string): string {
 
 const fact = (id: string) => lessonFacts().find((f) => f.id === id)?.body ?? ''
 
+// The settings: the page, its controls and the gear link in the header.
+const settingsSource = [settingsPage, settingsControls, settingsLink].join('\n').replace(/\s+/g, ' ')
+
 describe('for teachers: the facts', () => {
   it('counts the open worlds and levels from the content', () => {
     const worlds = releasedWorlds()
@@ -71,7 +76,7 @@ describe('for teachers: the facts', () => {
     expect(fact('counted')).toContain(`"${PRIVACY_LINE}"`)
   })
 
-  it('names settings the settings panel has', () => {
+  it('names settings the settings page has', () => {
     for (const name of ['Text size', 'Reduce motion', 'Extra large']) expect(settingsSource).toContain(name)
     expect(fact('display')).toContain('**Text size** (Normal, Large or Extra large)')
   })
@@ -113,7 +118,7 @@ describe('for teachers: the embed', () => {
 })
 
 describe('for teachers: save codes', () => {
-  it('uses the button names of the settings panel', () => {
+  it('uses the button names of the settings page', () => {
     const { settings, loaded, ...inSaveCode } = SAVE_CODE_BUTTONS
     expect(settingsSource).toContain(`aria-label="${settings}"`)
     expect(saveCodeSource).toContain(loaded)

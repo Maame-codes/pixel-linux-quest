@@ -14,6 +14,8 @@ type SpotPlayerProps = {
   onReviewLesson: () => void
   onCompleted: () => void
   colour?: string
+  /** In a level: the place in the test is remembered for the visit. */
+  levelId?: string
 }
 
 /** What the person wanted, then the terminal session in which it went wrong. Read only. */

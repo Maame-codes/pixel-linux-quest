@@ -5,12 +5,17 @@ import lessonTemplate from '../../.github/ISSUE_TEMPLATE/lesson_correction.yml?r
 import readme from '../../README.md?raw'
 import pageSource from '../components/SiteFooter.tsx?raw'
 import saveCodeSource from '../components/SaveCodeSettings.tsx?raw'
-import settingsSource from '../components/SettingsMenu.tsx?raw'
+import settingsControls from '../components/SettingsControls.tsx?raw'
+import settingsLink from '../components/SettingsLink.tsx?raw'
+import settingsPage from '../pages/SettingsPage.tsx?raw'
 import { faqParts, faqPlainText, type FaqPart } from '../game/faqText'
 import { makeSaveCode } from '../game/saveCode'
 import { routeOf } from '../pageViews'
 import { NEW_ISSUE_URL, REPO_URL, SITE_URL } from '../site'
 import { FAQ, PRIVACY_LINE } from './faq'
+
+// The settings: the page, its controls, the save code part and the gear link in the header.
+const settingsSource = [settingsPage, settingsControls, saveCodeSource, settingsLink].join('\n').replace(/\s+/g, ' ')
 
 /** Every line of text in the answers: paragraphs and steps. */
 const lines = (id?: string): string[] =>
@@ -63,7 +68,7 @@ describe('the FAQ data', () => {
 })
 
 describe('the FAQ answers match the site', () => {
-  it('names the buttons as the settings panel labels them', () => {
+  it('names the buttons as the settings page labels them', () => {
     const inSettings = ['Clear my saved data']
     const inSaveCodes = ['Export save code', 'Copy', 'Import save code', 'Check code', 'Yes, replace it']
     for (const name of inSettings) expect(settingsSource, name).toMatch(new RegExp(`>\\s*${name}\\s*<`))

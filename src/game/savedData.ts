@@ -5,6 +5,7 @@
 // keys to another browser.
 
 import { reloadSettings } from '../arcade/settings'
+import { clearAllLevelPlaces } from './levelPlace'
 import { clearAllSnapshots } from './levelSnapshots'
 import { resetNudgeClock } from './nudgeClock'
 import { makeSaveCode, readSaveCode, type SaveCodeProblem, type SavedData } from './saveCode'
@@ -30,6 +31,7 @@ export function readSavedData(): SavedData {
 /** Reset what is held in memory, then tell open pages to load again. */
 function afterChange(): void {
   clearAllSnapshots()
+  clearAllLevelPlaces()
   resetNudgeClock()
   reloadSettings()
   listeners.forEach((l) => l())

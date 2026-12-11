@@ -27,7 +27,7 @@ export type FaqEntry = {
 }
 
 /**
- * The privacy line, word for word as in the footer, the settings panel and
+ * The privacy line, word for word as in the footer, the settings page and
  * the README. Never reword it here alone.
  */
 export const PRIVACY_LINE =

@@ -1,5 +1,5 @@
 import { installer, isIos, isStandalone, useCanInstall, type Installer } from '../pwa/install'
-import styles from './SettingsMenu.module.css'
+import styles from './SettingsControls.module.css'
 
 type InstallSettingsProps = {
   /** For tests. The running site uses its one installer. */
@@ -7,7 +7,7 @@ type InstallSettingsProps = {
 }
 
 /**
- * "Install as an app" in the settings panel. Shows INSTALL where the browser
+ * "Install as an app" in the settings page. Shows INSTALL where the browser
  * can install the site, the Share steps on iPhone and iPad, and nothing at
  * all where neither works or the site is installed already.
  */
