@@ -58,11 +58,6 @@ export const WHATS_NEW: WhatsNewEntry[] = [
   },
   {
     date: '2026-12-10',
-    title: 'Read more: sources on each lesson',
-    text: 'The last page of a lesson now links to the real documentation it is based on, such as the manual pages, so you can check it and read further.',
-  },
-  {
-    date: '2026-12-10',
     title: 'An About page',
     text: 'Why the site was created, how it is made and how you can help.',
     to: '/about',

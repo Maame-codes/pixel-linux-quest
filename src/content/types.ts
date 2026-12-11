@@ -124,7 +124,10 @@ export type SpotTest = {
 
 export type Test = ChallengeTest | QuizTest | SpotTest
 
-/** A primary source a learner can check a lesson against: a manual page or an official manual. */
+/**
+ * A primary source the facts of a lesson were checked against: a manual page
+ * or an official manual. An internal record. It is not shown to learners.
+ */
 export type LessonSource = { title: string; url: string }
 
 export type Level = {
@@ -150,7 +153,12 @@ export type Level = {
    * clear screen and on the recap page once the level is cleared.
    */
   recap: string[]
-  /** "Read more": primary sources for this lesson, shown on its last page. Left out, nothing shows. */
+  /**
+   * Where the facts of this lesson were checked: primary sources only
+   * (sources.test.ts). An internal record for whoever writes or reviews the
+   * lesson. It is never shown on screen: lessons do not link to outside
+   * reading, and everything a learner needs is inside the lesson.
+   */
   sources?: LessonSource[]
   test: Test
 }
