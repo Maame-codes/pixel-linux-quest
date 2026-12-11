@@ -55,6 +55,7 @@ async function startTest(page: Page): Promise<void> {
 
 const PAGES: PageCheck[] = [
   { name: 'title screen', path: '/', shows: /Press start/ },
+  { name: 'first page, returning learner', path: '/', save: FULL_SAVE, shows: /Continue to the map/ },
   { name: 'intro story', path: '/intro', shows: /1969/ },
   { name: 'world map, first visit', path: '/map', shows: /Penguin Island/i },
   { name: 'world map, everything cleared', path: '/map', save: FULL_SAVE, shows: /weak spots/i },

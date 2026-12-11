@@ -132,11 +132,6 @@ describe('Daily Terminal', () => {
     )
   })
 
-  it('the title page has a Daily Terminal button', () => {
-    renderAt('/')
-    expect(screen.getByRole('link', { name: 'Daily Terminal' })).toHaveAttribute('href', '/daily')
-  })
-
   it('the Practice menu has a Daily Terminal link', () => {
     renderAt('/map')
     fireEvent.click(screen.getByRole('button', { name: /^Practice/ }))

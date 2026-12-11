@@ -1,71 +1,406 @@
-/* The title screen: the whole page is night sky. */
-.screen {
+/* The first page. Sections run the full width; their text sits in a centred column. */
+.page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-4);
-  padding: var(--space-6) 0;
-}
-
-.logo {
-  font-family: var(--font-logo);
-  font-weight: 600;
-  margin: var(--space-3) 0 0;
-  font-size: 64px;
-  line-height: 1.1;
-  color: var(--yellow);
-  overflow-wrap: anywhere;
-}
-
-.tagline {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.4;
+  background: var(--bg);
   color: var(--white);
 }
 
-.start {
-  margin-top: var(--space-4);
-  min-width: 220px;
-  min-height: 56px;
-  font-size: 20px;
+.page > main {
+  flex: 1 1 auto;
 }
 
-.links {
-  margin: 0;
+/* Opening: headline and button on the left, the try-it terminal on the right. */
+.hero > div:last-child {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  padding: 0 var(--space-6);
+}
+
+.pitch {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 18px;
-}
-
-.sub {
+.headline {
   margin: 0;
-  font-size: 18px;
+  font-size: 56px;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.fun {
+  display: block;
+  color: var(--yellow);
+}
+
+.lead {
+  margin: 0;
+  max-width: 34em;
+  font-size: 20px;
+  line-height: 1.5;
   color: var(--soft-text);
 }
 
-@media (max-width: 600px) {
-  .logo {
+.start {
+  margin-top: var(--space-2);
+  min-width: 196px;
+}
+
+.detail,
+.small {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.tryIt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.pipSays {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The numbers strip. */
+.numbers {
+  background: var(--bar);
+  border-bottom: 3px solid var(--deep);
+  padding: var(--space-6) var(--space-5);
+}
+
+.numberList {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.number {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.numberValue {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--yellow);
+}
+
+.numberLabel {
+  font-size: 17px;
+  color: var(--soft-text);
+}
+
+/* Sections. */
+.section {
+  padding: var(--space-8) var(--space-5);
+}
+
+.alt {
+  background: var(--bar);
+}
+
+.wide {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 30px;
+  color: var(--white);
+}
+
+/* How it works: three steps side by side, no boxes. */
+.steps {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.stepTitle {
+  margin: var(--space-3) 0 0;
+  font-size: 21px;
+  color: var(--white);
+}
+
+.stepText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+/* Your journey: one world under the other, joined by a dashed line. */
+.journeyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.journeyLine {
+  margin: 0;
+  font-size: 17px;
+  color: var(--grey);
+}
+
+.trail {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+/* The line on to the next stop: lime between open worlds, grey otherwise. */
+.stop::before {
+  content: '';
+  position: absolute;
+  left: 37px;
+  top: 78px;
+  bottom: 0;
+  border-left: 4px dashed var(--slate);
+}
+
+.lineOpen::before {
+  border-left-color: var(--lime);
+}
+
+.beyond {
+  padding-bottom: 0;
+}
+
+.beyond::before {
+  content: none;
+}
+
+.tile {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--deep);
+  border: 3px solid var(--world);
+}
+
+.closed .tile {
+  border-color: var(--slate);
+  background: var(--panel);
+}
+
+.beyondTile {
+  background: transparent;
+  border: 3px dashed var(--slate);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--grey);
+}
+
+.closed .beyondTile {
+  background: transparent;
+}
+
+.stopText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 36px;
+  font-size: 16px;
+  color: var(--grey);
+}
+
+.herePip {
+  flex-shrink: 0;
+}
+
+.worldName {
+  margin: 0;
+  font-size: 24px;
+  color: var(--white);
+}
+
+.closed .worldName {
+  color: var(--grey);
+}
+
+.topic {
+  margin: 0;
+  max-width: 36em;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.closed .topic {
+  color: var(--grey);
+}
+
+.startHere {
+  margin-top: var(--space-2);
+}
+
+.textLink {
+  color: var(--soft-text);
+}
+
+/* The tick list. */
+.ticks {
+  padding: var(--space-6) var(--space-5);
+}
+
+.tickList {
+  list-style: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 17px;
+  color: var(--white);
+}
+
+/* Open source: text on the left, two outlined buttons on the right. */
+.open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.openText {
+  margin: var(--space-2) 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.openButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* Phones and narrow windows: one column, the terminal under the headline and button. */
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .hero > div:last-child {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .headline {
     font-size: 40px;
   }
 
-  .tagline {
-    font-size: 20px;
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section {
+    padding: var(--space-7) var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .numberList {
+    gap: var(--space-3);
+  }
+
+  .numberValue {
+    font-size: 32px;
+  }
+
+  .numberLabel {
+    font-size: 16px;
+  }
+
+  .stop {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .stop::before {
+    left: 28px;
+    top: 60px;
+  }
+
+  .tile {
+    width: 60px;
+    height: 60px;
+  }
+
+  .tickList {
+    flex-direction: column;
   }
 }

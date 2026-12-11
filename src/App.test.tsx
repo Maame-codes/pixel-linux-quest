@@ -13,11 +13,11 @@ function renderAt(path: string) {
 }
 
 describe('App routing', () => {
-  it('shows the title screen with tagline and start button at /', () => {
+  it('shows the first page with its headline and start button at /', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { name: 'Pixel Linux Quest' })).toBeInTheDocument()
-    expect(screen.getByText('A cool, brief introduction to Linux')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /press start/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn Linux the fun way.' })).toBeInTheDocument()
+    expect(screen.queryByText('A cool, brief introduction to Linux')).toBeNull()
+    expect(screen.getByRole('link', { name: 'Press start' })).toBeInTheDocument()
   })
 
   it('renders the world map at /map', () => {

@@ -6,7 +6,7 @@ import { DRAFT_NOTE, LEGAL_PAGES, PRIVACY, PRIVACY_LINE, TERMS, WRITTEN_ON, type
 const raw = (glob: Record<string, string>) => Object.values(glob)[0] ?? ''
 const oneLine = (text: string) => text.replace(/\s+/g, ' ')
 
-const FOOTER = raw(import.meta.glob<string>('/src/components/Page.tsx', { query: '?raw', import: 'default', eager: true }))
+const FOOTER = raw(import.meta.glob<string>('/src/components/SiteFooter.tsx', { query: '?raw', import: 'default', eager: true }))
 const SETTINGS = raw(import.meta.glob<string>('/src/components/SettingsMenu.tsx', { query: '?raw', import: 'default', eager: true }))
 const README = raw(import.meta.glob<string>('/README.md', { query: '?raw', import: 'default', eager: true }))
 const SOURCES = import.meta.glob<string>('/src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true })

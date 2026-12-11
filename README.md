@@ -6,7 +6,7 @@ Read a few short lessons with Pip the penguin, then try it for real: type comman
 
 **Try it: https://pixel-linux-quest.vercel.app**
 
-![Title screen with Pip the penguin and a PRESS START button](docs/screenshots/title.png)
+![The first page: the headline Learn Linux the fun way, a Press start button and a small terminal to try](docs/screenshots/title.png)
 
 ## Screenshots
 

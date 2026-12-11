@@ -52,7 +52,7 @@ export const PRIVACY: LegalPage = {
     {
       id: 'short',
       heading: 'The short version',
-      // Page.tsx (footer), SettingsMenu.tsx and README.md carry the same line.
+      // SiteFooter.tsx, SettingsMenu.tsx and README.md carry the same line.
       paragraphs: [
         `The line in the footer says it: "${PRIVACY_LINE}"`,
         'Right now your progress is saved in your browser, on this device. Today the site collects no names, no contact details and no payment details, and it shows no adverts. This page will be updated before any of that changes. The rest of this page gives the details.',
@@ -212,7 +212,7 @@ export const TERMS: LegalPage = {
     {
       id: 'names',
       heading: 'Names',
-      // Page.tsx, the footer credit.
+      // SiteFooter.tsx, the footer credit.
       paragraphs: [
         'This site is not affiliated with or endorsed by the Linux Foundation. Linux is a registered trademark of Linus Torvalds.',
       ],

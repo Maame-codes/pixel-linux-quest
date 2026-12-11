@@ -49,7 +49,7 @@ async function savedProgress(page: Page): Promise<{ completed?: Record<string, u
 
 test('title to map: press start, skip the story, reach the map', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Press start to begin' }).click()
+  await page.getByRole('link', { name: 'Press start', exact: true }).click()
   await expect(page).toHaveURL(/\/intro$/)
   await expect(page.getByRole('heading', { name: 'The story of Linux' })).toBeVisible()
 
@@ -59,7 +59,7 @@ test('title to map: press start, skip the story, reach the map', async ({ page }
 
   // The story is only for a first visit: Press start now goes straight to the map.
   await page.goto('/')
-  await page.getByRole('link', { name: 'Press start to begin' }).click()
+  await page.getByRole('link', { name: 'Press start', exact: true }).click()
   await expect(page).toHaveURL(/\/map$/)
 })
 

@@ -9,3 +9,6 @@ export const REPO_URL = 'https://github.com/Maame-codes/pixel-linux-quest'
 
 /** Opens GitHub's "choose an issue template" page. */
 export const NEW_ISSUE_URL = `${REPO_URL}/issues/new/choose`
+
+/** The contributor guide on GitHub. */
+export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`

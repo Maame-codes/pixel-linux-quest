@@ -1,0 +1,64 @@
+/* The first page's top bar: the logo, then a few plain links. */
+.header {
+  background: var(--bar);
+  border-bottom: 3px solid var(--deep);
+}
+
+.inner {
+  max-width: 1232px;
+  margin: 0 auto;
+  padding: 6px var(--space-5);
+  min-height: 62px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.title {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--yellow);
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-read);
+  font-size: 17px;
+  color: var(--soft-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 0 var(--space-4);
+  }
+  .link {
+    font-size: 16px;
+  }
+}
