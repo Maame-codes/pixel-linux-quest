@@ -205,3 +205,88 @@ describe('Distro Families', () => {
     expect(hosts.every(Boolean)).toBe(true)
   })
 })
+
+describe('Moving Around', () => {
+  const level = LEVELS.find((l) => l.id === 'w2-l2-moving-around')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  it('keeps its id, world, place and XP, so a save that cleared the old version still has it cleared', () => {
+    expect(level.world).toBe(2)
+    expect(level.level).toBe(2)
+    expect(level.xp).toBe(50)
+    expect(LEVELS.filter((l) => l.world === 2)[1].id).toBe('w2-l2-moving-around')
+  })
+
+  it('has no knowledge break: no comic has been supplied for it', () => {
+    expect(level.knowledgeBreak).toBeUndefined()
+    expect(level.breakAfterTask).toBeUndefined()
+  })
+
+  it('is the level that teaches cd, and only lends cat', () => {
+    const first = (command: string) => LEVELS.find((l) => taughtCommands(l).includes(command))?.id
+    expect(first('cd')).toBe('w2-l2-moving-around')
+    expect(first('cat')).toBe('w2-l1-first-commands')
+    expect(first('ls')).toBe('w2-l1-first-commands')
+  })
+
+  it('stays on relative paths: absolute paths belong to the next level', () => {
+    for (const test of terminals) {
+      for (const step of test.objectives) expect(step.answer, step.id).not.toMatch(/(^|\s)[/~]/)
+    }
+    expect(level.lessonPages.join('\n')).not.toContain('absolute')
+  })
+
+  it('every question is answered by what its command prints, and by nothing else on offer', () => {
+    // What must be on screen for the questions whose answer is a sentence or a path.
+    const onScreen: Record<string, string> = {
+      't4-readme': 'Do not change anything in backups',
+      't5-printed': '/home/pip/projects/website/src/css',
+      'final-readme': 'Settings are in config',
+      'final-changes': 'fixed the checkout button',
+      'final-port': 'port=8080',
+    }
+    let questions = 0
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        if (!step.ask) continue
+        questions += 1
+        const right = step.ask.options[step.ask.correct]
+        if (step.answer === 'ls') {
+          const names = result.stdout.split(/\s+/).filter(Boolean)
+          if (/^\d+$/.test(right)) expect(names.length, step.id).toBe(Number(right))
+          else {
+            expect(names, step.id).toContain(right)
+            // No other option is in the folder, so only looking gives the answer.
+            for (const other of step.ask.options) if (other !== right) expect(names, `${step.id}: ${other}`).not.toContain(other)
+          }
+        } else {
+          expect(onScreen[step.id], step.id).toBeDefined()
+          expect(result.stdout, step.id).toContain(onScreen[step.id])
+        }
+      }
+    }
+    expect(questions).toBe(13)
+  })
+
+  it('makes the two classic cd mistakes on purpose, with the errors bash prints', () => {
+    const task = level.tasks![3].practice
+    let state = createShellState({ seedFs: task.seedFs, cwd: task.startDir, host: task.host })
+    const errors: string[] = []
+    for (const step of task.objectives) {
+      const result = runCommand(state, step.answer, { commands: task.commands })
+      state = result.state
+      if (step.mistake) errors.push(result.stderr)
+    }
+    expect(errors).toEqual(['bash: cd: Projects: No such file or directory', 'bash: cd: README.md: Not a directory'])
+  })
+
+  it('covers what the level must cover', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of ['`cd NAME`', '`cd ..`', 'parent', '`cd cave/tunnel`', 'relative paths', 'No such file or directory', 'Not a directory', '**Tab**', '`cd -`', 'server']) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+})

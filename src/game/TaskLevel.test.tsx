@@ -201,3 +201,36 @@ describe('saved progress and the rebuilt level', () => {
     expect(readProgress(JSON.stringify({ version: 1, completed: {}, introSeen: false }))?.tasksDone).toEqual({})
   })
 })
+
+describe('a level made of tasks with no knowledge break', () => {
+  const MOVING = 'w2-l2-moving-around'
+  const moving = getLevel(MOVING)!
+
+  it('plays from task 1 to the level clear screen, with no break and no break chip on the trail', () => {
+    render(
+      <MemoryRouter initialEntries={[`/level/${MOVING}`]}>
+        <ProgressProvider>
+          <Routes>
+            <Route path="/level/:id" element={<LevelPage />} />
+          </Routes>
+        </ProgressProvider>
+      </MemoryRouter>,
+    )
+    const squares = [...document.querySelectorAll('ol[aria-hidden="true"] > li')].map((li) => li.textContent)
+    expect(squares).toEqual(['1', '2', '3', '4', '5', '6'])
+    moving.tasks!.forEach((task, i) => {
+      expect(screen.getByText(`Task ${i + 1} of 6: ${task.title}`)).toBeInTheDocument()
+      readPages()
+      doSteps(task.practice.objectives)
+      expect(loadProgress().tasksDone[MOVING]).toBe(i + 1)
+      click('Next')
+      expect(screen.queryByRole('heading', { name: 'Knowledge point' })).toBeNull()
+    })
+    expect(screen.getByText('Task 6 of 6: Final challenge, no hints')).toBeInTheDocument()
+    if (moving.test.kind !== 'challenge') throw new Error('the final challenge is a terminal')
+    doSteps(moving.test.objectives)
+    expect(screen.getByText(`Nice work, you cleared ${moving.title}.`)).toBeInTheDocument()
+    expect(loadProgress().completed).toEqual({ [MOVING]: true })
+    expect(loadProgress().breaksSeen).toEqual({})
+  })
+})

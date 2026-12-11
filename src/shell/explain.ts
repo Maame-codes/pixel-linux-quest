@@ -404,6 +404,10 @@ export function explainMistake(
     return `There is already something called ${taken ?? 'that'} here, so mkdir left it alone.`
   }
 
+  if (name === 'cd' && err.includes('OLDPWD not set')) {
+    return 'cd - goes back to the folder you were in before. You have not moved yet in this terminal, so there is nowhere to go back to.'
+  }
+
   if (name === 'cd' && err.includes('too many arguments')) {
     return 'cd takes just one folder at a time.'
   }

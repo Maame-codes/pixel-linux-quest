@@ -162,7 +162,7 @@ describe('explaining example commands', () => {
   it('15. unknown options, a lone -, and words a command does not use', () => {
     expect(part('ls -lz', '-z').explanation).toBe("Pip doesn't know the option -z for ls yet.")
     expect(part('wc --bogus log', '--bogus').kind).toBe('unknown')
-    expect(part('cd -', '-').kind).toBe('unknown')
+    expect(part('cat -', '-').kind).toBe('unknown')
     expect(part('pwd extra', 'extra').explanation).toBe("Pip doesn't know what pwd does with this word yet.")
     expect(part('cat -n f', '-n').kind).toBe('unknown')
   })
