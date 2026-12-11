@@ -3,6 +3,7 @@
 // part: which task an address asks for, which commands it may use, and the
 // next task for "Try another". The embed saves nothing in the browser.
 
+import { taughtCommands } from '../content/levelCommands'
 import { LEVELS } from '../content/levels'
 import { PRACTICE_TASKS, type PracticeTask } from '../content/practice'
 
@@ -54,7 +55,7 @@ export function embedTask(search: string, pool: readonly PracticeTask[] = PRACTI
  * World 2 commands, so the reader can look around first, and nothing later.
  */
 export function embedCommands(task: PracticeTask): string[] {
-  const teaches = LEVELS.find((l) => l.test.kind === 'challenge' && l.test.commands.includes(task.command))
+  const teaches = LEVELS.find((l) => taughtCommands(l).includes(task.command))
   const world = teaches ? teaches.world : 0
   const names = new Set<string>([task.command])
   for (const level of LEVELS) {

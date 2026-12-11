@@ -11,6 +11,16 @@ export type QuizPlace = { answers: (number | null)[]; index: number }
 
 const phases = new Map<string, LevelPhase>()
 const quizzes = new Map<string, QuizPlace>()
+/** A level made of tasks: the step the learner is on (see src/game/taskSteps.ts). */
+const steps = new Map<string, number>()
+
+export function saveStep(levelId: string, step: number): void {
+  steps.set(levelId, step)
+}
+
+export function loadStep(levelId: string): number | null {
+  return steps.get(levelId) ?? null
+}
 
 export function savePhase(levelId: string, phase: LevelPhase): void {
   phases.set(levelId, phase)
@@ -40,10 +50,12 @@ export function clearQuizPlace(levelId: string): void {
 export function clearLevelPlace(levelId: string): void {
   phases.delete(levelId)
   quizzes.delete(levelId)
+  steps.delete(levelId)
 }
 
 /** Forget every level's place (used when saved data is cleared). */
 export function clearAllLevelPlaces(): void {
   phases.clear()
   quizzes.clear()
+  steps.clear()
 }

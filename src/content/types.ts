@@ -23,6 +23,25 @@ export type Predict = {
   explain: string
 }
 
+/**
+ * Answer by doing: a question whose answer is on the screen only after the
+ * learner has run a command and read what it printed. It is asked in a card
+ * above the terminal while its objective is the current one. Picking the
+ * right option completes the objective; a wrong pick costs nothing and gets
+ * `nudge`. The answer must not be in the lesson pages.
+ */
+export type Ask = {
+  question: string
+  /** Three or four choices. */
+  options: string[]
+  /** Index into options of the right one. */
+  correct: number
+  /** Shown after a wrong pick: where to look, never the answer. */
+  nudge: string
+  /** Shown after the right pick: the line that held the answer, and what it means. */
+  right: string
+}
+
 export type Objective = {
   id: string
   /** Shown in the quest list, e.g. "Make a directory called treasure". */
@@ -42,6 +61,14 @@ export type Objective = {
   recall?: boolean
   /** A "what do you think will happen?" question, asked while this objective is the current one. */
   predict?: Predict
+  /** A mistake made on purpose, to see the error: `answer` is a command that fails. */
+  mistake?: boolean
+  /**
+   * Answer by doing. With `ask`, the objective is completed by picking the
+   * right option, not by a command: `check` must return false, `answer` is
+   * the command that puts the answer on screen and `hint` says where to look.
+   */
+  ask?: Ask
 }
 
 export type ChallengeTest = {
@@ -52,6 +79,19 @@ export type ChallengeTest = {
   startDir: string
   /** Commands unlocked for this level. */
   commands: string[]
+  /**
+   * The commands this level counts as teaching, when that is not all of
+   * `commands` (see src/content/levelCommands.ts). Left out, it teaches every
+   * command it unlocks.
+   */
+  teaches?: string[]
+  /** The machine's name, shown in the prompt and by `uname -n`. Left out, it is "island". */
+  host?: string
+  /**
+   * A final challenge with no hints: Pip does not nudge, and "Stuck? Show me"
+   * still appears after 3 tries on an objective.
+   */
+  noHints?: boolean
   objectives: Objective[]
   /** Commands already run before the player starts, so they show up in history (daily puzzles). */
   preRun?: string[]
@@ -125,6 +165,21 @@ export type SpotTest = {
 export type Test = ChallengeTest | QuizTest | SpotTest
 
 /**
+ * One task of a level built to the Lesson standard (CLAUDE.md): a few short
+ * pages to read, then a terminal of its own where the learner does 2 to 4
+ * things and answers 1 or 2 questions by running commands (objectives with
+ * `ask`). A task has hints; the level's `test` is the final challenge.
+ */
+export type LessonTask = {
+  /** A few words, shown in the trail's label: "What a distro is". */
+  title: string
+  /** Read: 2 to 4 short markdown pages, about 80 words each at most. */
+  pages: string[]
+  /** Do and answer by doing, in one terminal. Never a boss, never `noHints`. */
+  practice: ChallengeTest
+}
+
+/**
  * A primary source the facts of a lesson were checked against: a manual page
  * or an official manual. An internal record. It is not shown to learners.
  */
@@ -152,6 +207,15 @@ export type Level = {
    * the test. Left out, the level has no break.
    */
   knowledgeBreak?: string
+  /**
+   * A level built to the Lesson standard: its tasks, in order. `test` is then
+   * the final challenge (a challenge with `noHints`), and `lessonPages` must
+   * be every task's pages in order (use `pagesOf(tasks)`), so the syllabus,
+   * the glossary links and the checks on lesson text see them.
+   */
+  tasks?: LessonTask[]
+  /** For a level with tasks: the knowledge break comes after this many tasks. */
+  breakAfterTask?: number
   /** Short markdown pages, read before the test. */
   lessonPages: string[]
   /**

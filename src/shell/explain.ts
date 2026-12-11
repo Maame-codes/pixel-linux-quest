@@ -9,7 +9,19 @@ import { parseWords, tokenize } from './parse'
 import { isDir, type CommandResult, type ShellState } from './types'
 
 /** Real Linux commands and the world of this game where each one unlocks. */
+/** Package managers and the distros that have them. None is in Pip's terminal. */
+const PACKAGE_MANAGERS: Record<string, string> = {
+  apt: 'the Debian family (Debian, Ubuntu, Linux Mint)',
+  'apt-get': 'the Debian family (Debian, Ubuntu, Linux Mint)',
+  dnf: 'the Red Hat family (Fedora, RHEL, Rocky)',
+  yum: 'the Red Hat family, where dnf has taken over its job',
+  pacman: 'the Arch family (Arch, Manjaro)',
+  zypper: 'the SUSE family (openSUSE)',
+  apk: 'Alpine Linux',
+}
+
 export const COMMAND_WORLDS: Record<string, number> = {
+  uname: 1,
   pwd: 2,
   ls: 2,
   whoami: 2,
@@ -220,6 +232,12 @@ export function explainMistake(
     // cowsay is real, but nobody gets it without installing it. Pip has pipsay.
     if (lower === 'cowsay') {
       return "cowsay is a real program that can be installed on Linux, but it is not part of a default install, and Pip's terminal does not have it. Pip has pipsay instead: try pipsay hello."
+    }
+
+    // Package managers: real programs, each on its own family of distros.
+    const family = PACKAGE_MANAGERS[lower]
+    if (family) {
+      return `${lower} is the package manager of ${family}. It is a real program, but this machine does not have it: each family of distros has its own.`
     }
 
     // Windows commands.

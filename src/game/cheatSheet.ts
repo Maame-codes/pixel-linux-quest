@@ -5,6 +5,7 @@
 // is the same for every player: it is a summary, so it shows a command
 // whether the player has unlocked it or not.
 
+import { taughtCommands } from '../content/levelCommands'
 import { getLevelsByWorld, LEVELS } from '../content/levels'
 import type { Level } from '../content/types'
 import { WORLDS, type World } from '../content/worlds'
@@ -36,7 +37,7 @@ export function sheetWorlds(): World[] {
 export function releasedCommands(): string[] {
   const names = new Set<string>()
   for (const level of LEVELS) {
-    if (level.test.kind === 'challenge') level.test.commands.forEach((name) => names.add(name))
+    taughtCommands(level).forEach((name) => names.add(name))
   }
   return [...names]
 }

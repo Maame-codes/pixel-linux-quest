@@ -1,7 +1,7 @@
 // Skip-ahead tests: a player who already knows some Linux can prove it and
 // unlock World 2 or World 3 without clearing every earlier level. Each test
 // covers the worlds being skipped: quiz questions for World 1 (which teaches
-// ideas, not commands) and terminal tasks for World 2. Every item names the
+// ideas more than commands) and terminal tasks for World 2. Every item names the
 // level that teaches it, so a missed item can point there.
 //
 // The questions are written for this test, and every fact must be true on a

@@ -104,6 +104,10 @@ const q = (text) => `'${String(text).replace(/'/g, `'\\''`)}'`
 function seedScript(state) {
   const out = ['touch /tmp/dirtimes']
   const walk = (node, abs) => {
+    // /proc belongs to the running kernel and cannot be written. A seed that
+    // describes another machine's kernel there is left out, so the real
+    // answer (this container's kernel) shows up as a difference, as it should.
+    if (abs === '/proc') return
     const meta = `${q(`${node.owner}:${node.group}`)} ${(node.mode & 0o7777).toString(8)} ${Math.floor(node.mtime / 1000)}`
     if (node.kind === 'dir') {
       if (abs !== '/') out.push(`mk ${q(abs)} ${meta}`)
@@ -266,6 +270,16 @@ function levelSeed(level) {
 function sessionsOf(level) {
   const sessions = []
   const test = level.test
+  // A level made of tasks: each task has a terminal and a machine of its own.
+  for (const [i, task] of (level.tasks ?? []).entries()) {
+    sessions.push({
+      name: `task ${i + 1}, ${task.title} (the answer of every step, in order)`,
+      seedFs: task.practice.seedFs,
+      startDir: task.practice.startDir,
+      commands: task.practice.commands,
+      lines: task.practice.objectives.map((o) => o.answer),
+    })
+  }
   if (test.kind === 'challenge') {
     sessions.push({
       name: 'quest (the answer of every objective, in order)',

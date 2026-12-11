@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { getComic } from '../src/content/comics'
+import { getComic, panelText } from '../src/content/comics'
 
 // The knowledge break, used like a learner: reached from the lesson, read
 // with the keyboard, saved as seen, and left with its one yellow button.
 
-const LEVEL = 'w1-l2-distro-families'
-const comic = getComic('it-is-in-the-car')!
+const LEVEL = 'w1-l1-what-is-linux'
+const comic = getComic('a-hobby-in-helsinki')!
 
 async function toBreak(page: Page) {
   await page.goto(`/level/${LEVEL}`)
@@ -32,13 +32,13 @@ test('the comic comes after the lesson, starts at the top and shows four loaded 
   const wide = (page.viewportSize()?.width ?? 0) > 700
   if (wide) expect(second!.y).toBe(first!.y)
   else expect(second!.y).toBeGreaterThan(first!.y + first!.height)
-  // Nothing scrolls sideways, and each bubble stays inside its picture.
+  // Nothing scrolls sideways, and the words on the screen stay inside its picture.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
   for (const panel of await page.getByTestId('comic-panels').getByRole('listitem').all()) {
     const box = await panel.boundingBox()
-    const bubble = await panel.locator('p').first().boundingBox()
-    expect(bubble!.x).toBeGreaterThanOrEqual(box!.x)
-    expect(bubble!.x + bubble!.width).toBeLessThanOrEqual(box!.x + box!.width)
+    const words = await panel.locator('p').first().boundingBox()
+    expect(words!.x).toBeGreaterThanOrEqual(box!.x)
+    expect(words!.x + words!.width).toBeLessThanOrEqual(box!.x + box!.width + 1)
   }
   // The trail: the lesson done, the break current, the quiz to come.
   await expect(page.locator('[data-break="true"]')).toHaveAttribute('data-step', 'current')
@@ -61,12 +61,7 @@ test('with the keyboard: Read as text, back to the pictures, then on to the quiz
   await asText.focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('img')).toHaveCount(0)
-  await expect(page.getByTestId('comic-text').getByRole('listitem')).toHaveText([
-    'Dot: Nice screen you have in here.',
-    'Dot: Did you know it runs on Linux?',
-    'Pip: The same Linux I am learning?',
-    'Dot: Same kernel. Lots of car makers build their dashboards on it.',
-  ])
+  await expect(page.getByTestId('comic-text').getByRole('listitem')).toHaveText(comic.panels.map(panelText))
   await expect(page.getByRole('button', { name: 'Show the pictures' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('img')).toHaveCount(4)

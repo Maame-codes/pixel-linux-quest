@@ -19,14 +19,17 @@ describe('level content', () => {
     it(`challenge "${lvl.id}" is solvable with its own answers`, () => {
       const test = lvl.test
       if (test.kind !== 'challenge') return
-      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir })
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
       const done = test.objectives.map(() => false)
       for (const obj of test.objectives) {
         const result = runCommand(state, obj.answer, { commands: test.commands })
         state = result.state
-        expect(result.code, `"${obj.answer}" should succeed`).toBe(0)
+        if (obj.mistake) expect(result.code, `"${obj.answer}" is a mistake made on purpose`).not.toBe(0)
+        else expect(result.code, `"${obj.answer}" should succeed`).toBe(0)
         test.objectives.forEach((o, i) => {
           if (!done[i] && o.check(state, result)) done[i] = true
+          // Answer by doing: done by picking the right option, once its command has run.
+          if (!done[i] && o === obj && o.ask) done[i] = true
         })
       }
       expect(done.every(Boolean)).toBe(true)
@@ -108,7 +111,7 @@ describe('spot the mistake levels', () => {
 describe('World 1 quizzes', () => {
   it('allow one mistake under the 80% rule', () => {
     const quizzes = LEVELS.filter((l) => l.world === 1 && l.test.kind === 'quiz')
-    expect(quizzes).toHaveLength(3)
+    expect(quizzes).toHaveLength(2)
     for (const lvl of quizzes) {
       if (lvl.test.kind !== 'quiz') continue
       const total = lvl.test.questions.length

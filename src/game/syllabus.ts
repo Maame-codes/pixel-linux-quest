@@ -9,6 +9,8 @@
 //           + quiz questions       * SECONDS_PER_QUIZ_QUESTION
 //           + spot the mistake cases * SECONDS_PER_SPOT_CASE
 //           + terminal objectives  * SECONDS_PER_OBJECTIVE
+//             (in a level made of tasks: every step of every task, a question
+//             answered in the terminal included, plus the final challenge)
 //           + SECONDS_PER_KNOWLEDGE_BREAK, for a level with a knowledge break
 //   minutes = seconds / 60, rounded up to a whole minute
 //
@@ -33,7 +35,7 @@ export const SECONDS_PER_OBJECTIVE = 45
 /** Assumed time to read a knowledge break, the comic in the middle of a level. Not measured. */
 export const SECONDS_PER_KNOWLEDGE_BREAK = 60
 
-export type TestKind = 'quiz' | 'challenge' | 'spot' | 'boss'
+export type TestKind = 'quiz' | 'challenge' | 'spot' | 'boss' | 'tasks'
 
 /** How each kind of test is named on the page. */
 export const TEST_KIND_TEXT: Record<TestKind, string> = {
@@ -41,6 +43,7 @@ export const TEST_KIND_TEXT: Record<TestKind, string> = {
   challenge: 'Terminal challenge',
   spot: 'Spot the mistake',
   boss: 'Boss level, a timed terminal challenge',
+  tasks: 'Tasks in the terminal, then a final challenge',
 }
 
 export type SyllabusLevel = {
@@ -78,18 +81,21 @@ export function lessonWords(level: Pick<Level, 'lessonPages'>): number {
   return level.lessonPages.reduce((sum, page) => sum + countWords(page), 0)
 }
 
-export function testKind(level: Pick<Level, 'test'>): TestKind {
+export function testKind(level: Pick<Level, 'test' | 'tasks'>): TestKind {
   const { test } = level
+  if (level.tasks) return 'tasks'
   if (test.kind === 'challenge') return test.boss ? 'boss' : 'challenge'
   return test.kind
 }
 
 /** How many questions, cases or objectives a level's test has. */
-export function testSteps(level: Pick<Level, 'test'>): number {
+export function testSteps(level: Pick<Level, 'test' | 'tasks'>): number {
   const { test } = level
+  // A level made of tasks: everything done in its terminals, the final challenge included.
+  const inTasks = (level.tasks ?? []).reduce((sum, task) => sum + task.practice.objectives.length, 0)
+  if (test.kind === 'challenge') return inTasks + test.objectives.length
   if (test.kind === 'quiz') return test.questions.length
-  if (test.kind === 'spot') return test.cases.length
-  return test.objectives.length
+  return test.cases.length
 }
 
 function secondsPerStep(level: Pick<Level, 'test'>): number {
@@ -99,7 +105,7 @@ function secondsPerStep(level: Pick<Level, 'test'>): number {
 }
 
 /** About how long a level takes, in whole minutes. The formula is at the top of this file. */
-export function estimateMinutes(level: Pick<Level, 'lessonPages' | 'test' | 'knowledgeBreak'>): number {
+export function estimateMinutes(level: Pick<Level, 'lessonPages' | 'test' | 'knowledgeBreak' | 'tasks'>): number {
   const reading = (lessonWords(level) / READING_WORDS_PER_MINUTE) * 60
   const test = testSteps(level) * secondsPerStep(level)
   const comic = level.knowledgeBreak ? SECONDS_PER_KNOWLEDGE_BREAK : 0

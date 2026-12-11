@@ -98,6 +98,27 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     startDir: '/etc',
     check: (_s, last) => ran(last, 'whoami'),
   },
+  // uname
+  {
+    id: 'uname-1',
+    command: 'uname',
+    label: 'Print the release of the kernel this machine is running',
+    hint: 'The command that asks the kernel about itself, with the option whose letter stands for release.',
+    answer: 'uname -r',
+    seedFs: practiceFs,
+    startDir: HOME,
+    check: (_s, last) => ran(last, 'uname') && wordsOf(last).some((w) => /^-[a-z]*[ra]/.test(w) || w === '--kernel-release' || w === '--all'),
+  },
+  {
+    id: 'uname-2',
+    command: 'uname',
+    label: 'Ask the kernel for its name, with no options at all',
+    hint: 'Five letters, nothing after them.',
+    answer: 'uname',
+    seedFs: practiceFs,
+    startDir: '/etc',
+    check: (_s, last) => ran(last, 'uname') && wordsOf(last).length === 1,
+  },
   // ls
   {
     id: 'ls-1',
