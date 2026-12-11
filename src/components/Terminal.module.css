@@ -41,7 +41,11 @@
 .screen {
   padding: 18px;
   min-height: 340px;
+  /* 460px, or as tall as the last command and its output need (--last-command,
+     set by Terminal.tsx), but then never taller than the screen. Anything
+     longer scrolls. */
   max-height: 460px;
+  max-height: max(460px, min(var(--last-command, 0px), calc(100dvh - 24px)));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
