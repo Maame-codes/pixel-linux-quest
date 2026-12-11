@@ -225,3 +225,60 @@ LLL..LLL....
 ............
 ............
 ```
+
+## book: Book (read a lesson)
+
+Added with the landing page (design-reference/redesign-2).
+
+```
+............
+sssssbsssss.
+swwwsbswwws.
+swnwsbswnws.
+swwwsbswwws.
+swnwsbswnws.
+swwwsbswwws.
+swnwsbswnws.
+swwwsbswwws.
+sssssbsssss.
+............
+............
+```
+
+## terminal: Terminal (type commands)
+
+Added with the landing page (design-reference/redesign-2).
+
+```
+............
+nnnnnnnnnnnn
+noyLnnnnnnnn
+dddddddddddd
+dLdddddddddd
+ddLddddddddd
+dLddLLLddddd
+dddddddddddd
+dddddddddddd
+dddddddddddd
+............
+............
+```
+
+## medal: Medal (earn badges)
+
+Added with the landing page (design-reference/redesign-2).
+
+```
+..ss....ss..
+..sss..sss..
+...ssssss...
+....ssss....
+...yyyyyy...
+..yyyyyyyy..
+..yyywwyyy..
+..yyywwyyy..
+..yyyyyyyy..
+...yyyyyy...
+............
+............
+```

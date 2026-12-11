@@ -79,11 +79,6 @@ describe('Explain a Command page', () => {
     }
   })
 
-  it('is linked from the title page', () => {
-    renderAt('/')
-    expect(screen.getByRole('link', { name: 'Explain a command' })).toHaveAttribute('href', '/explain')
-  })
-
   it('is linked from the world map', () => {
     renderAt('/map')
     fireEvent.click(screen.getByRole('button', { name: 'Tools' }))

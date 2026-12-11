@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-import { FeedbackLink } from "./FeedbackLink";
-import { FooterLinks } from "./FooterLinks";
+import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import styles from "./Page.module.css";
 
@@ -20,21 +19,7 @@ export function Page({ children, band }: PageProps) {
         {band}
         <div className={styles.main}>{children}</div>
       </main>
-      <footer className={styles.footer}>
-        <p className={styles.footerText}>
-          Curriculum topics inspired by the free Introduction to Linux (LFS101)
-          course. Not affiliated with or endorsed by the Linux Foundation. Linux
-          is a registered trademark of Linus Torvalds.
-        </p>
-        <p className={styles.footerText}>
-          Your progress is saved only in your browser. We count anonymous page
-          visits to see how many people use the site.
-        </p>
-        <p className={styles.footerText}>
-          <FeedbackLink className={styles.footerLink} />
-        </p>
-        <FooterLinks />
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
