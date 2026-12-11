@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 
 import { BREAK_CHOICES, NUDGE_CHOICES, TEXT_SIZES, useSetting, type TextSize } from '../arcade/settings'
-import { FeedbackLink } from '../components/FeedbackLink'
 import { InstallSettings } from '../components/InstallSettings'
 import { Page } from '../components/Page'
 import { PageHead } from '../components/PageHead'
@@ -156,10 +155,6 @@ export function SettingsPage() {
         <Group id="progress" title="Your progress" line="Move your progress to another device with a save code, or start again." saved={false}>
           <SaveCodeSettings />
           <InstallSettings />
-          <p className={styles.privacy}>
-            Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.
-          </p>
-          <FeedbackLink className={styles.feedback} />
           <div className={styles.clear}>
             <ClearData />
           </div>
