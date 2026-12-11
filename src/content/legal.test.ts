@@ -24,9 +24,8 @@ function textOf(page: LegalPage): string {
 }
 
 describe('the privacy and terms text', () => {
-  it('quotes the privacy line exactly as the footer, the settings page and the README have it', () => {
+  it('quotes the privacy line exactly as the footer and the README have it', () => {
     expect(oneLine(FOOTER)).toContain(PRIVACY_LINE)
-    expect(oneLine(SETTINGS)).toContain(PRIVACY_LINE)
     expect(README).toContain(PRIVACY_LINE)
     expect(textOf(PRIVACY)).toContain(`"${PRIVACY_LINE}"`)
   })

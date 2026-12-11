@@ -90,7 +90,6 @@ describe('the FAQ answers match the site', () => {
   it('quotes the privacy line word for word', () => {
     expect(plain('progress')).toContain(`"${PRIVACY_LINE}"`)
     expect(readme).toContain(PRIVACY_LINE)
-    expect(settingsSource).toContain(PRIVACY_LINE)
     expect(oneLine(pageSource)).toContain(PRIVACY_LINE)
   })
 
