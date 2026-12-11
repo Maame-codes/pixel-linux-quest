@@ -239,7 +239,7 @@ Topic order is inspired by the free Introduction to Linux (LFS101) course, but e
 
 ## Build phases
 
-Work one phase at a time. At the end of each phase: run tests and the build, summarise what changed, and stop so I can review before starting the next.
+Work one phase at a time. At the end of each phase: run tests and the build, summarise what changed, and stop so the maintainer can review before starting the next.
 
 1. Scaffold the app, design tokens, core components, routes with placeholder pages, `vercel.json`. Deploy.
 2. Shell engine with unit tests (filesystem, paths, `ls`, `cd`, `pwd`, `mkdir`, `touch`, `cat`, `echo`, `clear`, `help`).
@@ -277,6 +277,7 @@ Accounts, a backend and paid features are planned for later, so on-screen text a
 3. Never write "never", "always", "forever" or "no plans to" about accounts, sign in, payments, price or data.
 4. Do not call the project a hobby website. Use "a free, open source way to learn Linux".
 5. **"Free" is a statement about today:** "Everything on the site today is free to use."
+6. **On-screen text never names the maker.** The site presents itself as Pixel Linux Quest. Where a credit is asked for, it is "Pixel Linux Quest" followed by the site address.
 
 The privacy page says plainly what is and is not collected today, and that it will be updated before anything changes. A line that says reporting a mistake on GitHub needs a GitHub account is fine.
 
@@ -284,23 +285,26 @@ The privacy page says plainly what is and is not collected today, and that it wi
 
 - Keep lessons short and friendly. Assume the learner has never used a terminal.
 - No em dashes in any on-screen text (lessons, quizzes, Pip's lines, buttons, labels, the intro story). Use commas, full stops or hyphens instead.
-- Every technical fact in a lesson must be correct for a real Linux system. If unsure, say so in your summary so I can check it.
+- Every technical fact in a lesson must be correct for a real Linux system. If unsure, say so in your summary so the maintainer can check it.
 - Keep components small and typed. No `any`.
 - Do not add dependencies without saying why.
 
 ## How we work
 
-The maintainer (Maame) reviews and merges. Claude does the GitHub work with `gh`.
+The maintainer reviews and merges. Claude does the GitHub work with `gh`.
 
 - **Never commit to main directly.** Start each piece of work from an up-to-date main (`git fetch` and branch from `origin/main`), on a branch named after its issue: `feature/12-flexible-timer`, `fix/15-tab-bug`, or `docs/` or `content/` where that fits better.
 - **One issue per pull request**, unless the maintainer asks to group them.
 - **Before pushing the branch**, run `npm run test` and `npm run build`, and fix anything that fails.
-- **Open the pull request with `gh pr create`**, with:
+- **Open the pull request with `gh pr create`**, following the pull request template (`.github/pull_request_template.md`), with:
   - a clear title
-  - what changed and why
-  - screenshots for visual changes
-  - how to test it (what to click and type)
-  - `Closes #N` for the issue
+  - what changed and why, with `Closes #N` for the issue
+  - a short "How to check" list: the preview link, then the exact pages to open and what should look different on each, at desktop width and at 390px. For a font or styling change, state the proof in words, such as the computed heading font before and after.
+  - the template's checklist and its line about AI help, filled in honestly. Never remove that line and never answer it falsely.
+  - how it was tested (the commands run, what was clicked and typed)
+- **No screenshots or images** in pull request descriptions or comments, and nothing is uploaded to the `pr-assets` branch: images often fail to load. The visual checks at both widths are still done before the pull request is opened; only the embedding stops.
+- **Pull requests are written in a plain, direct voice,** as the maintainer's own, because they are opened from the maintainer's account: "This adds..." or "I added...", never "Claude added...". No section for the maintainer, and no text that addresses the maintainer as someone else.
+- **Decisions, facts to check and questions for the maintainer** go in the final summary of the session, in the terminal, never in the pull request.
 - **Wait for CI and the Vercel preview**, then give the maintainer the pull request link and the preview link. **Never merge**: the maintainer reviews and merges.
 - **Commits** are made under the maintainer's GitHub account (the local git user, pushed through `gh`), with no `Co-Authored-By` line.
 - **No Claude attribution on GitHub.** Never add a `Co-Authored-By: Claude` trailer to commits, and never add "Generated with Claude Code", the robot emoji line or a link to Claude Code to pull request descriptions, issues, comments or any other text written on GitHub.
@@ -316,4 +320,5 @@ The maintainer (Maame) reviews and merges. Claude does the GitHub work with `gh`
 5. **After any interruption, take stock before continuing:** branches, worktrees, uncommitted changes, open pull requests, and whether the last files touched are complete. Then resume. Do not start over.
 6. **Remove worktrees and temporary branches** when they are no longer needed.
 7. **Never merge a pull request.** The maintainer merges.
-8. **End every run with one list:** issue number, pull request link, preview link, CI status, merge order, facts to check, and decisions needed.
+8. **End every run with one list, in the terminal:** issue number, pull request link, preview link, CI status, merge order, facts to check, and decisions needed. Facts to check and decisions needed are written here only, never in a pull request.
+9. **Look at every changed page yourself at desktop width and at 390px** before opening a pull request. Pull requests carry a "How to check" list in words, not pictures (see "How we work").
