@@ -149,7 +149,7 @@ const PAGES: PageCheck[] = [
     open: startTest,
   },
   { name: 'sandbox', path: '/sandbox', shows: /pip@/ },
-  { name: 'about', path: '/about', shows: /How facts are checked/ },
+  { name: 'about', path: '/about', shows: /Why it was created/ },
   { name: 'try it for real, World 1', path: '/try/1', shows: /Safe commands from Penguin Island/ },
   { name: 'try it for real, World 3', path: '/try/3', shows: /Safe commands from File Forest/ },
   { name: 'FAQ', path: '/faq', shows: /Where is my progress kept\?/ },
