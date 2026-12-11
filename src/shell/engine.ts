@@ -103,6 +103,18 @@ function result(input: string, state: ShellState, partial: Partial<CommandResult
 }
 
 /**
+ * A command the shell cannot find. bash reports it under its own name and
+ * exits with 127: "bash: apt: command not found". Under sudo it is sudo that
+ * looks for the program and fails, so the line starts "sudo: " and the exit
+ * status is 1 (sudo(8), "Exit value").
+ */
+function notFound(name: string, underSudo: boolean): Partial<CommandResult> {
+  return underSudo
+    ? { stderr: `sudo: ${name}: command not found`, code: 1 }
+    : { stderr: `bash: ${name}: command not found`, code: 127 }
+}
+
+/**
  * Run one command line against the state. Returns a fresh state (the input
  * state is never mutated) plus stdout/stderr for the terminal UI.
  */
@@ -156,7 +168,7 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
     if (name in EASTER_EGGS) {
       return result(input, next, { stdout: EASTER_EGGS[name] })
     }
-    return result(input, next, { stderr: `${name}: command not found`, code: 127 })
+    return result(input, next, notFound(name, start > 0))
   }
 
   if (danger?.kind === 'wipe') {
@@ -169,7 +181,7 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
 
   const cmd = registry[name]
   if (!cmd) {
-    return result(input, next, { stderr: `${name}: command not found`, code: 127 })
+    return result(input, next, notFound(name, start > 0))
   }
 
   if (args[0] === '--help' && !cmd.noHelpOption) {

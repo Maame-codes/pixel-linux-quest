@@ -182,7 +182,7 @@ describe('help and man', () => {
 describe('locking and easter eggs', () => {
   it('a locked command is not found', () => {
     const r = runCommand(seeded(), 'mkdir treasure', { commands: ['pwd'] })
-    expect(r.stderr).toContain('command not found')
+    expect(r.stderr).toBe('bash: mkdir: command not found')
     expect(r.code).toBe(127)
   })
 
@@ -199,7 +199,20 @@ describe('locking and easter eggs', () => {
 
   it('unknown commands report command not found', () => {
     const r = runCommand(seeded(), 'blorp', ALL)
-    expect(r.stderr).toContain('command not found')
+    expect(r.stderr).toBe('bash: blorp: command not found')
+    expect(r.code).toBe(127)
+  })
+
+  it('reports it the way bash does, with the name exactly as typed', () => {
+    expect(runCommand(seeded(), 'apt install tree', ALL).stderr).toBe('bash: apt: command not found')
+    expect(runCommand(seeded(), 'LS', ALL).stderr).toBe('bash: LS: command not found')
+    expect(runCommand(seeded(), 'cd..', ALL).stderr).toBe('bash: cd..: command not found')
+  })
+
+  it('under sudo it is sudo that cannot find the command, and the exit status is 1', () => {
+    const r = runCommand(seeded(), 'sudo blorp', { commands: [...ALL.commands, 'sudo'], sandbox: true })
+    expect(r.stderr).toBe('sudo: blorp: command not found')
+    expect(r.code).toBe(1)
   })
 })
 

@@ -55,6 +55,12 @@ describe('explainMistake', () => {
     expect(explain('xyzzy')).toBeNull()
   })
 
+  it('still explains a command that is not found when it was typed after sudo', () => {
+    // sudo reports it itself ("sudo: sl: command not found") and exits with 1, not 127.
+    expect(explain('sudo sl', SANDBOX)).toBe('Did you mean ls?')
+    expect(explain('sudo less notes.txt', SANDBOX)).toContain('less is a real Linux command')
+  })
+
   it('a missing space: cd.. and ls-l', () => {
     expect(explain('cd..')).toContain('Put a space after cd.')
     expect(explain('ls-l')).toContain('Put a space after ls.')
