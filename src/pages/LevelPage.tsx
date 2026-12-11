@@ -17,6 +17,7 @@ import { SpotPlayer } from '../game/SpotPlayer'
 import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worldCard'
 import { WorldCompleteCard } from '../game/WorldCompleteCard'
 import { jumpTo } from '../game/scrollPlace'
+import { useActivity } from '../pwa/activity'
 import styles from './PlaceholderPage.module.css'
 
 const FINISH_LABEL = { challenge: 'Start quest', quiz: 'Take the quiz', spot: 'Spot the mistake' } as const
@@ -47,10 +48,14 @@ function LevelRunner({ level }: { level: Level }) {
   const clearMessage = `Nice work, you cleared ${level.title}.`
   // Set when clearing this level finishes its world: the WORLD COMPLETE card.
   const [worldCard, setWorldCard] = useState<WorldCardData | null>(null)
+  // In progress until the level is cleared, so a new version of the site waits (src/pwa/autoUpdate.ts).
+  const [cleared, setCleared] = useState(false)
+  useActivity('level', !cleared)
   const onCompleted = () => {
     const world = worldFinishedBy(progress.completed, level.id)
     completeLevel(level.id)
     clearLevelPlace(level.id)
+    setCleared(true)
     if (world !== null) setWorldCard(worldCardData(world, new Date()))
   }
 

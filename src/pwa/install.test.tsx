@@ -3,7 +3,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { InstallSettings } from '../components/InstallSettings'
 import { UpdatePrompt } from '../components/UpdatePrompt'
 import { createInstaller, isIos, isStandalone } from './install'
+import type { AutoUpdate } from './autoUpdate'
 import { createUpdater, type ContainerLike, type WorkerLike } from './update'
+
+/** The automatic updater in the state where it asks: the bar is wanted. */
+const ASKING: AutoUpdate = { start: () => () => {}, asking: () => true, subscribe: () => () => {} }
+/** ...and in the usual state, where it does not. */
+const QUIET: AutoUpdate = { start: () => () => {}, asking: () => false, subscribe: () => () => {} }
 
 /** A window that only keeps event listeners, and can fire them. */
 function fakeWindow() {
@@ -140,13 +146,19 @@ describe('UpdatePrompt', () => {
   }
 
   it('shows nothing when there is no new version', () => {
-    const { container } = render(<UpdatePrompt source={createUpdater()} />)
+    const { container } = render(<UpdatePrompt source={createUpdater()} auto={QUIET} />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('shows nothing for a waiting version until the automatic updater asks', async () => {
+    const { updater } = await waitingUpdate()
+    const { container } = render(<UpdatePrompt source={updater} auto={QUIET} />)
     expect(container).toBeEmptyDOMElement()
   })
 
   it('says a new version is ready, and Update now switches to it', async () => {
     const { updater, messages } = await waitingUpdate()
-    render(<UpdatePrompt source={updater} />)
+    render(<UpdatePrompt source={updater} auto={ASKING} />)
     expect(screen.getByRole('status')).toHaveTextContent('A new version of Pixel Linux Quest is ready.')
     fireEvent.click(screen.getByRole('button', { name: 'Update now' }))
     expect(messages).toEqual([{ type: 'SKIP_WAITING' }])
@@ -155,7 +167,7 @@ describe('UpdatePrompt', () => {
 
   it('Later hides it without updating', async () => {
     const { updater, messages } = await waitingUpdate()
-    render(<UpdatePrompt source={updater} />)
+    render(<UpdatePrompt source={updater} auto={ASKING} />)
     fireEvent.click(screen.getByRole('button', { name: 'Later' }))
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
     expect(messages).toEqual([])
@@ -163,7 +175,7 @@ describe('UpdatePrompt', () => {
 
   it('has no em dash in its text', async () => {
     const { updater } = await waitingUpdate()
-    render(<UpdatePrompt source={updater} />)
+    render(<UpdatePrompt source={updater} auto={ASKING} />)
     expect(screen.getByRole('status').textContent).not.toContain('—')
   })
 })

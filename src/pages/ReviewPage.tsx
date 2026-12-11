@@ -11,6 +11,7 @@ import { unlockedCommands } from '../game/progress'
 import { daysUntilNext, dueCommands, pickReviewTasks, recordReview, REVIEW_DAYS, syncReview } from '../game/review'
 import { onSavedDataChanged } from '../game/savedData'
 import { EmptyRound, RoundClear, TaskRunner } from './PracticePage'
+import { useActivity } from '../pwa/activity'
 import styles from './PracticePage.module.css'
 
 const SCHEDULE = `${REVIEW_DAYS.slice(0, -1).join(', ')} and ${REVIEW_DAYS.at(-1)} days`
@@ -43,6 +44,7 @@ export function ReviewPage() {
   useEffect(() => onSavedDataChanged(() => setRound({ tasks: [], waiting: 0, nextInDays: null })), [])
 
   const { tasks } = round
+  useActivity('review', tasks.length > 0 && cleared < tasks.length)
 
   if (tasks.length === 0) {
     return (
