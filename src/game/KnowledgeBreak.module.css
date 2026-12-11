@@ -1,0 +1,273 @@
+/* The knowledge break: a comic page. design-reference/knowledge-breaks. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.meta {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+/* Four panels: two per row, one per row on a phone. */
+.panels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 3px solid var(--deep);
+}
+
+.picture {
+  position: relative;
+  container-type: inline-size;
+  background: var(--deep);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* The panel number: a small yellow tag in the bottom-left corner of the picture. */
+.number {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  min-width: 28px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--deep);
+  background: var(--yellow);
+  border: 3px solid var(--deep);
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.caption {
+  margin: 0;
+  flex: 1 1 auto;
+  padding: var(--space-3) var(--space-4);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--bg);
+  background: var(--white);
+  border-top: 3px solid var(--deep);
+}
+
+/* One speech bubble, at the top of the picture, on the side of the speaker. */
+.bubble {
+  position: absolute;
+  top: 4%;
+  max-width: 90%;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--bg);
+  background: var(--white);
+  border: 3px solid var(--deep);
+}
+
+.left {
+  left: 4%;
+}
+
+.right {
+  right: 4%;
+}
+
+/* The stepped pixel tail, under the bubble on the speaker's side. Its top
+   row lies on the bubble's border and opens it. */
+.tail {
+  position: absolute;
+  bottom: -12px;
+  display: block;
+}
+
+.left .tail {
+  left: 24px;
+}
+
+.right .tail {
+  right: 24px;
+}
+
+/* Real text on a screen in the picture. It scales with the picture. */
+.screen {
+  position: absolute;
+  margin: 0;
+  padding: 5% 3% 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: max(3cqw, 12px);
+  line-height: 1.7;
+  white-space: nowrap;
+  color: var(--lime);
+}
+
+.screenFirst {
+  color: var(--soft-text);
+}
+
+.screenLine {
+  color: var(--lime);
+}
+
+.cursor {
+  width: 0.6em;
+  height: 1.1em;
+  margin-top: 0.3em;
+  background: var(--lime);
+}
+
+/* Read as text: the same words, as a plain numbered list. */
+.text {
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+/* The knowledge point: one sentence to remember. */
+.point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 3px solid var(--yellow);
+  background: var(--deep);
+}
+
+.star {
+  flex: none;
+}
+
+.pointBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pointLabel {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--yellow);
+}
+
+.pointText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.card {
+  flex: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.textLink {
+  min-height: 44px;
+  margin-right: auto;
+  padding: 0;
+  font-size: 18px;
+  color: var(--white);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.textLink:hover {
+  color: var(--yellow);
+}
+
+.next {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--soft-text);
+}
+
+@media (max-width: 700px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .point {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .bubble {
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .actions > :last-child {
+    flex: 1 1 100%;
+  }
+}

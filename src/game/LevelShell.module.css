@@ -119,3 +119,9 @@
     padding: var(--space-5) var(--space-4) var(--space-7);
   }
 }
+
+/* The knowledge break uses the full width of the page, for two pictures side by side. */
+.wide {
+  max-width: 1128px;
+  padding-top: var(--space-5);
+}

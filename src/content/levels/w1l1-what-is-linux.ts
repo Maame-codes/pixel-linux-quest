@@ -7,6 +7,7 @@ export const whatIsLinux: Level = {
   title: 'What is Linux?',
   blurb: 'The big idea behind Linux, and why it is everywhere.',
   xp: 40,
+  knowledgeBreak: 'a-hobby-in-helsinki',
   lessonPages: [
     'Linux is a free, open-source **operating system**: the software that runs a computer and lets programs use its hardware. A student named Linus Torvalds wrote the first version in 1991 and shared it with the world.',
     'Strictly speaking, "Linux" is the **kernel**: the core that talks to the hardware. Paired with tools from the **GNU** project, it makes a complete system, which is why you sometimes see the name **GNU/Linux**.',

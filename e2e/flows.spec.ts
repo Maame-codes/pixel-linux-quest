@@ -32,6 +32,10 @@ async function finishLesson(page: Page): Promise<void> {
   for (let i = 0; i < 12 && !(await finish.isVisible()); i++) await next.click()
   await finish.click()
   await expect(finish).toBeHidden()
+  // A level with a knowledge break shows the comic first: go on past it.
+  const afterBreak = page.getByRole('button', { name: 'Back to the lesson' })
+  if (await afterBreak.isVisible()) await afterBreak.click()
+  await expect(afterBreak).toBeHidden()
 }
 
 /** Type a command in the terminal and press Enter. */

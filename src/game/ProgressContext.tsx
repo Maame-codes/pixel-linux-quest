@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { isEmbedded } from './embed'
 import { onSavedDataChanged } from './savedData'
-import { defaultProgress, loadProgress, saveProgress, withLevelCleared, type Progress } from './progress'
+import { defaultProgress, loadProgress, saveProgress, withBreakSeen, withLevelCleared, type Progress } from './progress'
 
 type ProgressContextValue = {
   progress: Progress
@@ -14,6 +14,8 @@ type ProgressContextValue = {
   addBonusXp: (xp: number) => void
   /** Unlock every world up to this one (a passed skip-ahead test). Clears no level. */
   skipTo: (world: number) => void
+  /** Remember that a knowledge break (a comic) was opened. */
+  markBreakSeen: (comicId: string) => void
   resetProgress: () => void
 }
 
@@ -56,6 +58,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => (world > p.skippedTo ? { ...p, skippedTo: world } : p))
   }, [])
 
+  const markBreakSeen = useCallback((comicId: string) => {
+    setProgress((p) => withBreakSeen(p, comicId))
+  }, [])
+
   const resetProgress = useCallback(() => {
     setProgress(defaultProgress())
   }, [])
@@ -72,8 +78,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [embedded])
 
   const value = useMemo(
-    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, resetProgress }),
-    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, resetProgress],
+    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, resetProgress }),
+    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, resetProgress],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
