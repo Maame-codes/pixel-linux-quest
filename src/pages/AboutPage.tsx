@@ -14,7 +14,7 @@ import {
   INVOLVED,
   MADE,
   READY,
-  STORY,
+  WHERE,
   WHY,
   type AboutLink,
 } from '../content/about'
@@ -106,18 +106,16 @@ export function AboutPage() {
               ))}
               <Links links={MADE.links} label="More about how it is made" />
             </section>
-            <section aria-labelledby="about-story">
-              <h2 id="about-story" className={styles.title}>
-                {STORY.title}
+            <section aria-labelledby="about-where">
+              <h2 id="about-where" className={styles.title}>
+                {WHERE.title}
               </h2>
-              <ol className={styles.story}>
-                {STORY.steps.map((step) => (
-                  <li key={step.when} className={step.done ? `${styles.step} ${styles.done}` : styles.step}>
-                    <h3 className={styles.when}>{step.when}</h3>
-                    <p className={styles.small}>{step.text}</p>
-                  </li>
-                ))}
-              </ol>
+              <p className={styles.text}>{WHERE.text}</p>
+              <p className={styles.more}>
+                <Link className={styles.link} to={WHERE.link.to}>
+                  {WHERE.link.label}
+                </Link>
+              </p>
             </section>
           </div>
         </div>

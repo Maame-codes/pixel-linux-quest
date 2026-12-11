@@ -252,7 +252,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     text: 'A live map next to the terminal shows the folders and where you are. Tab finishes names for you, and when a command fails Pip explains the error in plain words.',
   },
   {
-    date: '2026-10-20',
+    date: '2026-11-18',
     title: 'The first version',
     text: 'Penguin Island and Command Caves, with lessons, quizzes and a pocket terminal, the story of how Linux began, the world map, XP and badges.',
     to: '/intro',
