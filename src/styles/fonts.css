@@ -1,8 +1,25 @@
 /* Self-hosted Google Fonts, latin subset only. Each font's OFL licence sits
    next to its woff2 files in src/assets/fonts. */
 
-/* The logo, page headings and small pixel labels like "Pip says". One file
-   holds every weight (a variable font); the site uses 500 and 600. */
+/* Headings, small labels like "Pip says" and numbers. */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-600-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/chakra-petch-700-latin.woff2') format('woff2');
+}
+
+/* The "Pixel Linux Quest" logo text only. One file holds every weight (a
+   variable font); the logo uses 600. */
 @font-face {
   font-family: 'Pixelify Sans';
   font-style: normal;

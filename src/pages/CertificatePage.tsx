@@ -46,7 +46,7 @@ function Certificate({ data }: { data: CertificateData }) {
     draw()
     // The pixel font may still be loading: draw again once it is ready.
     if (typeof document.fonts?.load === 'function') {
-      void Promise.all([document.fonts.load('40px "Pixelify Sans"'), document.fonts.ready]).then(draw, draw)
+      void Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.ready]).then(draw, draw)
     }
     return () => {
       live = false

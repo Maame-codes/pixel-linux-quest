@@ -107,7 +107,7 @@ export function drawCertificate(ctx: CanvasRenderingContext2D, text: Certificate
   fitText(ctx, 'CERTIFICATE OF COMPLETION', 40, wide)
   shadowText(ctx, 'CERTIFICATE OF COMPLETION', centre, 52, C.yellow)
 
-  ctx.font = `16px ${CARD_FONT}`
+  ctx.font = `700 16px ${CARD_FONT}`
   ctx.fillStyle = C.grey
   ctx.fillText('THIS CERTIFIES THAT', centre, 122)
 
@@ -119,7 +119,7 @@ export function drawCertificate(ctx: CanvasRenderingContext2D, text: Certificate
     ctx.fillText('YOUR NAME', centre, 156)
   }
 
-  ctx.font = `16px ${CARD_FONT}`
+  ctx.font = `700 16px ${CARD_FONT}`
   ctx.fillStyle = C.soft
   ctx.fillText('FINISHED EVERY WORLD OF PIXEL LINUX QUEST', centre, 222)
 
@@ -134,11 +134,11 @@ export function drawCertificate(ctx: CanvasRenderingContext2D, text: Certificate
     ctx.fillText(line, centre, 268 + i * step)
   })
 
-  ctx.font = `24px ${CARD_FONT}`
+  ctx.font = `700 24px ${CARD_FONT}`
   ctx.fillStyle = C.yellow
   ctx.fillText(text.date, centre, 492)
 
-  ctx.font = `16px ${CARD_FONT}`
+  ctx.font = `700 16px ${CARD_FONT}`
   ctx.fillStyle = C.soft
   ctx.fillText('A CERTIFICATE OF COMPLETION, NOT AN EXAM', centre, FOOTER_Y * s + 12)
   ctx.fillStyle = C.grey

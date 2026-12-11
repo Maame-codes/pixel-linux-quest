@@ -147,7 +147,7 @@
 .newBest {
   margin: 0;
   font-family: var(--font-head);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 16px;
   color: var(--lime);
 }
@@ -173,7 +173,7 @@
 .tipLabel {
   display: block;
   font-family: var(--font-head);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 16px;
   color: var(--panel-2);
   margin-bottom: 4px;
