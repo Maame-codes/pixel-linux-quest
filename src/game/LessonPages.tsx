@@ -8,6 +8,7 @@ import { StepTrail } from '../components/StepTrail'
 import type { LessonSource } from '../content/types'
 import { clearLessonPlace, loadLessonPlace, saveLessonPlace } from './lessonPlace'
 import { LessonSources } from './LessonSources'
+import { useStepTop } from './useStepTop'
 import styles from './LessonPages.module.css'
 
 type LessonPagesProps = {
@@ -41,9 +42,11 @@ export function LessonPages({ pages, sources, finishLabel, onFinish, levelId, co
     onFinish()
   }
   const isLast = page === pages.length - 1
+  // A new lesson page starts in view, also after a long page on a phone.
+  const top = useStepTop<HTMLDivElement>(page)
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} ref={top}>
       <h2 className="sr-only">The lesson</h2>
       <StepTrail total={pages.length} current={page} label={`The lesson, ${page + 1} of ${pages.length}`} colour={colour} />
 
