@@ -45,7 +45,8 @@ describe('skip-ahead tests', () => {
           expect(q.correct).toBeLessThan(4)
           expect(q.explain.length).toBeGreaterThan(20)
           expect(levelPrompts.has(q.prompt), q.prompt).toBe(false)
-          expect(getLevel(q.levelId)!.test.kind).toBe('quiz')
+          // The level it points back to is one of the worlds being skipped.
+          expect(getLevel(q.levelId)).toBeDefined()
         }
       })
 

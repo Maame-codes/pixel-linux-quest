@@ -1,3 +1,4 @@
+import { taughtCommands } from '../content/levelCommands'
 import { describe, expect, it } from 'vitest'
 
 import { LEVELS } from '../content/levels'
@@ -7,8 +8,7 @@ import { createShellState, runCommand } from '../shell'
 import { DEFAULT_EMBED_TASK, embedCommands, embedTask, isEmbedPath, nextEmbedTask } from './embed'
 import { isReturnPage } from './returnTo'
 
-const worldOf = (command: string) =>
-  LEVELS.find((l) => l.test.kind === 'challenge' && l.test.commands.includes(command))?.world
+const worldOf = (command: string) => LEVELS.find((l) => taughtCommands(l).includes(command))?.world
 
 describe('the embed address', () => {
   it('knows its own path', () => {

@@ -9,7 +9,19 @@ import { parseWords, tokenize } from './parse'
 import { isDir, type CommandResult, type ShellState } from './types'
 
 /** Real Linux commands and the world of this game where each one unlocks. */
+/** Package managers and the distros that have them. None is in Pip's terminal. */
+const PACKAGE_MANAGERS: Record<string, string> = {
+  apt: 'the Debian family (Debian, Ubuntu, Linux Mint)',
+  'apt-get': 'the Debian family (Debian, Ubuntu, Linux Mint)',
+  dnf: 'the Red Hat family (Fedora, RHEL, Rocky)',
+  yum: 'the Red Hat family, where dnf has taken over its job',
+  pacman: 'the Arch family (Arch, Manjaro)',
+  zypper: 'the SUSE family (openSUSE)',
+  apk: 'Alpine Linux',
+}
+
 export const COMMAND_WORLDS: Record<string, number> = {
+  uname: 1,
   pwd: 2,
   ls: 2,
   whoami: 2,
@@ -223,6 +235,12 @@ export function explainMistake(
       return "cowsay is a real program that can be installed on Linux, but it is not part of a default install, and Pip's terminal does not have it. Pip has pipsay instead: try pipsay hello."
     }
 
+    // Package managers: real programs, each on its own family of distros.
+    const family = PACKAGE_MANAGERS[lower]
+    if (family) {
+      return `${lower} is the package manager of ${family}. It is a real program, but this machine does not have it: each family of distros has its own.`
+    }
+
     // Windows commands.
     if (lower === 'dir') {
       return 'dir does exist on Linux, it lists a folder much like ls. In this game, use ls.'
@@ -385,6 +403,10 @@ export function explainMistake(
   if (name === 'mkdir' && err.includes('File exists')) {
     const taken = args.find((a) => getNode(before.fs, resolvePath(before.cwd, a, before.home)))
     return `There is already something called ${taken ?? 'that'} here, so mkdir left it alone.`
+  }
+
+  if (name === 'cd' && err.includes('OLDPWD not set')) {
+    return 'cd - goes back to the folder you were in before. You have not moved yet in this terminal, so there is nowhere to go back to.'
   }
 
   if (name === 'cd' && err.includes('too many arguments')) {

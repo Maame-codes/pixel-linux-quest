@@ -2,6 +2,7 @@
 // the player unlocks them. A command the player cannot use in a level yet
 // shows as ???, with a hint about where it unlocks.
 
+import { taughtCommands } from '../content/levelCommands'
 import { LEVELS } from '../content/levels'
 import { ALL_COMMANDS, availableCommands, COMMAND_WORLDS, lookupCommand, WORLD_NAMES } from '../shell'
 import { helpText, summarySentence } from '../shell/helpText'
@@ -32,7 +33,7 @@ const ALWAYS = availableCommands([])
 
 /** The world whose levels first teach a command, or where it is due to unlock. */
 export function worldOfCommand(name: string): number | null {
-  const level = LEVELS.find((l) => l.test.kind === 'challenge' && l.test.commands.includes(name))
+  const level = LEVELS.find((l) => taughtCommands(l).includes(name))
   return level?.world ?? COMMAND_WORLDS[name] ?? null
 }
 

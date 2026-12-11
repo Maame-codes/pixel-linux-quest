@@ -1,0 +1,31 @@
+.trail {
+  margin-bottom: var(--space-5);
+}
+
+/* A finished task: one line and the way on. */
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 3px solid var(--lime);
+  background: var(--deep);
+}
+
+.doneTitle {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--lime);
+}
+
+.doneText {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--white);
+}

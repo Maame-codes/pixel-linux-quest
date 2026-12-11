@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { isEmbedded } from './embed'
 import { onSavedDataChanged } from './savedData'
-import { defaultProgress, loadProgress, saveProgress, withBreakSeen, withLevelCleared, type Progress } from './progress'
+import { defaultProgress, loadProgress, saveProgress, withBreakSeen, withLevelCleared, withTasksDone, type Progress } from './progress'
 
 type ProgressContextValue = {
   progress: Progress
@@ -16,6 +16,8 @@ type ProgressContextValue = {
   skipTo: (world: number) => void
   /** Remember that a knowledge break (a comic) was opened. */
   markBreakSeen: (comicId: string) => void
+  /** Remember that the first `count` tasks of a level are finished. */
+  markTasksDone: (levelId: string, count: number) => void
   resetProgress: () => void
 }
 
@@ -62,6 +64,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => withBreakSeen(p, comicId))
   }, [])
 
+  const markTasksDone = useCallback((levelId: string, count: number) => {
+    setProgress((p) => withTasksDone(p, levelId, count))
+  }, [])
+
   const resetProgress = useCallback(() => {
     setProgress(defaultProgress())
   }, [])
@@ -78,8 +84,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [embedded])
 
   const value = useMemo(
-    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, resetProgress }),
-    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, resetProgress],
+    () => ({ progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, markTasksDone, resetProgress }),
+    [progress, completeLevel, markIntroSeen, earnSecret, addBonusXp, skipTo, markBreakSeen, markTasksDone, resetProgress],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>

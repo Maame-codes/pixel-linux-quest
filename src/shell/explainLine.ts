@@ -217,6 +217,11 @@ function explainArgs(cmd: Command, tokens: Token[]): ExplainedPart[] {
       }
       continue
     }
+    // cd - is bash's way back to the directory before this one.
+    if (!optionsDone && word === '-' && cmd.name === 'cd') {
+      parts.push({ text: tok.raw, kind: 'argument', explanation: 'Goes back to the directory you were in before, and prints its name.', notes: [] })
+      continue
+    }
     if (!optionsDone && word === '-') {
       parts.push({ text: tok.raw, kind: 'unknown', explanation: dontKnow(`what a lone - means for ${cmd.name}`), notes: [] })
       continue

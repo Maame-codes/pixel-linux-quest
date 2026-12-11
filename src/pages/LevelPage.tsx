@@ -16,6 +16,7 @@ import { loadSnapshot } from '../game/levelSnapshots'
 import { useProgress } from '../game/ProgressContext'
 import { QuizPlayer } from '../game/QuizPlayer'
 import { SpotPlayer } from '../game/SpotPlayer'
+import { TaskLevel } from '../game/TaskLevel'
 import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worldCard'
 import { WorldCompleteCard } from '../game/WorldCompleteCard'
 import { jumpTo } from '../game/scrollPlace'
@@ -155,6 +156,11 @@ export function LevelPage() {
         </div>
       </Page>
     )
+  }
+
+  // A level built to the Lesson standard: tasks, then a final challenge.
+  if (level.tasks && level.test.kind === 'challenge') {
+    return <TaskLevel key={level.id} level={{ ...level, test: level.test }} nextHref={nextHrefFor(level.id)} />
   }
 
   return <LevelRunner key={level.id} level={level} />

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 
 import type { TerminalLine, TerminalTone } from '../game/useShellSession'
+import { heightForLastCommand, scrollTopFor } from '../game/terminalView'
 import { deleteWord, insertPiece, type Piece, type PieceGroup } from '../game/tapPieces'
 import type { Completion } from '../shell'
 import styles from './Terminal.module.css'
@@ -58,6 +59,8 @@ export function Terminal({
   const [histPos, setHistPos] = useState<number | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // The tallest "last command and its output" seen so far, in pixels.
+  const tallest = useRef(0)
   // The line as it was after a Tab that found several matches: one more Tab lists them.
   const listOnNextTab = useRef<string | null>(null)
   // Where to put the caret after a completion changes the line.
@@ -71,9 +74,25 @@ export function Terminal({
     }
   }, [input])
 
-  useEffect(() => {
+  // After new lines: let the box grow to hold the last command and all it
+  // printed (the style sheet caps that at the height of the screen), then
+  // scroll. The box only grows during a visit, so the page does not jump back.
+  useLayoutEffect(() => {
     const el = scrollRef.current
-    if (el) el.scrollTop = el.scrollHeight
+    if (!el) return
+    const commands = el.querySelectorAll<HTMLElement>('[data-tone="in"]')
+    const command = commands.length > 0 ? commands[commands.length - 1] : null
+    const padding = parseFloat(getComputedStyle(el).paddingTop) || 0
+    const commandTop = command
+      ? command.getBoundingClientRect().top - el.getBoundingClientRect().top - el.clientTop + el.scrollTop
+      : null
+    const needed = heightForLastCommand({ scrollHeight: el.scrollHeight, commandTop, padding })
+    if (needed > tallest.current) {
+      tallest.current = needed
+      // The border is part of the box's height (border-box).
+      el.style.setProperty('--last-command', `${Math.ceil(needed + el.offsetHeight - el.clientHeight)}px`)
+    }
+    el.scrollTop = scrollTopFor({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, commandTop, padding })
   }, [lines])
 
   function run() {
@@ -218,6 +237,7 @@ export function Terminal({
             <div
               key={line.id}
               className={`${styles.line} ${toneClass[line.tone]}`}
+              data-tone={line.tone}
               style={collapsing ? ({ '--i': lines.length - i } as CSSProperties) : undefined}
             >
               {line.text === '' ? ' ' : line.text}

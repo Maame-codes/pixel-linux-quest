@@ -1,3 +1,4 @@
+import { taughtCommands } from '../content/levelCommands'
 import { describe, expect, it } from 'vitest'
 
 import { getLevelsByWorld, LEVELS } from '../content/levels'
@@ -26,9 +27,7 @@ describe('cheat sheets', () => {
           sheet.world.num,
         )
         // The world's own levels really unlock it, and no earlier level does.
-        const firstLevel = LEVELS.find(
-          (level) => level.test.kind === 'challenge' && level.test.commands.includes(command.name),
-        )
+        const firstLevel = LEVELS.find((level) => taughtCommands(level).includes(command.name))
         expect(firstLevel?.world, `${command.name} is first unlocked in World ${sheet.world.num}`).toBe(
           sheet.world.num,
         )
@@ -61,10 +60,11 @@ describe('cheat sheets', () => {
     }
   })
 
-  it('shows only recap points for a world that teaches no commands', () => {
+  it('World 1 teaches one command, uname, and keeps cat and ls for World 2', () => {
     const sheet = cheatSheet(1)
     expect(sheet).not.toBeNull()
-    expect(sheet?.commands).toEqual([])
+    expect(sheet?.commands.map((c) => c.name)).toEqual(['uname'])
+    expect(cheatSheet(2)?.commands.map((c) => c.name)).toEqual(expect.arrayContaining(['cat', 'ls']))
     expect(sheet?.levels.length).toBeGreaterThan(0)
   })
 

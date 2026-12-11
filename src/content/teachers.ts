@@ -67,7 +67,7 @@ export function lessonFacts(): TeacherFact[] {
     {
       id: 'content',
       title: 'What is there now',
-      body: `${plural(worlds.length, 'world is', 'worlds are')} open, with ${plural(levelTotal, 'level', 'levels')} in all. Each level is 2 to 4 short lesson pages, then a test: a terminal challenge, a quiz, or spot the mistake.`,
+      body: `${plural(worlds.length, 'world is', 'worlds are')} open, with ${plural(levelTotal, 'level', 'levels')} in all. Most levels are 2 to 4 short lesson pages, then a test: a terminal challenge, a quiz, or spot the mistake. Distro Families and Moving Around are longer: five tasks in the terminal, then a final challenge.`,
     },
     {
       id: 'progress',

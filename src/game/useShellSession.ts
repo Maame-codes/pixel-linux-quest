@@ -16,6 +16,8 @@ export type ShellSessionOptions = {
   commands: string[]
   seedFs?: DirNode
   startDir?: string
+  /** The machine's name in the prompt. Left out, the engine's own ("island"). */
+  host?: string
   /** Commands run quietly before the player starts (they show up in history). Also re-run on reset. */
   preRun?: string[]
   welcome?: string
@@ -43,7 +45,7 @@ function promptFor(state: ShellState): string {
 }
 
 function makeInitialState(opts: ShellSessionOptions): ShellState {
-  let state = createShellState({ seedFs: opts.seedFs, cwd: opts.startDir })
+  let state = createShellState({ seedFs: opts.seedFs, cwd: opts.startDir, host: opts.host })
   for (const line of opts.preRun ?? []) state = runCommand(state, line, { commands: opts.commands }).state
   return state
 }

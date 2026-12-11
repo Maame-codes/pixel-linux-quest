@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 import { LEVELS } from '../src/content/levels'
+import type { Level, Objective } from '../src/content/types'
 
 /** A save with every level cleared, so pages show their "played" state too. */
 const FULL_SAVE: Record<string, string> = {
@@ -41,8 +42,8 @@ type PageCheck = {
   open?: (page: Page) => Promise<void>
 }
 
-const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake)$/
-const LESSON_BUTTONS = /Next|Start quest|Take the quiz|Spot the mistake/
+const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake|Start practice)$/
+const LESSON_BUTTONS = /Next|Start quest|Take the quiz|Spot the mistake|Start practice/
 
 /** Click NEXT through the lesson pages and leave the lesson: the knowledge break, or the test. */
 async function leaveLesson(page: Page): Promise<void> {
@@ -60,6 +61,54 @@ async function startTest(page: Page): Promise<void> {
   const afterBreak = page.getByRole('button', { name: 'Back to the lesson' })
   if (await afterBreak.isVisible()) await afterBreak.click()
   await expect(afterBreak).toBeHidden()
+}
+
+/** Do steps of a task's terminal with the content's own answers: type a command, or pick the right option. */
+async function playSteps(page: Page, steps: Objective[]): Promise<void> {
+  for (const step of steps) {
+    if (!step.ask) {
+      await page.getByRole('textbox').fill(step.answer)
+      await page.getByRole('textbox').press('Enter')
+      continue
+    }
+    const card = page.getByTestId('ask-card')
+    await expect(card).toContainText(step.ask.question)
+    await card.getByRole('radio').nth(step.ask.correct).click()
+    await card.getByRole('button', { name: 'Check answer' }).click()
+  }
+  // A command can add rows to the folder map, which pop in over a third of a
+  // second. Let every animation that ends finish, so the page is checked as
+  // the learner sees it, not half way through a fade.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  )
+}
+
+/** The steps before the first question of a terminal: after them, the question card is on screen. */
+function upToFirstQuestion(steps: Objective[]): Objective[] {
+  return steps.slice(0, steps.findIndex((step) => step.ask))
+}
+
+/** A level made of tasks, played up to its knowledge break. */
+function breakInTheMiddle(level: Level): PageCheck {
+  return {
+    name: `${level.id}, the knowledge break in the middle`,
+    path: `/level/${level.id}`,
+    shows: LESSON_BUTTONS,
+    open: async (page) => {
+      for (const task of level.tasks!.slice(0, level.breakAfterTask ?? 0)) {
+        await startTest(page)
+        await playSteps(page, task.practice.objectives)
+        await page.getByRole('button', { name: 'Next', exact: true }).click()
+      }
+      await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
+    },
+  }
 }
 
 /** The knowledge break of a level: the comic, with every picture loaded. */
@@ -225,7 +274,7 @@ const PAGES: PageCheck[] = [
   { name: 'badges, first visit', path: '/badges', shows: /\?\?\?/ },
   { name: 'badges, everything earned', path: '/badges', save: FULL_SAVE, shows: /Chaos Penguin/i },
   { name: 'cheat sheet, World 3', path: '/cheatsheet/3', shows: /Removes the directory old-stuff/ },
-  { name: 'cheat sheet, World 1 (no commands)', path: '/cheatsheet/1', shows: /teaches ideas, not commands/ },
+  { name: 'cheat sheet, World 1 (one command)', path: '/cheatsheet/1', shows: /uname/ },
   { name: 'cheat sheet, no such world', path: '/cheatsheet/9', shows: /No cheat sheet for that world yet/ },
   {
     name: 'badges, Pip wearing a hat',
@@ -332,7 +381,63 @@ const PAGES: PageCheck[] = [
       open: startTest,
     },
   ]),
-  ...LEVELS.filter((level) => level.knowledgeBreak).flatMap((level): PageCheck[] => [
+  ...LEVELS.filter((level) => level.tasks).flatMap((level): PageCheck[] => [
+    {
+      name: `${level.id}, a task with a question to answer by doing`,
+      path: `/level/${level.id}`,
+      shows: LESSON_BUTTONS,
+      open: async (page) => {
+        await startTest(page)
+        await playSteps(page, upToFirstQuestion(level.tasks![0].practice.objectives))
+        await expect(page.getByTestId('ask-card')).toBeVisible()
+      },
+    },
+    {
+      name: `${level.id}, a task with a question, extra large text`,
+      path: `/level/${level.id}`,
+      save: LARGEST_TEXT,
+      shows: LESSON_BUTTONS,
+      open: async (page) => {
+        await startTest(page)
+        await playSteps(page, upToFirstQuestion(level.tasks![0].practice.objectives))
+        await expect(page.getByTestId('ask-card')).toBeVisible()
+      },
+    },
+    {
+      name: `${level.id}, a finished task`,
+      path: `/level/${level.id}`,
+      shows: LESSON_BUTTONS,
+      open: async (page) => {
+        await startTest(page)
+        await playSteps(page, level.tasks![0].practice.objectives)
+        await expect(page.getByRole('status', { name: 'Task done' })).toBeVisible()
+      },
+    },
+    ...(level.knowledgeBreak ? [breakInTheMiddle(level)] : []),
+    {
+      name: `${level.id}, the final challenge`,
+      path: `/level/${level.id}`,
+      save: {
+        'plq.progress': JSON.stringify({
+          version: 2,
+          completed: {},
+          clearedAt: {},
+          introSeen: true,
+          secrets: {},
+          bonusXp: 0,
+          skippedTo: 0,
+          tasksDone: { [level.id]: level.tasks!.length },
+        }),
+      },
+      shows: /Final challenge/,
+      open: async (page) => {
+        if (level.test.kind !== 'challenge') return
+        await playSteps(page, upToFirstQuestion(level.test.objectives))
+        await expect(page.getByTestId('ask-card')).toBeVisible()
+      },
+    },
+  ]),
+  ...LEVELS.filter((level) => level.knowledgeBreak && !level.tasks).flatMap((level): PageCheck[] => [
     { name: `${level.id}, knowledge break`, path: `/level/${level.id}`, shows: LESSON_BUTTONS, open: openBreak },
     {
       name: `${level.id}, knowledge break as text`,
