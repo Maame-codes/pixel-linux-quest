@@ -42,28 +42,28 @@ That is a waste, because Linux is fun once you get your hands on it. It is a wor
 
 So Pixel Linux Quest throws out the boring parts. No lectures. No hour-long videos. You get a penguin called Pip, a map of islands, and a terminal where nothing can go wrong. You learn by doing, a few minutes at a time, and you pick up badges and hats along the way.
 
-It began in November 2026, when its founder, a DevOps engineer, got bored with a traditional Linux course and decided to build the one she wished existed.
+It began when its founder, a DevOps engineer, got bored with a traditional Linux course and decided to build the one she wished existed.
 
 ### What we believe
 
 Fun first. If a lesson feels like homework, we rewrite it.
 Learn by doing. You type real commands early and often. Reading comes second.
-Every fact checked. Commands and their output have to match a real Linux system before a lesson goes live.
+Checked against real Linux. Terminal lessons are tested on a real Linux system, and each tested lesson shows the date it was last checked. Spot a mistake? Tell us.
 
 ### How it is made
 
 The whole project is open source, so anyone can read the code, check a lesson or suggest a fix.
 
-It is built with the help of AI coding tools and reviewed by a person. More than 1,300 automated tests run on every change. (check the real number and round down)
+It is built with the help of AI coding tools and reviewed by a person. More than 1,900 automated tests run on every change. (the real number, rounded down)
 
 The topics follow the outline of a well known introductory Linux course. We are independent and not affiliated with any course provider.
 
-### The story so far
+### Where it is going
 
-November 2026. The first version goes live.
-December 2026. Three worlds open, with 15 levels and a new look.
-Next. Process Peaks, Text Tundra and Script Castle complete the beginner path.
-Later. Intermediate and Professional Linux, then a DevOps Engineer roadmap.
+The beginner path is being completed, with Process Peaks, Text Tundra and Script Castle on the way. After that come Intermediate and Professional Linux, then a DevOps Engineer roadmap.
+Link: See the roadmap
+
+(No dates anywhere on this page. about.png still shows the earlier "The story so far" timeline in this place.)
 
 ### Get involved
 

@@ -13,12 +13,11 @@ import {
   INVOLVED,
   MADE,
   READY,
-  STORY,
   TEST_COUNT_FLOOR,
+  WHERE,
   WHY,
 } from '../content/about'
 import { LEVEL_ORDER, LEVELS } from '../content/levels'
-import { numberWord, openWorlds } from '../game/landing'
 import { CONTRIBUTING_URL, NEW_ISSUE_URL, REPO_URL } from '../site'
 
 function renderAbout() {
@@ -40,8 +39,9 @@ const COPY_TEXT = [
   ...BELIEFS.items.flatMap((item) => [item.title, item.text]),
   MADE.title,
   ...MADE.paragraphs,
-  STORY.title,
-  ...STORY.steps.flatMap((step) => [step.when, step.text]),
+  WHERE.title,
+  WHERE.text,
+  WHERE.link.label,
   INVOLVED.title,
   INVOLVED.text,
   ...INVOLVED.buttons.map((button) => button.label),
@@ -54,8 +54,7 @@ describe('the About page', () => {
   it('uses the agreed wording, word for word', () => {
     const agreed = copy.replaceAll('\r\n', '\n')
     for (const text of COPY_TEXT) {
-      // The one checked fact that differs from the copy: the real test count.
-      expect(agreed, text).toContain(text.replace(`More than ${TEST_COUNT_FLOOR} automated`, 'More than 1,300 automated'))
+      expect(agreed, text).toContain(text)
     }
   })
 
@@ -63,7 +62,7 @@ describe('the About page', () => {
     renderAbout()
     expect(screen.getByRole('heading', { level: 1, name: ABOUT_HEADLINE })).toBeInTheDocument()
     expect(screen.getByText(ABOUT_LEAD)).toBeInTheDocument()
-    for (const title of [WHY.title, BELIEFS.title, MADE.title, STORY.title, INVOLVED.title, READY]) {
+    for (const title of [WHY.title, BELIEFS.title, MADE.title, WHERE.title, INVOLVED.title, READY]) {
       expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
     }
     for (const text of [...WHY.paragraphs, ...MADE.paragraphs, INVOLVED.text]) {
@@ -73,16 +72,27 @@ describe('the About page', () => {
       expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeInTheDocument()
       expect(screen.getByText(item.text)).toBeInTheDocument()
     }
-    for (const step of STORY.steps) {
-      expect(screen.getByRole('heading', { level: 3, name: step.when })).toBeInTheDocument()
-      expect(screen.getByText(step.text)).toBeInTheDocument()
-    }
+    expect(screen.getByText(WHERE.text)).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'The story so far' })).toBeNull()
   })
 
-  it('states December facts that match the content: the open worlds and the level count', () => {
-    const december = STORY.steps.find((step) => step.when === 'December 2026')!.text
-    expect(december.toLowerCase()).toContain(`${numberWord(openWorlds().length)} worlds open`)
-    expect(december).toContain(`${LEVELS.length} levels`)
+  it('has no date anywhere: no year and no month name', () => {
+    const { container } = renderAbout()
+    const main = container.querySelector('main')!.textContent ?? ''
+    expect(main).not.toMatch(/\b(19|20)\d\d\b/)
+    expect(main).not.toMatch(/January|February|March|April|June|July|August|September|October|November|December/)
+  })
+
+  it('says where it is going, with a link to the roadmap', () => {
+    renderAbout()
+    const where = within(screen.getByRole('region', { name: WHERE.title }))
+    expect(where.getByRole('link', { name: 'See the roadmap' })).toHaveAttribute('href', '/roadmap')
+  })
+
+  it('only claims a last checked date for lessons that have one', () => {
+    const belief = BELIEFS.items.find((item) => item.title === 'Checked against real Linux')!
+    expect(belief.text).toContain('each tested lesson shows the date it was last checked')
+    expect(LEVELS.some((level) => level.lastChecked !== undefined)).toBe(true)
   })
 
   it('gives a test count rounded down to a hundred', () => {

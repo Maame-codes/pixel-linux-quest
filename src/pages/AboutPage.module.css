@@ -106,64 +106,15 @@
   color: var(--white);
 }
 
-/* How it is made, next to the story so far. */
+/* How it is made, next to where it is going. */
 .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-7);
 }
 
-/* The story: a square for each step on a dashed line. Filled means it happened. */
-.story {
-  list-style: none;
+.more {
   margin: 0;
-  padding: 0;
-}
-
-.step {
-  position: relative;
-  padding: 0 0 var(--space-5) 40px;
-}
-
-.step::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 16px;
-  height: 16px;
-  box-sizing: border-box;
-  border: 3px solid var(--slate);
-  background: var(--bg);
-  z-index: 1;
-}
-
-.done::before {
-  border-color: var(--lime);
-  background: var(--lime);
-}
-
-.step::after {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 22px;
-  bottom: -6px;
-  border-left: 3px dashed var(--slate);
-}
-
-.step:last-child {
-  padding-bottom: 0;
-}
-
-.step:last-child::after {
-  content: none;
-}
-
-.when {
-  margin: 0;
-  font-size: 19px;
-  color: var(--white);
 }
 
 /* Get involved: text on the left, two outlined buttons on the right. */
