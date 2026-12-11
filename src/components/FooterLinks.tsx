@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-import { FOOTER_GROUPS } from './footerData'
+import { FOOTER_GROUPS, isOutsideLink } from './footerData'
 import styles from './FooterLinks.module.css'
 
 /** The footer's page links: a few short lists, each under a small label. */
@@ -15,9 +15,16 @@ export function FooterLinks() {
           <ul className={styles.list} aria-labelledby={`footer-${group.id}`}>
             {group.links.map((link) => (
               <li key={link.to}>
-                <Link className={styles.link} to={link.to}>
-                  {link.label}
-                </Link>
+                {isOutsideLink(link) ? (
+                  <a className={styles.link} href={link.to} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                    <span className="sr-only"> (opens GitHub in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link className={styles.link} to={link.to}>
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

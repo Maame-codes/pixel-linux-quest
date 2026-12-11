@@ -1,5 +1,5 @@
-import { useEffect, type CSSProperties } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 
 import { GhostTerminal } from '../components/GhostTerminal'
 import { Icon } from '../components/Icon'
@@ -67,13 +67,6 @@ export function TitlePage() {
   const { progress } = useProgress()
   const start = startAction(progress)
   const stops = journeyStops(progress)
-
-  // Arriving at /#how-it-works or /#worlds (the top bar's links): go to that section.
-  const { hash } = useLocation()
-  useEffect(() => {
-    if (!hash) return
-    document.getElementById(hash.slice(1))?.scrollIntoView?.()
-  }, [hash])
 
   return (
     <div className={styles.page}>

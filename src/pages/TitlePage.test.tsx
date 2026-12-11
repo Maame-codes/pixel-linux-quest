@@ -124,7 +124,12 @@ describe('the first page, for a new visitor', () => {
   it('uses the shared footer: every link group, both notices and the copyright line', () => {
     renderLanding()
     const footer = within(screen.getByRole('contentinfo'))
-    for (const link of FOOTER_LINKS) expect(footer.getByRole('link', { name: link.label })).toHaveAttribute('href', link.to)
+    const links = footer.getAllByRole('link')
+    for (const link of FOOTER_LINKS) {
+      // The link that leaves the site also says, for screen readers, that it opens a new tab.
+      const found = links.find((a) => a.textContent?.startsWith(link.label) && a.getAttribute('href') === link.to)
+      expect(found, link.label).toBeTruthy()
+    }
     expect(footer.getByText(/Not affiliated with or endorsed by the Linux Foundation\. Linux is a registered trademark of Linus Torvalds\./)).toBeInTheDocument()
     expect(footer.getByText(/Your progress is saved only in your browser\./)).toBeInTheDocument()
     expect(footer.getByText('© 2026 Pixel Linux Quest')).toBeInTheDocument()

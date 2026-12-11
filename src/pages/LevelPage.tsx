@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 import { Page } from '../components/Page'
@@ -16,6 +16,7 @@ import { QuizPlayer } from '../game/QuizPlayer'
 import { SpotPlayer } from '../game/SpotPlayer'
 import { worldCardData, worldFinishedBy, type WorldCardData } from '../game/worldCard'
 import { WorldCompleteCard } from '../game/WorldCompleteCard'
+import { jumpTo } from '../game/scrollPlace'
 import styles from './PlaceholderPage.module.css'
 
 const FINISH_LABEL = { challenge: 'Start quest', quiz: 'Take the quiz', spot: 'Spot the mistake' } as const
@@ -36,6 +37,12 @@ function LevelRunner({ level }: { level: Level }) {
     setPhaseState(to)
   }
   const nextHref = nextHrefFor(level.id)
+  // Going from the lesson to the test (or back) is a new step: start it at the top.
+  const firstPhase = useRef(true)
+  useLayoutEffect(() => {
+    if (firstPhase.current) firstPhase.current = false
+    else jumpTo({ x: 0, y: 0 })
+  }, [phase])
   const colour = getWorld(level.world)?.color
   const clearMessage = `Nice work, you cleared ${level.title}.`
   // Set when clearing this level finishes its world: the WORLD COMPLETE card.

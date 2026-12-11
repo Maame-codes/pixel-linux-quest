@@ -1,12 +1,11 @@
 // The About page (/about), as data. The wording is the agreed copy in
-// design-reference/redesign-2/copy.md. Three facts in it were checked before
-// use, and must be checked again when they change:
-//   TEST_COUNT_LINE   the number of unit tests `npm run test` reports, rounded
-//                     down to the hundred below (1,984 when this was written)
-//   November 2026     the project's repository went up on 18 November 2026
-//   December 2026     three worlds have levels, 15 in all (about.test.ts
-//                     checks this against the content), and the redesign
-// The page names no one and holds no personal details.
+// design-reference/redesign-2/copy.md. The page has no dates, names no one
+// and holds no personal details. Two facts on it must stay true:
+//   TEST_COUNT_FLOOR  the number of unit tests `npm run test` reports, rounded
+//                     down to the hundred below
+//   the third belief  lessons are run on a real Linux system by
+//                     scripts/verify-levels.mjs, and a lesson that passed
+//                     shows its "last checked" date (lastChecked on the level)
 
 import { CONTRIBUTING_URL, NEW_ISSUE_URL, REPO_URL } from '../site'
 
@@ -24,7 +23,7 @@ export const WHY = {
     'Learning Linux usually starts with a wall of text. Long chapters, dry slides, and a blinking cursor that gives nothing away. Plenty of people give up before they ever type a command.',
     'That is a waste, because Linux is fun once you get your hands on it. It is a world to explore: hidden folders, strange commands, and the small thrill of making a computer do exactly what you asked.',
     'So Pixel Linux Quest throws out the boring parts. No lectures. No hour-long videos. You get a penguin called Pip, a map of islands, and a terminal where nothing can go wrong. You learn by doing, a few minutes at a time, and you pick up badges and hats along the way.',
-    'It began in November 2026, when its founder, a DevOps engineer, got bored with a traditional Linux course and decided to build the one she wished existed.',
+    'It began when its founder, a DevOps engineer, got bored with a traditional Linux course and decided to build the one she wished existed.',
   ],
 }
 
@@ -37,8 +36,8 @@ export const BELIEFS = {
     { icon: 'terminal', title: 'Learn by doing', text: 'You type real commands early and often. Reading comes second.' },
     {
       icon: 'check',
-      title: 'Every fact checked',
-      text: 'Commands and their output have to match a real Linux system before a lesson goes live.',
+      title: 'Checked against real Linux',
+      text: 'Terminal lessons are tested on a real Linux system, and each tested lesson shows the date it was last checked. Spot a mistake? Tell us.',
     },
   ] satisfies Belief[],
 }
@@ -59,16 +58,10 @@ export const MADE = {
   ] satisfies AboutLink[],
 }
 
-export type StoryStep = { when: string; text: string; done: boolean }
-
-export const STORY = {
-  title: 'The story so far',
-  steps: [
-    { when: 'November 2026', text: 'The first version goes live.', done: true },
-    { when: 'December 2026', text: 'Three worlds open, with 15 levels and a new look.', done: true },
-    { when: 'Next', text: 'Process Peaks, Text Tundra and Script Castle complete the beginner path.', done: false },
-    { when: 'Later', text: 'Intermediate and Professional Linux, then a DevOps Engineer roadmap.', done: false },
-  ] satisfies StoryStep[],
+export const WHERE = {
+  title: 'Where it is going',
+  text: 'The beginner path is being completed, with Process Peaks, Text Tundra and Script Castle on the way. After that come Intermediate and Professional Linux, then a DevOps Engineer roadmap.',
+  link: { label: 'See the roadmap', to: '/roadmap' },
 }
 
 export const INVOLVED = {
