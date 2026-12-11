@@ -4,6 +4,28 @@ A free, open source way to learn Linux in the browser: fun, hands-on, in a retro
 
 Hosted on Vercel as a static site. Today it has no backend and no accounts; both are planned for later (see "Public and private" and "Wording that must stay true").
 
+## Professional standard
+
+Pixel Linux Quest is a product built for real users and for investment. It is not a hobby or side project. Every page, sentence and interaction must be finished, correct and consistent. Unfinished or sloppy work is not shipped.
+
+## Definition of done
+
+Work is done only when ALL of these are true:
+
+- It works when used like a real visitor: with a mouse, with the keyboard, and by touch at 390px wide. Passing tests alone is not enough.
+- Every new page opens at the top, has its own tab title and one main heading, survives a refresh, and works with Back and Forward.
+- Every link and button on the changed pages goes where it says.
+- Nothing overlaps, is cut off, or scrolls sideways at 390px or at desktop width.
+- Every fact shown is true and has been checked against the code, the history or a real Linux system. If it cannot be checked, it is not written.
+- The wording follows "Wording that must stay true" and names things the same way as the rest of the site.
+- It looks like the rest of the site: same fonts, spacing, buttons and icons. No placeholder text, no debug output, no dead code.
+- It has tests for behaviour, not only for what is displayed.
+- The pull request says how to check it, in plain words.
+
+If any of these cannot be met, say so plainly and stop. Do not ship it and call it finished.
+
+Before reporting a job as complete, walk the changed pages once more as a first-time visitor and list anything that feels unfinished, even if it was not in the task.
+
 ## The learner journey
 
 1. **First page** (`/`, `src/pages/TitlePage.tsx`; design in `design-reference/redesign-2/landing.png`, wording in its `copy.md`). Its own top bar (`LandingHeader.tsx`: the logo, then How it works, Worlds, Roadmap and Contribute), not the menu of the pages inside. Then: a sky band split in two, with the headline "Learn Linux the fun way.", the pitch and the one yellow button on the left and the try-it terminal with Pip on the right (the terminal goes under the button on phones); a numbers strip; How it works in three steps; the Your journey trail of every world, one under the other, ending with "Beyond the castle" and a link to the roadmap; a tick list; and "Open source, and growing" with two outlined buttons. Every number and status comes from the content through `src/game/landing.ts` (pure, tested): levels live, worlds on the map, how many worlds are open, and each world's level count ("being built" for a world with no levels yet) and topic. A new visitor's button is "Press start" (the intro story, then the map); a returning learner (a cleared level or a skip ahead) gets "Continue level N" with the world and level title under it, and "Continue to the map" once every open level is cleared. "Start here" on the trail is outlined, so the page has one yellow button. The page uses the shared footer.
