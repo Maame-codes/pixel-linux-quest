@@ -9,6 +9,7 @@ import { StepTrail } from '../components/StepTrail'
 import type { QuizTest } from '../content/types'
 import { LevelClear } from './LevelClear'
 import { QUIZ_PASS_PERCENT, quizPassed } from './quizScore'
+import { useStepTop } from './useStepTop'
 import styles from './QuizPlayer.module.css'
 
 type QuizPlayerProps = {
@@ -51,6 +52,8 @@ export function QuizPlayer({
   const [index, setIndex] = useState(0)
   const [showResults, setShowResults] = useState(false)
   const completedRef = useRef(false)
+  // The next question, and the result, start in view.
+  const top = useStepTop<HTMLDivElement>(showResults ? 'results' : index)
 
   const current = questions[index]
   const selected = answers[index]
@@ -92,7 +95,7 @@ export function QuizPlayer({
 
   if (showResults) {
     return (
-      <div className={styles.wrap}>
+      <div className={styles.wrap} ref={top}>
         {passed ? (
           <LevelClear xp={xp} message={clearMessage} onReplay={retry} nextHref={nextHref} recap={recap} />
         ) : (
@@ -117,7 +120,7 @@ export function QuizPlayer({
   }
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} ref={top}>
       <h2 className="sr-only">{heading}</h2>
       <StepTrail
         total={questions.length}

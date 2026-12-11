@@ -33,6 +33,7 @@ import { SyllabusPage } from './pages/SyllabusPage'
 import { TryItPage } from './pages/TryItPage'
 import { TeachersPage } from './pages/TeachersPage'
 import { WorldCardPage } from './pages/WorldCardPage'
+import { ScrollManager } from './components/ScrollManager'
 import { useRememberPage } from './game/returnTo'
 
 export function App() {
@@ -41,6 +42,7 @@ export function App() {
   return (
     <ProgressProvider>
       <PageViews />
+      <ScrollManager />
       <UpdatePrompt />
       <Routes>
         <Route path="/" element={<TitlePage />} />
