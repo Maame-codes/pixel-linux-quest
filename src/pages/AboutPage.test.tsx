@@ -1,108 +1,155 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
+import copy from '../../design-reference/redesign-2/copy.md?raw'
 import { App } from '../App'
 import { FOOTER_LINKS } from '../components/footerData'
-import { ABOUT, ABOUT_LINE } from '../content/about'
-import { NEW_ISSUE_URL, REPO_URL } from '../site'
+import {
+  ABOUT_HEADLINE,
+  ABOUT_LABEL,
+  ABOUT_LEAD,
+  BELIEFS,
+  INVOLVED,
+  MADE,
+  READY,
+  STORY,
+  TEST_COUNT_FLOOR,
+  WHY,
+} from '../content/about'
+import { LEVEL_ORDER, LEVELS } from '../content/levels'
+import { numberWord, openWorlds } from '../game/landing'
+import { CONTRIBUTING_URL, NEW_ISSUE_URL, REPO_URL } from '../site'
 
-function renderAt(path: string) {
+function renderAbout() {
   return render(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter initialEntries={['/about']}>
       <App />
     </MemoryRouter>,
   )
 }
 
-/** Every piece of text the page shows. */
-function allText(): string[] {
-  return [
-    ABOUT_LINE,
-    ...ABOUT.flatMap((section) => [
-      section.title,
-      ...section.paragraphs,
-      ...(section.points ?? []),
-      ...(section.after ? [section.after] : []),
-      ...(section.links ?? []).flatMap((link) => [link.label, link.note]),
-    ]),
-  ]
-}
+/** Every sentence of the page that comes from the agreed copy. */
+const COPY_TEXT = [
+  ABOUT_LABEL,
+  ABOUT_HEADLINE,
+  ABOUT_LEAD,
+  WHY.title,
+  ...WHY.paragraphs,
+  BELIEFS.title,
+  ...BELIEFS.items.flatMap((item) => [item.title, item.text]),
+  MADE.title,
+  ...MADE.paragraphs,
+  STORY.title,
+  ...STORY.steps.flatMap((step) => [step.when, step.text]),
+  INVOLVED.title,
+  INVOLVED.text,
+  ...INVOLVED.buttons.map((button) => button.label),
+  READY,
+]
 
-describe('the About text', () => {
-  it('covers who, what for, facts, how it is built and contributing, in that order', () => {
-    expect(ABOUT.map((section) => section.id)).toEqual(['who', 'what', 'facts', 'built', 'contribute'])
-  })
-
-  it('has no em or en dashes', () => {
-    const dash = new RegExp(`[${String.fromCharCode(0x2013)}${String.fromCharCode(0x2014)}]`)
-    for (const text of allText()) expect(text).not.toMatch(dash)
-  })
-
-  it('says it is built with Claude Code and that the maintainer reviews and merges', () => {
-    const built = ABOUT.find((section) => section.id === 'built')!
-    const text = built.paragraphs.join(' ')
-    expect(text).toContain('Claude Code')
-    expect(text).toMatch(/maintainer reviews/)
-    expect(text).toMatch(/merges/)
-  })
-
-  it('links only to this site and to the repository, never to an address typed by hand', () => {
-    for (const link of ABOUT.flatMap((section) => section.links ?? [])) {
-      if ('to' in link) expect(link.to.startsWith('/')).toBe(true)
-      else expect(link.href.startsWith(REPO_URL)).toBe(true)
-    }
-  })
-
-  it('makes no promise it cannot keep: no price, guarantee or "always"', () => {
-    for (const text of allText()) expect(text).not.toMatch(/guarantee|always|never wrong|certified|verified/i)
-  })
-})
+beforeEach(() => localStorage.clear())
 
 describe('the About page', () => {
-  it('shows every section with its text', () => {
-    renderAt('/about')
-    const main = within(screen.getByRole('main'))
-    expect(main.getByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument()
-    for (const section of ABOUT) {
-      const region = within(main.getByRole('region', { name: section.title }))
-      for (const text of [...section.paragraphs, ...(section.points ?? [])]) {
-        expect(region.getByText(text)).toBeInTheDocument()
-      }
+  it('uses the agreed wording, word for word', () => {
+    const agreed = copy.replaceAll('\r\n', '\n')
+    for (const text of COPY_TEXT) {
+      // The one checked fact that differs from the copy: the real test count.
+      expect(agreed, text).toContain(text.replace(`More than ${TEST_COUNT_FLOOR} automated`, 'More than 1,300 automated'))
     }
   })
 
-  it('links to the contributor guide, the level builder and the issue page', () => {
-    renderAt('/about')
-    const region = within(screen.getByRole('region', { name: 'How to contribute' }))
-    const guide = region.getByRole('link', { name: /Read the contributor guide/ })
-    expect(guide).toHaveAttribute('href', `${REPO_URL}/blob/main/CONTRIBUTING.md`)
-    expect(region.getByRole('link', { name: 'Build a level' })).toHaveAttribute('href', '/builder')
-    expect(region.getByRole('link', { name: /Open an issue/ })).toHaveAttribute('href', NEW_ISSUE_URL)
-  })
-
-  it('opens outside links in a new tab and says so', () => {
-    renderAt('/about')
-    const outside = within(screen.getByRole('main'))
-      .getAllByRole('link')
-      .filter((link) => link.getAttribute('href')?.startsWith('http'))
-    expect(outside.length).toBeGreaterThan(0)
-    for (const link of outside) {
-      expect(link).toHaveAttribute('target', '_blank')
-      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-      expect(link).toHaveAccessibleName(/opens GitHub in a new tab/)
+  it('shows every part of it', () => {
+    renderAbout()
+    expect(screen.getByRole('heading', { level: 1, name: ABOUT_HEADLINE })).toBeInTheDocument()
+    expect(screen.getByText(ABOUT_LEAD)).toBeInTheDocument()
+    for (const title of [WHY.title, BELIEFS.title, MADE.title, STORY.title, INVOLVED.title, READY]) {
+      expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument()
+    }
+    for (const text of [...WHY.paragraphs, ...MADE.paragraphs, INVOLVED.text]) {
+      expect(screen.getByText(text)).toBeInTheDocument()
+    }
+    for (const item of BELIEFS.items) {
+      expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeInTheDocument()
+      expect(screen.getByText(item.text)).toBeInTheDocument()
+    }
+    for (const step of STORY.steps) {
+      expect(screen.getByRole('heading', { level: 3, name: step.when })).toBeInTheDocument()
+      expect(screen.getByText(step.text)).toBeInTheDocument()
     }
   })
 
-  it('has no yellow button: there is no main action', () => {
-    renderAt('/about')
-    expect(within(screen.getByRole('main')).queryByRole('button')).toBeNull()
+  it('states December facts that match the content: the open worlds and the level count', () => {
+    const december = STORY.steps.find((step) => step.when === 'December 2026')!.text
+    expect(december.toLowerCase()).toContain(`${numberWord(openWorlds().length)} worlds open`)
+    expect(december).toContain(`${LEVELS.length} levels`)
   })
 
-  it('is linked from the footer, in the About group', () => {
-    expect(FOOTER_LINKS).toContainEqual({ group: 'about', order: 10, label: 'About', to: '/about' })
-    renderAt('/map')
+  it('gives a test count rounded down to a hundred', () => {
+    expect(TEST_COUNT_FLOOR).toMatch(/^\d,\d00$/)
+    expect(MADE.paragraphs.join(' ')).toContain(`More than ${TEST_COUNT_FLOOR} automated tests run on every change.`)
+  })
+
+  it('names no one and promises nothing about accounts or price', () => {
+    const { container } = renderAbout()
+    const main = container.querySelector('main')!.textContent ?? ''
+    expect(main).not.toMatch(/Maame/i)
+    expect(main).not.toMatch(/made by/i)
+    expect(main).not.toMatch(/account|sign in|sign up|hobby|forever/i)
+    expect(main).not.toMatch(/[–—]/)
+  })
+
+  it('keeps the useful links: the code, the rules, reporting a wrong fact, contributing and the level builder', () => {
+    renderAbout()
+    const made = within(screen.getByRole('list', { name: 'More about how it is made' }))
+    expect(made.getByRole('link', { name: /^Read the code/ })).toHaveAttribute('href', REPO_URL)
+    expect(made.getByRole('link', { name: /^The rules the project is built to/ })).toHaveAttribute(
+      'href',
+      `${REPO_URL}/blob/main/CLAUDE.md`,
+    )
+    const more = within(screen.getByRole('list', { name: 'More ways to take part' }))
+    expect(more.getByRole('link', { name: /^Report a wrong fact/ })).toHaveAttribute(
+      'href',
+      `${REPO_URL}/issues/new?template=lesson_correction.yml`,
+    )
+    expect(more.getByRole('link', { name: 'Build a level' })).toHaveAttribute('href', '/builder')
+    expect(screen.getByRole('link', { name: 'Suggest an idea' })).toHaveAttribute('href', NEW_ISSUE_URL)
+    expect(screen.getByRole('link', { name: 'Contribute on GitHub' })).toHaveAttribute('href', CONTRIBUTING_URL)
+  })
+
+  it('ends with Press start, the one yellow button, for a new visitor', () => {
+    const { container } = renderAbout()
+    expect(screen.getByRole('link', { name: 'Press start' })).toHaveAttribute('href', '/intro')
+    expect(container.querySelectorAll('a[class*="primary"], button[class*="primary"]')).toHaveLength(1)
+  })
+
+  it('ends with Continue for a returning learner', () => {
+    localStorage.setItem(
+      'plq.progress',
+      JSON.stringify({
+        version: 2,
+        completed: { [LEVEL_ORDER[0]]: true },
+        clearedAt: {},
+        introSeen: true,
+        secrets: {},
+        bonusXp: 0,
+        skippedTo: 0,
+      }),
+    )
+    renderAbout()
+    expect(screen.queryByRole('link', { name: 'Press start' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Continue level 2' })).toHaveAttribute('href', `/level/${LEVEL_ORDER[1]}`)
+  })
+
+  it('has the first page top bar and the shared footer, where it is linked in the About group', () => {
+    renderAbout()
+    expect(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Roadmap' })).toHaveAttribute(
+      'href',
+      '/roadmap',
+    )
+    expect(FOOTER_LINKS.find((link) => link.to === '/about')).toMatchObject({ group: 'about', label: 'About' })
     const footer = within(screen.getByRole('contentinfo'))
     expect(footer.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about')
+    expect(footer.getByText('© 2026 Pixel Linux Quest')).toBeInTheDocument()
   })
 })

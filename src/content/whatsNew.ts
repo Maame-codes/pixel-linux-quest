@@ -33,7 +33,7 @@ export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-10',
     title: 'An About page',
-    text: 'Who makes the site, how facts are checked and how you can help.',
+    text: 'Why the site was created, how it is made and how you can help.',
     to: '/about',
     toLabel: 'Read the About page',
   },
