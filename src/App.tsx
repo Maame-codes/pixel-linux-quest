@@ -11,6 +11,7 @@ import { RecapPage } from './pages/RecapPage'
 import { RoadmapPage } from './pages/RoadmapPage'
 import { WhatsNewPage } from './pages/WhatsNewPage'
 import { SandboxPage } from './pages/SandboxPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { SkipPage } from './pages/SkipPage'
 import { BadgesPage } from './pages/BadgesPage'
 import { AboutPage } from './pages/AboutPage'
@@ -48,6 +49,7 @@ export function App() {
         <Route path="/map" element={<MapPage />} />
         <Route path="/level/:id" element={<LevelPage />} />
         <Route path="/sandbox" element={<SandboxPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
         <Route path="/teachers" element={<TeachersPage />} />
         <Route path="/skip/:world" element={<SkipPage />} />
         <Route path="/try/:world" element={<TryItPage />} />

@@ -48,7 +48,7 @@ describe('the embed page', () => {
     expect(screen.queryByRole('banner')).toBeNull()
     expect(screen.queryByRole('navigation')).toBeNull()
     expect(screen.queryByRole('contentinfo')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Settings' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Settings' })).toBeNull()
     expect(screen.getAllByRole('link')).toHaveLength(1)
   })
 

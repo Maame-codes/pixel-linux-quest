@@ -26,7 +26,7 @@ function typingSomething(): boolean {
 
 /**
  * Counts active time in a level and, after the chosen number of minutes
- * (20 by default, set in the settings panel), shows a small
+ * (20 by default, set in the settings page), shows a small
  * message from Pip. It sits in the page flow above the level (never over
  * the terminal) and only appears while the learner is not typing.
  */

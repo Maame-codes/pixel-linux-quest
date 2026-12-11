@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import { Icon } from "../components/Icon";
-import { SettingsMenu } from "../components/SettingsMenu";
+import { SettingsLink } from "../components/SettingsLink";
 import { SkyBand } from "../components/SkyBand";
 import { WorldTag } from "../components/WorldTag";
 import { XpStar } from "../components/XpStar";
@@ -40,7 +40,7 @@ export function LevelShell({ level, children }: LevelShellProps) {
               Break room
             </Link>
             <XpStar className={styles.xp} />
-            <SettingsMenu />
+            <SettingsLink />
           </div>
         </div>
       </header>

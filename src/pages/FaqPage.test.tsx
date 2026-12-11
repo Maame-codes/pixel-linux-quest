@@ -73,12 +73,12 @@ describe('FAQ page', () => {
     expect(within(main()).queryByRole('link', { name: /faq/i })).toBeNull()
   })
 
-  // The answer names these buttons, so they are pressed here in the real settings panel.
-  it('names buttons that the settings panel really has, in the order of the steps', () => {
+  // The answer names these buttons, so they are pressed here in the real settings page.
+  it('names buttons that the settings page really has, in the order of the steps', () => {
     localStorage.setItem('plq.test', 'kept')
     const code = exportSaveCode()
     renderAt('/faq')
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
     expect(screen.getByRole('button', { name: 'Clear my saved data' })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Export save code' }))

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 
 import { levelsClearedIn, PROBLEM_TEXT, readSaveCode } from '../game/saveCode'
 import { exportSaveCode, importSaveCode } from '../game/savedData'
-import styles from './SettingsMenu.module.css'
+import styles from './SettingsControls.module.css'
 
 type Stage =
   | { name: 'idle'; note?: string }
@@ -23,7 +23,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 /**
- * Save codes in the settings panel: EXPORT shows a code holding everything
+ * Save codes in the settings page: EXPORT shows a code holding everything
  * saved in this browser, IMPORT loads one after a confirm step in the page
  * (never a browser dialog). Nothing is sent anywhere.
  */

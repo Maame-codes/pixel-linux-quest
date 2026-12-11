@@ -1,0 +1,21 @@
+.button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--soft-text);
+  background: transparent;
+  border: var(--outline);
+}
+
+.button:hover,
+.button[aria-current='page'] {
+  color: var(--yellow);
+}
+
+.gear {
+  display: block;
+  shape-rendering: crispEdges;
+}

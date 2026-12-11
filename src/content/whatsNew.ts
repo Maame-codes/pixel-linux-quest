@@ -21,6 +21,13 @@ export type WhatsNewEntry = {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    date: '2026-12-11',
+    title: 'Settings have their own page',
+    text: 'The gear at the top now opens a settings page with everything in four groups. From a level, Back to the level puts you where you were.',
+    to: '/settings',
+    toLabel: 'Open the settings',
+  },
+  {
     date: '2026-12-10',
     title: 'Stuck? Show me',
     text: 'After three tries on a terminal task, a Show me link appears with the command to type and one line on why it works. You still type it yourself, and it costs no XP.',

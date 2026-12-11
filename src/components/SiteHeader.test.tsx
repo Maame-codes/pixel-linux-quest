@@ -47,7 +47,7 @@ describe('the top menu', () => {
     expect(opener('Practice')).toHaveAttribute('aria-expanded', 'false')
     expect(opener('Tools')).toHaveAttribute('aria-expanded', 'false')
     expect(screen.getAllByText('Level 0, 0 XP').length).toBeGreaterThan(0)
-    expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings')
     expect(screen.getByRole('link', { name: 'Pixel Linux Quest' })).toHaveAttribute('href', '/')
   })
 

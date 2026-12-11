@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Panel } from '../components/Panel'
 import { Pip } from '../components/Pip'
@@ -8,6 +8,7 @@ import { SpeechBubble } from '../components/SpeechBubble'
 import { StepTrail } from '../components/StepTrail'
 import type { QuizTest } from '../content/types'
 import { LevelClear } from './LevelClear'
+import { clearQuizPlace, loadQuizPlace, saveQuizPlace } from './levelPlace'
 import { QUIZ_PASS_PERCENT, quizPassed } from './quizScore'
 import styles from './QuizPlayer.module.css'
 
@@ -30,6 +31,8 @@ type QuizPlayerProps = {
   pipLine?: string
   /** The world's colour, for the current square of the step trail. */
   colour?: string
+  /** In a level: the question and the answers so far are remembered for the visit. */
+  levelId?: string
 }
 
 export function QuizPlayer({
@@ -45,12 +48,20 @@ export function QuizPlayer({
   above,
   pipLine = 'Pick the answer you think is right. I’ll tell you how it went!',
   colour,
+  levelId,
 }: QuizPlayerProps) {
   const questions = test.questions
-  const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null))
-  const [index, setIndex] = useState(0)
+  // Back from another page (the settings, say): carry on at the same question.
+  const [place] = useState(() => (levelId ? loadQuizPlace(levelId, questions.length) : null))
+  const [answers, setAnswers] = useState<(number | null)[]>(place?.answers ?? questions.map(() => null))
+  const [index, setIndex] = useState(place?.index ?? 0)
   const [showResults, setShowResults] = useState(false)
   const completedRef = useRef(false)
+  useEffect(() => {
+    if (!levelId) return
+    if (showResults) clearQuizPlace(levelId)
+    else saveQuizPlace(levelId, { answers, index })
+  }, [levelId, answers, index, showResults])
 
   const current = questions[index]
   const selected = answers[index]

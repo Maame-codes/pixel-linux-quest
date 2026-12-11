@@ -86,7 +86,7 @@ const PAGES: PageCheck[] = [
     save: FULL_SAVE,
     shows: /Penguin Island/i,
     open: async (page) => {
-      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('link', { name: 'Settings' }).click()
       await page.getByRole('button', { name: 'Export save code' }).click()
     },
   },
@@ -95,7 +95,7 @@ const PAGES: PageCheck[] = [
     path: '/map',
     shows: /Penguin Island/i,
     open: async (page) => {
-      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('link', { name: 'Settings' }).click()
       await page.getByRole('button', { name: 'Import save code' }).click()
       await page.getByLabel('Paste your save code').fill('not a save code')
       await page.getByRole('button', { name: 'Check code' }).click()
@@ -107,7 +107,7 @@ const PAGES: PageCheck[] = [
     path: '/map',
     shows: /Penguin Island/i,
     open: async (page) => {
-      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('link', { name: 'Settings' }).click()
       await page.getByRole('button', { name: 'Extra large' }).click()
       await page.getByRole('switch', { name: /Reduce motion/ }).click()
       await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge')
@@ -153,6 +153,17 @@ const PAGES: PageCheck[] = [
   { name: 'try it for real, World 1', path: '/try/1', shows: /Safe commands from Penguin Island/ },
   { name: 'try it for real, World 3', path: '/try/3', shows: /Safe commands from File Forest/ },
   { name: 'FAQ', path: '/faq', shows: /Where is my progress kept\?/ },
+  { name: 'settings', path: '/settings', shows: /Reading and motion/ },
+  { name: 'extra large text, settings', path: '/settings', save: LARGEST_TEXT, shows: /Reading and motion/ },
+  {
+    name: 'settings, asking before clearing',
+    path: '/settings',
+    shows: /Your progress/,
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Clear my saved data' }).click()
+      await expect(page.getByRole('button', { name: 'Yes, delete it' })).toBeFocused()
+    },
+  },
   { name: 'extra large text, FAQ', path: '/faq', save: LARGEST_TEXT, shows: /Where is my progress kept\?/ },
   { name: 'try it for real, no such world', path: '/try/9', shows: /no page for that world yet/ },
   { name: 'skip ahead, before the test', path: '/skip/3', shows: /Skip ahead to World 3/ },

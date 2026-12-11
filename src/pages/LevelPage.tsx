@@ -9,6 +9,7 @@ import type { Level } from '../content/types'
 import { ChallengePlayer } from '../game/ChallengePlayer'
 import { LessonPages } from '../game/LessonPages'
 import { LevelShell } from '../game/LevelShell'
+import { clearLevelPlace, loadPhase, savePhase, type LevelPhase } from '../game/levelPlace'
 import { loadSnapshot } from '../game/levelSnapshots'
 import { useProgress } from '../game/ProgressContext'
 import { QuizPlayer } from '../game/QuizPlayer'
@@ -28,7 +29,12 @@ function nextHrefFor(id: string): string | null {
 function LevelRunner({ level }: { level: Level }) {
   const { progress, completeLevel } = useProgress()
   // Straight back to the test if the learner left a challenge part way through.
-  const [phase, setPhase] = useState<'lesson' | 'test'>(() => (loadSnapshot(level.id) ? 'test' : 'lesson'))
+  const [phase, setPhaseState] = useState<LevelPhase>(() => loadPhase(level.id) ?? (loadSnapshot(level.id) ? 'test' : 'lesson'))
+  // Remembered for the visit, so coming back (from the settings page, say) opens the same step.
+  const setPhase = (to: LevelPhase) => {
+    savePhase(level.id, to)
+    setPhaseState(to)
+  }
   const nextHref = nextHrefFor(level.id)
   const colour = getWorld(level.world)?.color
   const clearMessage = `Nice work, you cleared ${level.title}.`
@@ -37,6 +43,7 @@ function LevelRunner({ level }: { level: Level }) {
   const onCompleted = () => {
     const world = worldFinishedBy(progress.completed, level.id)
     completeLevel(level.id)
+    clearLevelPlace(level.id)
     if (world !== null) setWorldCard(worldCardData(world, new Date()))
   }
 
@@ -68,6 +75,7 @@ function LevelRunner({ level }: { level: Level }) {
       ) : level.test.kind === 'spot' ? (
         <SpotPlayer
           test={level.test}
+          levelId={level.id}
           colour={colour}
           xp={level.xp}
           recap={level.recap}
@@ -79,6 +87,7 @@ function LevelRunner({ level }: { level: Level }) {
       ) : (
         <QuizPlayer
           test={level.test}
+          levelId={level.id}
           colour={colour}
           xp={level.xp}
           recap={level.recap}

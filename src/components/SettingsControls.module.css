@@ -1,52 +1,4 @@
-.wrap {
-  position: relative;
-}
-
-.button {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--soft-text);
-  background: transparent;
-  border: var(--outline);
-  cursor: pointer;
-}
-
-.button:hover,
-.button[aria-expanded='true'] {
-  color: var(--yellow);
-}
-
-.gear {
-  display: block;
-  shape-rendering: crispEdges;
-}
-
-.panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  z-index: 50;
-  width: min(280px, calc(100vw - 32px));
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
-  background: var(--surface);
-  border: var(--outline);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 16px;
-  color: var(--yellow);
-}
+/* The controls of the settings page: switches, choice rows, actions and the confirm box. */
 
 .toggle {
   min-height: 48px;
@@ -79,14 +31,6 @@
 .on {
   color: var(--deep);
   background: var(--lime);
-}
-
-.feedback {
-  display: block;
-  padding: 8px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--cyan);
 }
 
 .choice {
@@ -128,7 +72,7 @@
 }
 
 .unit {
-  margin: -6px 0 0;
+  margin: 0;
   font-size: 16px;
   color: var(--soft-text);
 }

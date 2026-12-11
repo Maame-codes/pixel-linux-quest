@@ -6,7 +6,7 @@
 // law or claims that the site meets one: that is for the maintainer to have
 // checked.
 
-/** The privacy line of the footer, the settings panel and the README, word for word. */
+/** The privacy line of the footer, the settings page and the README, word for word. */
 export const PRIVACY_LINE =
   'Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.'
 

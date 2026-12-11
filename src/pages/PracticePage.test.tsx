@@ -117,7 +117,7 @@ describe('Clear my saved data', () => {
     renderAt('/map')
     expect(screen.getAllByText(/, 130 XP$/)[0]).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
     fireEvent.click(screen.getByRole('button', { name: 'Clear my saved data' }))
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
     expect(localStorage.getItem('plq.weakSpots')).not.toBeNull()
@@ -131,6 +131,8 @@ describe('Clear my saved data', () => {
       expect(localStorage.getItem(key), key).toBeNull()
     }
     expect(localStorage.getItem('other.site')).toBe('keep me')
+    // Back on the map, where the gear was clicked: everything starts fresh.
+    fireEvent.click(screen.getByRole('link', { name: 'Back' }))
     expect(screen.queryByRole('heading', { name: 'Practice your weak spots' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Start level 1' })).toBeInTheDocument()
   })

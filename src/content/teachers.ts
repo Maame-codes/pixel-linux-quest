@@ -4,7 +4,7 @@
 //
 // Every statement here must match what the site does. Numbers come from the
 // content (LEVELS, the skip tests, the practice pool), never typed by hand,
-// and button names are the ones the settings panel shows (a test checks the
+// and button names are the ones the settings page shows (a test checks the
 // ones it can). No time estimates, no age or curriculum claims, and no
 // feature that does not exist.
 
@@ -15,7 +15,7 @@ import { PRACTICE_TASKS } from './practice'
 import { getSkipTest, SKIP_MAX_MISSED } from './skipTests'
 import { WORLDS } from './worlds'
 
-/** The privacy line, word for word as in the footer, the settings panel and the README. */
+/** The privacy line, word for word as in the footer, the settings page and the README. */
 export const PRIVACY_LINE =
   'Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.'
 
@@ -151,7 +151,7 @@ export function embedFacts(): string[] {
 
 export type StepList = { title: string; steps: string[] }
 
-/** Section 3: moving progress with a save code. Button names as the settings panel shows them. */
+/** Section 3: moving progress with a save code. Button names as the settings page shows them. */
 export const SAVE_CODE_BUTTONS = {
   settings: 'Settings',
   exportCode: 'Export save code',
@@ -180,7 +180,7 @@ export const SAVE_CODE_STEPS: StepList[] = [
       `Open **${SAVE_CODE_BUTTONS.settings}** and choose **${SAVE_CODE_BUTTONS.importCode}**.`,
       `Paste the code into the field "${SAVE_CODE_BUTTONS.field}" and choose **${SAVE_CODE_BUTTONS.check}**.`,
       `The page says how many cleared levels the code holds. Choose **${SAVE_CODE_BUTTONS.confirm}**.`,
-      `The panel says "${SAVE_CODE_BUTTONS.loaded}" and the progress is there.`,
+      `The page says "${SAVE_CODE_BUTTONS.loaded}" and the progress is there.`,
     ],
   },
 ]

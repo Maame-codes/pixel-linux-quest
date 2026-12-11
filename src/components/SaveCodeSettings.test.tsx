@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProgressProvider, useProgress } from '../game/ProgressContext'
 import { readProgress, completedCount } from '../game/progress'
 import { makeSaveCode, PROBLEM_TEXT, readSaveCode } from '../game/saveCode'
-import { SettingsMenu } from './SettingsMenu'
+import { SettingsPage } from '../pages/SettingsPage'
 
 const PROGRESS = JSON.stringify({
   version: 1,
@@ -30,11 +30,10 @@ function openSettings() {
     <MemoryRouter>
       <ProgressProvider>
         <Cleared />
-        <SettingsMenu />
+        <SettingsPage />
       </ProgressProvider>
     </MemoryRouter>,
   )
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
 }
 
 function paste(code: string) {
