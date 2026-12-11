@@ -122,10 +122,11 @@ describe('for teachers: save codes', () => {
 
   it('says the licence only as the README does', () => {
     expect(readme).toContain('CC BY-NC 4.0')
-    expect(readme).toContain('("Pixel Linux Quest by Maame", with a link)')
+    expect(readme).toContain(`("Pixel Linux Quest", ${SITE_URL})`)
     expect(readme).toContain('not sell it or use it commercially')
-    expect(LICENCE_NOTE).toContain('("Pixel Linux Quest by Maame", with a link)')
-    expect(WORKSHEET_CREDIT).toContain('Pixel Linux Quest by Maame')
+    expect(LICENCE_NOTE).toContain(`("Pixel Linux Quest", ${SITE_URL})`)
+    expect(WORKSHEET_CREDIT.startsWith('Pixel Linux Quest, ')).toBe(true)
+    expect(`${LICENCE_NOTE} ${WORKSHEET_CREDIT}`).not.toMatch(/ by /)
     expect(WORKSHEET_CREDIT).toContain(SITE_URL)
   })
 })

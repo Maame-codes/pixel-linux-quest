@@ -194,10 +194,10 @@ export const SAVE_CODE_NOTES: string[] = [
 
 /** The licence note. It says only what the README's licence section says. */
 export const LICENCE_NOTE =
-  'The lesson text, the quizzes and the pixel art are under the CC BY-NC 4.0 licence: you may share and adapt them with credit ("Pixel Linux Quest by Maame", with a link), but not sell them or use them commercially. The worksheet below is content of the site, so the same licence covers it. The code is under the MIT licence.'
+  `The lesson text, the quizzes and the pixel art are under the CC BY-NC 4.0 licence: you may share and adapt them with credit ("Pixel Linux Quest", ${SITE_URL}), but not sell them or use them commercially. The worksheet below is content of the site, so the same licence covers it. The code is under the MIT licence.`
 
 /** The credit printed at the foot of the worksheet. */
-export const WORKSHEET_CREDIT = `Pixel Linux Quest by Maame, ${SITE_URL}. Licence: CC BY-NC 4.0.`
+export const WORKSHEET_CREDIT = `Pixel Linux Quest, ${SITE_URL}. Licence: CC BY-NC 4.0.`
 
 // ---------------------------------------------------------------------------
 // The World 1 worksheet. Original questions, each one answered by World 1's

@@ -9,7 +9,7 @@ import settingsSource from '../components/SettingsMenu.tsx?raw'
 import { faqParts, faqPlainText, type FaqPart } from '../game/faqText'
 import { makeSaveCode } from '../game/saveCode'
 import { routeOf } from '../pageViews'
-import { NEW_ISSUE_URL, REPO_URL } from '../site'
+import { NEW_ISSUE_URL, REPO_URL, SITE_URL } from '../site'
 import { FAQ, PRIVACY_LINE } from './faq'
 
 /** Every line of text in the answers: paragraphs and steps. */
@@ -104,7 +104,7 @@ describe('the FAQ answers match the site', () => {
     expect(anchors).toEqual(['embed-a-mini-terminal', 'licences'])
     for (const anchor of anchors) expect(readmeAnchors, anchor).toContain(anchor)
 
-    const terms = 'with credit ("Pixel Linux Quest by Maame", with a link), but not sell'
+    const terms = `with credit ("Pixel Linux Quest", ${SITE_URL}), but not sell`
     expect(readme).toContain(terms)
     expect(plain('class')).toContain(terms)
     expect(readme).toMatch(/\| The code \| MIT \|/)

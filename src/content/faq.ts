@@ -14,7 +14,7 @@
 // Text may use **bold** (for the name of a button or a form) and
 // [link text](/page) or [link text](https://...) for a link.
 
-import { NEW_ISSUE_URL, REPO_URL } from '../site'
+import { NEW_ISSUE_URL, REPO_URL, SITE_URL } from '../site'
 
 export type FaqBlock = string | { steps: string[] }
 
@@ -82,7 +82,7 @@ export const FAQ: readonly FaqEntry[] = [
     answer: [
       "Yes. Everything on the site today is free to use, and students can start straight away in a web browser, with nothing to install. Each student's progress is saved in their own browser, so you cannot see it from your computer, and a browser that several students share holds one save for all of them.",
       `You can also put a mini terminal with one practice task in a page of your own. The README has the snippet to copy: [Embed a mini terminal](${REPO_URL}#embed-a-mini-terminal). The mini terminal saves nothing in the reader's browser.`,
-      `The lesson text, the quizzes and the pixel art are under the CC BY-NC 4.0 licence: you may share and adapt them with credit ("Pixel Linux Quest by Maame", with a link), but not sell them or use them commercially. The code is under the MIT licence. The details are in the [Licences section of the README](${REPO_URL}#licences).`,
+      `The lesson text, the quizzes and the pixel art are under the CC BY-NC 4.0 licence: you may share and adapt them with credit ("Pixel Linux Quest", ${SITE_URL}), but not sell them or use them commercially. The code is under the MIT licence. The details are in the [Licences section of the README](${REPO_URL}#licences).`,
     ],
   },
   {

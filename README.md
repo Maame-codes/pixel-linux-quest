@@ -125,7 +125,7 @@ This project uses three licences, depending on what kind of thing it is.
 
 **Code (MIT).** You can use, copy, change and sell the code, as long as you keep the copyright notice.
 
-**Content and art (CC BY-NC 4.0).** You may share and adapt the content with credit ("Pixel Linux Quest by Maame", with a link), but not sell it or use it commercially. This covers:
+**Content and art (CC BY-NC 4.0).** You may share and adapt the content with credit ("Pixel Linux Quest", https://pixel-linux-quest.vercel.app), but not sell it or use it commercially. This covers:
 
 - `src/content/` (lessons, quizzes, objectives and hints, the intro story, the sandbox's pretend files)
 - `src/arcade/tips.ts` (Pip's tips)
