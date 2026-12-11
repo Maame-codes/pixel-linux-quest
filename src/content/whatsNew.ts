@@ -21,6 +21,25 @@ export type WhatsNewEntry = {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    date: '2026-12-11',
+    title: 'A new first page',
+    text: 'The first page now shows how the site works in three steps and the whole journey, world by world, with a small terminal to try straight away.',
+    to: '/',
+    toLabel: 'See the first page',
+  },
+  {
+    date: '2026-12-11',
+    title: 'A new About page',
+    text: 'The About page has been rewritten: why the site was created, what we believe and how it is made.',
+    to: '/about',
+    toLabel: 'See the new About page',
+  },
+  {
+    date: '2026-12-11',
+    title: 'A new look for headings',
+    text: 'Headings, small labels and numbers use a new, easier to read font. The pixel lettering now stays on the Pixel Linux Quest logo.',
+  },
+  {
     date: '2026-12-10',
     title: 'Stuck? Show me',
     text: 'After three tries on a terminal task, a Show me link appears with the command to type and one line on why it works. You still type it yourself, and it costs no XP.',

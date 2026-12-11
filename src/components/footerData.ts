@@ -12,8 +12,13 @@ export type FooterLink = {
   order: number
   /** Sentence case, like "Build a level". */
   label: string
-  /** A page of this site, starting with a slash. */
+  /** A page of this site, starting with a slash, or a full https address outside it. */
   to: string
+}
+
+/** True for a link that leaves the site: it opens in a new tab and says so. */
+export function isOutsideLink(link: FooterLink): boolean {
+  return link.to.startsWith('https://')
 }
 
 export type FooterGroup = { id: FooterGroupId; title: string; links: FooterLink[] }
