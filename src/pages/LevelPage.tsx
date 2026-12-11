@@ -1,12 +1,14 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
 import { Page } from '../components/Page'
 import { PixelButton } from '../components/PixelButton'
+import { getComic } from '../content/comics'
 import { getLevel, LEVEL_ORDER } from '../content/levels'
 import { getWorld } from '../content/worlds'
 import type { Level } from '../content/types'
 import { ChallengePlayer } from '../game/ChallengePlayer'
+import { KnowledgeBreak } from '../game/KnowledgeBreak'
 import { LessonPages } from '../game/LessonPages'
 import { LevelShell } from '../game/LevelShell'
 import { clearLevelPlace, loadPhase, savePhase, type LevelPhase } from '../game/levelPlace'
@@ -20,6 +22,9 @@ import { jumpTo } from '../game/scrollPlace'
 import { useActivity } from '../pwa/activity'
 import styles from './PlaceholderPage.module.css'
 
+/** What the knowledge break says comes next. */
+const NEXT_AFTER_BREAK = { challenge: 'the quest', quiz: 'the quiz', spot: 'spot the mistake' } as const
+
 const FINISH_LABEL = { challenge: 'Start quest', quiz: 'Take the quiz', spot: 'Spot the mistake' } as const
 
 function nextHrefFor(id: string): string | null {
@@ -29,7 +34,8 @@ function nextHrefFor(id: string): string | null {
 }
 
 function LevelRunner({ level }: { level: Level }) {
-  const { progress, completeLevel } = useProgress()
+  const { progress, completeLevel, markBreakSeen } = useProgress()
+  const comic = getComic(level.knowledgeBreak)
   // Straight back to the test if the learner left a challenge part way through.
   const [phase, setPhaseState] = useState<LevelPhase>(() => loadPhase(level.id) ?? (loadSnapshot(level.id) ? 'test' : 'lesson'))
   // Remembered for the visit, so coming back (from the settings page, say) opens the same step.
@@ -37,6 +43,17 @@ function LevelRunner({ level }: { level: Level }) {
     savePhase(level.id, to)
     setPhaseState(to)
   }
+  // The knowledge break comes once, between the lesson and the test. Going
+  // back to review the lesson from the test does not show it again.
+  const [breakPassed, setBreakPassed] = useState(phase === 'test')
+  const afterLesson = () => setPhase(comic && !breakPassed ? 'break' : 'test')
+  const afterBreak = () => {
+    setBreakPassed(true)
+    setPhase('test')
+  }
+  useEffect(() => {
+    if (phase === 'break' && comic) markBreakSeen(comic.id)
+  }, [phase, comic, markBreakSeen])
   const nextHref = nextHrefFor(level.id)
   // Going from the lesson to the test (or back) is a new step: start it at the top.
   const firstPhase = useRef(true)
@@ -60,7 +77,7 @@ function LevelRunner({ level }: { level: Level }) {
   }
 
   return (
-    <LevelShell level={level}>
+    <LevelShell level={level} plain={phase === 'break' && comic !== undefined}>
       {worldCard && phase === 'test' ? <WorldCompleteCard data={worldCard} /> : null}
       {phase === 'lesson' ? (
         <LessonPages
@@ -68,7 +85,17 @@ function LevelRunner({ level }: { level: Level }) {
           levelId={level.id}
           colour={colour}
           finishLabel={FINISH_LABEL[level.test.kind]}
-          onFinish={() => setPhase('test')}
+          onFinish={afterLesson}
+        />
+      ) : phase === 'break' && comic ? (
+        <KnowledgeBreak
+          comic={comic}
+          levelNumber={level.level}
+          levelTitle={level.title}
+          steps={2}
+          stepsBefore={1}
+          next={NEXT_AFTER_BREAK[level.test.kind]}
+          onDone={afterBreak}
         />
       ) : level.test.kind === 'challenge' ? (
         <ChallengePlayer

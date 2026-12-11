@@ -7,6 +7,7 @@ export const distroFamilies: Level = {
   title: 'Distro Families',
   blurb: 'One kernel, many flavours: the big Linux families.',
   xp: 40,
+  knowledgeBreak: 'it-is-in-the-car',
   lessonPages: [
     'A Linux **distribution** (or "distro") bundles the Linux kernel together with a set of programs and tools, ready to install and use. There are hundreds of them.',
     'Most distros belong to a **family** that shares a way of installing software (a **package manager**):\n\n- **Debian family** (Debian, Ubuntu, Linux Mint) uses `apt` and `.deb` packages.\n- **Red Hat family** (Fedora, RHEL, Rocky) uses `dnf` and `.rpm` packages.',

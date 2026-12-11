@@ -9,10 +9,11 @@
 //           + quiz questions       * SECONDS_PER_QUIZ_QUESTION
 //           + spot the mistake cases * SECONDS_PER_SPOT_CASE
 //           + terminal objectives  * SECONDS_PER_OBJECTIVE
+//           + SECONDS_PER_KNOWLEDGE_BREAK, for a level with a knowledge break
 //   minutes = seconds / 60, rounded up to a whole minute
 //
 // A level has one kind of test, so only one of the three test terms counts.
-// The four numbers are assumptions chosen for a beginner. Nobody was timed.
+// The five numbers are assumptions chosen for a beginner. Nobody was timed.
 // A world's time is the sum of its levels' minutes, and the course's time
 // is the sum of its worlds'.
 
@@ -29,6 +30,8 @@ export const SECONDS_PER_QUIZ_QUESTION = 30
 export const SECONDS_PER_SPOT_CASE = 45
 /** Assumed time to work out and type the command for one terminal objective. Not measured. */
 export const SECONDS_PER_OBJECTIVE = 45
+/** Assumed time to read a knowledge break, the comic in the middle of a level. Not measured. */
+export const SECONDS_PER_KNOWLEDGE_BREAK = 60
 
 export type TestKind = 'quiz' | 'challenge' | 'spot' | 'boss'
 
@@ -96,10 +99,11 @@ function secondsPerStep(level: Pick<Level, 'test'>): number {
 }
 
 /** About how long a level takes, in whole minutes. The formula is at the top of this file. */
-export function estimateMinutes(level: Pick<Level, 'lessonPages' | 'test'>): number {
+export function estimateMinutes(level: Pick<Level, 'lessonPages' | 'test' | 'knowledgeBreak'>): number {
   const reading = (lessonWords(level) / READING_WORDS_PER_MINUTE) * 60
   const test = testSteps(level) * secondsPerStep(level)
-  return Math.ceil((reading + test) / 60)
+  const comic = level.knowledgeBreak ? SECONDS_PER_KNOWLEDGE_BREAK : 0
+  return Math.ceil((reading + test + comic) / 60)
 }
 
 /**

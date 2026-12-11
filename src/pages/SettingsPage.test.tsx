@@ -176,6 +176,9 @@ describe('the gear in the header', () => {
     renderAt(`/level/${id}`)
     while (screen.queryByRole('button', { name: 'Next' })) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     fireEvent.click(screen.getByRole('button', { name: 'Take the quiz' }))
+    // The level's knowledge break, where it has one, sits between the lesson and the quiz.
+    const afterBreak = screen.queryByRole('button', { name: 'Back to the lesson' })
+    if (afterBreak) fireEvent.click(afterBreak)
     fireEvent.click(screen.getByText(first.options[first.correct]))
     fireEvent.click(screen.getByRole('button', { name: /Next/ }))
     const second = level.test.questions[1].prompt

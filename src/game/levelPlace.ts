@@ -1,10 +1,11 @@
 // Remembers where the learner is inside a level while they pop out, for
-// example to the settings page: the step (the lesson or the test) and, in a
+// example to the settings page: the step (the lesson, the knowledge break or
+// the test) and, in a
 // quiz or a spot the mistake test, the question and the answers so far.
 // Kept in memory for the visit only, nothing is saved. The lesson page is in
 // lessonPlace.ts and an unfinished terminal challenge in levelSnapshots.ts.
 
-export type LevelPhase = 'lesson' | 'test'
+export type LevelPhase = 'lesson' | 'break' | 'test'
 
 export type QuizPlace = { answers: (number | null)[]; index: number }
 
