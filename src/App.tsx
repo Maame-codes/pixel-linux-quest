@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 
+import { PageTitle } from './components/PageTitle'
 import { PageViews } from './components/PageViews'
 import { UpdatePrompt } from './components/UpdatePrompt'
 import { ProgressProvider } from './game/ProgressContext'
@@ -43,6 +44,7 @@ export function App() {
     <ProgressProvider>
       <PageViews />
       <ScrollManager />
+      <PageTitle />
       <UpdatePrompt />
       <Routes>
         <Route path="/" element={<TitlePage />} />
