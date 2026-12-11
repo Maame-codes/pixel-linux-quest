@@ -141,7 +141,9 @@ test('inside a level, the next lesson page and the test start in view', async ({
   await expect(trail).toBeInViewport()
   // On to the test: a new step, from the top.
   while (await next.isVisible()) await next.click()
-  await toBottom(page)
+  // The last lesson page is short: scroll as far as it goes.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(0)
   await page.getByRole('button', { name: /^(Start quest|Take the quiz|Spot the mistake)$/ }).click()
   await expect.poll(() => scrollY(page)).toBe(0)
 })
