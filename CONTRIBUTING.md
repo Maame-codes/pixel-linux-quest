@@ -1,6 +1,6 @@
 # Contributing to Pixel Linux Quest
 
-Thank you for helping! Pixel Linux Quest is a free, open source way to learn Linux, and a small project, so friendly, focused contributions are the best kind. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thank you for helping! Pixel Linux Quest is a free, open source way to learn Linux. Friendly, focused contributions are the best kind. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Not sure where to start? Open an issue first (bug report, lesson correction, level idea or Break Room mini game idea) and we can talk it through before you write code.
 
