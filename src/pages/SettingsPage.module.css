@@ -59,20 +59,6 @@
   color: var(--soft-text);
 }
 
-.privacy {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--soft-text);
-}
-
-.feedback {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--cyan);
-  min-height: 24px;
-}
-
 /* Clear my saved data: at the bottom, set apart from everything else. */
 .clear {
   display: flex;
