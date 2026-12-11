@@ -7,7 +7,7 @@ const ROUTES = [
   '/', '/about', '/intro', '/map', '/level/w1-l1-what-is-linux', '/level/w2-l4-dig-a-folder', '/level/no-such-level',
   '/sandbox', '/teachers', '/skip/2', '/skip/3', '/try/1', '/try/2', '/try/3', '/badges', '/certificate', '/card/1',
   '/break', '/cheatsheet/1', '/cheatsheet/2', '/cheatsheet/3', '/practice', '/privacy', '/terms', '/review', '/recap',
-  '/roadmap', '/whats-new', '/daily', '/explain', '/faq', '/builder', '/glossary', '/spellbook', '/syllabus', '/embed',
+  '/roadmap', '/settings', '/whats-new', '/daily', '/explain', '/faq', '/builder', '/glossary', '/spellbook', '/syllabus', '/embed',
   '/no-such-page',
 ]
 

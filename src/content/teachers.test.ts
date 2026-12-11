@@ -72,7 +72,6 @@ describe('for teachers: the facts', () => {
 
   it('quotes the privacy line word for word', () => {
     expect(readme).toContain(PRIVACY_LINE)
-    expect(settingsSource).toContain(PRIVACY_LINE)
     expect(fact('counted')).toContain(`"${PRIVACY_LINE}"`)
   })
 

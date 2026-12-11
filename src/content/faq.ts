@@ -27,7 +27,7 @@ export type FaqEntry = {
 }
 
 /**
- * The privacy line, word for word as in the footer, the settings page and
+ * The privacy line, word for word as in the footer and
  * the README. Never reword it here alone.
  */
 export const PRIVACY_LINE =
@@ -91,7 +91,7 @@ export const FAQ: readonly FaqEntry[] = [
     answer: [
       `Open an issue on GitHub: [report a mistake](${NEW_ISSUE_URL}). You need a GitHub account for that.`,
       'Pick **Lesson correction** for a Linux fact, quiz answer, hint or piece of text that is wrong or unclear. The form asks where it is, what it says now, what it should say and how you know. Pick **Bug report** when something on the site is broken or looks wrong.',
-      'The same link is at the bottom of every page and in Settings, as "Suggest an idea / Report a bug".',
+      'The same link is at the bottom of every page, as "Suggest an idea / Report a bug".',
     ],
   },
 ]

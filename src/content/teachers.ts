@@ -15,7 +15,7 @@ import { PRACTICE_TASKS } from './practice'
 import { getSkipTest, SKIP_MAX_MISSED } from './skipTests'
 import { WORLDS } from './worlds'
 
-/** The privacy line, word for word as in the footer, the settings page and the README. */
+/** The privacy line, word for word as in the footer and the README. */
 export const PRIVACY_LINE =
   'Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.'
 

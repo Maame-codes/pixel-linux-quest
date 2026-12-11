@@ -68,10 +68,12 @@ describe('the settings page', () => {
     expect(progress.getByRole('button', { name: 'Export save code' })).toBeInTheDocument()
     expect(progress.getByRole('button', { name: 'Import save code' })).toBeInTheDocument()
     expect(progress.getByRole('button', { name: 'Clear my saved data' })).toBeInTheDocument()
-    expect(
-      progress.getByText('Your progress is saved only in your browser. We count anonymous page visits to see how many people use the site.'),
-    ).toBeInTheDocument()
-    expect(progress.getByRole('link', { name: /Suggest an idea \/ Report a bug/ })).toBeInTheDocument()
+    // The privacy line and the feedback link are in the footer below, once.
+    expect(progress.queryByText(/Your progress is saved only in your browser/)).toBeNull()
+    expect(progress.queryByRole('link', { name: /Suggest an idea/ })).toBeNull()
+    const footer = within(screen.getByRole('contentinfo'))
+    expect(footer.getByText(/Your progress is saved only in your browser\./)).toBeInTheDocument()
+    expect(footer.getByRole('link', { name: /Suggest an idea \/ Report a bug/ })).toBeInTheDocument()
   })
 
   it('applies a change at once and saves it as before', () => {
