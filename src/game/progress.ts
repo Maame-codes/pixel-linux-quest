@@ -29,6 +29,12 @@ export type Progress = {
    * older saves). Worlds up to it are open. It clears no level: no XP, no badges.
    */
   skippedTo: number
+  /**
+   * The knowledge breaks (comics) the learner has opened, by comic id. Added
+   * without a new version: a save without it just means none seen, and an
+   * unknown id is kept, so a save from a later build loses nothing.
+   */
+  breaksSeen: Record<string, true>
 }
 
 const KEY = 'plq.progress'
@@ -37,7 +43,7 @@ export const PROGRESS_VERSION = 2
 const VERSION = PROGRESS_VERSION
 
 export function defaultProgress(): Progress {
-  return { version: VERSION, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0 }
+  return { version: VERSION, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0, breaksSeen: {} }
 }
 
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/
@@ -61,6 +67,12 @@ export function clearedDate(p: Progress, id: string): string | null {
 export function withLevelCleared(p: Progress, id: string, now: Date): Progress {
   if (p.completed[id]) return p
   return { ...p, completed: { ...p.completed, [id]: true }, clearedAt: { ...p.clearedAt, [id]: isoUtc(now) } }
+}
+
+/** The progress after opening a knowledge break. Opening it again changes nothing. */
+export function withBreakSeen(p: Progress, comicId: string): Progress {
+  if (p.breaksSeen[comicId]) return p
+  return { ...p, breaksSeen: { ...p.breaksSeen, [comicId]: true } }
 }
 
 /**
@@ -95,7 +107,20 @@ export function readProgress(raw: string | null): Progress | null {
       typeof parsed.skippedTo === 'number' && Number.isInteger(parsed.skippedTo) && parsed.skippedTo > 1
         ? Math.min(parsed.skippedTo, WORLDS.length)
         : 0
-    return { version: VERSION, completed, clearedAt, introSeen: Boolean(parsed.introSeen), secrets, bonusXp, skippedTo }
+    const breaksSeen: Record<string, true> = {}
+    if (parsed.breaksSeen && typeof parsed.breaksSeen === 'object') {
+      for (const id of Object.keys(parsed.breaksSeen)) breaksSeen[id] = true
+    }
+    return {
+      version: VERSION,
+      completed,
+      clearedAt,
+      introSeen: Boolean(parsed.introSeen),
+      secrets,
+      bonusXp,
+      skippedTo,
+      breaksSeen,
+    }
   } catch {
     return null
   }

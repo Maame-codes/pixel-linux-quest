@@ -39,7 +39,7 @@ afterEach(() => vi.useRealTimers())
 describe('the save format', () => {
   it('is version 2, with a cleared-at date for every level cleared from now on', () => {
     expect(PROGRESS_VERSION).toBe(2)
-    expect(defaultProgress()).toEqual({ version: 2, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0 })
+    expect(defaultProgress()).toEqual({ version: 2, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0, breaksSeen: {} })
     const cleared = withLevelCleared(defaultProgress(), L1, new Date('2026-12-08T17:30:00Z'))
     expect(cleared.completed).toEqual({ [L1]: true })
     expect(cleared.clearedAt).toEqual({ [L1]: '2026-12-08T17:30:00.000Z' })
@@ -85,6 +85,7 @@ describe('migrating a version 1 save', () => {
       secrets: { 'chaos-penguin': true },
       bonusXp: 20,
       skippedTo: 2,
+      breaksSeen: {},
     })
     expect(clearedDate(p, L1)).toBeNull()
     expect(clearedDate(p, L2)).toBeNull()

@@ -44,13 +44,31 @@ type PageCheck = {
 const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake)$/
 const LESSON_BUTTONS = /Next|Start quest|Take the quiz|Spot the mistake/
 
-/** Click NEXT through the lesson pages, then start the quest or quiz. */
-async function startTest(page: Page): Promise<void> {
+/** Click NEXT through the lesson pages and leave the lesson: the knowledge break, or the test. */
+async function leaveLesson(page: Page): Promise<void> {
   const finish = page.getByRole('button', { name: FINISH_LESSON })
   const next = page.getByRole('button', { name: 'Next', exact: true })
   for (let i = 0; i < 12 && !(await finish.isVisible()); i++) await next.click()
   await finish.click()
   await expect(finish).toBeHidden()
+}
+
+/** Click NEXT through the lesson pages, then start the quest or quiz. */
+async function startTest(page: Page): Promise<void> {
+  await leaveLesson(page)
+  // A level with a knowledge break shows the comic first: go on past it.
+  const afterBreak = page.getByRole('button', { name: 'Back to the lesson' })
+  if (await afterBreak.isVisible()) await afterBreak.click()
+  await expect(afterBreak).toBeHidden()
+}
+
+/** The knowledge break of a level: the comic, with every picture loaded. */
+async function openBreak(page: Page): Promise<void> {
+  await leaveLesson(page)
+  await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
+  for (const img of await page.getByRole('img').all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(528)
+  }
 }
 
 const PAGES: PageCheck[] = [
@@ -312,6 +330,26 @@ const PAGES: PageCheck[] = [
       path: `/level/${level.id}`,
       shows: LESSON_BUTTONS,
       open: startTest,
+    },
+  ]),
+  ...LEVELS.filter((level) => level.knowledgeBreak).flatMap((level): PageCheck[] => [
+    { name: `${level.id}, knowledge break`, path: `/level/${level.id}`, shows: LESSON_BUTTONS, open: openBreak },
+    {
+      name: `${level.id}, knowledge break as text`,
+      path: `/level/${level.id}`,
+      shows: LESSON_BUTTONS,
+      open: async (page) => {
+        await openBreak(page)
+        await page.getByRole('button', { name: 'Read as text' }).click()
+        await expect(page.getByRole('img')).toHaveCount(0)
+      },
+    },
+    {
+      name: `${level.id}, knowledge break, extra large text`,
+      path: `/level/${level.id}`,
+      save: LARGEST_TEXT,
+      shows: LESSON_BUTTONS,
+      open: openBreak,
     },
   ]),
 ]

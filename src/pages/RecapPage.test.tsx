@@ -132,6 +132,9 @@ describe('recap on the level clear screen', () => {
     renderAt(`/level/${level.id}`)
     for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     fireEvent.click(screen.getByRole('button', { name: 'Take the quiz' }))
+    // The level's knowledge break, where it has one, sits between the lesson and the quiz.
+    const afterBreak = screen.queryByRole('button', { name: 'Back to the lesson' })
+    if (afterBreak) fireEvent.click(afterBreak)
 
     const answerAll = (right: boolean) => {
       for (const q of questions) {

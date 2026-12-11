@@ -143,6 +143,12 @@ export type Level = {
    * Left out when that was not done: never set a date that was not earned.
    */
   lastChecked?: string
+  /**
+   * The knowledge break of this level: the id of a comic in
+   * src/content/comics.ts. It is its own step, between the lesson pages and
+   * the test. Left out, the level has no break.
+   */
+  knowledgeBreak?: string
   /** Short markdown pages, read before the test. */
   lessonPages: string[]
   /**

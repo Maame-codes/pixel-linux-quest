@@ -185,6 +185,9 @@ describe('on the level page', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     }
     fireEvent.click(screen.getByRole('button', { name: 'Take the quiz' }))
+    // The level's knowledge break, where it has one, sits between the lesson and the quiz.
+    const afterBreak = screen.queryByRole('button', { name: 'Back to the lesson' })
+    if (afterBreak) fireEvent.click(afterBreak)
     if (level.test.kind !== 'quiz') throw new Error('expected a quiz')
     const questions = level.test.questions
     questions.forEach((q, i) => {

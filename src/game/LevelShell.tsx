@@ -16,6 +16,11 @@ import styles from "./LevelShell.module.css";
 type LevelShellProps = {
   level: Level;
   children: ReactNode;
+  /**
+   * The knowledge break is a page of its own, without the sky band: the
+   * level's title stays the page's one main heading, for screen readers only.
+   */
+  plain?: boolean;
 };
 
 /**
@@ -23,7 +28,7 @@ type LevelShellProps = {
  * world, the star with level and XP), then a sky band in the world's colour
  * with the level number and title.
  */
-export function LevelShell({ level, children }: LevelShellProps) {
+export function LevelShell({ level, children, plain = false }: LevelShellProps) {
   const world = getWorld(level.world);
   const boss = level.test.kind === "challenge" && level.test.boss;
 
@@ -46,25 +51,29 @@ export function LevelShell({ level, children }: LevelShellProps) {
       </header>
 
       <main className={styles.content}>
-        <SkyBand colour={world?.color}>
-          <div className={styles.band}>
-            {world ? (
-              <Icon
-                name={world.icon}
-                size={84}
-                className={`${styles.icon} pip-bob`}
-              />
-            ) : null}
-            <div className={styles.titles}>
-              <p className={styles.number}>
-                {boss ? "Boss level" : "Level"} {level.level}
-              </p>
-              <h1 className={styles.title}>{level.title}</h1>
+        {plain ? (
+          <h1 className="sr-only">{level.title}</h1>
+        ) : (
+          <SkyBand colour={world?.color}>
+            <div className={styles.band}>
+              {world ? (
+                <Icon
+                  name={world.icon}
+                  size={84}
+                  className={`${styles.icon} pip-bob`}
+                />
+              ) : null}
+              <div className={styles.titles}>
+                <p className={styles.number}>
+                  {boss ? "Boss level" : "Level"} {level.level}
+                </p>
+                <h1 className={styles.title}>{level.title}</h1>
+              </div>
             </div>
-          </div>
-        </SkyBand>
+          </SkyBand>
+        )}
 
-        <div className={styles.main}>
+        <div className={plain ? `${styles.main} ${styles.wide}` : styles.main}>
           <BreakNudge />
           {children}
           <LessonCheckLine level={level} />
