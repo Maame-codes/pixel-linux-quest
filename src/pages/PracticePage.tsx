@@ -17,6 +17,7 @@ import { TerminalWithMap } from '../game/TerminalWithMap'
 import { useShellSession, type TerminalLine } from '../game/useShellSession'
 import { loadWeakSpots, mistakeCommand, practiceCleared, recordMistake, weakestCommands } from '../game/weakSpots'
 import { createShellState, explainMistake, runCommand, shortenPath, type ShellState } from '../shell'
+import { useActivity } from '../pwa/activity'
 import styles from './PracticePage.module.css'
 
 /** XP for clearing a whole practice round. */
@@ -170,6 +171,7 @@ export function PracticePage() {
   const [cleared, setCleared] = useState(0)
 
   const roundDone = tasks.length > 0 && cleared >= tasks.length
+  useActivity('practice', tasks.length > 0 && !roundDone)
 
   function onCleared() {
     clearedRef.current += 1

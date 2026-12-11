@@ -157,3 +157,35 @@ describe('the updater', () => {
     expect(updater.ready()).toBe(false)
   })
 })
+
+describe('the updater, with the site open in two tabs', () => {
+  it('is ready, and apply just reloads, when another tab switched to the new version', async () => {
+    const browser = fakeBrowser({ controlled: true })
+    const updater = createUpdater()
+    let reloads = 0
+    let told = 0
+    updater.subscribe(() => void told++)
+    await updater.start(browser.container, () => void reloads++, browser.doc)
+    expect(updater.ready()).toBe(false)
+
+    // The other tab applied the update: the new worker is in charge of this page too.
+    browser.controllerChanged()
+    expect(updater.ready()).toBe(true)
+    expect(told).toBe(1)
+    expect(reloads).toBe(0)
+
+    updater.apply()
+    expect(reloads).toBe(1)
+  })
+
+  it('a first visit is not that: the first worker taking over means nothing', async () => {
+    const browser = fakeBrowser({ controlled: false })
+    const updater = createUpdater()
+    let reloads = 0
+    await updater.start(browser.container, () => void reloads++, browser.doc)
+    browser.controllerChanged()
+    expect(updater.ready()).toBe(false)
+    updater.apply()
+    expect(reloads).toBe(0)
+  })
+})

@@ -19,6 +19,7 @@ import { BuiltFile } from './builder/BuiltFile'
 import { ChallengeFields } from './builder/ChallengeFields'
 import { Field, TextList } from './builder/Field'
 import { QuizFields } from './builder/QuizFields'
+import { useActivity } from '../pwa/activity'
 import styles from './BuilderPage.module.css'
 
 const TAKEN_IDS = LEVELS.map((level) => level.id)
@@ -28,6 +29,9 @@ const FOLDER = 'src/content/levels/'
 export function BuilderPage() {
   const [draft, setDraft] = useState<LevelDraft>(emptyDraft)
   const [built, setBuilt] = useState(false)
+  // Unsaved input is in progress: a new version of the site waits for it.
+  const [blank] = useState(() => JSON.stringify(emptyDraft()))
+  useActivity('builder', JSON.stringify(draft) !== blank)
   const filesHeading = useRef<HTMLHeadingElement>(null)
   const id = useId()
 

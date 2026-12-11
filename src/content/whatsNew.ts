@@ -40,6 +40,11 @@ export const WHATS_NEW: WhatsNewEntry[] = [
     text: 'Headings, small labels and numbers use a new, easier to read font. The pixel lettering now stays on the Pixel Linux Quest logo.',
   },
   {
+    date: '2026-12-11',
+    title: 'Updates apply themselves',
+    text: 'A new version of the site now loads by itself when you are not in the middle of something. In a level, a puzzle or a game it waits until you finish.',
+  },
+  {
     date: '2026-12-10',
     title: 'Stuck? Show me',
     text: 'After three tries on a terminal task, a Show me link appears with the command to type and one line on why it works. You still type it yourself, and it costs no XP.',

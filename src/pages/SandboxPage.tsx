@@ -21,6 +21,7 @@ import {
   type ShellEvent,
   type ShellState,
 } from '../shell'
+import { useActivity } from '../pwa/activity'
 import styles from './SandboxPage.module.css'
 
 const WELCOME = 'Welcome to the Break It sandbox. Every command Pip knows works here. Type help to list them.'
@@ -65,6 +66,9 @@ export function SandboxPage() {
     [],
   )
   const session = useShellSession(sessionOpts)
+  // A session with typed history is in progress: a new version of the site waits for it.
+  const [startHistory] = useState(() => session.state.history.length)
+  useActivity('sandbox', session.state.history.length > startHistory)
   const [pipLine, setPipLine] = useState(START_LINE)
   const [crash, setCrash] = useState<Crash | null>(null)
   const timer = useRef<number | undefined>(undefined)
