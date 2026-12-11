@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-11',
+    title: 'Distro Families is now hands-on',
+    text: 'The level is rebuilt as five tasks in the terminal and a final challenge. You find out what six different machines run by reading their files, and answer questions by running commands. If you had already cleared it, it stays cleared.',
+    to: '/syllabus',
+    toLabel: 'See it in the syllabus',
+  },
+  {
+    date: '2026-12-11',
     title: 'Knowledge breaks',
     text: 'A short comic now sits in the middle of two levels. What is Linux? tells how Linux began as a hobby in Helsinki, and Distro Families shows where you meet Linux in a car. Each takes about a minute.',
     to: '/level/w1-l1-what-is-linux',

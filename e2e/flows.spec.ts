@@ -9,7 +9,7 @@ import { getLevel } from '../src/content/levels'
 const CHALLENGE_ID = 'w2-l4-dig-a-folder'
 const QUIZ_ID = 'w1-l1-what-is-linux'
 
-const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake)$/
+const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake|Start practice)$/
 
 // JavaScript errors anywhere in a flow fail it.
 let errors: string[] = []

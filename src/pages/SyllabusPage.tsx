@@ -23,6 +23,7 @@ const STEP_WORD: Record<TestKind, string> = {
   spot: 'case',
   challenge: 'objective',
   boss: 'objective',
+  tasks: 'terminal step',
 }
 
 function count(n: number, word: string): string {
@@ -129,7 +130,8 @@ export function SyllabusPage() {
           Every time on this page is an estimate, not a measurement. One formula is used for every level: the words in
           its lesson pages, read at {READING_WORDS_PER_MINUTE} words a minute, plus {SECONDS_PER_QUIZ_QUESTION} seconds
           for each quiz question, {SECONDS_PER_SPOT_CASE} seconds for each spot the mistake case and{' '}
-          {SECONDS_PER_OBJECTIVE} seconds for each terminal objective, and one minute for a knowledge break (the short
+          {SECONDS_PER_OBJECTIVE} seconds for each terminal objective (in a level made of tasks, every step typed or
+          answered in its terminals), and one minute for a knowledge break (the short
           comic in some levels), rounded up to a whole minute. A world's time is
           its levels added up.
         </p>

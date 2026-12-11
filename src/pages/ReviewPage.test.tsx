@@ -66,8 +66,8 @@ describe('Review due on the world map', () => {
     saveProgress(1)
     renderAt('/map')
     expect(screen.getByRole('heading', { name: 'Review due' })).toBeInTheDocument()
-    // The first terminal level teaches cat, echo, ls, pwd and whoami.
-    expect(screen.getByText(/5 commands you learned are ready for a quick review: cat, echo, ls and more\./)).toBeInTheDocument()
+    // Distro Families teaches uname, and the first World 2 level cat, echo, ls, pwd and whoami.
+    expect(screen.getByText(/6 commands you learned are ready for a quick review: cat, echo, ls and more\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review')
   })
 

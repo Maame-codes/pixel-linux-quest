@@ -135,12 +135,12 @@ describe('the knowledge break in a level', () => {
   })
 
   it('is not shown again when the lesson is reviewed from the quiz', () => {
-    openLevel('w1-l2-distro-families')
+    openLevel('w1-l1-what-is-linux')
     toEndOfLesson('Take the quiz')
     fireEvent.click(screen.getByRole('button', { name: 'Back to the lesson' }))
     fireEvent.click(screen.getByRole('button', { name: 'Review lesson' }))
     toEndOfLesson('Take the quiz')
-    expect(screen.queryByRole('heading', { name: 'It is in the car' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'A hobby in Helsinki' })).toBeNull()
     expect(screen.getAllByRole('radio').length).toBeGreaterThan(1)
   })
 
@@ -164,7 +164,7 @@ describe('breaks seen in saved progress', () => {
       skippedTo: 0,
     })
     const p = readProgress(old)
-    expect(p).toEqual({ ...JSON.parse(old), breaksSeen: {} })
+    expect(p).toEqual({ ...JSON.parse(old), breaksSeen: {}, tasksDone: {} })
   })
 
   it('a version 1 save loads too', () => {

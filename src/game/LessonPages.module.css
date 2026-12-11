@@ -66,3 +66,13 @@
     font-size: 20px;
   }
 }
+
+/* "Read, page 1 of 3": the page count in a level made of tasks. */
+.count {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--soft-text);
+}

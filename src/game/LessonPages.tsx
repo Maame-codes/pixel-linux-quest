@@ -18,6 +18,8 @@ type LessonPagesProps = {
   levelId?: string
   /** The world's colour, for the current square of the step trail. */
   colour?: string
+  /** In a level made of tasks the level's own trail is above: say the page in words, with no second trail. */
+  plainCount?: boolean
 }
 
 const PIP_LINES = [
@@ -26,7 +28,7 @@ const PIP_LINES = [
   'Almost ready for the quest!',
 ]
 
-export function LessonPages({ pages, finishLabel, onFinish, levelId, colour }: LessonPagesProps) {
+export function LessonPages({ pages, finishLabel, onFinish, levelId, colour, plainCount = false }: LessonPagesProps) {
   const [page, setPageState] = useState(() => (levelId ? loadLessonPlace(levelId, pages.length) : 0))
   const setPage = (change: (p: number) => number) => {
     const to = change(page)
@@ -44,7 +46,13 @@ export function LessonPages({ pages, finishLabel, onFinish, levelId, colour }: L
   return (
     <div className={styles.wrap} ref={top}>
       <h2 className="sr-only">The lesson</h2>
-      <StepTrail total={pages.length} current={page} label={`The lesson, ${page + 1} of ${pages.length}`} colour={colour} />
+      {plainCount ? (
+        <p className={styles.count}>
+          Read, page {page + 1} of {pages.length}
+        </p>
+      ) : (
+        <StepTrail total={pages.length} current={page} label={`The lesson, ${page + 1} of ${pages.length}`} colour={colour} />
+      )}
 
       <div className={styles.text}>
         <Markdown source={pages[page]} glossary />

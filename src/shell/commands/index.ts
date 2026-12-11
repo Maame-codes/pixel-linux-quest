@@ -23,6 +23,7 @@ import { rmdir } from './rmdir'
 import { sudo } from './sudo'
 import { touch } from './touch'
 import { typeCmd } from './type'
+import { uname } from './uname'
 import { wc } from './wc'
 import { whoami } from './whoami'
 
@@ -51,6 +52,7 @@ const ALL: Command[] = [
   tail,
   touch,
   typeCmd,
+  uname,
   wc,
   whoami,
 ]

@@ -8,6 +8,7 @@ import { QuestList } from '../components/QuestList'
 import { StepTrail } from '../components/StepTrail'
 import { explainMistake, lookupCommand, shortenPath } from '../shell'
 import type { ChallengeTest } from '../content/types'
+import { AskCard, AskResult } from './AskCard'
 import { useShellSession } from './useShellSession'
 import { LevelClear } from './LevelClear'
 import { clearSnapshot, loadSnapshot, saveSnapshot } from './levelSnapshots'
@@ -17,6 +18,9 @@ import { countTry, showMeView, type ShowMeView } from './showMe'
 import { TerminalWithMap } from './TerminalWithMap'
 import { mistakeCommand, recordMistake } from './weakSpots'
 import styles from './ChallengePlayer.module.css'
+
+/** Pip's line in a final challenge, where there are no hints. */
+export const NO_HINTS_LINE = 'No hints in the final challenge. Use what you practised in this level.'
 
 const WELCOME = 'Welcome to Pip’s pocket terminal. Type help to see what you can do.'
 
@@ -40,6 +44,12 @@ type ChallengePlayerProps = {
   onCompleted: () => void
   /** The world's colour, for the current square of the step trail. */
   colour?: string
+  /** A task of a level: the card's heading ("Practice"), its restart button and Pip's line when done. */
+  title?: string
+  restartLabel?: string
+  doneLine?: string
+  /** Leave the trail of objectives out (a level with tasks shows the level's own trail). */
+  hideTrail?: boolean
 }
 
 export function ChallengePlayer({
@@ -54,6 +64,10 @@ export function ChallengePlayer({
   recap,
   onCompleted,
   colour,
+  title = 'Quest',
+  restartLabel = 'Restart level',
+  doneLine = 'Quest complete. Nice work, explorer!',
+  hideTrail = false,
 }: ChallengePlayerProps) {
   // An unfinished run from earlier in this visit, if the learner popped out.
   const [snapshot] = useState(() => (levelId ? loadSnapshot(levelId) : null))
@@ -62,6 +76,7 @@ export function ChallengePlayer({
       commands: test.commands,
       seedFs: test.seedFs,
       startDir: test.startDir,
+      host: test.host,
       preRun: test.preRun,
       welcome: WELCOME,
       resume: snapshot,
@@ -93,6 +108,8 @@ export function ChallengePlayer({
   // to the last one, shown until the next command.
   const [guesses, setGuesses] = useState<(number | null)[]>(() => objectives.map(() => null))
   const [verdict, setVerdict] = useState<PredictVerdict | null>(null)
+  // Answer by doing: Pip's line after the right answer, shown until the next command.
+  const [answered, setAnswered] = useState<{ answer: string; text: string } | null>(null)
 
   // Boss levels: a countdown, unless the player turned the timer off.
   const limitMs = test.boss ? test.boss.timeLimitSec * 1000 : null
@@ -151,6 +168,7 @@ export function ChallengePlayer({
         ? { predict: asked, guess, line: asked.proof(result.state, result) }
         : null,
     )
+    setAnswered(null)
     doneRef.current = next
     setDone(next)
 
@@ -159,11 +177,33 @@ export function ChallengePlayer({
       setFailure(failed)
       return
     }
+    finishIfDone(next)
+  }
+
+  function finishIfDone(next: boolean[]) {
     if (next.every(Boolean) && !completeRef.current) {
       completeRef.current = true
       setComplete(true)
       onCompleted()
     }
+  }
+
+  // Answer by doing: the right option completes the current objective, a wrong one is a try.
+  function handleAnswer(right: boolean) {
+    if (stopped || !current?.ask) return
+    const step = currentStep
+    if (!right) {
+      setAttempts((a) => a.map((n, i) => (i === step ? n + 1 : n)))
+      return
+    }
+    const ask = current.ask
+    setAnswered({ answer: ask.options[ask.correct], text: ask.right })
+    setMistake(null)
+    setVerdict(null)
+    const next = doneRef.current.map((d, i) => d || i === step)
+    doneRef.current = next
+    setDone(next)
+    finishIfDone(next)
   }
 
   function restart() {
@@ -179,6 +219,7 @@ export function ChallengePlayer({
     setTimeLeft(limitMs ?? 0)
     setGuesses(objectives.map(() => null))
     setVerdict(null)
+    setAnswered(null)
   }
 
   // Pip's question for the current objective, until its command has run.
@@ -191,10 +232,10 @@ export function ChallengePlayer({
       : { kind: 'hidden' }
 
   let pipLine: string
-  if (complete) pipLine = 'Quest complete. Nice work, explorer!'
+  if (complete) pipLine = doneLine
   else if (failure) pipLine = failure
   else if (timeUp) pipLine = 'The fire spread before you finished. No harm done: try again as often as you like.'
-  else pipLine = mistake ?? current?.hint ?? ''
+  else pipLine = mistake ?? (test.noHints ? NO_HINTS_LINE : (current?.hint ?? ''))
 
   const promptTitle = `${session.state.user}@${session.state.host}: ${shortenPath(
     session.state.cwd,
@@ -205,7 +246,7 @@ export function ChallengePlayer({
 
   return (
     <div className={styles.wrap}>
-      {objectives.length > 1 ? (
+      {objectives.length > 1 && !hideTrail ? (
         <StepTrail
           total={objectives.length}
           current={complete ? -1 : currentStep}
@@ -271,12 +312,12 @@ export function ChallengePlayer({
         <div className={styles.side}>
           <section className={styles.card}>
             <div className={styles.cardHead}>
-              <h2 className={styles.cardTitle}>Quest</h2>
+              <h2 className={styles.cardTitle}>{title}</h2>
               {xp !== undefined ? <span className={styles.xpChip}>+{xp} XP</span> : null}
             </div>
             <QuestList items={questItems} activeIndex={complete ? -1 : currentStep} />
             <PixelButton variant="secondary" onClick={restart} className={styles.restart}>
-              Restart level
+              {restartLabel}
             </PixelButton>
           </section>
 
@@ -305,6 +346,8 @@ export function ChallengePlayer({
 
         <div className={styles.main}>
           {verdict ? <PredictResult verdict={verdict} /> : null}
+          {answered ? <AskResult answer={answered.answer} text={answered.text} /> : null}
+          {!complete && !stopped && current?.ask ? <AskCard key={currentStep} ask={current.ask} onAnswer={handleAnswer} /> : null}
           {asking ? (
             <PredictCard
               key={currentStep}

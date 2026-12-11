@@ -35,6 +35,13 @@ export type Progress = {
    * unknown id is kept, so a save from a later build loses nothing.
    */
   breaksSeen: Record<string, true>
+  /**
+   * For a level made of tasks: how many of its tasks the learner has finished
+   * in the run they are in, so a reload carries on at the next task and not at
+   * task 1. Dropped when the level is cleared. Added without a new version,
+   * like breaksSeen: a save without it means no task finished.
+   */
+  tasksDone: Record<string, number>
 }
 
 const KEY = 'plq.progress'
@@ -43,7 +50,7 @@ export const PROGRESS_VERSION = 2
 const VERSION = PROGRESS_VERSION
 
 export function defaultProgress(): Progress {
-  return { version: VERSION, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0, breaksSeen: {} }
+  return { version: VERSION, completed: {}, clearedAt: {}, introSeen: false, secrets: {}, bonusXp: 0, skippedTo: 0, breaksSeen: {}, tasksDone: {} }
 }
 
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/
@@ -65,8 +72,17 @@ export function clearedDate(p: Progress, id: string): string | null {
 
 /** The progress after clearing a level at `now`. Clearing it again keeps the first date. */
 export function withLevelCleared(p: Progress, id: string, now: Date): Progress {
-  if (p.completed[id]) return p
-  return { ...p, completed: { ...p.completed, [id]: true }, clearedAt: { ...p.clearedAt, [id]: isoUtc(now) } }
+  // A new run of the level starts at its first task.
+  const tasksDone = { ...p.tasksDone }
+  delete tasksDone[id]
+  if (p.completed[id]) return p.tasksDone[id] === undefined ? p : { ...p, tasksDone }
+  return { ...p, completed: { ...p.completed, [id]: true }, clearedAt: { ...p.clearedAt, [id]: isoUtc(now) }, tasksDone }
+}
+
+/** The progress after finishing the first `count` tasks of a level. It never goes down. */
+export function withTasksDone(p: Progress, levelId: string, count: number): Progress {
+  if (!Number.isInteger(count) || count <= (p.tasksDone[levelId] ?? 0)) return p
+  return { ...p, tasksDone: { ...p.tasksDone, [levelId]: count } }
 }
 
 /** The progress after opening a knowledge break. Opening it again changes nothing. */
@@ -111,6 +127,12 @@ export function readProgress(raw: string | null): Progress | null {
     if (parsed.breaksSeen && typeof parsed.breaksSeen === 'object') {
       for (const id of Object.keys(parsed.breaksSeen)) breaksSeen[id] = true
     }
+    const tasksDone: Record<string, number> = {}
+    if (parsed.tasksDone && typeof parsed.tasksDone === 'object') {
+      for (const [id, n] of Object.entries(parsed.tasksDone as Record<string, unknown>)) {
+        if (typeof n === 'number' && Number.isInteger(n) && n > 0) tasksDone[id] = n
+      }
+    }
     return {
       version: VERSION,
       completed,
@@ -120,6 +142,7 @@ export function readProgress(raw: string | null): Progress | null {
       bonusXp,
       skippedTo,
       breaksSeen,
+      tasksDone,
     }
   } catch {
     return null

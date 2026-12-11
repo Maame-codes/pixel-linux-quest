@@ -13,6 +13,7 @@
 // (weakSpots.ts), which counts mistakes: a review neither reads nor changes
 // those counts.
 
+import { taughtCommands } from '../content/levelCommands'
 import { LEVELS } from '../content/levels'
 import { PRACTICE_TASKS, PRACTISABLE, type PracticeTask } from '../content/practice'
 import { registry } from '../shell'
@@ -75,7 +76,7 @@ export function saveReview(record: ReviewRecord): void {
 
 /** The id of the level that teaches a command: the first one, in play order, that unlocks it. */
 export function teachingLevel(command: string): string | null {
-  const level = LEVELS.find((l) => l.test.kind === 'challenge' && l.test.commands.includes(command))
+  const level = LEVELS.find((l) => taughtCommands(l).includes(command))
   return level ? level.id : null
 }
 

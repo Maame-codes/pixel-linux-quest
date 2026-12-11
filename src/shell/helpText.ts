@@ -14,7 +14,7 @@ export function summarySentence(cmd: Command): string {
   return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`
 }
 
-const row = (label: string, text: string) => `  ${label.padEnd(22)} ${text}`
+const row = (label: string, text: string) => `  ${label.padEnd(22)} ${label.length >= 22 ? ' ' : ''}${text}`
 
 /** The help text of a command: usage, what it does, and the options it supports. */
 export function helpText(cmd: Command): string {
