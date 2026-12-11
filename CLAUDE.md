@@ -26,6 +26,63 @@ If any of these cannot be met, say so plainly and stop. Do not ship it and call 
 
 Before reporting a job as complete, walk the changed pages once more as a first-time visitor and list anything that feels unfinished, even if it was not in the task.
 
+## Product direction
+
+Pixel Linux Quest teaches Linux for real work. The course grows in this order:
+
+1. **Linux core, in three tiers:** Beginner (the six worlds), Intermediate, Professional.
+2. **A DevOps path.**
+3. **An SRE path.**
+
+Lessons point towards how a skill is used in real work: reading a log on a server, finding out what a machine runs before installing something on it, moving around a system someone else set up. A lesson says where the learner will meet the skill again, in one sentence, not in a lecture. What is live and what is coming is on the Roadmap page; "Public and private" rule 7 still applies, so ask before adding lesson content beyond the Beginner tier.
+
+## Lesson standard
+
+Every level must meet this from now on. A level built before the standard (see "The learner journey", item 4, and "Content model") stays as it is until it is rebuilt; levels are rebuilt one at a time, when the maintainer says which.
+
+- **About 30 minutes of real learning** for a beginner. The pull request says how the time was estimated.
+- **A level is 5 to 6 tasks.** Each task has three parts:
+  - **Read:** 2 to 4 short pages, about 80 words each at most. Explain why, not only what. Use one concrete, real-world example.
+  - **Do:** the learner types 2 to 4 things in the terminal, with feedback on each.
+  - **Answer by doing:** 1 or 2 questions whose answer can only be found by running commands and reading the output, not by recalling the text.
+- **Beginner mistakes.** Include the mistakes beginners really make and what the error looks like, as real Linux prints it.
+- **One knowledge break** in the middle of the level (see "Knowledge breaks"). A level whose comic has not been supplied yet is built without one, and the pull request says so.
+- **The end:** one challenge with no hints that combines the level's skills, then the recap.
+- **Depth comes from more steps and more practice, never from longer pages.** No walls of text.
+- **Concept levels need the terminal too** (World 1, for example). Find the hands-on angle.
+- **The shell follows the lesson.** If a lesson needs a command, an option or a file that the simulated shell does not have, add it to the shell so that it behaves like real Linux, with tests.
+- **No outside links. Original text only.** Outside courses and books may be used to decide what to cover, never copied or closely reworded.
+- **Voice:** friendly, short sentences. Pip encourages but does not waffle. No filler, no padding, no generic text.
+- **Facts:** every Linux fact matches a real system or a primary source, or is listed under "Facts to check" in the pull request. `lastChecked` is set only when the commands were really run on real Linux (see "Last checked").
+- **Saved progress survives a rebuild.** A level keeps its id, and a learner who cleared the old version keeps the level cleared.
+
+## Knowledge breaks
+
+A knowledge break is a short comic in the middle of a level. It is not a task. In about one minute it tells a piece of Linux history, or shows where Linux is used in the real world. The spec is `design-reference/knowledge-breaks/README.md`, with the finished pictures in `scenes/` and the finished page on desktop and phone in `reference/`.
+
+**Layout rules** (from that README):
+
+- The break is its own step in the level. The progress bar shows it as a yellow "Knowledge break" chip between two task numbers.
+- A heading in Chakra Petch, then "Level N · Level name · about 1 minute".
+- Four numbered panels: two per row on desktop, one per row on a phone.
+- A panel is one picture with either a caption under it (narration) or one speech bubble on it. Never both, and never more than one bubble.
+- The panel number is a small yellow tag in the bottom-left corner of the picture.
+- The speech bubble is white with a 3px dark border, 17px Atkinson Hyperlegible and a stepped pixel tail. It sits at the top of the picture, on the side of the speaker.
+- Pictures use `image-rendering: pixelated`, have their width and height set, and scale to the panel width.
+- Under the panels, a "Knowledge point" box (yellow border, star icon) holds one sentence to remember.
+- The bottom row has a "Read as text" link, a "Next: ..." note and the page's one yellow button, "Back to the lesson".
+- "Read as text" swaps the panels for the same words as a plain numbered list.
+- Every picture has the alt text the README gives for it.
+- No em dashes or en dashes anywhere.
+
+**Rules for the pictures and the words:**
+
+- **The pictures are supplied as finished PNG files** (528 x 304). They are used as they are: never drawn, redrawn, recoloured or generated in a session. A comic with no supplied pictures is not built.
+- **Real people are named but never drawn with a recognisable face.** A figure seen from behind, in shadow or far away is fine.
+- **Every claim in a comic is fact-checked like a lesson:** against a primary source, listed in the pull request. A claim that cannot be confirmed is reworded to what the source supports.
+- **Characters:** Pip, wearing the blue bobble hat, and Dot, a second penguin with a green striped scarf, who already knows Linux and explains things.
+- A comic's words, pictures, alt text and knowledge point are data in the content folder, so a new comic needs no new code.
+
 ## The learner journey
 
 1. **First page** (`/`, `src/pages/TitlePage.tsx`; design in `design-reference/redesign-2/landing.png`, wording in its `copy.md`). Its own top bar (`LandingHeader.tsx`: the logo, then How it works, Worlds, Roadmap and Contribute), not the menu of the pages inside. Then: a sky band split in two, with the headline "Learn Linux the fun way.", the pitch and the one yellow button on the left and the try-it terminal with Pip on the right (the terminal goes under the button on phones); a numbers strip; How it works in three steps; the Your journey trail of every world, one under the other, ending with "Beyond the castle" and a link to the roadmap; a tick list; and "Open source, and growing" with two outlined buttons. Every number and status comes from the content through `src/game/landing.ts` (pure, tested): levels live, worlds on the map, how many worlds are open, and each world's level count ("being built" for a world with no levels yet) and topic. A new visitor's button is "Press start" (the intro story, then the map); a returning learner (a cleared level or a skip ahead) gets "Continue level N" with the world and level title under it, and "Continue to the map" once every open level is cleared. "Start here" on the trail is outlined, so the page has one yellow button. The page uses the shared footer.
@@ -33,7 +90,7 @@ Before reporting a job as complete, walk the changed pages once more as a first-
 2. **Intro story (first visit only, replayable from the map).** A short cutscene of 6 to 8 scenes where Pip tells how Linux came about. Pixel art panel on top, speech bubble text below, NEXT and SKIP buttons. Ends with "Now it's your turn" and goes to the world map. Outline in "Intro story" below.
 3. **World map** (`/map`, `MapPage.tsx`; the pure, tested model is `src/game/worldTrail.ts`). A sky band headed "Your journey" holds the trail: the six worlds as icon tiles (real buttons) joined by a dashed line, green up to the current world. Above a tile: a flag (cleared), Pip (you are here) or a padlock (locked); below it the name and the state (Cleared, You are here, the level count, or Locked). Under the band, one panel shows the selected world (the current one by default), with a top bar in the world's colour: its icon, "World N" and levels cleared, name, description and one yellow button ("Continue level N", "Start level 1" or "Replay"), and its levels in order (tick Done, star Next, padlock Locked; Done and Next are links). The trail is vertical on phones. Notices (certificate ready, review due, weak spots) are rows under the panel with outlined buttons. Worlds unlock in order. Each world has 3 to 5 levels. **Skip ahead** (`/skip/2`, `/skip/3`): a locked World 2 or World 3 shows its level count on the trail and a plain "Skip ahead" link in its panel. It opens a short test about the worlds being skipped (`src/content/skipTests.ts`): original quiz questions for World 1, and for World 3 also one terminal task per World 2 level, taken from the practice pool, with 4 commands each and no hints. At most one item may be missed. Passing sets `skippedTo` in progress, which opens every world up to that one (`isWorldUnlocked`); it clears no level, so there is no XP and no badge, and the skipped levels stay playable. Not passing costs nothing: the result lists TOPICS TO REVIEW with links to the levels that teach what was missed, and TRY AGAIN. Scoring is in `src/game/skipAhead.ts` (pure, tested). After a skip, CONTINUE goes to the world skipped to.
    **Syllabus** (`/syllabus`, Syllabus in the footer; `src/pages/SyllabusPage.tsx`, the pure, tested model is `src/game/syllabus.ts`). A read-only page, the same for everyone whatever is unlocked: every world of the track and every level, with its title, what you learn (the level's own `recap`), the commands it teaches (those it is the first level to unlock, by `teachingLevel` from `src/game/review.ts`), the kind of test (quiz, terminal challenge, spot the mistake, boss) with its number of questions, cases or objectives, and about how long it takes. A world with no levels yet shows only its name, colour and icon and "Coming later". Level titles are plain text and the only link is "Go to the map", so nothing jumps a lock. The time is one formula, written at the top of `syllabus.ts` and in plain words on the page: the words in the lesson pages at 150 words a minute, plus 30 seconds per quiz question, 45 per spot case and 45 per terminal objective, rounded up to a whole minute; a world is the sum of its levels and the course the sum of its worlds. The four numbers are assumptions, not measurements, and every time is shown as "About N minutes". Nothing is typed twice, so a new level appears here by itself.
-4. **Level = lesson, then test.**
+4. **Level = lesson, then test.** This is how the levels built so far work. New and rebuilt levels follow the "Lesson standard" above.
    - **Lesson pages:** 2 to 4 short pages, one idea per page, with small examples. Pip can comment in a speech bubble. Learner clicks NEXT through them.
    - **Test:** a **terminal challenge** (quest objectives checked against the simulated shell), a **quiz** (multiple choice, for topics that can't be practised in a terminal, like history or distros), or **spot the mistake** (a short terminal session in which a command failed, and the learner picks what went wrong).
    - Learner can go back to the lesson pages during the test.
@@ -307,7 +364,7 @@ The privacy page says plainly what is and is not collected today, and that it wi
 
 ## Rules
 
-- Keep lessons short and friendly. Assume the learner has never used a terminal.
+- Keep lesson pages short and friendly (a level is long, its pages are not: see "Lesson standard"). Assume the learner has never used a terminal.
 - No em dashes in any on-screen text (lessons, quizzes, Pip's lines, buttons, labels, the intro story). Use commas, full stops or hyphens instead.
 - Every technical fact in a lesson must be correct for a real Linux system. If unsure, say so in your summary so the maintainer can check it.
 - Keep components small and typed. No `any`.
