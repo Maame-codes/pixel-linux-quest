@@ -1,26 +1,26 @@
 import { describe, expect, it } from 'vitest'
 
 import { createShellState, runCommand, shortenPath } from '../../shell'
+import { terminalsOf } from '../levelCommands'
 import { LEVELS } from './index'
 
 const challenges = LEVELS.filter((level) => level.test.kind === 'challenge')
+/** Every terminal of every challenge level: a level made of tasks has one per task, then its final challenge. */
+const terminals = challenges.flatMap((level) => terminalsOf(level).map((t) => ({ level, id: t.name === 'challenge' ? level.id : `${level.id}, ${t.name}`, test: t.test })))
 
 describe('predict, then run', () => {
   it('every World 2 and World 3 challenge level has at least one predict question', () => {
     for (const level of challenges.filter((l) => l.world === 2 || l.world === 3)) {
-      if (level.test.kind !== 'challenge') continue
-      const count = level.test.objectives.filter((o) => o.predict).length
+      const count = terminalsOf(level).flatMap((t) => t.test.objectives).filter((o) => o.predict).length
       expect(count, level.id).toBeGreaterThanOrEqual(1)
     }
   })
 
-  for (const level of challenges) {
-    if (level.test.kind !== 'challenge') continue
-    const test = level.test
+  for (const { id, test } of terminals) {
     const predicted = test.objectives.filter((o) => o.predict)
     if (predicted.length === 0) continue
 
-    describe(level.id, () => {
+    describe(id, () => {
       it('asks well formed questions', () => {
         for (const obj of predicted) {
           const p = obj.predict!
@@ -47,12 +47,13 @@ describe('predict, then run', () => {
       })
 
       it('points at a line that is really on screen after the answer runs', () => {
-        let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir })
+        let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
         for (const line of test.preRun ?? []) state = runCommand(state, line, { commands: test.commands }).state
         for (const obj of test.objectives) {
           const result = runCommand(state, obj.answer, { commands: test.commands })
           state = result.state
-          expect(obj.check(state, result), obj.id).toBe(true)
+          // A question (answer by doing) is completed by picking an option, never by a command.
+          if (!obj.ask) expect(obj.check(state, result), obj.id).toBe(true)
           if (!obj.predict) continue
 
           const line = obj.predict.proof(state, result)
@@ -67,9 +68,7 @@ describe('predict, then run', () => {
   }
 
   it('does not always put the right answer in the same place', () => {
-    const places = challenges.flatMap((level) =>
-      level.test.kind === 'challenge' ? level.test.objectives.flatMap((o) => (o.predict ? [o.predict.correct] : [])) : [],
-    )
+    const places = terminals.flatMap(({ test }) => test.objectives.flatMap((o) => (o.predict ? [o.predict.correct] : [])))
     expect(new Set(places).size).toBe(3)
   })
 
@@ -77,17 +76,18 @@ describe('predict, then run', () => {
     // Spot checks against the real output, so a changed level cannot leave a wrong "right" answer behind.
     const run = (id: string, objective: string) => {
       const level = LEVELS.find((l) => l.id === id)!
-      if (level.test.kind !== 'challenge') throw new Error('not a challenge')
-      let state = createShellState({ seedFs: level.test.seedFs, cwd: level.test.startDir })
-      for (const obj of level.test.objectives) {
-        const result = runCommand(state, obj.answer, { commands: level.test.commands })
-        state = result.state
-        if (obj.id === objective) return { line: obj.predict!.proof(state, result), result, predict: obj.predict! }
+      for (const { test } of terminalsOf(level)) {
+        let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+        for (const obj of test.objectives) {
+          const result = runCommand(state, obj.answer, { commands: test.commands })
+          state = result.state
+          if (obj.id === objective) return { line: obj.predict!.proof(state, result), result, predict: obj.predict! }
+        }
       }
       throw new Error(`no objective ${objective}`)
     }
     expect(run('w2-l1-first-commands', 'pwd').line).toBe('/home/pip')
-    expect(run('w2-l2-moving-around', 'cave').line).toBe('pip@island:~/cave$')
+    expect(run('w2-l2-moving-around', 't1-cave').line).toBe('pip@island:~/cave$')
     expect(run('w2-l3-finding-your-way', 'abs').line).toMatch(/:\/var\/log\$$/)
     expect(run('w2-l4-dig-a-folder', 'look').line).toBe('notes.txt  snacks')
     expect(run('w2-l5-getting-help', 'history').line).toMatch(/^\d+\s+history$/)

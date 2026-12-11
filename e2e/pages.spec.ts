@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 import { LEVELS } from '../src/content/levels'
-import type { Objective } from '../src/content/types'
+import type { Level, Objective } from '../src/content/types'
 
 /** A save with every level cleared, so pages show their "played" state too. */
 const FULL_SAVE: Record<string, string> = {
@@ -75,6 +75,28 @@ async function playSteps(page: Page, steps: Objective[]): Promise<void> {
     await expect(card).toContainText(step.ask.question)
     await card.getByRole('radio').nth(step.ask.correct).click()
     await card.getByRole('button', { name: 'Check answer' }).click()
+  }
+}
+
+/** The steps before the first question of a terminal: after them, the question card is on screen. */
+function upToFirstQuestion(steps: Objective[]): Objective[] {
+  return steps.slice(0, steps.findIndex((step) => step.ask))
+}
+
+/** A level made of tasks, played up to its knowledge break. */
+function breakInTheMiddle(level: Level): PageCheck {
+  return {
+    name: `${level.id}, the knowledge break in the middle`,
+    path: `/level/${level.id}`,
+    shows: LESSON_BUTTONS,
+    open: async (page) => {
+      for (const task of level.tasks!.slice(0, level.breakAfterTask ?? 0)) {
+        await startTest(page)
+        await playSteps(page, task.practice.objectives)
+        await page.getByRole('button', { name: 'Next', exact: true }).click()
+      }
+      await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
+    },
   }
 }
 
@@ -355,7 +377,7 @@ const PAGES: PageCheck[] = [
       shows: LESSON_BUTTONS,
       open: async (page) => {
         await startTest(page)
-        await playSteps(page, level.tasks![0].practice.objectives.slice(0, 1))
+        await playSteps(page, upToFirstQuestion(level.tasks![0].practice.objectives))
         await expect(page.getByTestId('ask-card')).toBeVisible()
       },
     },
@@ -366,7 +388,7 @@ const PAGES: PageCheck[] = [
       shows: LESSON_BUTTONS,
       open: async (page) => {
         await startTest(page)
-        await playSteps(page, level.tasks![0].practice.objectives.slice(0, 1))
+        await playSteps(page, upToFirstQuestion(level.tasks![0].practice.objectives))
         await expect(page.getByTestId('ask-card')).toBeVisible()
       },
     },
@@ -380,19 +402,7 @@ const PAGES: PageCheck[] = [
         await expect(page.getByRole('status', { name: 'Task done' })).toBeVisible()
       },
     },
-    {
-      name: `${level.id}, the knowledge break in the middle`,
-      path: `/level/${level.id}`,
-      shows: LESSON_BUTTONS,
-      open: async (page) => {
-        for (const task of level.tasks!.slice(0, level.breakAfterTask ?? 0)) {
-          await startTest(page)
-          await playSteps(page, task.practice.objectives)
-          await page.getByRole('button', { name: 'Next', exact: true }).click()
-        }
-        await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
-      },
-    },
+    ...(level.knowledgeBreak ? [breakInTheMiddle(level)] : []),
     {
       name: `${level.id}, the final challenge`,
       path: `/level/${level.id}`,
@@ -411,7 +421,7 @@ const PAGES: PageCheck[] = [
       shows: /Final challenge/,
       open: async (page) => {
         if (level.test.kind !== 'challenge') return
-        await playSteps(page, level.test.objectives.slice(0, 1))
+        await playSteps(page, upToFirstQuestion(level.test.objectives))
         await expect(page.getByTestId('ask-card')).toBeVisible()
       },
     },

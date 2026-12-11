@@ -22,8 +22,8 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-11',
-    title: 'Distro Families is now hands-on',
-    text: 'The level is rebuilt as five tasks in the terminal and a final challenge. You find out what six different machines run by reading their files, and answer questions by running commands. If you had already cleared it, it stays cleared.',
+    title: 'Two levels are now hands-on: Distro Families and Moving Around',
+    text: 'Both are rebuilt as five tasks in the terminal and a final challenge. You read a little, type a lot, and answer questions by running commands. Moving Around also teaches cd - for jumping back. If you had already cleared them, they stay cleared.',
     to: '/syllabus',
     toLabel: 'See it in the syllabus',
   },
