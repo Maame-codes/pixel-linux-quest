@@ -129,20 +129,20 @@ describe('drawWorldCard', () => {
       },
       measureText(text: string) {
         // A stand-in for measuring: every glyph as wide as the font size, wider than the real font.
-        return { width: text.length * parseInt(this.font, 10) }
+        return { width: text.length * parseInt(this.font.replace(/^700 /, ''), 10) }
       },
     }
     return { ctx: ctx as unknown as CanvasRenderingContext2D, texts, raw: ctx }
   }
 
-  it('writes the heading, world, name, XP and date in Pixelify Sans', () => {
+  it('writes the heading, world, name, XP and date in Chakra Petch', () => {
     const { ctx, texts, raw } = fakeContext()
     drawWorldCard(ctx, { world: 3, name: 'File Forest', xp: 240, date: '8 DEC 2026' })
     const words = texts.map((t) => t.text)
     for (const w of ['WORLD COMPLETE', 'WORLD 3', 'FILE FOREST', '240 XP', '8 DEC 2026', 'PIXEL LINUX QUEST']) {
       expect(words).toContain(w)
     }
-    for (const t of texts) expect(t.font).toContain('"Pixelify Sans"')
+    for (const t of texts) expect(t.font).toContain('"Chakra Petch"')
     expect(raw.imageSmoothingEnabled).toBe(false)
   })
 
@@ -163,7 +163,7 @@ describe('drawWorldCard', () => {
     const { ctx, texts } = fakeContext()
     const player = 'W'.repeat(40)
     drawWorldCard(ctx, { world: 1, name: 'Penguin Island', xp: 120, date: '1 JAN 2027', player })
-    expect(parseInt(texts.find((t) => t.text === player)?.font ?? '', 10)).toBe(16)
+    expect(parseInt((texts.find((t) => t.text === player)?.font ?? '').replace(/^700 /, ''), 10)).toBe(16)
     for (const t of texts) expect(t.text).not.toMatch(/certif/i)
   })
 
@@ -172,14 +172,14 @@ describe('drawWorldCard', () => {
     drawWorldCard(ctx, { world: 1, name: 'Penguin Island', xp: 120, date: '1 JAN 2027' })
     const heading = texts.filter((t) => t.text === 'WORLD COMPLETE')
     expect(heading.map((t) => t.fill)).toEqual([C.deep, C.yellow])
-    expect(heading[1].font.startsWith('48px')).toBe(true)
+    expect(heading[1].font.startsWith('700 48px')).toBe(true)
   })
 
   it('shrinks a long world name to fit, in steps of 8px, never under 16px', () => {
     const { ctx, texts } = fakeContext()
     drawWorldCard(ctx, { world: 2, name: 'A very long world name indeed', xp: 10, date: '1 JAN 2027' })
     const name = texts.find((t) => t.text === 'A VERY LONG WORLD NAME INDEED')
-    const size = parseInt(name?.font ?? '', 10)
+    const size = parseInt((name?.font ?? '').replace(/^700 /, ''), 10)
     expect(size % 8).toBe(0)
     expect(size).toBeLessThan(40)
     expect(size).toBeGreaterThanOrEqual(16)

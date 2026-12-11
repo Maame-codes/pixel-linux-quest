@@ -16,6 +16,8 @@
 }
 
 .logo {
+  font-family: var(--font-logo);
+  font-weight: 600;
   margin: var(--space-3) 0 0;
   font-size: 64px;
   line-height: 1.1;

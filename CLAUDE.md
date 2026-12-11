@@ -79,11 +79,12 @@ Hosted on Vercel as a static site. Today it has no backend and no accounts; both
 
 ## Design system
 
-Match `design-reference/redesign/` (README.md, icons.md and the screenshots of the map, a lesson, the sandbox, the badges and the Break Room). The two older mockups in `design-reference/` show the look before the redesign. The numbers in the screenshots are sample data.
+Match `design-reference/redesign/` (README.md, icons.md and the screenshots of the map, a lesson, the sandbox, the badges and the Break Room), with the heading font of `design-reference/redesign-2/` (its README.md and map.png; the screenshots in `redesign/` still show the older pixel headings). The two older mockups in `design-reference/` show the look before the redesign. The numbers in the screenshots are sample data.
 
 - **Palette (Sweetie 16):** purple `#5d275d`, red `#b13e53`, bg `#1a1c2c`, deep `#0f1020`, panel `#333c57`, panel-2 `#29366f`, blue `#3b5dc9`, sky `#41a6f6`, cyan `#73eff7`, white `#f4f4f4`, soft-text `#c5d2db`, grey `#94b0c2`, slate `#566c86`, yellow `#ffcd75`, orange `#ef7d57`, lime `#a7f070`, green `#38b764`.
 - **Fonts (Google Fonts, self-hosted):** latin woff2 files live in `src/assets/fonts/`, each with its OFL licence file next to it.
-  - **Pixelify Sans** (500 and 600) for the logo, page headings and small pixel labels like "Pip says" only. Never for paragraphs, buttons or the menu.
+  - **Chakra Petch** (600 and 700) for page headings, small labels like "Pip says" and numbers (`--font-head`). Headings are 700, small labels 600. Never for paragraphs, buttons or the menu. Text drawn on the world cards and the certificate uses it too.
+  - **Pixelify Sans** (600) for the "Pixel Linux Quest" logo text only (`--font-logo`). Nothing else uses it.
   - **Atkinson Hyperlegible** (400 and 700) for everything else that is read: buttons, the menu, lessons, Pip's bubbles, quiz options, the intro story and other body text. 20 to 22px with line-height 1.5 (small meta lines may go down to 16px).
   - **IBM Plex Mono** (400) for the terminal and code.
   - Labels are sentence case ("Back to map"), not capitals.

@@ -55,7 +55,7 @@ test('the site opens offline after the first visit, deep links too', async ({ pa
   // The fonts came from the copy as well.
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready
-    return document.fonts.check('600 20px "Pixelify Sans"') && document.fonts.check('20px "Atkinson Hyperlegible"')
+    return document.fonts.check('700 20px "Chakra Petch"') && document.fonts.check('20px "Atkinson Hyperlegible"')
   })
   expect(fonts).toBe(true)
 })

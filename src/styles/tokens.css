@@ -25,8 +25,10 @@
   --night: #29366f;
 
   /* Font stacks (self-hosted primary, real fallbacks) */
-  /* Pixelify Sans: the logo, page headings and small pixel labels. */
-  --font-head: 'Pixelify Sans', 'Trebuchet MS', Verdana, sans-serif;
+  /* Chakra Petch: headings, small labels like "Pip says" and numbers. */
+  --font-head: 'Chakra Petch', 'Trebuchet MS', Verdana, sans-serif;
+  /* Pixelify Sans: the "Pixel Linux Quest" logo text and nothing else. */
+  --font-logo: 'Pixelify Sans', 'Trebuchet MS', Verdana, sans-serif;
   /* Atkinson Hyperlegible: body text, buttons and menu items. */
   --font-read: 'Atkinson Hyperlegible', 'Segoe UI', Verdana, sans-serif;
   --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;

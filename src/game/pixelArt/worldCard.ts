@@ -1,5 +1,5 @@
 // The WORLD COMPLETE card: pixel art drawn on a PixelCanvas, then painted onto
-// an HTML canvas at CARD_SCALE with the text in Pixelify Sans on top.
+// an HTML canvas at CARD_SCALE with the text in Chakra Petch on top.
 
 import { ICON_COLOURS, ICONS } from '../../components/iconData'
 import { getWorld } from '../../content/worlds'
@@ -283,16 +283,16 @@ export type CardText = {
   player?: string
 }
 
-export const CARD_FONT = '"Pixelify Sans", "Trebuchet MS", Verdana, sans-serif'
+export const CARD_FONT = '"Chakra Petch", "Trebuchet MS", Verdana, sans-serif'
 const FONT = CARD_FONT
 
 /** Text in the pixel font, shrunk in steps of 8px (the font's grid) until it fits. */
 export function fitText(ctx: CanvasRenderingContext2D, text: string, size: number, maxWidth: number): void {
   let s = size
-  ctx.font = `${s}px ${FONT}`
+  ctx.font = `700 ${s}px ${FONT}`
   while (s > 16 && ctx.measureText(text).width > maxWidth) {
     s -= 8
-    ctx.font = `${s}px ${FONT}`
+    ctx.font = `700 ${s}px ${FONT}`
   }
 }
 
@@ -320,7 +320,7 @@ export function drawWorldCard(ctx: CanvasRenderingContext2D, text: CardText): vo
   shadowText(ctx, 'WORLD COMPLETE', centre, 44, C.yellow)
 
   ctx.textAlign = 'left'
-  ctx.font = `24px ${FONT}`
+  ctx.font = `700 24px ${FONT}`
   ctx.fillStyle = C.cyan
   ctx.fillText(`WORLD ${text.world}`, left, 140)
 
@@ -330,7 +330,7 @@ export function drawWorldCard(ctx: CanvasRenderingContext2D, text: CardText): vo
   // Under the name the text keeps left of the landmark.
   const column = (LANDMARK_X - 68) * s
   const pair = (label: string, value: string, y: number, size: number, colour: string) => {
-    ctx.font = `24px ${FONT}`
+    ctx.font = `700 24px ${FONT}`
     ctx.fillStyle = C.grey
     ctx.fillText(label, left, y)
     fitText(ctx, value, size, column)
@@ -349,7 +349,7 @@ export function drawWorldCard(ctx: CanvasRenderingContext2D, text: CardText): vo
   }
 
   ctx.textAlign = 'center'
-  ctx.font = `24px ${FONT}`
+  ctx.font = `700 24px ${FONT}`
   ctx.fillStyle = C.grey
   ctx.fillText('PIXEL LINUX QUEST', centre, FOOTER_Y * s + (CARD_H - FOOTER_Y) * s / 2 - 12)
 }
