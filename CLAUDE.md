@@ -67,7 +67,7 @@ A knowledge break is a short comic in the middle of a level. It is not a task. I
 - Four numbered panels: two per row on desktop, one per row on a phone.
 - A panel is one picture with either a caption under it (narration) or one speech bubble on it. Never both, and never more than one bubble.
 - The panel number is a small yellow tag in the bottom-left corner of the picture.
-- The speech bubble is white with a 3px dark border, 17px Atkinson Hyperlegible and a stepped pixel tail. It sits at the top of the picture, on the side of the speaker.
+- The speech bubble is white with a 3px dark border, 17px Atkinson Hyperlegible and a stepped pixel tail. It sits at the top of the picture, on the side of the speaker. One exception: at the Extra large text size on a phone (700px wide or less) a long bubble would cover most of its picture, so the bubble sits under the picture, with its tail pointing up on the speaker's side (the last rule in `KnowledgeBreak.module.css`; checked in `e2e/knowledge-break.spec.ts`).
 - Pictures use `image-rendering: pixelated`, have their width and height set, and scale to the panel width.
 - Under the panels, a "Knowledge point" box (yellow border, star icon) holds one sentence to remember.
 - The bottom row has a "Read as text" link, a "Next: ..." note and the page's one yellow button, "Back to the lesson".

@@ -56,7 +56,7 @@ function Panel({ panel, number }: { panel: ComicPanel; number: number }) {
           </p>
         ) : null}
         {words.kind === 'bubble' ? (
-          <p className={`${styles.bubble} ${words.side === 'right' ? styles.right : styles.left}`}>
+          <p className={`${styles.bubble} ${words.side === 'right' ? styles.right : styles.left}`} data-testid="comic-bubble">
             <span className="sr-only">{words.speaker} says: </span>
             {words.text}
             <svg className={styles.tail} viewBox="0 0 7 4" width="21" height="12" shapeRendering="crispEdges" aria-hidden="true">
@@ -65,7 +65,7 @@ function Panel({ panel, number }: { panel: ComicPanel; number: number }) {
             </svg>
           </p>
         ) : null}
-        <span className={styles.number} aria-hidden="true">
+        <span className={styles.number} aria-hidden="true" data-testid="comic-number">
           {number}
         </span>
       </div>
