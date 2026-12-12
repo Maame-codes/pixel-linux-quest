@@ -382,6 +382,16 @@ const PAGES: PageCheck[] = [
       await page.getByRole('textbox').fill(steps[asked].answer)
       await page.getByRole('textbox').press('Enter')
       await expect(page.getByRole('status', { name: 'Your prediction' })).toBeVisible()
+      // New names fade in on the folder map. Let that finish, so the page is
+      // checked as the learner sees it and not half way through the fade.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+            .map((animation) => animation.finished.catch(() => undefined)),
+        ),
+      )
     },
   },
   ...LEVELS.flatMap((level): PageCheck[] => [
