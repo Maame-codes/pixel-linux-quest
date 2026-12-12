@@ -19,6 +19,7 @@ import {
   EMBED_COMMANDS,
   EMBED_EXAMPLE_TASKS,
   lessonFacts,
+  levelKinds,
   LICENCE_NOTE,
   matchKey,
   matchMeanings,
@@ -56,6 +57,13 @@ describe('for teachers: the facts', () => {
     }
     expect(worlds.reduce((sum, w) => sum + w.levels, 0)).toBe(LEVELS.length)
     expect(fact('content')).toContain(`${worlds.length} worlds are open, with ${LEVELS.length} levels in all`)
+    // How many levels are made of tasks, and what the others end with, counted too.
+    const inTasks = LEVELS.filter((l) => l.tasks !== undefined).length
+    expect(fact('content')).toContain(`${inTasks} levels are made of tasks in the terminal`)
+    expect(levelKinds()).toBe(fact('content').slice(fact('content').indexOf('. ') + 2))
+    const others = LEVELS.filter((l) => l.tasks === undefined)
+    expect(fact('content').includes('a quiz')).toBe(others.some((l) => l.test.kind === 'quiz'))
+    expect(fact('content').includes('spot the mistake')).toBe(others.some((l) => l.test.kind === 'spot'))
   })
 
   it('describes the skip ahead tests with their real sizes', () => {

@@ -21,6 +21,20 @@ export type WhatsNewEntry = {
 
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
+    date: '2026-12-12',
+    title: 'How a System Boots is now hands-on',
+    text: 'You follow a boot from the power button to the login prompt, by reading what each stage leaves behind on a running system. In the last task you find out why a web shop did not come back after a restart. If you had already cleared the level, it stays cleared.',
+    to: '/map',
+    toLabel: 'Find it on the map',
+  },
+  {
+    date: '2026-12-12',
+    title: 'What is Linux? is now hands-on',
+    text: 'The first level is rebuilt as five tasks in the terminal and a final challenge. You ask a real kernel its name, read the licence of the Linux code and find out why a web shop was slow. If you had already cleared it, it stays cleared.',
+    to: '/level/w1-l1-what-is-linux',
+    toLabel: 'Play What is Linux?',
+  },
+  {
     date: '2026-12-11',
     title: 'Two levels are now hands-on: Distro Families and Moving Around',
     text: 'Both are rebuilt as five tasks in the terminal and a final challenge. You read a little, type a lot, and answer questions by running commands. Moving Around also teaches cd - for jumping back. If you had already cleared them, they stay cleared.',

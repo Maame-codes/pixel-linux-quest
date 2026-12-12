@@ -21,9 +21,9 @@ import {
 // on a machine of its own, the "It is in the car" knowledge break after the
 // third, and a final challenge with no hints.
 //
-// The learner has not met the terminal yet (World 2 teaches it), so this
-// level lends them `cat` and `ls` with every step spelled out, and teaches
-// one command of its own, `uname`.
+// The learner has only used the terminal in What is Linux? (World 2 teaches
+// it properly), so this level lends them `cat` and `ls` with every step
+// spelled out, and teaches one command of its own, `uname`.
 
 const HOME = '/home/pip'
 const COMMANDS = ['cat', 'ls', 'uname']
@@ -49,7 +49,7 @@ const tasks: LessonTask[] = [
     pages: [
       'You met the **kernel** in the last level: the core that talks to the hardware. Nobody installs a kernel on its own.\n\nYou install a **distribution**, or distro: the Linux kernel bundled with programs and tools, ready to install and use. A distro adds the shell, a way to install software, and sensible settings. There are hundreds of them.',
       'Picture a small company. Its website runs on a server with Ubuntu. Its database server runs Rocky Linux. A developer\'s laptop runs Fedora.\n\nThree distros, three sets of tools. Underneath, they all run the same Linux kernel. That is why what you learn here works on every one of them.',
-      'From here on you work in a **terminal**: you type a command, press Enter, and read what comes back.\n\nYour first command is `cat`. It prints a file. Every distro describes itself in one file:\n\n`cat /etc/os-release`\n\nType it exactly. Spaces, slashes and lower case all matter. A typo gets you an error message, never a broken computer.',
+      'To find out which distro a machine runs, you ask the machine. You already know the tool: `cat` prints a file.\n\nEvery distro describes itself in one file, in the same place:\n\n`cat /etc/os-release`\n\nType it exactly. Spaces, slashes and small letters all matter. A typo gets you an error message, never a broken computer.',
     ],
     practice: practice(UBUNTU_HOST, ubuntuServer(), [
       {

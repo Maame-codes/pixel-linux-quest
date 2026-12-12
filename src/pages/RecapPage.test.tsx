@@ -1,12 +1,16 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { App } from '../App'
 import { reloadSettings } from '../arcade/settings'
 import { getLevel, getLevelsByWorld, LEVELS } from '../content/levels'
 import { defaultProgress } from '../game/progress'
 import { recapsByWorld } from '../game/recaps'
+import { QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 const W1 = getLevelsByWorld(1).map((l) => l.id)
 
@@ -126,7 +130,7 @@ describe('recap on the level clear screen', () => {
   })
 
   it('shows after a quiz is passed, and not after a failed one', () => {
-    const level = getLevel(W1[0])!
+    const level = QUIZ_LEVEL
     if (level.test.kind !== 'quiz') throw new Error('expected a quiz')
     const questions = level.test.questions
     renderAt(`/level/${level.id}`)

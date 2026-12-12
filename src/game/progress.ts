@@ -1,4 +1,5 @@
 import { getLevel, getLevelsByWorld, LEVELS } from '../content/levels'
+import { taughtCommands } from '../content/levelCommands'
 import { WORLDS } from '../content/worlds'
 
 /**
@@ -235,11 +236,15 @@ export function nextLevelInWorld(p: Progress, world: number): string | null {
   return next ? next.id : null
 }
 
-/** Every command taught in a challenge level the player has unlocked. */
+/**
+ * Every command taught in a level the player has unlocked. A command a level
+ * only lends (see `taughtCommands`) is not unlocked by it: What is Linux?
+ * lets a new learner type `ls`, and `ls` still unlocks in World 2.
+ */
 export function unlockedCommands(p: Progress): string[] {
   const names = new Set<string>()
   for (const lvl of LEVELS) {
-    if (lvl.test.kind === 'challenge' && isLevelUnlocked(p, lvl.id)) lvl.test.commands.forEach((c) => names.add(c))
+    if (isLevelUnlocked(p, lvl.id)) taughtCommands(lvl).forEach((c) => names.add(c))
   }
   return [...names].sort()
 }
