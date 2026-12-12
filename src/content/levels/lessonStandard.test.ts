@@ -453,6 +453,15 @@ describe('First Commands', () => {
     expect(sameOnARealTerminal('gear  island-map.txt  welcome.txt')).toBe(true)
   })
 
+  it('prints no name with a capital letter in a listing: the checking job sorts those first, the site does not', () => {
+    for (const p of played().filter((x) => x.line.startsWith('ls') && x.code === 0)) {
+      const names = p.stdout.split('\n').map((l) => l.split(/\s+/).pop() ?? '')
+      for (const name of p.line.includes('l') && p.line.includes('-') ? names.slice(1) : p.stdout.split(/\s+/)) {
+        expect(name, `${p.line}: ${name}`).toBe(name.toLowerCase())
+      }
+    }
+  })
+
   it('never lists the home folder with -la, where the line for .. would differ on a real Ubuntu', () => {
     for (const test of terminals) {
       let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
@@ -461,7 +470,11 @@ describe('First Commands', () => {
         const before = state.cwd
         const result = runCommand(state, step.answer, { commands: test.commands })
         state = result.state
-        if (/^ls -(la|al)$/.test(step.answer)) expect(before, step.id).not.toBe('/home/pip')
+        if (/^ls -(la|al)$/.test(step.answer)) {
+          expect(before, step.id).not.toBe('/home/pip')
+          // Nor directly under a folder the container already has, like /srv.
+          expect(before.split('/').length, step.id).toBeGreaterThan(3)
+        }
       }
     }
   })
@@ -482,8 +495,8 @@ describe('First Commands', () => {
       ['island', '/home/pip'],
       ['island', '/home/pip'],
       ['island', '/home/pip'],
-      ['web-01', '/srv/shop'],
-      ['db-01', '/srv/backups'],
+      ['web-01', '/srv/www/shop'],
+      ['db-01', '/srv/db/backups'],
     ])
   })
 })

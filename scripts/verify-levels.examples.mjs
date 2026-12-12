@@ -76,6 +76,7 @@ export function lessonChecks({ dir, file }) {
         'ls -la': { run: 'ls -la' },
         'ls -l -a': { run: 'ls -l -a' },
         'ls -la gear': { run: 'ls -la gear' },
+        'ls -l gear': { run: 'ls -l gear' },
         LS: { run: 'LS' },
         'ls-l': { run: 'ls-l' },
       },

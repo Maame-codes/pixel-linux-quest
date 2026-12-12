@@ -20,7 +20,10 @@ import type { Ask, ChallengeTest, LessonTask, Level, Objective } from '../types'
 //
 // `ls -la` is never run in the home folder itself: its line for `..` would be
 // /home, which on a real Ubuntu holds other users' folders too, so its link
-// count would differ from the seed's. It is run in gear and under /srv.
+// count would differ from the seed's. It is run in gear and two folders deep
+// under /srv, where the folder above is one the seed made. Names that `ls`
+// prints are in small letters: the checking job's locale sorts capitals
+// first, and the site sorts them in with the rest.
 
 const HOME = '/home/pip'
 const COMMANDS = ['cat', 'echo', 'ls', 'pwd', 'whoami']
@@ -44,34 +47,38 @@ const caves = (): DirNode =>
 
 /** Task 5: the web shop's folder on a server, as a colleague left it. */
 const WEB = 'web-01'
-const SHOP = '/srv/shop'
+const SHOP = '/srv/www/shop'
 const webServer = (): DirNode =>
   dir({
     home: dir({ pip: dir({}) }),
     srv: dir({
-      shop: dir({
-        '.deploy-info': file('Version 4.2, deployed on 2026-12-01.'),
-        'README.txt': file('This is the web shop. Its pages are in site. Do not edit them by hand: every change goes through a deploy.'),
-        logs: dir({ 'shop.log': file('2026-12-01 09:14 shop started') }),
-        site: dir({ 'index.html': file('<h1>The shop</h1>') }),
+      www: dir({
+        shop: dir({
+          '.deploy-info': file('Version 4.2, deployed on 2026-12-01.'),
+          'readme.txt': file('This is the web shop. Its pages are in site. Do not edit them by hand: every change goes through a deploy.'),
+          logs: dir({ 'shop.log': file('2026-12-01 09:14 shop started') }),
+          site: dir({ 'index.html': file('<h1>The shop</h1>') }),
+        }),
       }),
     }),
   })
 
 /** The final challenge: the backups folder of a database server. */
 const DB = 'db-01'
-const BACKUPS = '/srv/backups'
+const BACKUPS = '/srv/db/backups'
 const dbServer = (): DirNode =>
   dir({
     home: dir({ pip: dir({}) }),
     srv: dir({
-      backups: dir({
-        '.last-run': file('Last backup: 2026-12-10 at 02:00. Status: ok.'),
-        'README.txt': file('Nightly backups of the shop database. One file for each night, in the folder nightly.'),
-        nightly: dir({
-          'mon.sql': file('-- backup of Monday night'),
-          'tue.sql': file('-- backup of Tuesday night'),
-          'wed.sql': file('-- backup of Wednesday night'),
+      db: dir({
+        backups: dir({
+          '.last-run': file('Last backup: 2026-12-10 at 02:00. Status: ok.'),
+          'readme.txt': file('Nightly backups of the shop database. One file for each night, in the folder nightly.'),
+          nightly: dir({
+            'mon.sql': file('-- backup of Monday night'),
+            'tue.sql': file('-- backup of Tuesday night'),
+            'wed.sql': file('-- backup of Wednesday night'),
+          }),
         }),
       }),
     }),
@@ -320,7 +327,7 @@ const tasks: LessonTask[] = [
     pages: [
       'At work the machine is rarely yours. You log in to a server that a colleague set up, and the prompt drops you somewhere you have never been.\n\nThe first minute is always the same three questions: who am I here, where am I, and what is around me?',
       'You have a command for each one:\n\n- `whoami`, because your user decides what you may touch.\n- `pwd`, because you do not always start in your home folder.\n- `ls -la`, because the interesting files are often hidden.\n\nNone of them changes anything. Looking is always safe.',
-      'Then read before you act. A file called README is a note left for whoever comes next, and that is you. `cat` prints it.\n\nThis task is on the web shop\'s server, web-01. Watch the prompt: you start in the shop\'s folder, not at home.',
+      'Then read before you act. A file called readme is a note left for whoever comes next, and that is you. `cat` prints it.\n\nThis task is on the web shop\'s server, web-01. Watch the prompt: you start in the shop\'s folder, not at home.',
     ],
     practice: practice(
       webServer(),
@@ -343,10 +350,10 @@ const tasks: LessonTask[] = [
         },
         asks('t5-path', 'Answer: where did you land?', 'Read the line under pwd.', 'pwd', {
           question: 'Which folder did the server put you in?',
-          options: ['/home/pip', '/srv/shop', '/var/www', '/shop'],
+          options: ['/home/pip', '/srv/www/shop', '/var/log', '/shop'],
           correct: 1,
           nudge: 'This time the prompt shows the full path too. pwd printed the same one.',
-          right: 'pwd printed /srv/shop. You are not at home: on servers, the files of a site often live under /srv.',
+          right: 'pwd printed /srv/www/shop. You are not at home: on servers, the files of a site often live under /srv.',
         }),
         {
           id: 't5-around',
@@ -358,18 +365,18 @@ const tasks: LessonTask[] = [
         },
         asks('t5-hidden', 'Answer: which file is hidden here?', 'Look for a name that starts with a dot and has letters after it.', 'ls -la', {
           question: 'Which hidden file did the long list show?',
-          options: ['.shop', '.deploy-info', '.README.txt', '.logs'],
+          options: ['.shop', '.deploy-info', '.readme.txt', '.logs'],
           correct: 1,
           nudge: 'Read the names at the ends of the lines. Skip the single dot and the two dots.',
           right: 'The list has .deploy-info, which plain ls would have left out. Hidden files often say how a server was set up.',
         }),
         {
           id: 't5-readme',
-          label: 'Read the note your colleague left: cat README.txt',
-          hint: 'Type cat, a space, then README.txt. The capitals matter.',
-          answer: 'cat README.txt',
-          why: 'cat prints the file README.txt, the note left for the next person.',
-          check: reads(`${SHOP}/README.txt`),
+          label: 'Read the note your colleague left: cat readme.txt',
+          hint: 'Type cat, a space, then readme.txt.',
+          answer: 'cat readme.txt',
+          why: 'cat prints the file readme.txt, the note left for the next person.',
+          check: reads(`${SHOP}/readme.txt`),
         },
       ],
       { host: WEB, startDir: SHOP },
@@ -425,10 +432,10 @@ export const firstCommands: Level = {
       },
       asks('final-path', 'Answer: where are you?', '', 'pwd', {
         question: 'Which folder did the server put you in?',
-        options: ['/home/pip', '/srv/shop', '/srv/backups', '/backups'],
+        options: ['/home/pip', '/srv/www/shop', '/srv/db/backups', '/backups'],
         correct: 2,
         nudge: '',
-        right: 'pwd printed /srv/backups: you are in the folder where this server keeps its backups.',
+        right: 'pwd printed /srv/db/backups: you are in the folder where this server keeps its backups.',
       }),
       {
         id: 'final-around',
@@ -440,7 +447,7 @@ export const firstCommands: Level = {
       },
       asks('final-hidden', 'Answer: which file is hidden?', '', 'ls -la', {
         question: 'Which hidden file is in this folder?',
-        options: ['.backup', '.nightly', '.last-run', '.README.txt'],
+        options: ['.backup', '.nightly', '.last-run', '.readme.txt'],
         correct: 2,
         nudge: '',
         right: 'The long list has .last-run, a name that starts with a dot.',
