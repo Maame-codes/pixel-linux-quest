@@ -706,6 +706,118 @@ describe('Dig a Folder', () => {
   })
 })
 
+describe('Getting Help', () => {
+  const level = LEVELS.find((l) => l.id === 'w2-l5-getting-help')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  /** Every step of every terminal, the question's command included: the line and what it printed. */
+  function played() {
+    const lines: { id: string; line: string; stdout: string; stderr: string; code: number; mistake: boolean }[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        lines.push({ id: step.id, line: step.answer, stdout: result.stdout, stderr: result.stderr, code: result.code, mistake: step.mistake === true })
+      }
+    }
+    return lines
+  }
+  const step = (id: string) => played().find((p) => p.id === id)!
+
+  it('keeps its id, world, place and XP, so a save that cleared the old level still has it cleared', () => {
+    expect(level.world).toBe(2)
+    expect(level.level).toBe(5)
+    expect(level.xp).toBe(40)
+    expect(level.title).toBe('Getting Help')
+  })
+
+  it('has six tasks, no knowledge break and no date, and teaches man, apropos and history', () => {
+    expect(level.tasks).toHaveLength(6)
+    expect(level.knowledgeBreak).toBeUndefined()
+    // Its manual pages are the site's own short ones, so it cannot be checked against real Linux.
+    expect(level.lastChecked).toBeUndefined()
+    expect(taughtCommands(level).sort()).toEqual(['apropos', 'history', 'man'])
+  })
+
+  it('covers man, --help, the usage line, searching a page and finding a command from a word', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of [
+      '**manual page**',
+      '`man ls`',
+      'NAME: the command',
+      'SYNOPSIS: how to type it',
+      'A slash, a word, then Enter: jump to that word',
+      'The letter q: quit',
+      '`mkdir --help`',
+      '**usage line**',
+      'Square brackets mean optional',
+      'Three dots mean "one or more"',
+      '`man -k copy`',
+      '`apropos copy`',
+      '`help cd`',
+      '`history`',
+    ]) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+
+  it('says plainly that the pages here are short, and that this terminal has no pager', () => {
+    const pages = level.lessonPages.join('\n')
+    expect(pages).toContain('The pages in this terminal are short ones, written for it.')
+    expect(pages).toContain('This terminal prints a whole page at once, with no pager.')
+  })
+
+  it('makes three mistakes on purpose, with the messages real Linux prints', () => {
+    expect(played().filter((p) => p.mistake).map((p) => [p.line, p.code, p.stderr])).toEqual([
+      ['man cd', 16, 'No manual entry for cd'],
+      ['help ls', 1, "bash: help: no help topics match `ls'.  Try `help help' or `man -k ls' or `info ls'."],
+      ['man -k delete', 16, 'delete: nothing appropriate.'],
+    ])
+  })
+
+  it('the answers are in what the commands print', () => {
+    expect(step('t1-name').stdout).toContain('ls - list what is here')
+    expect(step('t1-option').stdout).toContain('-c, --no-create')
+    expect(step('t2-except').stdout).toMatch(/-A, --almost-all\n.*except \./)
+    expect(step('t2-hidden').stdout).toBe('.plan.txt  maps  notes.txt')
+    expect(step('t3-dots').stdout.split('\n')[0]).toBe('Usage: touch NAME...')
+    expect(step('t3-brackets').stdout.split('\n')[0]).toBe('Usage: cd [path]')
+    expect(step('t3-echo').stdout).toBe('--help')
+    expect(step('t4-type').stdout).toBe('cd is a shell builtin')
+    expect(step('t4-kind').stdout).toBe('ls is /usr/bin/ls')
+    expect(step('t5-cp').stdout).toBe('cp (1)               - copy files and directories')
+    expect(step('t5-rmdir').stdout.split('\n').map((l) => l.split(' ')[0])).toEqual(['rm', 'rmdir'])
+    expect(step('t6-history').stdout.split('\n').pop()).toMatch(/^\s+2  history$/)
+    expect(step('final-found').stdout).toBe('head (1)             - show the first lines of a file')
+    expect(step('final-option').stdout).toContain('-n N, --lines=N')
+    expect(step('final-kind').stdout).toBe('pwd is a shell builtin')
+  })
+
+  it('the usage line the lesson reads out is the one mkdir prints', () => {
+    const state = createShellState({ seedFs: terminals[0].seedFs, cwd: terminals[0].startDir })
+    expect(runCommand(state, 'mkdir --help', { commands: terminals[0].commands }).stdout.split('\n')[0]).toBe('Usage: mkdir [-p] NAME...')
+    expect(level.lessonPages.join('\n')).toContain('`mkdir [-p] NAME...`')
+  })
+
+  it('a search counts whichever of the two names it is run under', () => {
+    if (level.test.kind !== 'challenge') throw new Error('expected a challenge')
+    const test = level.test
+    const search = test.objectives.find((o) => o.id === 'final-search')!
+    const done = (line: string) => {
+      const state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      const result = runCommand(state, line, { commands: test.commands })
+      return search.check(result.state, result)
+    }
+    expect(done('man -k first')).toBe(true)
+    expect(done('apropos first')).toBe(true)
+    expect(done('man --apropos first')).toBe(true)
+    // Opening a page is not a search, and a search that finds another page is not this one.
+    expect(done('man head')).toBe(false)
+    expect(done('man -k copy')).toBe(false)
+  })
+})
+
 describe('Distro Families', () => {
   const level = LEVELS.find((l) => l.id === 'w1-l2-distro-families')!
 

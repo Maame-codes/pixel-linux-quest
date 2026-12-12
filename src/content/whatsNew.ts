@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-12',
+    title: 'Getting Help is now hands-on',
+    text: 'Six tasks and a final challenge on helping yourself: manual pages with man, quick help with --help, how to read a usage line, help and type for commands built into the shell, and history. New in the terminal: man -k and apropos, which find a command when you only know what you want to do. If you had already cleared the level, it stays cleared.',
+    to: '/spellbook',
+    toLabel: 'Find man and apropos in the spellbook',
+  },
+  {
+    date: '2026-12-12',
     title: 'Dig a Folder is now hands-on',
     text: 'Five tasks and a final challenge on making things: mkdir and touch, the errors "File exists" and "No such file or directory", mkdir -p for a whole path at once, and names with a space in them. The terminal now shows such a name in quotes, as a real one does. If you had already cleared the level, it stays cleared.',
     to: '/sandbox',

@@ -90,7 +90,7 @@ describe('predict, then run', () => {
     expect(run('w2-l2-moving-around', 't1-cave').line).toBe('pip@island:~/cave$')
     expect(run('w2-l3-finding-your-way', 't1-root').line).toBe('pip@island:/$')
     expect(run('w2-l4-dig-a-folder', 't4-twice').line).toBe('pip@web-01:~$')
-    expect(run('w2-l5-getting-help', 'history').line).toMatch(/^\d+\s+history$/)
+    expect(run('w2-l5-getting-help', 't6-history').line).toMatch(/^\d+\s+history$/)
     expect(run('w3-l1-copy-and-move', 'photos').result.stdout).toBe('')
     expect(run('w3-l2-clean-up', 'cache').result.stdout).toBe('')
     expect(run('w3-l3-read-the-logs', 'count').line).toMatch(/^\d+ server\.log$/)

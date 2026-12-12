@@ -2,6 +2,7 @@
 // this adds one short, friendly sentence or two on top. Pure: no React.
 // Messages point at the mistake, never at the answer to a quest objective.
 
+import { SHELL_ONLY } from './manPages'
 import { getDir, getNode, listDir } from './fs'
 import { registry } from './commands'
 import { basename, dirname, resolvePath } from './path'
@@ -190,6 +191,20 @@ export function explainMistake(
   }
 
   if (result.code === 0) return null
+
+  // man: no page for a shell builtin, no page with that name, nothing typed, or a search with no match.
+  if (name === 'man' || name === 'apropos') {
+    if (err.includes('nothing appropriate')) {
+      return 'No manual page has that word in its name or its one-line description. Try a simpler word for what you want to do.'
+    }
+    if (err.includes('apropos what?')) return 'The search needs a word to look for. Put it after the command.'
+    if (err.includes('What manual page do you want?')) return 'man needs the name of a command after it.'
+    const page = /No manual entry for (\S+)/.exec(err)?.[1]
+    if (page && SHELL_ONLY.includes(page)) {
+      return `${page} is built into the shell, so it has no manual page of its own. The shell has its own help for its commands.`
+    }
+    if (page) return `There is no manual page called ${page}. Check the spelling, or search the pages for a word with man -k.`
+  }
 
   // help NAME only knows the shell's own commands, as in bash.
   if (name === 'help' && err.includes('no help topics match')) {

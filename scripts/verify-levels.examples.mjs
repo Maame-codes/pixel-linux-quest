@@ -264,13 +264,31 @@ export function lessonChecks({ dir, file }) {
     },
 
     'w2-l5-getting-help': {
+      // This level cannot be fully checked: the manual pages and --help texts
+      // of the site are its own short ones, and the container has no manual
+      // pages. The lines are still listed, so that the log shows both sides.
       sessions: [],
       spans: {
-        'man COMMAND': { usage: 'man ls' },
+        man: { part: 'man ls' },
         'man ls': { run: 'man ls' },
-        '--help': { part: 'ls --help' },
-        'ls --help': { run: 'ls --help' },
+        '--help': { part: 'touch --help' },
+        'mkdir --help': { run: 'mkdir --help' },
+        'mkdir [-p] NAME...': { output: 'mkdir --help' },
+        cd: { part: 'cd --help' },
+        type: { part: 'type cd' },
+        'type ls': { run: 'type ls' },
+        'type cd': { run: 'type cd' },
+        'help cd': { run: 'help cd' },
+        help: { part: 'help cd' },
+        'help ls': { run: 'help ls' },
         history: { run: 'history' },
+        'man -k': { part: 'man -k copy' },
+        'man -k copy': { run: 'man -k copy' },
+        apropos: { part: 'apropos remove' },
+        'apropos copy': { run: 'apropos copy' },
+        'man NAME': { usage: 'man ls' },
+        'man -k WORD': { usage: 'man -k copy' },
+        'apropos WORD': { usage: 'apropos remove' },
       },
     },
 
