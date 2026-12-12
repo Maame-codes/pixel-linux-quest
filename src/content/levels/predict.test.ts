@@ -86,7 +86,7 @@ describe('predict, then run', () => {
       }
       throw new Error(`no objective ${objective}`)
     }
-    expect(run('w2-l1-first-commands', 'pwd').line).toBe('/home/pip')
+    expect(run('w2-l1-first-commands', 't2-gear').line).toBe('rope.txt  torch.txt')
     expect(run('w2-l2-moving-around', 't1-cave').line).toBe('pip@island:~/cave$')
     expect(run('w2-l3-finding-your-way', 'abs').line).toMatch(/:\/var\/log\$$/)
     expect(run('w2-l4-dig-a-folder', 'look').line).toBe('notes.txt  snacks')

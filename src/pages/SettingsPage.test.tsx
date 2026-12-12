@@ -4,9 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { App } from '../App'
 import { reloadSettings } from '../arcade/settings'
-import { getLevel } from '../content/levels'
 import { clearAllLevelPlaces } from '../game/levelPlace'
 import { NOT_LISTED } from '../seo/sitemap'
+import { QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 function renderAt(path: string) {
   return render(
@@ -169,8 +172,8 @@ describe('the gear in the header', () => {
   })
 
   it('from a quiz, comes back to the same question with the answers so far', () => {
-    const id = 'w1-l1-what-is-linux'
-    const level = getLevel(id)!
+    const level = QUIZ_LEVEL
+    const id = level.id
     if (level.test.kind !== 'quiz') throw new Error('not a quiz')
     const first = level.test.questions[0]
     renderAt(`/level/${id}`)

@@ -2,22 +2,51 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { getComic, panelText } from '../src/content/comics'
 import { getLevel } from '../src/content/levels'
+import type { Level } from '../src/content/types'
 
 // The knowledge break, used like a learner: reached from the lesson, read
 // with the keyboard, saved as seen, and left with its one yellow button.
 
-const LEVEL = 'w1-l1-what-is-linux'
+const LEVEL = getLevel('w1-l1-what-is-linux')!
 const comic = getComic('a-hobby-in-helsinki')!
 
-async function toBreak(page: Page) {
-  await page.goto(`/level/${LEVEL}`)
+/**
+ * A comic sits in the middle of a level made of tasks: play the tasks before
+ * it with the content's own answers, then wait for its four pictures.
+ */
+async function toComic(page: Page, level: Level) {
+  await page.goto(`/level/${level.id}`)
+  const start = page.getByRole('button', { name: 'Start practice', exact: true })
   const next = page.getByRole('button', { name: 'Next', exact: true })
-  while (await next.isVisible()) await next.click()
-  await page.getByRole('button', { name: 'Take the quiz' }).click()
+  for (const task of level.tasks!.slice(0, level.breakAfterTask ?? 0)) {
+    for (let i = 0; i < 6 && !(await start.isVisible()); i++) await next.click()
+    await start.click()
+    for (const step of task.practice.objectives) {
+      if (step.ask) {
+        const card = page.getByTestId('ask-card')
+        await expect(card).toContainText(step.ask.question)
+        await card.getByRole('radio').nth(step.ask.correct).click()
+        await card.getByRole('button', { name: 'Check answer' }).click()
+      } else {
+        await page.getByRole('textbox').fill(step.answer)
+        await page.getByRole('textbox').press('Enter')
+      }
+    }
+    await expect(page.getByRole('status', { name: 'Task done' })).toBeVisible()
+    await next.click()
+  }
+  await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
+  for (const img of await page.getByRole('img').all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(528)
+  }
+}
+
+async function toBreak(page: Page) {
+  await toComic(page, LEVEL)
   await expect(page.getByRole('heading', { level: 2, name: comic.title })).toBeVisible()
 }
 
-test('the comic comes after the lesson, starts at the top and shows four loaded pictures', async ({ page }) => {
+test('the comic comes in the middle of the level, starts at the top and shows four loaded pictures', async ({ page }) => {
   await toBreak(page)
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
   const pictures = page.getByRole('img')
@@ -41,7 +70,7 @@ test('the comic comes after the lesson, starts at the top and shows four loaded 
     expect(words!.x).toBeGreaterThanOrEqual(box!.x)
     expect(words!.x + words!.width).toBeLessThanOrEqual(box!.x + box!.width + 1)
   }
-  // The trail: the lesson done, the break current, the quiz to come.
+  // The trail: the break is the current step, between two tasks.
   await expect(page.locator('[data-break="true"]')).toHaveAttribute('data-step', 'current')
   await expect(page.locator('[data-break="true"]')).toHaveText('Knowledge break')
   // One main heading, and one yellow button.
@@ -56,7 +85,7 @@ test('it is saved as seen, and a reload keeps that', async ({ page }) => {
   await expect.poll(seen).toEqual({ [comic.id]: true })
 })
 
-test('with the keyboard: Read as text, back to the pictures, then on to the quiz', async ({ page }) => {
+test('with the keyboard: Read as text, back to the pictures, then on to the next task', async ({ page }) => {
   await toBreak(page)
   const asText = page.getByRole('button', { name: 'Read as text' })
   await asText.focus()
@@ -70,46 +99,16 @@ test('with the keyboard: Read as text, back to the pictures, then on to the quiz
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Back to the lesson' })).toBeFocused()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('radio').first()).toBeVisible()
+  // The first page of the task after the break, from its top.
+  const after = LEVEL.tasks![LEVEL.breakAfterTask!]
+  await expect(page.getByText(`Task ${LEVEL.breakAfterTask! + 1} of ${LEVEL.tasks!.length + 1}: ${after.title}`)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
-  // Reviewing the lesson from the quiz does not show the comic a second time.
-  await page.getByRole('button', { name: 'Review lesson' }).click()
-  const next = page.getByRole('button', { name: 'Next', exact: true })
-  while (await next.isVisible()) await next.click()
-  await page.getByRole('button', { name: 'Take the quiz' }).click()
-  await expect(page.getByRole('radio').first()).toBeVisible()
 })
 
-// The comic with speech bubbles is in the middle of a level made of tasks:
-// play the tasks before it with the content's own answers.
+// The comic with speech bubbles.
 const BUBBLE_LEVEL = getLevel('w1-l2-distro-families')!
-
-async function toBubbleComic(page: Page) {
-  await page.goto(`/level/${BUBBLE_LEVEL.id}`)
-  const start = page.getByRole('button', { name: 'Start practice', exact: true })
-  const next = page.getByRole('button', { name: 'Next', exact: true })
-  for (const task of BUBBLE_LEVEL.tasks!.slice(0, BUBBLE_LEVEL.breakAfterTask ?? 0)) {
-    for (let i = 0; i < 6 && !(await start.isVisible()); i++) await next.click()
-    await start.click()
-    for (const step of task.practice.objectives) {
-      if (step.ask) {
-        const card = page.getByTestId('ask-card')
-        await expect(card).toContainText(step.ask.question)
-        await card.getByRole('radio').nth(step.ask.correct).click()
-        await card.getByRole('button', { name: 'Check answer' }).click()
-      } else {
-        await page.getByRole('textbox').fill(step.answer)
-        await page.getByRole('textbox').press('Enter')
-      }
-    }
-    await expect(page.getByRole('status', { name: 'Task done' })).toBeVisible()
-    await next.click()
-  }
-  await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
-  for (const img of await page.getByRole('img').all()) {
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(528)
-  }
-}
+const toBubbleComic = (page: Page) => toComic(page, BUBBLE_LEVEL)
 
 /** For each panel with a speech bubble: where the bubble starts, and where its picture starts and ends. */
 async function bubblePlaces(page: Page) {

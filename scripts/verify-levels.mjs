@@ -13,7 +13,10 @@
 // `pip` with home /home/pip is made and the session's seed filesystem is
 // built: every file with its text (and the newline at the end that the engine
 // assumes), owner, group, mode and change time. Directories that the image
-// already has (/, /home, /var, /var/log, /etc and so on) are left as they are.
+// already has (/home, /var, /var/log, /etc, /srv and so on) keep their owner,
+// group and mode and what is in them; only their change time is set to the
+// seed's, like every other folder's, so that the line for `..` in `ls -la`
+// can be compared. / itself is left as it is.
 // Then an interactive bash is started as pip inside a pseudo terminal (with
 // `script`), 80 columns wide, with LANG=C.UTF-8 and no startup files, and the
 // lines are typed into it. The prompt is set to a marker that carries the
@@ -129,8 +132,8 @@ exec 3>&1 1>&2
 ${packages.length > 0 ? `apt-get update -qq >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ${packages.join(' ')} >/dev/null` : ''}
 useradd -M -d /home/pip -s /bin/bash pip
 mk() { # path owner:group mode mtime
-  if [ -d "$1" ]; then echo "kept the image's own $1"; return; fi
-  mkdir "$1"; chown "$2" "$1"; chmod "$3" "$1"; printf '%s %s\\n' "$4" "$1" >> /tmp/dirtimes
+  if [ -d "$1" ]; then echo "kept the image's own $1"; else mkdir "$1"; chown "$2" "$1"; chmod "$3" "$1"; fi
+  printf '%s %s\\n' "$4" "$1" >> /tmp/dirtimes
 }
 wr() { # path owner:group mode mtime base64
   printf '%s' "$5" | base64 -d > "$1"; chown "$2" "$1"; chmod "$3" "$1"; touch -d "@$4" "$1"

@@ -3,11 +3,11 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { QuizTest } from '../content/types'
-import { whatIsLinux } from '../content/levels/w1l1-what-is-linux'
+import { QUIZ_LEVEL } from '../test/quizLevel'
 import { QuizPlayer } from './QuizPlayer'
 
-if (whatIsLinux.test.kind !== 'quiz') throw new Error('expected a quiz test')
-const quiz: QuizTest = whatIsLinux.test
+if (QUIZ_LEVEL.test.kind !== 'quiz') throw new Error('expected a quiz test')
+const quiz: QuizTest = QUIZ_LEVEL.test
 
 function renderQuiz(onCompleted = vi.fn(), test: QuizTest = quiz) {
   render(

@@ -77,6 +77,16 @@ describe('buildFolderMap', () => {
     expect(cave?.open).toBe(false)
   })
 
+  it('leaves out hidden names, like a plain ls, but keeps a hidden folder Pip is in', () => {
+    const seedFs = dir({
+      home: dir({ pip: dir({ '.notes.txt': file(''), '.config': dir({ 'app.conf': file('') }), 'map.txt': file('') }) }),
+    })
+    const atHome = createShellState({ cwd: '/home/pip', seedFs })
+    expect(buildFolderMap(atHome).root.children.map((c) => c.name)).toEqual(['map.txt'])
+    const inside = createShellState({ cwd: '/home/pip/.config', seedFs })
+    expect(buildFolderMap(inside).root.children.map((c) => c.name)).toEqual(['.config', 'map.txt'])
+  })
+
   it('starts higher up when Pip leaves home', () => {
     const s = runCommand(state(), 'cd /etc', CMDS).state
     const map = buildFolderMap(s)

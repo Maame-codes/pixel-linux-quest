@@ -30,12 +30,55 @@ export function lessonChecks({ dir, file }) {
 
   return {
     'w2-l1-first-commands': {
-      sessions: [{ name: 'lesson', seed: 'level', startDir: '/home/pip', lines: ['whoami', 'pwd', 'ls', 'help'] }],
+      sessions: [
+        {
+          name: 'at the mouth of the caves',
+          // The home folder of tasks 1 to 4.
+          seed: home({
+            '.notes.txt': file('Hidden names start with a dot.'),
+            'island-map.txt': file('The treasure is under the third stalagmite.'),
+            'welcome.txt': file('Welcome to the Command Caves!'),
+            gear: dir({
+              '.matches.txt': file('dry matches, kept out of sight'),
+              'rope.txt': file('ten metres of rope'),
+              'torch.txt': file('a trusty torch'),
+            }),
+          }),
+          startDir: '/home/pip',
+          lines: ['cat welcome.txt'],
+        },
+        {
+          name: 'two options, one dash each',
+          seed: home({
+            gear: dir({
+              '.matches.txt': file('dry matches, kept out of sight'),
+              'rope.txt': file('ten metres of rope'),
+              'torch.txt': file('a trusty torch'),
+            }),
+          }),
+          // In gear, so that the line for .. is /home/pip, a folder the seed made.
+          startDir: '/home/pip/gear',
+          lines: ['ls -la', 'ls -l -a'],
+        },
+      ],
       spans: {
         whoami: { run: 'whoami' },
         pwd: { run: 'pwd' },
         ls: { run: 'ls' },
-        help: { run: 'help' },
+        'ls gear': { run: 'ls gear' },
+        cat: { part: 'cat welcome.txt' },
+        'cat welcome.txt': { run: 'cat welcome.txt' },
+        echo: { part: 'echo hello caves' },
+        'echo hello caves': { run: 'echo hello caves' },
+        'ls -l': { run: 'ls -l' },
+        '-l': { part: 'ls -l' },
+        'ls -a': { run: 'ls -a' },
+        'ls -la': { run: 'ls -la' },
+        'ls -l -a': { run: 'ls -l -a' },
+        'ls -la gear': { run: 'ls -la gear' },
+        'ls -l gear': { run: 'ls -l gear' },
+        LS: { run: 'LS' },
+        'ls-l': { run: 'ls-l' },
       },
     },
 
