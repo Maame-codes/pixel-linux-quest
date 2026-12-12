@@ -163,14 +163,26 @@ export function expandPattern(pattern: string, state: ShellState): string[] {
   return found.sort((a, b) => a.localeCompare(b))
 }
 
-/** Tokenize a line and expand its patterns. Returns plain words. */
+/**
+ * Tilde expansion, as bash does it before the command runs: a word that is
+ * an unquoted ~ alone, or starts with an unquoted ~/, gets the home folder in
+ * place of the tilde. So `echo ~` prints the path of the home folder, and a
+ * command's error names the full path. A quoted or escaped tilde ('~', "~",
+ * \~) and a tilde later in a word (a~b) stay as typed.
+ */
+export function expandTilde(tok: Token, state: ShellState): string {
+  if (tok.raw === '~' || tok.raw.startsWith('~/')) return state.home + tok.text.slice(1)
+  return tok.text
+}
+
+/** Tokenize a line, expand a leading tilde and the patterns. Returns plain words. */
 export function parseWords(line: string, state: ShellState): { ok: true; words: string[] } | { ok: false; error: string } {
   const t = tokenize(line)
   if (!t.ok) return t
   const words: string[] = []
-  for (const tok of t.tokens) {
+  t.tokens.forEach((tok, i) => {
     if (tok.glob) words.push(...expandPattern(tok.text, state))
-    else words.push(tok.text)
-  }
+    else words.push(i > 0 ? expandTilde(tok, state) : tok.text)
+  })
   return { ok: true, words }
 }

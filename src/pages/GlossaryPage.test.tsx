@@ -1,12 +1,16 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { GLOSSARY } from '../content/glossary'
 import { ProgressProvider } from '../game/ProgressContext'
 import { GlossaryPage } from './GlossaryPage'
 import { LevelPage } from './LevelPage'
 import { MapPage } from './MapPage'
+import { QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 function renderAt(path: string) {
   render(
@@ -58,7 +62,7 @@ describe('GlossaryPage', () => {
   })
 
   it('opens from a bold word in a lesson, and goes back to the same lesson page', () => {
-    renderAt('/level/w1-l1-what-is-linux')
+    renderAt(`/level/${QUIZ_LEVEL.id}`)
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('The lesson, 2 of 4')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'GNU/Linux' })).toHaveAttribute('href', '/glossary#word-gnu-linux')

@@ -41,6 +41,29 @@ function skipTestSize(world: number): string {
   return `${questions} and ${plural(test.tasks.length, 'terminal task', 'terminal tasks')}`
 }
 
+const TEST_NAMES = { challenge: 'a terminal challenge', quiz: 'a quiz', spot: 'spot the mistake' }
+
+/**
+ * How the levels are built, counted from the content: the levels made of
+ * tasks (the Lesson standard), and what the other levels end with.
+ */
+export function levelKinds(): string {
+  const inTasks = LEVELS.filter((l) => l.tasks !== undefined)
+  const others = LEVELS.filter((l) => l.tasks === undefined)
+  const tests = (['challenge', 'quiz', 'spot'] as const).filter((kind) => others.some((l) => l.test.kind === kind)).map((kind) => TEST_NAMES[kind])
+  const list = tests.length > 1 ? `${tests.slice(0, -1).join(', ')} or ${tests[tests.length - 1]}` : tests[0]
+  const parts: string[] = []
+  if (inTasks.length > 0) {
+    parts.push(
+      `${plural(inTasks.length, 'level is', 'levels are')} made of tasks in the terminal: in each task the student reads a few short pages, types commands and answers questions by running them, and the level ends with a final challenge.`,
+    )
+  }
+  if (others.length > 0) {
+    parts.push(`${inTasks.length > 0 ? 'The other levels are' : 'A level is'} 2 to 4 short lesson pages, then a test: ${list}.`)
+  }
+  return parts.join(' ')
+}
+
 export type TeacherFact = {
   id: string
   title: string
@@ -67,7 +90,7 @@ export function lessonFacts(): TeacherFact[] {
     {
       id: 'content',
       title: 'What is there now',
-      body: `${plural(worlds.length, 'world is', 'worlds are')} open, with ${plural(levelTotal, 'level', 'levels')} in all. Most levels are 2 to 4 short lesson pages, then a test: a terminal challenge, a quiz, or spot the mistake. Distro Families and Moving Around are longer: five tasks in the terminal, then a final challenge.`,
+      body: `${plural(worlds.length, 'world is', 'worlds are')} open, with ${plural(levelTotal, 'level', 'levels')} in all. ${levelKinds()}`,
     },
     {
       id: 'progress',

@@ -45,6 +45,11 @@ type PageCheck = {
 const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake|Start practice)$/
 const LESSON_BUTTONS = /Next|Start quest|Take the quiz|Spot the mistake|Start practice/
 
+/** A lesson-then-quest level whose quest asks a "predict, then run" question. */
+const PREDICT_LEVEL = LEVELS.find(
+  (level) => !level.tasks && level.test.kind === 'challenge' && !level.test.boss && level.test.objectives.some((step) => step.predict),
+)!
+
 /** Click NEXT through the lesson pages and leave the lesson: the knowledge break, or the test. */
 async function leaveLesson(page: Page): Promise<void> {
   const finish = page.getByRole('button', { name: FINISH_LESSON })
@@ -200,16 +205,16 @@ const PAGES: PageCheck[] = [
       await expect(page.getByRole('listbox', { name: 'Search results' }).getByRole('option').first()).toBeVisible()
     },
   },
-  { name: 'extra large text, a lesson', path: '/level/w2-l4-dig-a-folder', save: LARGEST_TEXT, shows: /Dig a folder/i },
+  { name: 'extra large text, a lesson', path: '/level/w3-l1-copy-and-move', save: LARGEST_TEXT, shows: /Copy and Move/i },
   {
     name: 'extra large text, a challenge level',
-    path: '/level/w2-l4-dig-a-folder',
+    path: '/level/w3-l1-copy-and-move',
     save: LARGEST_TEXT,
-    shows: /Dig a folder/i,
+    shows: /Copy and Move/i,
     open: startTest,
   },
   {
-    name: 'extra large text, a quiz',
+    name: 'extra large text, the first level',
     path: `/level/${LEVELS[0].id}`,
     save: LARGEST_TEXT,
     shows: new RegExp(LEVELS[0].title, 'i'),
@@ -362,12 +367,19 @@ const PAGES: PageCheck[] = [
   { name: 'level not found', path: '/level/no-such-level', shows: /Level not found/ },
   {
     name: "predict, then run: Pip's answer to a guess",
-    path: '/level/w2-l4-dig-a-folder',
+    path: `/level/${PREDICT_LEVEL.id}`,
     shows: LESSON_BUTTONS,
     open: async (page) => {
       await startTest(page)
+      // Play up to the step that carries the question, guess, then run that step.
+      const steps = PREDICT_LEVEL.test.kind === 'challenge' ? PREDICT_LEVEL.test.objectives : []
+      const asked = steps.findIndex((step) => step.predict)
+      for (const step of steps.slice(0, asked)) {
+        await page.getByRole('textbox').fill(step.answer)
+        await page.getByRole('textbox').press('Enter')
+      }
       await page.getByRole('radio').nth(1).click()
-      await page.getByRole('textbox').fill('ls')
+      await page.getByRole('textbox').fill(steps[asked].answer)
       await page.getByRole('textbox').press('Enter')
       await expect(page.getByRole('status', { name: 'Your prediction' })).toBeVisible()
     },

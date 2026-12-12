@@ -157,7 +157,7 @@ test('a new version reloads the page once, and never a second time by itself', a
 test('inside a level a new version waits, and is applied when the learner leaves the level', async ({ page }) => {
   await page.route('**/_vercel/**', (route) => route.abort())
   await withWaitingVersion(page)
-  await page.goto('/level/w2-l4-dig-a-folder')
+  await page.goto('/level/w3-l1-copy-and-move')
   await page.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(page.getByText(/^The lesson, 2 of/)).toBeVisible()
   expect(await messages(page)).toBe('')
