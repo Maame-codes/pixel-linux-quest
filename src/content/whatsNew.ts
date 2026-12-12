@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-12',
+    title: 'Finding Your Way is now hands-on',
+    text: 'Five tasks and a final challenge on paths: the root, absolute and relative paths, your home folder and the ~ shortcut, and one rule to tell where a path starts. In the last task you follow the paths in a ticket to find out why a shop shows no opening hours. If you had already cleared the level, it stays cleared.',
+    to: '/syllabus',
+    toLabel: 'Look it up in the syllabus',
+  },
+  {
+    date: '2026-12-12',
     title: 'First Commands is now hands-on',
     text: 'The first level of the Command Caves is rebuilt as five tasks and a final challenge. You learn to read the prompt, tell a command from its options and arguments, use ls -l, ls -a and ls -la, and read the errors a typo gives you. If you had already cleared it, it stays cleared.',
     to: '/cheatsheet/2',

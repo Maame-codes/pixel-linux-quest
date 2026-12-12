@@ -501,6 +501,123 @@ describe('First Commands', () => {
   })
 })
 
+describe('Finding Your Way', () => {
+  const level = LEVELS.find((l) => l.id === 'w2-l3-finding-your-way')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  /** Every typed step of every terminal: the line, what it printed, and where it left the learner. */
+  function played() {
+    const lines: { id: string; line: string; stdout: string; stderr: string; code: number; cwd: string; mistake: boolean }[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        if (step.ask) continue
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        lines.push({ id: step.id, line: step.answer, stdout: result.stdout, stderr: result.stderr, code: result.code, cwd: state.cwd, mistake: step.mistake === true })
+      }
+    }
+    return lines
+  }
+
+  it('keeps its id, world, place and XP, so a save that cleared the old level still has it cleared', () => {
+    expect(level.world).toBe(2)
+    expect(level.level).toBe(3)
+    expect(level.xp).toBe(50)
+    expect(level.title).toBe('Finding Your Way')
+  })
+
+  it('has no knowledge break and teaches no new command', () => {
+    expect(level.knowledgeBreak).toBeUndefined()
+    expect(taughtCommands(level)).toEqual([])
+    const earlier = LEVELS.slice(0, LEVELS.indexOf(level)).flatMap((l) => taughtCommands(l))
+    for (const test of terminals) for (const command of test.commands) expect(earlier, command).toContain(command)
+  })
+
+  it('covers the root, absolute and relative paths, home and ~, and how to tell where a path starts', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of ['**root**', '**absolute path**', '**relative paths**', '**home**', '`~`', 'Look at its first character', 'A slash starts at the root. A tilde starts at your home. Anything else starts in the folder you are in.']) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+
+  it('has the learner type a path of each kind: from the root, from home, and from here', () => {
+    const paths = played()
+      .filter((p) => p.code === 0)
+      .flatMap((p) => p.line.split(' ').slice(1))
+    expect(paths.filter((w) => w.startsWith('/')).length).toBeGreaterThan(5)
+    expect(paths.filter((w) => w.startsWith('~')).length).toBeGreaterThan(3)
+    expect(paths.filter((w) => w.startsWith('..')).length).toBeGreaterThan(1)
+    expect(paths).toContain('.')
+    // And the shortest way home.
+    expect(played().filter((p) => p.line === 'cd').map((p) => p.cwd)).toEqual(['/home/pip', '/home/pip'])
+  })
+
+  it('builds on Moving Around: its own steps there never used a path that starts with / or ~', () => {
+    const before = LEVELS.find((l) => l.id === 'w2-l2-moving-around')!
+    const typed = [...(before.tasks ?? []).map((t) => t.practice), ...(before.test.kind === 'challenge' ? [before.test] : [])]
+      .flatMap((t) => t.objectives)
+      .flatMap((o) => o.answer.split(' ').slice(1))
+    expect(typed.some((w) => w.startsWith('/') || w.startsWith('~'))).toBe(false)
+  })
+
+  it('makes the two slips with the first slash on purpose, with the errors real Linux prints', () => {
+    expect(played().filter((p) => p.mistake).map((p) => [p.line, p.code, p.stderr])).toEqual([
+      ['cd srv/island', 1, 'bash: cd: srv/island: No such file or directory'],
+      ['ls /harbour', 2, "ls: cannot access '/harbour': No such file or directory"],
+      ['cat etc/shop/shop.conf', 1, 'cat: etc/shop/shop.conf: No such file or directory'],
+    ])
+  })
+
+  it('the shell swaps ~ for the home folder, and two paths lead to the same place', () => {
+    const out = (id: string) => played().find((p) => p.id === id)!.stdout
+    expect(out('t3-echo')).toBe('/home/pip')
+    expect(out('t4-rel')).toBe('key.txt  lamp.txt')
+    expect(out('t4-abs')).toBe(out('t4-rel'))
+    expect(out('t4-dot')).toBe('boats.txt  nets.txt')
+    expect(out('t5-conf')).toContain('hours=9-17')
+    expect(out('t5-log')).toContain('hours must be written like 09:00-17:00')
+    expect(out('final-releases')).toBe('v10  v11  v12')
+  })
+
+  it('never lists the top of the system or a folder a real machine fills itself, and every listing is the same on a real terminal', () => {
+    const lists = played().filter((p) => p.line.startsWith('ls') && p.code === 0)
+    expect(lists.length).toBeGreaterThan(6)
+    for (const p of lists) {
+      expect(p.line, p.id).not.toMatch(/^ls( -\w+)? (\/|\/etc|\/var|\/var\/log|\/home|\/srv)$/)
+      expect(sameOnARealTerminal(p.stdout), `${p.line}: ${p.stdout}`).toBe(true)
+      expect(p.stdout, p.line).toBe(p.stdout.toLowerCase())
+    }
+  })
+
+  it('the final challenge checks the kind of path it asks for', () => {
+    if (level.test.kind !== 'challenge') throw new Error('expected a challenge')
+    const test = level.test
+    const reach = (id: string, lines: string[]) => {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      let done = false
+      for (const line of lines) {
+        const result = runCommand(state, line, { commands: test.commands })
+        state = result.state
+        done = test.objectives.find((o) => o.id === id)!.check(state, result)
+      }
+      return done
+    }
+    // "With a relative path": the absolute one lists the same folder, and does not count.
+    expect(reach('final-releases', ['ls ../releases'])).toBe(true)
+    expect(reach('final-releases', ['ls /srv/app/releases'])).toBe(false)
+    // "With one absolute path": walking there in relative steps does not count.
+    expect(reach('final-jump', ['cd', 'cd /srv/app/releases/v12'])).toBe(true)
+    expect(reach('final-jump', ['cd ../releases/v12'])).toBe(false)
+    // Going home: cd alone, or cd ~.
+    expect(reach('final-home', ['cd'])).toBe(true)
+    expect(reach('final-home', ['cd ~'])).toBe(true)
+    // The note must be read from where the learner is.
+    expect(reach('final-note', ['cat ~/handover.txt'])).toBe(true)
+    expect(reach('final-note', ['cd', 'cat handover.txt'])).toBe(false)
+  })
+})
+
 describe('Distro Families', () => {
   const level = LEVELS.find((l) => l.id === 'w1-l2-distro-families')!
 
