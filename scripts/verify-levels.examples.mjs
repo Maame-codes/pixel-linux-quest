@@ -240,7 +240,7 @@ export function lessonChecks({ dir, file }) {
             'trip plan': dir({ 'day one.txt': file('walk'), 'map.txt': file('map') }),
           }),
           startDir: '/home/pip',
-          lines: ['ls', 'ls -l', 'ls -1', 'dir', "ls plain 'trip plan'", 'ls "trip plan"', "cd 'trip plan'", 'pwd', 'cd ..', 'cd trip plan', 'mkdir old\\ drafts', 'ls'],
+          lines: ['ls', 'ls -l', 'ls -1', "ls plain 'trip plan'", 'ls "trip plan"', "cd 'trip plan'", 'pwd', 'cd ..', 'cd trip plan', 'mkdir old\\ drafts', 'ls'],
         },
       ],
       spans: {

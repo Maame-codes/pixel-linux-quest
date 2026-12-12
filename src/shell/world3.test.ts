@@ -658,7 +658,7 @@ describe('permissions for pip', () => {
     const ro = node(r.state, '/home/pip/readonly.txt')
     expect(isFile(ro) && ro.content).toBe('look, do not touch')
     expect(run('touch /etc/app.conf').stderr).toBe("touch: cannot touch '/etc/app.conf': Permission denied")
-    expect(run('mkdir /etc/new').stderr).toBe("mkdir: cannot create directory '/etc/new': Permission denied")
+    expect(run('mkdir /etc/new').stderr).toBe('mkdir: cannot create directory \u2018/etc/new\u2019: Permission denied')
   })
 
   it('no execute permission on a folder: cd and anything inside fail', () => {

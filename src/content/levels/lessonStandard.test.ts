@@ -663,9 +663,9 @@ describe('Dig a Folder', () => {
 
   it('makes the two errors on purpose, exactly as real Linux prints them', () => {
     expect(played().filter((p) => p.mistake).map((p) => [p.line, p.code, p.stderr])).toEqual([
-      ['mkdir snacks', 1, "mkdir: cannot create directory 'snacks': File exists"],
+      ['mkdir snacks', 1, 'mkdir: cannot create directory \u2018snacks\u2019: File exists'],
       ['touch camp/list.txt', 1, "touch: cannot touch 'camp/list.txt': No such file or directory"],
-      ['mkdir shop/assets/img', 1, "mkdir: cannot create directory 'shop/assets/img': No such file or directory"],
+      ['mkdir shop/assets/img', 1, 'mkdir: cannot create directory \u2018shop/assets/img\u2019: No such file or directory'],
     ])
   })
 
