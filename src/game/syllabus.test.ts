@@ -216,7 +216,7 @@ describe('the syllabus of the real course', () => {
     const byId = new Map(entries.map((e) => [e.level.id, e]))
     expect(byId.get('w2-l4-dig-a-folder')?.commands).toEqual(['mkdir', 'touch'])
     expect(byId.get('w2-l3-finding-your-way')?.commands).toEqual([])
-    expect(byId.get('w1-l1-what-is-linux')?.kind).toBe('quiz')
+    expect(byId.get('w1-l1-what-is-linux')?.kind).toBe('tasks')
     expect(byId.get('w3-l6-what-went-wrong')?.kind).toBe('spot')
     expect(byId.get('w3-l6-forest-fire')?.kind).toBe('boss')
   })

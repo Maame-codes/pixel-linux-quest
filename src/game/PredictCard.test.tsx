@@ -2,9 +2,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 
-import { firstCommands } from '../content/levels/w2l1-first-commands'
 import { cleanUp } from '../content/levels/w3l2-clean-up'
 import type { ChallengeTest } from '../content/types'
+import { PLAIN_CHALLENGE } from '../test/plainChallenge'
 import { ChallengePlayer } from './ChallengePlayer'
 
 function challengeOf(level: { test: { kind: string } }): ChallengeTest {
@@ -31,8 +31,8 @@ function type(command: string) {
 const question = () => screen.queryByRole('radiogroup')
 const verdict = () => screen.queryByRole('status', { name: 'Your prediction' })
 
-describe('predict, then run (World 2, first commands: the question is on pwd)', () => {
-  const test = challengeOf(firstCommands)
+describe('predict, then run (a challenge whose question is on pwd)', () => {
+  const test = PLAIN_CHALLENGE
   const predict = test.objectives[1].predict!
 
   it('asks only when the objective with the question is the current one', () => {

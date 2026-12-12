@@ -49,6 +49,20 @@ describe('uname', () => {
     expect(out('uname -o').stdout).toBe('GNU/Linux')
   })
 
+  it('-m reads the processor kind from /proc/sys/kernel/arch, so a seed can be an ARM machine', () => {
+    const arm = createShellState({
+      seedFs: dir({ proc: dir({ sys: dir({ kernel: dir({ arch: file('aarch64') }) }) }) }),
+      host: 'cloud-vm-07',
+    })
+    const run = (line: string) => runCommand(arm, line, { commands: ['uname'] }).stdout
+    expect(run('uname -m')).toBe('aarch64')
+    expect(run('uname -p')).toBe('aarch64')
+    expect(run('uname -i')).toBe('aarch64')
+    expect(run('uname -a')).toBe(
+      'Linux cloud-vm-07 6.8.0-31-generic #31-Ubuntu SMP PREEMPT_DYNAMIC Sat Apr 20 00:40:06 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux',
+    )
+  })
+
   it('prints several facts in the fixed order, whatever order the options come in', () => {
     expect(out('uname -r -s').stdout).toBe('Linux 6.1.0-18-amd64')
     expect(out('uname -rs').stdout).toBe('Linux 6.1.0-18-amd64')

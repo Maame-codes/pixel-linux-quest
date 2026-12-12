@@ -30,12 +30,55 @@ export function lessonChecks({ dir, file }) {
 
   return {
     'w2-l1-first-commands': {
-      sessions: [{ name: 'lesson', seed: 'level', startDir: '/home/pip', lines: ['whoami', 'pwd', 'ls', 'help'] }],
+      sessions: [
+        {
+          name: 'at the mouth of the caves',
+          // The home folder of tasks 1 to 4.
+          seed: home({
+            '.notes.txt': file('Hidden names start with a dot.'),
+            'island-map.txt': file('The treasure is under the third stalagmite.'),
+            'welcome.txt': file('Welcome to the Command Caves!'),
+            gear: dir({
+              '.matches.txt': file('dry matches, kept out of sight'),
+              'rope.txt': file('ten metres of rope'),
+              'torch.txt': file('a trusty torch'),
+            }),
+          }),
+          startDir: '/home/pip',
+          lines: ['cat welcome.txt'],
+        },
+        {
+          name: 'two options, one dash each',
+          seed: home({
+            gear: dir({
+              '.matches.txt': file('dry matches, kept out of sight'),
+              'rope.txt': file('ten metres of rope'),
+              'torch.txt': file('a trusty torch'),
+            }),
+          }),
+          // In gear, so that the line for .. is /home/pip, a folder the seed made.
+          startDir: '/home/pip/gear',
+          lines: ['ls -la', 'ls -l -a'],
+        },
+      ],
       spans: {
         whoami: { run: 'whoami' },
         pwd: { run: 'pwd' },
         ls: { run: 'ls' },
-        help: { run: 'help' },
+        'ls gear': { run: 'ls gear' },
+        cat: { part: 'cat welcome.txt' },
+        'cat welcome.txt': { run: 'cat welcome.txt' },
+        echo: { part: 'echo hello caves' },
+        'echo hello caves': { run: 'echo hello caves' },
+        'ls -l': { run: 'ls -l' },
+        '-l': { part: 'ls -l' },
+        'ls -a': { run: 'ls -a' },
+        'ls -la': { run: 'ls -la' },
+        'ls -l -a': { run: 'ls -l -a' },
+        'ls -la gear': { run: 'ls -la gear' },
+        'ls -l gear': { run: 'ls -l gear' },
+        LS: { run: 'LS' },
+        'ls-l': { run: 'ls-l' },
       },
     },
 
@@ -131,21 +174,51 @@ export function lessonChecks({ dir, file }) {
     'w2-l3-finding-your-way': {
       sessions: [
         {
-          name: 'lesson',
-          seed: 'level',
-          startDir: '/home/pip',
-          lines: ['cd /var', 'cd log', 'pwd', 'cd ../lib', 'pwd', 'cd ~', 'pwd', 'cd /', 'pwd', 'cd /var/log', 'pwd'],
+          name: 'in the harbour',
+          // The island's corner of the system, as in tasks 1 to 4.
+          seed: dir({
+            home: dir({ pip: dir({}) }),
+            srv: dir({
+              island: dir({
+                harbour: dir({ 'boats.txt': file('three fishing boats'), 'nets.txt': file('nets, drying in the sun') }),
+                lighthouse: dir({ 'key.txt': file('a heavy iron key'), 'lamp.txt': file('the great lamp') }),
+              }),
+            }),
+          }),
+          startDir: '/srv/island/harbour',
+          lines: ['ls', 'ls .', 'ls ../lighthouse', 'ls /srv/island/lighthouse'],
+        },
+        {
+          name: 'the tilde',
+          // What the shell does with ~ before a command runs, and the errors that name the full path.
+          seed: dir({
+            home: dir({ pip: dir({ 'notes.txt': file('a note'), cave: dir({ 'crystal.txt': file('it glows') }) }) }),
+            srv: dir({ island: dir({ harbour: dir({}) }) }),
+          }),
+          startDir: '/srv/island/harbour',
+          lines: ['echo ~', 'echo ~/cave', "echo '~'", 'echo "~"', 'echo a~', 'cat ~/nope.txt', 'ls ~/nope', 'cd ~/nope', 'ls ~/cave', 'cd ~/cave', 'pwd', 'cd', 'pwd'],
         },
       ],
       spans: {
         '/': { part: 'cd /' },
-        '/var/log': { part: 'cd /var/log' },
-        '/var': { part: 'cd /var' },
-        log: { part: 'cd log' },
-        '../lib': { part: 'cd ../lib' },
-        lib: { part: 'cd ../lib' },
-        '~': { part: 'cd ~' },
+        '/srv/island': { part: 'ls /srv/island' },
+        'ls /srv/island': { run: 'ls /srv/island' },
         pwd: { run: 'pwd' },
+        cd: { run: 'cd' },
+        'cd srv/island': { run: 'cd srv/island' },
+        'ls harbour': { run: 'ls harbour' },
+        'ls /harbour': { run: 'ls /harbour' },
+        '~': { part: 'echo ~' },
+        '~/cave': { part: 'ls ~/cave' },
+        '../lighthouse': { part: 'ls ../lighthouse' },
+        '/srv/island/lighthouse': { part: 'ls /srv/island/lighthouse' },
+        '.': { part: 'ls .' },
+        'ls .': { run: 'ls .' },
+        ls: { run: 'ls' },
+        '/etc': { part: 'cat /etc/shop/shop.conf' },
+        '/var/log': { part: 'cat /var/log/shop/shop.log' },
+        '/srv': { part: 'ls /srv/island' },
+        cat: { part: 'cat ticket.txt' },
       },
     },
 
