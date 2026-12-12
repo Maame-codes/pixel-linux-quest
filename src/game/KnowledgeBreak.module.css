@@ -271,3 +271,29 @@
     flex: 1 1 100%;
   }
 }
+
+/* Extra large text on a phone: a long bubble would cover most of its picture,
+   so the bubble sits under the picture, with its tail pointing up at the
+   speaker's side. The panel number stays in the picture's bottom-left corner:
+   the picture is 528 by 304 and as wide as the panel (100cqw). */
+@media (max-width: 700px) {
+  :root[data-text-size='xlarge'] .bubble {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    max-width: none;
+    margin: 15px var(--space-2) var(--space-2);
+  }
+
+  :root[data-text-size='xlarge'] .tail {
+    bottom: auto;
+    top: -12px;
+    transform: scaleY(-1);
+  }
+
+  :root[data-text-size='xlarge'] .number {
+    bottom: auto;
+    top: calc(100cqw * 304 / 528 - 26px);
+  }
+}

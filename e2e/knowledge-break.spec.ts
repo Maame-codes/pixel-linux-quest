@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 import { getComic, panelText } from '../src/content/comics'
+import { getLevel } from '../src/content/levels'
 
 // The knowledge break, used like a learner: reached from the lesson, read
 // with the keyboard, saved as seen, and left with its one yellow button.
@@ -77,4 +78,85 @@ test('with the keyboard: Read as text, back to the pictures, then on to the quiz
   while (await next.isVisible()) await next.click()
   await page.getByRole('button', { name: 'Take the quiz' }).click()
   await expect(page.getByRole('radio').first()).toBeVisible()
+})
+
+// The comic with speech bubbles is in the middle of a level made of tasks:
+// play the tasks before it with the content's own answers.
+const BUBBLE_LEVEL = getLevel('w1-l2-distro-families')!
+
+async function toBubbleComic(page: Page) {
+  await page.goto(`/level/${BUBBLE_LEVEL.id}`)
+  const start = page.getByRole('button', { name: 'Start practice', exact: true })
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  for (const task of BUBBLE_LEVEL.tasks!.slice(0, BUBBLE_LEVEL.breakAfterTask ?? 0)) {
+    for (let i = 0; i < 6 && !(await start.isVisible()); i++) await next.click()
+    await start.click()
+    for (const step of task.practice.objectives) {
+      if (step.ask) {
+        const card = page.getByTestId('ask-card')
+        await expect(card).toContainText(step.ask.question)
+        await card.getByRole('radio').nth(step.ask.correct).click()
+        await card.getByRole('button', { name: 'Check answer' }).click()
+      } else {
+        await page.getByRole('textbox').fill(step.answer)
+        await page.getByRole('textbox').press('Enter')
+      }
+    }
+    await expect(page.getByRole('status', { name: 'Task done' })).toBeVisible()
+    await next.click()
+  }
+  await expect(page.getByRole('heading', { name: 'Knowledge point' })).toBeVisible()
+  for (const img of await page.getByRole('img').all()) {
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(528)
+  }
+}
+
+/** For each panel with a speech bubble: where the bubble starts, and where its picture starts and ends. */
+async function bubblePlaces(page: Page) {
+  const places: { bubble: number; pictureTop: number; pictureEnd: number }[] = []
+  for (const panel of await page.getByTestId('comic-panels').getByRole('listitem').all()) {
+    const picture = (await panel.getByRole('img').boundingBox())!
+    const pictureEnd = picture.y + picture.height
+
+    // The panel number stays in the bottom-left corner of the picture.
+    const number = (await panel.getByTestId('comic-number').boundingBox())!
+    expect(Math.abs(number.x - picture.x)).toBeLessThanOrEqual(1)
+    expect(Math.abs(number.y + number.height - pictureEnd)).toBeLessThanOrEqual(1)
+
+    const bubble = panel.getByTestId('comic-bubble')
+    if ((await bubble.count()) === 0) continue
+    const box = (await bubble.boundingBox())!
+    // Inside the panel, side to side.
+    const frame = (await panel.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(frame.x)
+    expect(box.x + box.width).toBeLessThanOrEqual(frame.x + frame.width)
+    places.push({ bubble: box.y, pictureTop: picture.y, pictureEnd })
+  }
+  expect(places.length).toBeGreaterThan(0)
+  return places
+}
+
+test.describe('at Extra large text', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('plq.settings', JSON.stringify({ textSize: 'xlarge' })))
+  })
+
+  test('on a phone a speech bubble sits under its picture, and on a wide screen on it', async ({ page }) => {
+    await toBubbleComic(page)
+    await expect(page.locator('html')).toHaveAttribute('data-text-size', 'xlarge')
+    const phone = (page.viewportSize()?.width ?? 0) <= 700
+    for (const place of await bubblePlaces(page)) {
+      if (phone) expect(place.bubble, 'the bubble starts under the picture').toBeGreaterThanOrEqual(place.pictureEnd)
+      else expect(place.bubble, 'the bubble is on the picture').toBeLessThan(place.pictureEnd)
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0)
+  })
+})
+
+test('at the normal text size a speech bubble is on its picture, also on a phone', async ({ page }) => {
+  await toBubbleComic(page)
+  for (const place of await bubblePlaces(page)) {
+    expect(place.bubble).toBeGreaterThanOrEqual(place.pictureTop)
+    expect(place.bubble).toBeLessThan(place.pictureEnd)
+  }
 })
