@@ -9,6 +9,10 @@ import { SITE_URL } from '../site'
 import { ProgressProvider } from './ProgressContext'
 import { worldCardData } from './worldCard'
 import { WorldCompleteCard } from './WorldCompleteCard'
+import { QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 const made = worldCardData(3, new Date(2026, 11, 8))
 if (!made) throw new Error('expected World 3 to have a card')
@@ -205,7 +209,7 @@ describe('on the level page', () => {
   })
 
   it('does not show it for any other level', () => {
-    playQuiz(world1[0], [])
+    playQuiz(QUIZ_LEVEL, [])
     expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: /World complete card/ })).not.toBeInTheDocument()
   })

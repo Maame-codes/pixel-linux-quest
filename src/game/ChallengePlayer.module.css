@@ -133,7 +133,11 @@
   color: var(--night);
 }
 
+/* A hint may hold a long path with no spaces: it breaks inside the path
+   before it pushes the page wider than a phone. */
 .hintBody {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 18px;
   line-height: 1.45;
 }

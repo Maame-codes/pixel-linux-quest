@@ -167,6 +167,104 @@ describe('the Lesson standard', () => {
   }
 })
 
+describe('What is Linux?', () => {
+  const level = LEVELS.find((l) => l.id === 'w1-l1-what-is-linux')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  it('keeps its id, world, place and XP, so a save that cleared the old quiz still has it cleared', () => {
+    expect(level.world).toBe(1)
+    expect(level.level).toBe(1)
+    expect(level.xp).toBe(40)
+    expect(LEVELS[0].id).toBe('w1-l1-what-is-linux')
+  })
+
+  it('keeps its comic, in the middle', () => {
+    expect(level.knowledgeBreak).toBe('a-hobby-in-helsinki')
+    expect(level.breakAfterTask).toBe(2)
+  })
+
+  it('lends ls, cat and uname and teaches none of them', () => {
+    expect(taughtCommands(level)).toEqual([])
+    for (const test of terminals) expect(test.commands).toEqual(['cat', 'ls', 'uname'])
+    const first = (command: string) => LEVELS.find((l) => taughtCommands(l).includes(command))?.id
+    expect(first('uname')).toBe('w1-l2-distro-families')
+    expect(first('ls')).toBe('w2-l1-first-commands')
+  })
+
+  it('covers what the level must cover', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of [
+      '**operating system**', // what an operating system does
+      'shares the processor and the memory',
+      '**kernel**', // the kernel, and what it is not
+      'The kernel is not the whole system',
+      '**GNU/Linux**',
+      '**Open source** means anyone can read, change and share the code', // open source in practice
+      'GNU General Public License',
+      'most web servers', 'the cloud', 'Android phones', 'cars', // where Linux runs
+      'DevOps or SRE', // why it matters at work
+      '**shell**',
+      'small tools that each do one job well',
+    ]) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+
+  it('every question is answered by what its command prints', () => {
+    // The words that must be on screen for each question.
+    const onScreen: Record<string, string> = {
+      't1-file': 'hello.txt',
+      't1-cpus': '0-3',
+      't2-two': 'GNU/Linux',
+      't2-built': 'gcc',
+      't3-drivers': 'drivers',
+      't3-who': 'All contributions to the Linux Kernel are subject to this COPYING file.',
+      't4-kind': 'aarch64',
+      't4-cpus': '0-1',
+      't5-count': 'access.log  error.log',
+      't5-cause': 'no answer from the bank after 30 seconds',
+      'final-two': 'GNU/Linux',
+      'final-kind': 'x86_64',
+      'final-built': 'debian-kernel@lists.debian.org',
+      'final-change': 'You may read, change and share this program',
+    }
+    let questions = 0
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        if (!step.ask) continue
+        questions += 1
+        expect(onScreen[step.id], step.id).toBeDefined()
+        expect(result.stdout, step.id).toContain(onScreen[step.id])
+      }
+    }
+    expect(questions).toBe(Object.keys(onScreen).length)
+  })
+
+  it('makes two beginner mistakes on purpose, with the errors real Linux prints', () => {
+    const errors: string[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        if (step.mistake) errors.push(result.stderr)
+      }
+    }
+    expect(errors).toEqual([
+      "uname: invalid option -- 'O'\nTry 'uname --help' for more information.",
+      'cat: linux/copying: No such file or directory',
+    ])
+  })
+
+  it('uses machines of different kinds: a laptop, a cloud server with an ARM processor, a server at work and a factory box', () => {
+    const hosts = terminals.map((t) => t.host)
+    expect(hosts).toEqual(['laptop', 'laptop', 'dev-laptop', 'cloud-vm-07', 'shop-web-02', 'press-line-4'])
+  })
+})
+
 describe('Distro Families', () => {
   const level = LEVELS.find((l) => l.id === 'w1-l2-distro-families')!
 

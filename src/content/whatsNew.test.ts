@@ -7,7 +7,7 @@ import { WHATS_NEW, type WhatsNewEntry } from './whatsNew'
 // The day this list was last checked against the history. A fixed day, not
 // the clock, so the test gives the same answer every time it runs. Move it
 // forward when an entry with a later date is added.
-const TODAY = '2026-12-11'
+const TODAY = '2026-12-12'
 
 const EM = '—'
 const EN = '–'
@@ -84,7 +84,7 @@ describe('the dates of the updates', () => {
 describe("the what's new list", () => {
   it('the checks find a bad list', () => {
     const entry = (date: string): WhatsNewEntry => ({ date, title: date, text: 'Text.' })
-    expect(problems([entry('2026-12-12')], TODAY)).toEqual(['2026-12-12: 2026-12-12 is in the future'])
+    expect(problems([entry('2026-12-13')], TODAY)).toEqual(['2026-12-13: 2026-12-13 is in the future'])
     expect(problems([entry('2026-02-30')], TODAY)).toEqual(['2026-02-30: 2026-02-30 is not a real date'])
     expect(problems([entry('2026-11-18'), entry('2026-12-09')], TODAY)).toEqual(['the list is not newest first'])
     expect(problems([entry('2026-12-09'), entry('2026-12-09'), entry('2026-11-18')], TODAY)).toEqual([])
