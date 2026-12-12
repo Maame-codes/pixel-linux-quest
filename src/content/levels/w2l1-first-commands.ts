@@ -391,6 +391,7 @@ export const firstCommands: Level = {
   title: 'First Commands',
   blurb: 'Meet pwd, whoami and ls, your first three commands.',
   xp: 40,
+  lastChecked: '2026-12-12',
   tasks,
   lessonPages: pagesOf(tasks),
   recap: [
