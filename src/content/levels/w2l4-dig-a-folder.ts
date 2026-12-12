@@ -353,6 +353,7 @@ export const digAFolder: Level = {
   title: 'Dig a Folder',
   blurb: 'Make directories and empty files, and read the two errors you will meet.',
   xp: 50,
+  lastChecked: '2026-12-12',
   tasks,
   lessonPages: pagesOf(tasks),
   recap: [
