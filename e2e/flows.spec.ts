@@ -7,7 +7,7 @@ import { getLevel } from '../src/content/levels'
 // tests check that the buttons and the terminal take the learner through.
 
 const CHALLENGE_ID = 'w2-l4-dig-a-folder'
-const QUIZ_ID = 'w1-l1-what-is-linux'
+const QUIZ_ID = 'w1-l3-how-it-boots'
 
 const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake|Start practice)$/
 
