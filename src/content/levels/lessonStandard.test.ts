@@ -265,6 +265,101 @@ describe('What is Linux?', () => {
   })
 })
 
+describe('How a System Boots', () => {
+  const level = LEVELS.find((l) => l.id === 'w1-l3-how-it-boots')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  /** Every typed step of every terminal, with what it printed. */
+  function played() {
+    const lines: { id: string; line: string; stdout: string; stderr: string; mistake: boolean }[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        if (step.ask) continue
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        lines.push({ id: step.id, line: step.answer, stdout: result.stdout, stderr: result.stderr, mistake: step.mistake === true })
+      }
+    }
+    return lines
+  }
+
+  it('keeps its id, world, place and XP, so a save that cleared the old quiz still has it cleared', () => {
+    expect(level.world).toBe(1)
+    expect(level.level).toBe(3)
+    expect(level.xp).toBe(40)
+    expect(level.title).toBe('How a System Boots')
+  })
+
+  it('has no knowledge break: no comic has been supplied for it', () => {
+    expect(level.knowledgeBreak).toBeUndefined()
+    expect(level.breakAfterTask).toBeUndefined()
+  })
+
+  it('lends ls, cat and uname and teaches none of them', () => {
+    expect(taughtCommands(level)).toEqual([])
+    for (const test of terminals) expect(test.commands).toEqual(['cat', 'ls', 'uname'])
+  })
+
+  it('covers every stage of the boot, in order, and what each one does', () => {
+    const pages = level.lessonPages.join('\n')
+    const stages = ['**firmware**', '**bootloader**', 'Now the kernel runs', '**init**', 'starts all the other services', '**login** prompt. A small program']
+    const places = stages.map((stage) => pages.indexOf(stage))
+    for (const [i, at] of places.entries()) expect(at, stages[i]).toBeGreaterThan(-1)
+    expect([...places].sort((a, b) => a - b)).toEqual(places)
+    for (const needed of ['**UEFI**', '**BIOS**', '**GRUB**', '**systemd**', 'process id 1', 'load the Linux kernel into memory and start it']) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+
+  it('reads what each stage leaves behind on a running system', () => {
+    const typed = played().map((p) => p.line)
+    for (const line of [
+      'ls /sys/firmware', // firmware
+      'ls /boot', // bootloader
+      'cat /proc/cmdline',
+      'uname -r', // kernel
+      'cat /proc/uptime',
+      'cat /proc/1/comm', // init
+      'ls /etc/systemd/system/multi-user.target.wants', // services
+      'cat /etc/issue', // login
+    ]) {
+      expect(typed, line).toContain(line)
+    }
+  })
+
+  it('makes two beginner mistakes on purpose, with the errors real Linux prints', () => {
+    expect(played().filter((p) => p.mistake).map((p) => p.stderr)).toEqual([
+      'cat: /sys/firmware: Is a directory',
+      'cat: /boot/vmlinuz-6.8.0-35-generic: Permission denied',
+    ])
+  })
+
+  it('the bootloader line and uname -r name the same kernel on every machine', () => {
+    for (const test of terminals) {
+      const state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      const run = (line: string) => runCommand(state, line, { commands: test.commands }).stdout
+      expect(run('cat /proc/cmdline'), test.host).toContain(`BOOT_IMAGE=/boot/vmlinuz-${run('uname -r')} `)
+      expect(run('ls /boot'), test.host).toContain(`vmlinuz-${run('uname -r')}`)
+    }
+  })
+
+  it('the laptop runs the older of its two kernels, and the shop server lost its web server at boot', () => {
+    const out = (id: string) => played().find((p) => p.id === id)!.stdout
+    expect(out('t3-release')).toBe('6.8.0-31-generic')
+    expect(out('t3-boot')).toContain('vmlinuz-6.8.0-35-generic')
+    expect(out('t4-wants')).toBe('cron.service  nginx.service  rsyslog.service  ufw.service')
+    expect(out('t5-wants')).toBe('cron.service  rsyslog.service  ufw.service')
+    expect(out('final-firmware')).toBe('acpi  dmi  memmap')
+  })
+
+  it('the uptimes are what the answers say: two days, and eleven hours', () => {
+    const seconds = (id: string) => Number(played().find((p) => p.id === id)!.stdout.split(' ')[0])
+    expect(Math.round(seconds('t3-uptime') / 86400)).toBe(2)
+    expect(Math.round(seconds('final-uptime') / 3600)).toBe(11)
+  })
+})
+
 describe('Distro Families', () => {
   const level = LEVELS.find((l) => l.id === 'w1-l2-distro-families')!
 

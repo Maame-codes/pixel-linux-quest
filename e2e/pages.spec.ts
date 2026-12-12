@@ -209,7 +209,7 @@ const PAGES: PageCheck[] = [
     open: startTest,
   },
   {
-    name: 'extra large text, a quiz',
+    name: 'extra large text, the first level',
     path: `/level/${LEVELS[0].id}`,
     save: LARGEST_TEXT,
     shows: new RegExp(LEVELS[0].title, 'i'),

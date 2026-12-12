@@ -1,9 +1,9 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getLevelsByWorld } from '../content/levels'
-import type { Level } from '../content/types'
+import type { Level, Objective } from '../content/types'
 import { LevelPage } from '../pages/LevelPage'
 import { SITE_URL } from '../site'
 import { ProgressProvider } from './ProgressContext'
@@ -200,15 +200,68 @@ describe('on the level page', () => {
     })
   }
 
+  /** Play a level made of tasks from its first page to its last step, with the content's own answers. */
+  function playTasks(level: Level, done: string[]) {
+    localStorage.setItem(
+      'plq.progress',
+      JSON.stringify({
+        version: 1,
+        completed: Object.fromEntries(done.map((id) => [id, true])),
+        introSeen: true,
+        secrets: {},
+        bonusXp: 0,
+      }),
+    )
+    render(
+      <MemoryRouter initialEntries={[`/level/${level.id}`]}>
+        <ProgressProvider>
+          <Routes>
+            <Route path="/level/:id" element={<LevelPage />} />
+          </Routes>
+        </ProgressProvider>
+      </MemoryRouter>,
+    )
+    const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    const doSteps = (steps: Objective[]) => {
+      for (const step of steps) {
+        if (step.ask) {
+          const card = within(screen.getByTestId('ask-card'))
+          fireEvent.click(card.getAllByRole('radio')[step.ask.correct])
+          fireEvent.click(card.getByRole('button', { name: 'Check answer' }))
+        } else {
+          const box = screen.getByRole('textbox')
+          fireEvent.change(box, { target: { value: step.answer } })
+          fireEvent.keyDown(box, { key: 'Enter' })
+        }
+      }
+    }
+    for (const [i, task] of (level.tasks ?? []).entries()) {
+      while (!screen.queryByRole('button', { name: 'Start practice' })) click('Next')
+      click('Start practice')
+      doSteps(task.practice.objectives)
+      click('Next')
+      if (level.knowledgeBreak && level.breakAfterTask === i + 1) click('Back to the lesson')
+    }
+    if (level.test.kind !== 'challenge') throw new Error('expected a final challenge')
+    doSteps(level.test.objectives)
+  }
+
   it('shows the card when the last level of a world is cleared', () => {
     const last = world1[world1.length - 1]
-    playQuiz(last, world1.slice(0, -1).map((l) => l.id))
+    if (!last.tasks) throw new Error('expected the last level of World 1 to be made of tasks')
+    playTasks(last, world1.slice(0, -1).map((l) => l.id))
     expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /World complete card: World 1, Penguin Island/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Save image' })).toBeInTheDocument()
   })
 
-  it('does not show it for any other level', () => {
+  it('does not show it for a level made of tasks that is not the last of its world', () => {
+    playTasks(world1[0], [])
+    expect(screen.getByText(/Level clear/)).toBeInTheDocument()
+    expect(screen.queryByRole('img', { name: /World complete card/ })).not.toBeInTheDocument()
+  })
+
+  it('does not show it for a quiz level that is not the last of its world', () => {
     playQuiz(QUIZ_LEVEL, [])
     expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     expect(screen.queryByRole('img', { name: /World complete card/ })).not.toBeInTheDocument()

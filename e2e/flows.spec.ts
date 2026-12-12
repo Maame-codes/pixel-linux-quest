@@ -1,13 +1,17 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { getLevel } from '../src/content/levels'
+import { getLevel, LEVELS } from '../src/content/levels'
 
 // The main journeys, played in a real browser the way a learner plays them.
 // pages.spec.ts checks how every page looks (width, axe, errors); these
 // tests check that the buttons and the terminal take the learner through.
 
 const CHALLENGE_ID = 'w2-l4-dig-a-folder'
-const QUIZ_ID = 'w1-l3-how-it-boots'
+// The first level, where a new learner starts.
+const FIRST_ID = LEVELS[0].id
+// A level that ends in a quiz, while there is one: the levels rebuilt to the
+// Lesson standard end in a terminal, and task-levels.spec.ts plays those.
+const QUIZ_LEVEL = LEVELS.find((level) => level.test.kind === 'quiz')
 
 const FINISH_LESSON = /^(Start quest|Take the quiz|Spot the mistake|Start practice)$/
 
@@ -85,10 +89,11 @@ test('challenge level: lesson, commands in the terminal, level clear', async ({ 
 })
 
 test('quiz level: lesson, every question, level clear', async ({ page }) => {
-  const level = getLevel(QUIZ_ID)
-  if (!level || level.test.kind !== 'quiz') throw new Error(`${QUIZ_ID} is not a quiz level`)
+  test.skip(!QUIZ_LEVEL, 'no level ends in a quiz today')
+  const level = QUIZ_LEVEL!
+  if (level.test.kind !== 'quiz') throw new Error(`${level.id} is not a quiz level`)
 
-  await page.goto(`/level/${QUIZ_ID}`)
+  await page.goto(`/level/${level.id}`)
   await finishLesson(page)
 
   for (const question of level.test.questions) {
@@ -100,7 +105,7 @@ test('quiz level: lesson, every question, level clear', async ({ page }) => {
 
   await expect(page.getByRole('status').filter({ hasText: 'Level clear!' })).toContainText(`+${level.xp} XP`)
   await expect(page.getByRole('link', { name: 'Next level' })).toBeVisible()
-  expect((await savedProgress(page)).completed?.[QUIZ_ID]).toBeTruthy()
+  expect((await savedProgress(page)).completed?.[level.id]).toBeTruthy()
 })
 
 test('sandbox: destroy the system, then Reset brings the terminal back', async ({ page }) => {
@@ -136,7 +141,7 @@ test('sandbox: destroy the system, then Reset brings the terminal back', async (
 
 test('break room: open a game, start, pause, resume, back to the quest', async ({ page }) => {
   // Start from a level, so there is a quest to go back to.
-  await page.goto(`/level/${QUIZ_ID}`)
+  await page.goto(`/level/${FIRST_ID}`)
   await page.getByRole('link', { name: 'Break room' }).click()
   await expect(page).toHaveURL(/\/break$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Break room' })).toBeVisible()
@@ -161,6 +166,6 @@ test('break room: open a game, start, pause, resume, back to the quest', async (
   await expect(game.getByText('Paused')).toBeVisible()
 
   await page.getByRole('button', { name: 'Back to my quest' }).click()
-  await expect(page).toHaveURL(new RegExp(`/level/${QUIZ_ID}$`))
+  await expect(page).toHaveURL(new RegExp(`/level/${FIRST_ID}$`))
   await expect(page.getByRole('button', { name: /^(Next|Take the quiz)$/ })).toBeVisible()
 })
