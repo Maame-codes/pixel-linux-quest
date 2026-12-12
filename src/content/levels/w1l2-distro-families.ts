@@ -98,7 +98,7 @@ const tasks: LessonTask[] = [
     pages: [
       'Distros are rarely built from nothing. Ubuntu started from Debian and still builds on it. Linux Mint builds on Ubuntu.\n\nThat makes the three a **family**: related distros that work in much the same way. Learn one, and its relatives feel familiar.\n\nMost distros belong to one of four big families.',
       'What a family shares is its **package manager**: the tool that installs, updates and removes software.\n\n- **Debian family** (Debian, Ubuntu, Linux Mint) uses `apt` and `.deb` packages.\n- **Red Hat family** (Fedora, RHEL, Rocky) uses `dnf` and `.rpm` packages.\n- **Arch family** (Arch, Manjaro) uses `pacman`.\n- **SUSE family** (openSUSE) uses `zypper`.\n\nSame job, different commands.',
-      'Why care? Guides are written for one family. A guide that says `apt install nginx` works on Ubuntu. On Rocky there is no `apt`, and the shell answers `command not found`.\n\nSo check the family before you follow a guide. In `/etc/os-release`, the `ID` line names the distro and `ID_LIKE` names what it builds on.',
+      'Why care? Guides are written for one family. A guide that says `apt install nginx` works on Ubuntu. On Rocky there is no `apt`, and the shell answers `bash: apt: command not found`.\n\nSo check the family before you follow a guide. In `/etc/os-release`, the `ID` line names the distro and `ID_LIKE` names what it builds on.',
     ],
     practice: practice(ROCKY_HOST, rockyServer(), [
       {

@@ -309,7 +309,7 @@ export function lessonChecks({ dir, file }) {
             outputs[2] === '/var/log/web',
           engine: ({ run }) => {
             const r = run('less server.log')
-            return r.code === 127 && r.stderr === 'less: command not found'
+            return r.code === 127 && r.stderr === 'bash: less: command not found'
           },
         },
       ],

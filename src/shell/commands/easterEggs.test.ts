@@ -123,15 +123,15 @@ describe('man pip', () => {
     expect(PIP_MANUAL).toContain('This page is a joke')
     expect(PIP_MANUAL).toContain('On a real Linux system, pip is the name of a tool that installs Python packages.')
     // True here as well: there is no pip command in this terminal.
-    expect(run('pip', ALL_COMMANDS, true).stderr).toBe('pip: command not found')
+    expect(run('pip', ALL_COMMANDS, true).stderr).toBe('bash: pip: command not found')
   })
 
   it('works in the sandbox and in a level that has not unlocked man', () => {
     expect(run('man pip', ALL_COMMANDS, true).stdout).toBe(PIP_MANUAL)
     expect(run('man pip').stdout).toBe(PIP_MANUAL)
     // Only this one page: the rest of man stays locked there.
-    expect(run('man ls').stderr).toBe('man: command not found')
-    expect(run('man pip ls').stderr).toBe('man: command not found')
+    expect(run('man ls').stderr).toBe('bash: man: command not found')
+    expect(run('man pip ls').stderr).toBe('bash: man: command not found')
   })
 
   it('leaves the other manual pages alone', () => {
@@ -152,7 +152,7 @@ describe('cowsay', () => {
     for (const sandbox of [false, true]) {
       const result = run('cowsay moo', sandbox ? ALL_COMMANDS : [], sandbox)
       expect(result.code).toBe(127)
-      expect(result.stderr).toBe('cowsay: command not found')
+      expect(result.stderr).toBe('bash: cowsay: command not found')
     }
     expect(ALL_COMMANDS).not.toContain('cowsay')
   })

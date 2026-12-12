@@ -88,7 +88,7 @@ describe('uname', () => {
   it('is locked where a level does not unlock it', () => {
     const result = runCommand(machine(), 'uname -r', { commands: ['ls'] })
     expect(result.code).toBe(127)
-    expect(result.stderr).toBe('uname: command not found')
+    expect(result.stderr).toBe('bash: uname: command not found')
   })
 })
 

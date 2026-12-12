@@ -688,7 +688,7 @@ describe('permissions for pip', () => {
 
 describe('less', () => {
   it('is not in Pip’s terminal', () => {
-    expect(run('less log.txt').stderr).toBe('less: command not found')
+    expect(run('less log.txt').stderr).toBe('bash: less: command not found')
   })
 })
 

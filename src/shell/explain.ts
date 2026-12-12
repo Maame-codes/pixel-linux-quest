@@ -210,7 +210,8 @@ export function explainMistake(
     return 'Linux uses forward slashes / between folder names, not backslashes \\.'
   }
 
-  const notFound = result.code === 127 && err.endsWith('command not found')
+  // bash exits with 127 for a command it cannot find, sudo with 1.
+  const notFound = (result.code === 127 || result.code === 1) && err.endsWith(': command not found')
   if (notFound) {
     const lower = name.toLowerCase()
 
