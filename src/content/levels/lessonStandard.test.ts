@@ -4,6 +4,7 @@ import { createShellState, runCommand } from '../../shell'
 import { pagesOf } from '../../game/taskSteps'
 import { getComic } from '../comics'
 import { taughtCommands } from '../levelCommands'
+import { promptLine } from '../checks'
 import type { ChallengeTest, Level } from '../types'
 import { LEVELS } from './index'
 
@@ -357,6 +358,133 @@ describe('How a System Boots', () => {
     const seconds = (id: string) => Number(played().find((p) => p.id === id)!.stdout.split(' ')[0])
     expect(Math.round(seconds('t3-uptime') / 86400)).toBe(2)
     expect(Math.round(seconds('final-uptime') / 3600)).toBe(11)
+  })
+})
+
+/**
+ * A real terminal lays the names of a plain `ls` out in columns: one row when
+ * they fit in 80 columns, with two spaces between names, and a Tab in place
+ * of the spaces where a column ends on a tab stop (every 8th column). The
+ * site's shell always prints one row with two spaces. This says whether a
+ * line is one for which the two are the same.
+ */
+function sameOnARealTerminal(line: string): boolean {
+  if (line.length > 80) return false
+  const names = line.split('  ')
+  let column = 0
+  for (const name of names.slice(0, -1)) {
+    column += name.length + 2
+    if (column % 8 === 0) return false
+  }
+  return true
+}
+
+describe('First Commands', () => {
+  const level = LEVELS.find((l) => l.id === 'w2-l1-first-commands')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  /** Every typed step of every terminal, with what it printed. */
+  function played() {
+    const lines: { id: string; line: string; stdout: string; stderr: string; code: number; mistake: boolean }[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        if (step.ask) continue
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        lines.push({ id: step.id, line: step.answer, stdout: result.stdout, stderr: result.stderr, code: result.code, mistake: step.mistake === true })
+      }
+    }
+    return lines
+  }
+
+  it('keeps its id, world, place and XP, so a save that cleared the old level still has it cleared', () => {
+    expect(level.world).toBe(2)
+    expect(level.level).toBe(1)
+    expect(level.xp).toBe(40)
+    expect(level.title).toBe('First Commands')
+  })
+
+  it('has no knowledge break: no comic has been supplied for it', () => {
+    expect(level.knowledgeBreak).toBeUndefined()
+    expect(level.breakAfterTask).toBeUndefined()
+  })
+
+  it('teaches the five commands the later levels build on', () => {
+    expect([...taughtCommands(level)].sort()).toEqual(['cat', 'echo', 'ls', 'pwd', 'whoami'])
+    const first = (command: string) => LEVELS.find((l) => taughtCommands(l).includes(command))?.id
+    for (const command of ['cat', 'echo', 'ls', 'pwd', 'whoami']) expect(first(command), command).toBe(level.id)
+  })
+
+  it('covers the prompt, commands, options and arguments, and the ls options a beginner uses', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of ['**prompt**', 'pip@island:~$', '**command**', '**argument**', '**option**', '**hidden**', '`whoami`', '`pwd`', '`ls -l`', '`ls -a`', '`ls -la`']) {
+      expect(pages, needed).toContain(needed)
+    }
+    const typed = played().map((p) => p.line)
+    for (const line of ['whoami', 'pwd', 'ls', 'ls gear', 'ls -l', 'ls -a', 'ls -la', 'cat island-map.txt', 'echo hello caves']) {
+      expect(typed, line).toContain(line)
+    }
+  })
+
+  it('the prompt the first page describes is the one on screen', () => {
+    const first = level.tasks![0].practice
+    const state = createShellState({ seedFs: first.seedFs, cwd: first.startDir, host: first.host })
+    expect(promptLine(state)).toBe('pip@island:~$')
+  })
+
+  it('makes the beginner mistakes on purpose, with the errors real Linux prints', () => {
+    expect(played().filter((p) => p.mistake).map((p) => [p.line, p.code, p.stderr])).toEqual([
+      ['LS', 127, 'bash: LS: command not found'],
+      ['ls-l', 127, 'bash: ls-l: command not found'],
+      ['ls -l Gear', 2, "ls: cannot access 'Gear': No such file or directory"],
+    ])
+  })
+
+  it('every plain ls prints one row that a real terminal prints the same way', () => {
+    const plain = played().filter((p) => /^ls( -a)?( [a-z]+)?$/.test(p.line) && p.code === 0)
+    expect(plain.length).toBeGreaterThan(3)
+    for (const p of plain) {
+      expect(p.stdout.includes('\n'), p.line).toBe(false)
+      expect(sameOnARealTerminal(p.stdout), `${p.line}: ${p.stdout}`).toBe(true)
+    }
+    // The rule itself: a column that ends on a tab stop gets a Tab on a real terminal.
+    expect(sameOnARealTerminal('access.log  deploy.log  error.log')).toBe(false)
+    expect(sameOnARealTerminal('gear  island-map.txt  welcome.txt')).toBe(true)
+  })
+
+  it('never lists the home folder with -la, where the line for .. would differ on a real Ubuntu', () => {
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        if (step.ask) continue
+        const before = state.cwd
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        if (/^ls -(la|al)$/.test(step.answer)) expect(before, step.id).not.toBe('/home/pip')
+      }
+    }
+  })
+
+  it('the sizes and names the answers quote are the ones on screen', () => {
+    const out = (id: string) => played().find((p) => p.id === id)!.stdout
+    expect(out('t4-fix')).toMatch(/ 19 \w+ +\d+ [\d:]+ rope\.txt$/m)
+    expect(out('t3-long')).toMatch(/^d.* gear$/m)
+    expect(out('t3-all')).toBe('.  ..  .notes.txt  gear  island-map.txt  welcome.txt')
+    expect(out('t5-around')).toMatch(/ \.deploy-info$/m)
+    expect(out('final-around')).toMatch(/ \.last-run$/m)
+    expect(out('final-nightly')).toBe('mon.sql  tue.sql  wed.sql')
+  })
+
+  it('task 5 and the final challenge start outside the home folder, on other machines', () => {
+    expect(terminals.map((t) => [t.host ?? 'island', t.startDir])).toEqual([
+      ['island', '/home/pip'],
+      ['island', '/home/pip'],
+      ['island', '/home/pip'],
+      ['island', '/home/pip'],
+      ['web-01', '/srv/shop'],
+      ['db-01', '/srv/backups'],
+    ])
   })
 })
 

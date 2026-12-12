@@ -92,7 +92,10 @@ export function buildFolderMap(state: ShellState, opts: FolderMapOptions = {}): 
     const open = depth < maxDepth && (onPipPath || depth < openDepth)
     if (!open) return { ...base, kind: 'dir', open: false }
 
-    const names = listDir(node)
+    // Like a plain `ls`, the map leaves out names that start with a dot: a
+    // hidden file shows up when the learner asks for it with `ls -a`, not before.
+    // A hidden folder Pip is in (or on the way to) is still drawn.
+    const names = listDir(node).filter((n) => !n.startsWith('.') || isInside(pipAt, joinPath(path, n)))
     let shown = names.slice(0, maxItems)
     // The folder Pip is heading into always stays visible.
     const pipChild = names.find((n) => isInside(pipAt, joinPath(path, n)))

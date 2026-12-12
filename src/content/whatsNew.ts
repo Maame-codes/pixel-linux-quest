@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-12',
+    title: 'First Commands is now hands-on',
+    text: 'The first level of the Command Caves is rebuilt as five tasks and a final challenge. You learn to read the prompt, tell a command from its options and arguments, use ls -l, ls -a and ls -la, and read the errors a typo gives you. If you had already cleared it, it stays cleared.',
+    to: '/cheatsheet/2',
+    toLabel: 'See the Command Caves cheat sheet',
+  },
+  {
+    date: '2026-12-12',
     title: 'How a System Boots is now hands-on',
     text: 'You follow a boot from the power button to the login prompt, by reading what each stage leaves behind on a running system. In the last task you find out why a web shop did not come back after a restart. If you had already cleared the level, it stays cleared.',
     to: '/map',

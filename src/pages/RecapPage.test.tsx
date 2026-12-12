@@ -110,23 +110,23 @@ describe('recap page', () => {
 
 describe('recap on the level clear screen', () => {
   it('shows after a challenge is cleared, and the recap page then has it', () => {
-    save(W1)
-    const level = getLevel('w2-l1-first-commands')!
+    // A level that is still lesson pages and then a quest: the first of World 3.
+    const before = [...W1, ...getLevelsByWorld(2).map((l) => l.id)]
+    save(before)
+    const level = getLevel('w3-l1-copy-and-move')!
+    if (level.tasks || level.test.kind !== 'challenge') throw new Error('expected lesson pages, then a quest')
     renderAt(`/level/${level.id}`)
     for (let i = 0; i < level.lessonPages.length - 1; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     fireEvent.click(screen.getByRole('button', { name: 'Start quest' }))
     expect(screen.queryByRole('heading', { name: 'You learned' })).toBeNull()
 
-    type('whoami')
-    type('pwd')
-    type('ls')
+    for (const objective of level.test.objectives) type(objective.answer)
     expect(screen.getByText(/Level clear/)).toBeInTheDocument()
     const card = screen.getByRole('heading', { name: 'You learned' }).closest('section')!
     expect(within(card).getAllByRole('listitem')).toHaveLength(level.recap.length)
-    expect(within(card).getByText('whoami')).toBeInTheDocument()
 
     fireEvent.click(within(card).getByRole('link', { name: 'See all your recaps' }))
-    expect(screen.getByText(`4 / ${LEVELS.length} recaps`)).toBeInTheDocument()
+    expect(screen.getByText(`${before.length + 1} / ${LEVELS.length} recaps`)).toBeInTheDocument()
   })
 
   it('shows after a quiz is passed, and not after a failed one', () => {
