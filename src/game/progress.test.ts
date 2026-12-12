@@ -12,6 +12,7 @@ import {
   secretBadges,
   worldStatus,
   type Progress,
+  unlockedCommands,
 } from './progress'
 
 const W1 = ['w1-l1-what-is-linux', 'w1-l2-distro-families', 'w1-l3-how-it-boots']
@@ -46,6 +47,21 @@ describe('unlock rules', () => {
     expect(isLevelUnlocked(withCompleted(['w1-l1-what-is-linux']), 'w1-l2-distro-families')).toBe(
       true,
     )
+  })
+})
+
+describe('unlocked commands', () => {
+  it('a new learner has none: the first levels only lend ls, cat and uname', () => {
+    expect(unlockedCommands(defaultProgress())).toEqual([])
+  })
+
+  it('a command unlocks with the level that teaches it, not with a level that lends it', () => {
+    // What is Linux? lends ls, cat and uname. Distro Families teaches uname.
+    expect(unlockedCommands(withCompleted([W1[0]]))).toEqual(['uname'])
+    expect(unlockedCommands(withCompleted(W1.slice(0, 2)))).toEqual(['uname'])
+    // World 2 opens after World 1, and its first level teaches ls and cat.
+    const world2 = unlockedCommands(withCompleted(W1))
+    expect(world2).toEqual(expect.arrayContaining(['cat', 'ls', 'uname']))
   })
 })
 

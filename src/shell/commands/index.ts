@@ -1,5 +1,6 @@
 import type { Command } from '../types'
 
+import { apropos } from './apropos'
 import { cat } from './cat'
 import { cd } from './cd'
 import { chmod } from './chmod'
@@ -28,6 +29,7 @@ import { wc } from './wc'
 import { whoami } from './whoami'
 
 const ALL: Command[] = [
+  apropos,
   cat,
   cd,
   chmod,

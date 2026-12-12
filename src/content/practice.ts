@@ -276,6 +276,27 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     startDir: HOME,
     check: (_s, last) => ran(last, 'man') && wordsOf(last)[1] === 'mkdir',
   },
+  // apropos
+  {
+    id: 'apropos-1',
+    command: 'apropos',
+    label: 'You want to copy a file but forgot the command. Search the manual pages for the word copy.',
+    hint: 'One command searches the one-line descriptions of the manual pages. Put the word after it.',
+    answer: 'apropos copy',
+    seedFs: practiceFs,
+    startDir: HOME,
+    check: (_s, last) => ran(last, 'apropos') && wordsOf(last)[1] === 'copy',
+  },
+  {
+    id: 'apropos-2',
+    command: 'apropos',
+    label: 'Which commands have to do with a directory? Search the manual pages for the word directory.',
+    hint: 'The search command starts with a, and the word you look for comes after it.',
+    answer: 'apropos directory',
+    seedFs: practiceFs,
+    startDir: HOME,
+    check: (_s, last) => ran(last, 'apropos') && wordsOf(last)[1] === 'directory',
+  },
   // history
   {
     id: 'history-1',

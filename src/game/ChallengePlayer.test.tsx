@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { ChallengeTest } from '../content/types'
-import { digAFolder } from '../content/levels/w2l4-dig-a-folder'
+import { PLAIN_LEVEL as digAFolder } from '../test/plainLevel'
 import { ChallengePlayer } from './ChallengePlayer'
 import { loadWeakSpots } from './weakSpots'
 

@@ -58,6 +58,8 @@ export type CommandContext = {
   unlocked: string[]
   /** Look up any command's metadata (for man / help). */
   lookup: (name: string) => Command | undefined
+  /** Every command the engine has (for apropos and man -k, which search all manual pages). */
+  commands: () => Command[]
 }
 
 /**

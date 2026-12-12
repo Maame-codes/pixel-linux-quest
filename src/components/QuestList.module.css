@@ -40,13 +40,19 @@
   fill: var(--deep);
 }
 
+/* A label may hold a long path with no spaces (/sys/devices/system/cpu/online):
+   it breaks inside the path before it pushes the page wider than a phone. */
 .label {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 20px;
   line-height: 1.5;
   color: var(--white);
 }
 
 .labelDone {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 20px;
   line-height: 1.5;
   color: var(--soft-text);

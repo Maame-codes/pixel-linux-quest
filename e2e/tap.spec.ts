@@ -6,7 +6,8 @@ import { expect, test } from '@playwright/test'
 
 async function openChallenge(page: import('@playwright/test').Page) {
   await page.route('**/_vercel/**', (route) => route.abort())
-  await page.goto('/level/w2-l4-dig-a-folder')
+  // A level that is a lesson, then one terminal quest, with mkdir and cd.
+  await page.goto('/level/w3-l1-copy-and-move')
   const start = page.getByRole('button', { name: 'Start quest', exact: true })
   const next = page.getByRole('button', { name: 'Next', exact: true })
   for (let i = 0; i < 12 && !(await start.isVisible()); i++) await next.click()

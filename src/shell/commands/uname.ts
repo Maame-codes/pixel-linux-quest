@@ -4,8 +4,9 @@ import { isFile, type Command, type OptionDoc, type ShellState } from '../types'
 
 // uname asks the kernel about itself. On real Linux the same answers can be
 // read from files under /proc/sys/kernel, so that is where a seed filesystem
-// puts them: `osrelease` (uname -r) and `version` (uname -v). A system
-// without those files answers like a fresh Ubuntu 24.04 install.
+// puts them: `osrelease` (uname -r), `version` (uname -v) and `arch`
+// (uname -m, a file the kernel has had since Linux 6.1). A system without
+// those files answers like a fresh Ubuntu 24.04 install on a PC.
 
 const DEFAULT_RELEASE = '6.8.0-31-generic'
 const DEFAULT_VERSION = '#31-Ubuntu SMP PREEMPT_DYNAMIC Sat Apr 20 00:40:06 UTC 2024'
@@ -50,9 +51,10 @@ export const uname: Command = {
     if (want('n')) parts.push(state.host)
     if (want('r')) parts.push(kernelFile(state, 'osrelease', DEFAULT_RELEASE))
     if (want('v')) parts.push(kernelFile(state, 'version', DEFAULT_VERSION))
-    if (want('m')) parts.push(MACHINE)
-    if (want('p')) parts.push(MACHINE)
-    if (want('i')) parts.push(MACHINE)
+    const machine = kernelFile(state, 'arch', MACHINE)
+    if (want('m')) parts.push(machine)
+    if (want('p')) parts.push(machine)
+    if (want('i')) parts.push(machine)
     if (want('o')) parts.push('GNU/Linux')
     return { stdout: parts.join(' ') }
   },

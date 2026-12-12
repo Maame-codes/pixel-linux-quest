@@ -44,7 +44,7 @@ test('every control is at least 44px tall', async ({ page }) => {
 })
 
 test('from a level, the settings and back again: the same level and the same step', async ({ page }) => {
-  await page.goto('/level/w2-l4-dig-a-folder')
+  await page.goto('/level/w3-l1-copy-and-move')
   const next = page.getByRole('button', { name: 'Next', exact: true })
   while (await next.isVisible()) await next.click()
   await page.getByRole('button', { name: 'Start quest' }).click()
@@ -58,7 +58,7 @@ test('from a level, the settings and back again: the same level and the same ste
   await page.getByRole('switch', { name: /^Sound/ }).click()
   await page.getByRole('link', { name: 'Back to the level' }).click()
 
-  await expect(page).toHaveURL(/\/level\/w2-l4-dig-a-folder$/)
+  await expect(page).toHaveURL(/\/level\/w3-l1-copy-and-move$/)
   // The terminal with what was typed, not the lesson.
   await expect(page.getByRole('log', { name: 'Terminal output' })).toContainText('mkdir treasure')
 

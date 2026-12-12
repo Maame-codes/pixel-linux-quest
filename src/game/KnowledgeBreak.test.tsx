@@ -9,6 +9,10 @@ import { clearAllLevelPlaces } from './levelPlace'
 import { loadProgress, readProgress, withBreakSeen, defaultProgress } from './progress'
 import { ProgressProvider } from './ProgressContext'
 import { makeSaveCode, readSaveCode } from './saveCode'
+import { PLAIN_QUIZ_LEVEL, QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 const car = getComic('it-is-in-the-car')!
 const hobby = getComic('a-hobby-in-helsinki')!
@@ -120,13 +124,13 @@ describe('the knowledge break in a level', () => {
   })
 
   it('comes between the lesson and the quiz, and is saved as seen', () => {
-    openLevel('w1-l1-what-is-linux')
+    openLevel(QUIZ_LEVEL.id)
     expect(loadProgress().breaksSeen).toEqual({})
     toEndOfLesson('Take the quiz')
     expect(screen.getByRole('heading', { level: 2, name: 'A hobby in Helsinki' })).toBeInTheDocument()
-    expect(screen.getByText('Level 1 · What is Linux? · about 1 minute')).toBeInTheDocument()
+    expect(screen.getByText('Level 8 · A quiz with a comic · about 1 minute')).toBeInTheDocument()
     // The level's title is still the page's one main heading.
-    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['What is Linux?'])
+    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['A quiz with a comic'])
     expect(loadProgress().breaksSeen).toEqual({ 'a-hobby-in-helsinki': true })
     expect(loadProgress().completed).toEqual({})
 
@@ -135,7 +139,7 @@ describe('the knowledge break in a level', () => {
   })
 
   it('is not shown again when the lesson is reviewed from the quiz', () => {
-    openLevel('w1-l1-what-is-linux')
+    openLevel(QUIZ_LEVEL.id)
     toEndOfLesson('Take the quiz')
     fireEvent.click(screen.getByRole('button', { name: 'Back to the lesson' }))
     fireEvent.click(screen.getByRole('button', { name: 'Review lesson' }))
@@ -145,7 +149,7 @@ describe('the knowledge break in a level', () => {
   })
 
   it('a level without a comic goes straight from the lesson to the test', () => {
-    openLevel('w1-l3-how-it-boots')
+    openLevel(PLAIN_QUIZ_LEVEL.id)
     toEndOfLesson('Take the quiz')
     expect(screen.queryByRole('button', { name: 'Back to the lesson' })).toBeNull()
     expect(screen.getAllByRole('radio').length).toBeGreaterThan(1)

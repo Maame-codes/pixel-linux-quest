@@ -108,10 +108,9 @@ describe('spot the mistake levels', () => {
   }
 })
 
-describe('World 1 quizzes', () => {
+describe('quiz levels', () => {
   it('allow one mistake under the 80% rule', () => {
-    const quizzes = LEVELS.filter((l) => l.world === 1 && l.test.kind === 'quiz')
-    expect(quizzes).toHaveLength(2)
+    const quizzes = LEVELS.filter((l) => l.test.kind === 'quiz')
     for (const lvl of quizzes) {
       if (lvl.test.kind !== 'quiz') continue
       const total = lvl.test.questions.length

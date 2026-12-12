@@ -4,9 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { App } from '../App'
 import { reloadSettings } from '../arcade/settings'
-import { getLevel } from '../content/levels'
 import { clearAllLevelPlaces } from '../game/levelPlace'
 import { NOT_LISTED } from '../seo/sitemap'
+import { PLAIN_LEVEL } from '../test/plainLevel'
+import { QUIZ_LEVEL } from '../test/quizLevel'
+
+// A quiz level with a comic, for tests only (no real level is one any more).
+vi.mock('../content/levels', async (original) => (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 function renderAt(path: string) {
   return render(
@@ -160,7 +164,7 @@ describe('the gear in the header', () => {
   })
 
   it('from a lesson, comes back to the same level and lesson page', () => {
-    renderAt('/level/w2-l4-dig-a-folder')
+    renderAt(`/level/${PLAIN_LEVEL.id}`)
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText(/^The lesson, 2 of/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('link', { name: 'Settings' }))
@@ -169,8 +173,8 @@ describe('the gear in the header', () => {
   })
 
   it('from a quiz, comes back to the same question with the answers so far', () => {
-    const id = 'w1-l1-what-is-linux'
-    const level = getLevel(id)!
+    const level = QUIZ_LEVEL
+    const id = level.id
     if (level.test.kind !== 'quiz') throw new Error('not a quiz')
     const first = level.test.questions[0]
     renderAt(`/level/${id}`)
@@ -193,7 +197,7 @@ describe('the gear in the header', () => {
   })
 
   it('from a terminal challenge that has not been typed in yet, comes back to the challenge', () => {
-    renderAt('/level/w2-l4-dig-a-folder')
+    renderAt(`/level/${PLAIN_LEVEL.id}`)
     while (screen.queryByRole('button', { name: 'Next' })) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     fireEvent.click(screen.getByRole('button', { name: 'Start quest' }))
     expect(screen.getByRole('textbox')).toBeInTheDocument()

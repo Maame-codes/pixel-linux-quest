@@ -132,7 +132,7 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
   const toExplain = /^explain(?:\s+(.*))?$/s.exec(line)
   if (toExplain) {
     if (toExplain[1]?.trim() === '--help') return result(input, next, { stdout: helpText(registry.explain) })
-    const out = registry.explain.run({ args: [], raw: line, state: next, unlocked: options.commands, lookup: lookupCommand })
+    const out = registry.explain.run({ args: [], raw: line, state: next, unlocked: options.commands, lookup: lookupCommand, commands: () => Object.values(registry) })
     return result(input, next, { stdout: out.stdout, stderr: out.stderr, code: out.code })
   }
 
@@ -197,6 +197,7 @@ export function runCommand(state: ShellState, input: string, options: RunOptions
     state: next,
     unlocked,
     lookup: lookupCommand,
+    commands: () => Object.values(registry),
   })
 
   const finalState = out.state ?? next

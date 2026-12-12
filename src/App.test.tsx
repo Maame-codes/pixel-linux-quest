@@ -27,10 +27,9 @@ describe('App routing', () => {
 
   it('resolves a deep-linked level and opens its lesson', () => {
     renderAt('/level/w2-l4-dig-a-folder')
-    expect(screen.getByRole('heading', { name: 'The lesson' })).toBeInTheDocument()
     expect(screen.getByText('Level 4')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Dig a Folder' })).toBeInTheDocument()
-    expect(screen.getByText(/^The lesson, 1 of \d$/)).toBeInTheDocument()
+    expect(screen.getByText(/^Read, page 1 of \d$/)).toBeInTheDocument()
   })
 
   it('shows a not-found message for an unknown level', () => {

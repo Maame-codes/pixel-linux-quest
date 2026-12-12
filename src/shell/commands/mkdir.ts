@@ -4,12 +4,20 @@ import { basename, dirname, resolvePath } from '../path'
 import { ERRNO_TEXT, lookup, newDir, touched } from '../perm'
 import { isDir, type Command, type OptionDoc, type ShellState } from '../types'
 
+/**
+ * The name in mkdir's error, as GNU mkdir (coreutils 9.4) prints it where the
+ * terminal uses UTF-8: between the curved quotes ‘ and ’. Most other tools
+ * (ls, touch, rm, and mkdir -v itself) print a name between straight quotes.
+ * Checked on Ubuntu 24.04 by the checking job.
+ */
+const curly = (name: string) => `\u2018${name}\u2019`
+
 /** Make one directory (and with -p, its missing parents). Returns an error text, or null. */
 function makeOne(state: ShellState, abs: string, shown: string, parents: boolean, said: string[]): string | null {
   const found = lookup(state, abs)
   if (found.node) {
     if (parents && isDir(found.node)) return null
-    return `mkdir: cannot create directory '${shown}': File exists`
+    return `mkdir: cannot create directory ${curly(shown)}: File exists`
   }
   const parent = writableParent(state, abs)
   if (!parent.ok) {
@@ -18,7 +26,7 @@ function makeOne(state: ShellState, abs: string, shown: string, parents: boolean
       const e = makeOne(state, dirname(abs), upShown, true, said)
       return e ?? makeOne(state, abs, shown, true, said)
     }
-    return `mkdir: cannot create directory '${shown}': ${ERRNO_TEXT[parent.errno]}`
+    return `mkdir: cannot create directory ${curly(shown)}: ${ERRNO_TEXT[parent.errno]}`
   }
   parent.dir.children[basename(abs)] = newDir(state)
   touched(parent.dir)

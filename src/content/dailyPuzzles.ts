@@ -237,11 +237,11 @@ const PUZZLES: Puzzle[] = [
   {
     id: 'manual-past',
     command: 'man',
-    label: 'One command lists what you typed before. Open its manual page.',
-    hint: 'The command is named after the study of the past. Put its name after man.',
-    answer: 'man history',
+    label: 'One command prints your username. Open its manual page.',
+    hint: 'The command asks a question: who am I? Put its name after man.',
+    answer: 'man whoami',
     startDir: HOME,
-    check: (_s, last) => ran(last, 'man') && wordsOf(last)[1] === 'history',
+    check: (_s, last) => ran(last, 'man') && wordsOf(last)[1] === 'whoami',
   },
   {
     id: 'quick-help',
