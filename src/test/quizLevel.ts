@@ -12,6 +12,7 @@
 //     (await import('../test/quizLevel')).withQuizLevels(await original()))
 
 import type { Level } from '../content/types'
+import { PLAIN_LEVEL } from './plainLevel'
 
 export const QUIZ_LEVEL: Level = {
   id: 'w1-l8-quiz-with-a-comic',
@@ -87,11 +88,11 @@ export const PLAIN_QUIZ_LEVEL: Level = {
   knowledgeBreak: undefined,
 }
 
-const TEST_LEVELS = [QUIZ_LEVEL, PLAIN_QUIZ_LEVEL]
+const TEST_LEVELS = [QUIZ_LEVEL, PLAIN_QUIZ_LEVEL, PLAIN_LEVEL]
 
 type LevelsModule = typeof import('../content/levels')
 
-/** The real levels module, with `getLevel` also finding the two test levels. */
+/** The real levels module, with `getLevel` also finding the test levels. */
 export function withQuizLevels(real: LevelsModule): LevelsModule {
   return { ...real, getLevel: (id: string) => TEST_LEVELS.find((level) => level.id === id) ?? real.getLevel(id) }
 }

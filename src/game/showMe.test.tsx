@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { reloadSettings } from '../arcade/settings'
-import { digAFolder } from '../content/levels/w2l4-dig-a-folder'
+import { PLAIN_LEVEL as digAFolder } from '../test/plainLevel'
 import type { ChallengeTest, Level } from '../content/types'
 import { ChallengePlayer } from './ChallengePlayer'
 import { TRIES_BEFORE_SHOW_ME, countTry, isFailedTry, showMeReady, showMeView, solutionOf } from './showMe'

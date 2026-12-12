@@ -6,7 +6,9 @@ import { getLevel, LEVELS } from '../src/content/levels'
 // pages.spec.ts checks how every page looks (width, axe, errors); these
 // tests check that the buttons and the terminal take the learner through.
 
-const CHALLENGE_ID = 'w2-l4-dig-a-folder'
+// A level that is a lesson, then one terminal quest (the levels made of tasks
+// are played by task-levels.spec.ts).
+const CHALLENGE_ID = 'w3-l1-copy-and-move'
 // The first level, where a new learner starts.
 const FIRST_ID = LEVELS[0].id
 // A level that ends in a quiz, while there is one: the levels rebuilt to the

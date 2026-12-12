@@ -22,6 +22,13 @@ export type WhatsNewEntry = {
 export const WHATS_NEW: WhatsNewEntry[] = [
   {
     date: '2026-12-12',
+    title: 'Dig a Folder is now hands-on',
+    text: 'Five tasks and a final challenge on making things: mkdir and touch, the errors "File exists" and "No such file or directory", mkdir -p for a whole path at once, and names with a space in them. The terminal now shows such a name in quotes, as a real one does. If you had already cleared the level, it stays cleared.',
+    to: '/sandbox',
+    toLabel: 'Try a name with a space in the sandbox',
+  },
+  {
+    date: '2026-12-12',
     title: 'Finding Your Way is now hands-on',
     text: 'Five tasks and a final challenge on paths: the root, absolute and relative paths, your home folder and the ~ shortcut, and one rule to tell where a path starts. In the last task you follow the paths in a ticket to find out why a shop shows no opening hours. If you had already cleared the level, it stays cleared.',
     to: '/syllabus',

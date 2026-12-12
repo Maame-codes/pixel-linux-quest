@@ -131,7 +131,7 @@ test('every route opens at the top when reached from a scrolled page', async ({ 
 
 test('inside a level, the next lesson page and the test start in view', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 500 })
-  await page.goto('/level/w2-l4-dig-a-folder')
+  await page.goto('/level/w3-l1-copy-and-move')
   const next = page.getByRole('button', { name: 'Next', exact: true })
   await next.scrollIntoViewIfNeeded()
   await toBottom(page)

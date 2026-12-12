@@ -370,7 +370,9 @@ describe('How a System Boots', () => {
  */
 function sameOnARealTerminal(line: string): boolean {
   if (line.length > 80) return false
-  const names = line.split('  ')
+  // Two spaces part the columns. A third space belongs to the next name: ls
+  // puts it before a name without quotes when another name in the row has them.
+  const names = line.split(/  (?= ?\S)/)
   let column = 0
   for (const name of names.slice(0, -1)) {
     column += name.length + 2
@@ -615,6 +617,92 @@ describe('Finding Your Way', () => {
     // The note must be read from where the learner is.
     expect(reach('final-note', ['cat ~/handover.txt'])).toBe(true)
     expect(reach('final-note', ['cd', 'cat handover.txt'])).toBe(false)
+  })
+})
+
+describe('Dig a Folder', () => {
+  const level = LEVELS.find((l) => l.id === 'w2-l4-dig-a-folder')!
+  const terminals = [...(level.tasks ?? []).map((t) => t.practice), ...(level.test.kind === 'challenge' ? [level.test] : [])]
+
+  /** Every step of every terminal, the question's command included: the line and what it printed. */
+  function played() {
+    const lines: { id: string; line: string; stdout: string; stderr: string; code: number; mistake: boolean; state: ReturnType<typeof createShellState> }[] = []
+    for (const test of terminals) {
+      let state = createShellState({ seedFs: test.seedFs, cwd: test.startDir, host: test.host })
+      for (const step of test.objectives) {
+        const result = runCommand(state, step.answer, { commands: test.commands })
+        state = result.state
+        lines.push({ id: step.id, line: step.answer, stdout: result.stdout, stderr: result.stderr, code: result.code, mistake: step.mistake === true, state })
+      }
+    }
+    return lines
+  }
+  const step = (id: string) => played().find((p) => p.id === id)!
+
+  it('keeps its id, world, place and XP, so a save that cleared the old level still has it cleared', () => {
+    expect(level.world).toBe(2)
+    expect(level.level).toBe(4)
+    expect(level.xp).toBe(50)
+    expect(level.title).toBe('Dig a Folder')
+  })
+
+  it('has no knowledge break, and is the level that teaches mkdir and touch', () => {
+    expect(level.knowledgeBreak).toBeUndefined()
+    expect(taughtCommands(level).sort()).toEqual(['mkdir', 'touch'])
+    const earlier = LEVELS.slice(0, LEVELS.indexOf(level)).flatMap((l) => taughtCommands(l))
+    expect(earlier).not.toContain('mkdir')
+    expect(earlier).not.toContain('touch')
+  })
+
+  it('covers mkdir, touch, mkdir -p, the naming rules and names with spaces', () => {
+    const pages = level.lessonPages.join('\n')
+    for (const needed of ['**directory**', '`mkdir treasure`', '`touch map.txt`', '`mkdir -p shop/assets/img`', '"File exists"', '"No such file or directory"', 'The one you cannot use is the slash', 'Capital letters count', '`mkdir "trip plan"`']) {
+      expect(pages, needed).toContain(needed)
+    }
+  })
+
+  it('makes the two errors on purpose, exactly as real Linux prints them', () => {
+    expect(played().filter((p) => p.mistake).map((p) => [p.line, p.code, p.stderr])).toEqual([
+      ['mkdir snacks', 1, "mkdir: cannot create directory 'snacks': File exists"],
+      ['touch camp/list.txt', 1, "touch: cannot touch 'camp/list.txt': No such file or directory"],
+      ['mkdir shop/assets/img', 1, "mkdir: cannot create directory 'shop/assets/img': No such file or directory"],
+    ])
+  })
+
+  it('mkdir and touch are silent when they work, a new file is empty, and touch leaves a file as it was', () => {
+    for (const p of played().filter((x) => /^(mkdir|touch) /.test(x.line) && x.code === 0)) {
+      expect(p.stdout + p.stderr, p.line).toBe('')
+    }
+    expect(step('t1-empty').stdout).toBe('')
+    expect(step('t2-empty').stdout).toBe('')
+    expect(step('t2-safe').stdout).toBe('Find the treasure. Bring snacks.')
+  })
+
+  it('mkdir -p makes the whole path, and is not an error the second time', () => {
+    expect(step('t4-check').stdout).toBe('img')
+    expect(step('t4-twice').code).toBe(0)
+    expect(step('t4-twice').stderr).toBe('')
+  })
+
+  it('a space makes two folders, quotes make one, and ls shows that one in quotes', () => {
+    expect(step('t5-count').stdout).toBe('notes.txt  plan  snacks  trip')
+    expect(step('t5-shown').stdout).toBe(" notes.txt   plan   snacks   trip  'trip plan'")
+    expect(step('final-look').stdout).toBe(" backups   blog  'old drafts'   readme.txt")
+    expect(step('final-backups').stdout).toBe('mon.tar  tue.tar  wed.tar')
+  })
+
+  it('every listing is the same on a real terminal: no tab stop, no capital letter, no long listing of something new', () => {
+    const lists = played().filter((p) => p.line.startsWith('ls') && p.code === 0)
+    expect(lists.length).toBeGreaterThan(6)
+    for (const p of lists) {
+      expect(p.line, p.id).not.toMatch(/ -\w*l/)
+      expect(sameOnARealTerminal(p.stdout), `${p.line}: ${p.stdout}`).toBe(true)
+      expect(p.stdout, p.line).toBe(p.stdout.toLowerCase())
+      // The checking job sorts names by their bytes, the site by the alphabet.
+      // The rows here must come out the same both ways.
+      const names = p.stdout.trim().split(/  +/).map((n) => n.trim().replace(/^'(.*)'$/, '$1'))
+      expect([...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), p.line).toEqual(names)
+    }
   })
 })
 
