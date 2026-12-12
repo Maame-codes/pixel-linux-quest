@@ -411,6 +411,7 @@ export const findingYourWay: Level = {
   title: 'Finding Your Way',
   blurb: 'Absolute paths, relative paths, and the ~ shortcut.',
   xp: 50,
+  lastChecked: '2026-12-12',
   tasks,
   lessonPages: pagesOf(tasks),
   recap: [
